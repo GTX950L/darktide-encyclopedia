@@ -1,0 +1,135 @@
+# 暗潮档案 · 特提乌姆人物与剧情
+
+《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的非官方中文资料站。范围只限**阿托玛主星的莫比安域**：悲悼星号上的审判庭战帮、叛变的莫比安第六团、告诫会教派，以及 2022 年发售至今的版本剧情线。
+
+纯静态、**无图片**、无构建、无依赖，GitHub Pages 直接从 `main` 根目录部署。本地直接双击 `index.html` 即可（数据是普通 `<script src>`，`file://` 下不会被 CORS 拦）。
+
+## 为什么无图
+
+识别不靠插图，靠三样东西：
+
+- **汉字徽标**：审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比安六团「六」、贵族「贵」
+- **立场色条**：帝国蓝 / 纳垢病绿 / 贵族紫
+- **信息层级**：身份 → 一句话定位 → 首见版本 → 标签
+
+好处是加载快、可打印贴墙、离线可开、搜索引擎可索引，也不涉及美术版权。
+
+## 目录结构
+
+```
+darktide-encyclopedia/
+├─ index.html            渲染层：样式 + 五视图 + hash 路由 + 详情抽屉
+├─ data/
+│  ├─ schema.js          字段说明 + validateDB() 启动校验
+│  ├─ factions.js        势力（5 类立场分组）
+│  ├─ updates.js         版本 / 剧情线（按现实上线日期排序）
+│  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
+│  └─ characters.js      人物（17 条）
+├─ README.md
+└─ .nojekyll
+```
+
+新增内容只加数据，不动渲染层。
+
+## 五个视图
+
+| 视图 | 作用 | 路由 |
+|---|---|---|
+| 人物 | 卡片网格，按立场筛选（审判庭 / 混沌 / 中立） | `#/chars` |
+| 剧情 | 纵向时间轴，按上线年份分组，按 `sort` 排序 | `#/story` |
+| 任务 | 任务卡，带区域、敌方势力、所属版本 | `#/missions` |
+| 势力 | 按立场分组，点进去看该势力人物与相关任务 | `#/factions` |
+| 关于 | 收录口径、剧透分级、数据规范、路线 | `#/about` |
+| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>` |
+
+`/` 或 `Ctrl+K` 聚焦搜索，`Esc` 关抽屉。搜索覆盖中文名、英文名、别名、标签、正文。
+
+## 数据规范
+
+完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果。四类条目：`character` / `faction` / `update` / `mission`。
+
+**人物**
+
+```js
+{
+  id: 'zola',
+  type: 'npc',                        // npc | boss | enemy-leader
+  name: '奥古斯汀·佐拉',
+  en: 'Explicator Orgustine Zola',
+  camp: 'ordo',                       // ordo 审判庭 | chaos 混沌叛军 | civil 中立平民
+  faction: 'inquisition',             // 必须是 factions.js 中的 id
+  role: '阐释官',
+  badge: '审',
+  status: 'active',                   // active | dead | escaped | missing | unknown
+  firstSeen: { update: 'launch', date: '2022-11-30' },
+  brief: '一句话定位',
+  sections: [{ h: '登场', p: '……', s: 0 }],
+  relations: [{ id: 'grendyl', label: '上级' }],
+  missions: [], updates: ['launch'],
+  sources: ['游戏内台词'], note: '口径备注（可选）', updated: '2026-12-14'
+}
+```
+
+**版本（update）** — `date` 现实上线日期、`sort` 用 `YYYYMMDD` 数字、`patch` 版本号、`mode`（launch / major / event / class）。时间轴完全依赖 `sort`。
+
+**任务（mission）** — 必须挂到存在的 `update`；`zone` 写区域（Chasm Terminus / Hourglass / Metalfab 36 / Throneside / The Torrent / The Carnival / Inter-Zone Void Sector Ω-12）；`obj` 写目标类型（strike / raid / assassination / disruption / investigation / repair / espionage / boss / prologue，未知写 `—`）；`enemies` 指向势力 id。
+
+**势力（faction）** — `id / name / en / camp / badge / brief`，`parent` 指上级势力。
+
+### 硬规则
+
+1. `id` 全局唯一、kebab-case；中文名与英文名并列。
+2. 引用必须闭合：`faction`、`update`、`missions`、`keyFigures`、`relations` 指向的 id 必须真实存在，校验红字不修完不算收录完成。
+3. 条目剧透等级由各段 `s` 推导，不手填。
+4. 每个条目最多 3 条 `sources`，按权威度降序。
+
+## 两条时间线，不要混用
+
+| 时间线 | 用法 |
+|---|---|
+| 现实时间线 | 版本按上线日期排（2022-11-30 本体 → 2026-09-29 受诅咒的深处），剧情页与时间轴用这条 |
+| 游戏内时间 | 官方未给出可用精确年份，**本站不填写、不推断**；涉及年份写「版本」而非「某年」 |
+
+## 收录口径
+
+| 优先级 | 信源 | 用法 |
+|---|---|---|
+| 1 | Fatshark 官方公告、补丁说明、游戏内台词与简报 | 基准事实 |
+| 2 | 官方美术/关卡设计日志、开发者直播 | 补充细节 |
+| 3 | Wiki（Lexicanum / Fandom） | 只作线索，须回落到 1 才能定稿 |
+| — | 视频解说、论坛转述 | 不作信源 |
+
+- 译名优先官方中文，缺失时用通行译名并在 `note` 标注。
+- 未确认的传闻写进 `note`，不进正文。例：沃尔弗记为 `escaped`（官方未确认死亡），不写「已击杀」。
+- 游戏机制不冒充剧情：卡纳克双胞胎的 Boss 可重复挑战，剧情状态仍为已死亡。
+- 口径有分歧时并列说明，不擅自选边。例：部分 Wiki 同时把兰尼克与佐拉写作「second-in-command」，本站表述为「核心副手」。
+
+## 剧透分级
+
+| 等级 | 内容 | 默认 |
+|---|---|---|
+| 0 | 身份、所属、登场版本、系统设定 | 始终显示 |
+| 1 | 主线转折（沃尔弗的去向、双胞胎的下场、舰上内鬼） | 标准模式显示 |
+| 2 | 更新剧情细节、Boss 战与结局描写 | 遮挡，点击展开 |
+
+顶栏可切「全遮挡 / 标准 / 全开」，选择记在 `localStorage`。
+
+## 版本路线
+
+- **v0.1（已完成）** 框架 + 五视图 + 启动校验
+- **v0.3（已完成）** 舰上配角 5 人（卡里布、克拉尔、普莱恩、博罗维奇、伊尼戈）+ 2026 职业缺口（Skitarii、见习修女）
+- **v0.5（当前）** 任务库全量 24 条（区域 / 目标类型 / 敌方势力）；区域视图待做
+- **v0.8** 敌人词条（Scab / Dreg 派系差异、精英与 Boss）+ 术语表（弃儿、Wyrmwood、行尸痘疫、Havoc）
+- **v1.0** 八职业背景线 + 人物关系视图 + 搜索优化（拼音）
+
+当前数据：人物 17 · 版本 15 · 任务 24 · 势力 6。任务中 6 条目标类型标 `—`（待核），区域与所属版本已核对。
+
+## 部署
+
+仓库 Settings → Pages → `Deploy from a branch` → `main` / `/ (root)`，无需 Actions。
+
+## 待定
+
+- 仓库名：`darktide-encyclopedia`（备选 `darktide-archive`）
+- 是否把 `characters.js` 按立场拆文件（人物过 60 条再拆）
+- 是否需要英文版（当前只做中文）

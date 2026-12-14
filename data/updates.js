@@ -1,0 +1,309 @@
+/* 版本 / 剧情线。暗潮是 live-service，剧情随更新推进，时间轴按现实更新日期排序。 */
+window.DB = window.DB || { factions: [], characters: [], updates: [], missions: [] };
+
+window.DB.updates.push(
+  {
+    id: 'launch',
+    type: 'update',
+    name: '本体发售',
+    en: 'Launch',
+    date: '2022-11-30',
+    sort: 20221130,
+    mode: 'launch',
+    patch: '1.0',
+    aliases: ['本体', '首发', 'Tancred Bastion'],
+    brief: '囚船被劫、沃尔弗逃脱、弃儿入伍——整条主线的起点。',
+    sections: [
+      { h: '开局', s: 0, p: '玩家角色作为囚犯被押上运输船坦瑞德堡号，船上同时押送着莫比安第六团的指挥层。第六团突袭劫船，救走指挥官比隆·沃尔弗上尉，玩家在混乱中救出阐释官佐拉，以此换取免死，被征召进格伦迪尔的战帮。' },
+      { h: '战役结构', s: 0, p: '玩家以「弃儿」身份在悲悼星号接受任务，逐步取得战帮信任：夺取补给、调查恶魔瘟疫、刺杀沃尔弗的心腹。中途发现舰上有内鬼，拷问官兰尼克主导排查，最终揪出并处决叛徒。' },
+      { h: '结局', s: 1, p: '战役终局击杀沃尔弗的两名心腹——卡纳克双胞胎，玩家被正式接纳为审判庭成员。此后新任务以季度更新形式持续加入，各自独立成篇但共享同一条元叙事。' }
+    ],
+    keyFigures: ['grendyl', 'zola', 'rannick', 'brahms', 'morrow', 'hadron', 'wolfer', 'karnak-twins'],
+    missions: [],
+    related: ['traitor-curse'],
+    sources: ['Warhammer 40,000: Darktide 游戏内任务简报与台词', '官方发售公告'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'traitor-curse',
+    type: 'update',
+    name: '叛徒诅咒（第一 / 第二部）',
+    en: 'The Traitor Curse Part I & II',
+    date: '2023-11-13',
+    sort: 20231113,
+    mode: 'major',
+    patch: '1.2.x',
+    aliases: ['Traitor Curse', '一周年更新'],
+    brief: '一周年两部曲：开 Carnival 新区域，第一次正面讲莫比安六团的动机。',
+    sections: [
+      { h: '第一部', s: 0, p: '2023 年 11 月上线，加入新过场影片、Carnival 区域与其中的 Mercantile 任务，并把老兵的技能树重做为基石（Keystone）结构。过场首次交代第六团为何倒向混沌。' },
+      { h: '第二部', s: 0, p: '2023 年 12 月上线，继续推进 Carnival 剧情线，为紧接着的 Orthus 攻势做铺垫。' }
+    ],
+    keyFigures: ['wolfer', 'rannick'],
+    missions: ['mercantile'],
+    related: ['launch', 'orthus-offensive'],
+    sources: ['Fatshark 官方公告（2023-11）', 'Traitor Curse 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'orthus-offensive',
+    type: 'update',
+    name: 'Orthus 攻势',
+    en: 'The Orthus Offensive',
+    date: '2023-12-14',
+    sort: 20231214,
+    mode: 'event',
+    patch: '1.2.x',
+    aliases: ['Orthus', '卡纳克双胞胎'],
+    brief: '把卡纳克双胞胎做成独立 Boss 任务，正面收束沃尔弗的心腹线。',
+    sections: [
+      { h: '内容', s: 1, p: '新增以卡纳克双胞胎为对手的 Boss 任务。此前本体战役已击败二人，此版本把这场战斗独立成可重复挑战的关卡，并围绕「沃尔弗的副手」补完叙事。' },
+      { h: '口径', s: 1, p: 'Boss 可重复挑战属游戏机制，不代表剧情上复活；人物状态仍按战役结果记为已死亡。' }
+    ],
+    keyFigures: ['karnak-twins', 'wolfer'],
+    missions: ['orthus-offensive'],
+    related: ['traitor-curse', 'path-of-redemption'],
+    sources: ['Fatshark 官方公告（2023-12-14）', 'Orthus Offensive 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'path-of-redemption',
+    type: 'update',
+    name: '救赎之路',
+    en: 'Path of Redemption',
+    date: '2024-04-17',
+    sort: 20240417,
+    mode: 'major',
+    patch: '1.2.x',
+    brief: '补完「弃儿」的身份叙事，扩展惩戒（Penance）系统。',
+    sections: [
+      { h: '内容', s: 0, p: '以「赎罪」为主题的大版本，扩充惩戒进度与相关奖励，强化玩家角色从囚犯到审判庭成员的叙事线。' },
+      { h: '备注', s: 0, p: '版本号未在公告中给出唯一值，标注为 1.2.x；补丁编号需按官方 patch notes 复核。' }
+    ],
+    keyFigures: ['rannick', 'zola'],
+    missions: [],
+    related: ['orthus-offensive', 'secrets-of-machine-god'],
+    sources: ['Fatshark 官方公告（2024-04）', 'Path of Redemption 补丁说明'],
+    note: 'patch 显示为 1.2.x，具体编号待核。',
+    updated: '2026-12-14'
+  },
+  {
+    id: 'secrets-of-machine-god',
+    type: 'update',
+    name: '机械神的秘密',
+    en: 'Secrets of the Machine God',
+    date: '2024-06-25',
+    sort: 20240625,
+    mode: 'major',
+    patch: '1.4.0',
+    brief: '废弃的机械教研究站 Atelium Foundryplex Omega V 开放，机械教线加深。',
+    sections: [
+      { h: '任务', s: 0, p: '新增任务：深入 Atelium Foundryplex Omega V 的废弃机械教研究站。' },
+      { h: '武器', s: 0, p: '加入爆弹手枪、双持镐、震击锤、双管霰弹枪与欧格林的双手武器等。' }
+    ],
+    keyFigures: ['hadron'],
+    missions: ['atelium-foundryplex'],
+    related: ['path-of-redemption', 'unlocked-and-loaded'],
+    sources: ['Fatshark 官方公告（2024-06-25）', '1.4.x 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'unlocked-and-loaded',
+    type: 'update',
+    name: '解锁与装填',
+    en: 'Unlocked and Loaded',
+    date: '2024-09-25',
+    sort: 20240925,
+    mode: 'major',
+    patch: '1.5.0',
+    brief: '物品系统重做：武器成长与打造链被整体改写。',
+    sections: [
+      { h: '内容', s: 0, p: '物品化（Itemization）大改，重做武器成长、打造与获取路径，是发售以来对装备系统影响最大的一次更新。' }
+    ],
+    keyFigures: ['melk', 'brunt'],
+    missions: [],
+    related: ['secrets-of-machine-god', 'grim-protocols'],
+    sources: ['Fatshark 官方公告（2024-09-25）', '1.5.0 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'grim-protocols',
+    type: 'update',
+    name: '阴森协议',
+    en: 'Grim Protocols',
+    date: '2024-12-03',
+    sort: 20241203,
+    mode: 'major',
+    patch: '1.6.0',
+    brief: '加入终局模式 Havoc 与 Carnival 新任务「黑暗圣餐」，二周年更新。',
+    sections: [
+      { h: 'Havoc', s: 1, p: '新增终局玩法 Havoc：逐级递增的修正与更高难度，面向已熟悉特提乌姆的老手。' },
+      { h: '任务与武器', s: 0, p: '新任务 Dark Communion 回到 Carnival 深处；新增双手动力剑、双手力场剑与欧格林重机枪三个武器族。' }
+    ],
+    keyFigures: ['grendyl', 'wolfer'],
+    missions: ['dark-communion'],
+    related: ['unlocked-and-loaded', 'nightmares-and-visions'],
+    sources: ['Fatshark 官方公告（2024-12-03）', '1.6.0 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'nightmares-and-visions',
+    type: 'update',
+    name: '噩梦与幻象',
+    en: 'Nightmares and Visions',
+    date: '2025-03-25',
+    sort: 20250325,
+    mode: 'major',
+    patch: '1.7.0',
+    brief: 'Mortis 试炼上线，剧情向亚空间与幻象一侧偏移。',
+    sections: [
+      { h: '内容', s: 1, p: '新增 Mortis Trials 玩法，以试炼形式呈现灵能与亚空间幻象题材，是版本线第一次明显离开「清剿街区」的结构。' }
+    ],
+    keyFigures: ['sefoni'],
+    missions: [],
+    related: ['grim-protocols', 'battle-for-tertium'],
+    sources: ['Fatshark 官方公告（2025-03-25）', '1.7.0 补丁说明'],
+    note: 'Mortis Trials 的中文官方译名待核，暂用音译「莫提斯试炼」并保留英文。',
+    updated: '2026-12-14'
+  },
+  {
+    id: 'battle-for-tertium',
+    type: 'update',
+    name: '特提乌姆之战',
+    en: 'Battle for Tertium',
+    date: '2025-06-23',
+    sort: 20250623,
+    mode: 'major',
+    patch: '1.8.x',
+    brief: '主线正面推进特提乌姆战局，同时开放仲裁官职业。',
+    sections: [
+      { h: '内容', s: 0, p: '免费更新推进特提乌姆战局，同期上线第五个职业「仲裁官」（Arbites），带警犬 Cyber-Mastiff 与防暴盾等专属装备。' },
+      { h: '口径', s: 0, p: '职业上线与剧情更新的日期同为 2025-06-23，合并为一条版本条目，具体补丁号标注 1.8.x。' }
+    ],
+    keyFigures: ['grendyl', 'wolfer'],
+    missions: [],
+    related: ['nightmares-and-visions', 'bound-by-duty'],
+    sources: ['Fatshark 官方公告（2025-06-23）', '1.8.x 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'bound-by-duty',
+    type: 'update',
+    name: '职责所系',
+    en: 'Bound by Duty',
+    date: '2025-09-23',
+    sort: 20250923,
+    mode: 'major',
+    patch: '1.9.x',
+    brief: '以审判庭职责为主题的免费更新，继续补完弃儿的身份线。',
+    sections: [
+      { h: '内容', s: 0, p: '免费更新，围绕「职责」与弃儿的效忠叙事展开，配套系统与奖励调整。具体任务清单以官方 patch notes 为准。' }
+    ],
+    keyFigures: ['rannick', 'morrow'],
+    missions: [],
+    related: ['battle-for-tertium', 'no-mans-land'],
+    sources: ['Fatshark 官方公告（2025-09-23）', '1.9.x 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'no-mans-land',
+    type: 'update',
+    name: '无人之境',
+    en: "No Man's Land",
+    date: '2025-12-02',
+    sort: 20251202,
+    mode: 'major',
+    patch: '1.10.0',
+    brief: '开辟特提乌姆城墙外的新战区，同时开放第六个职业「巢都渣滓」。',
+    sections: [
+      { h: '内容', s: 0, p: '新增 No Man\'s Land 战区，把战场从巢都内部推到城外；同期上线巢都渣滓（Hive Scum）职业，代表阿托玛的犯罪集团「康克莱夫」，可双持武器并自制兴奋剂。' },
+      { h: '口径', s: 0, p: '职业与地图同日上线，合并为一条版本条目。' }
+    ],
+    keyFigures: ['brahms'],
+    missions: [],
+    related: ['bound-by-duty', 'beyond-the-hive'],
+    sources: ['Fatshark 官方公告（2025-12-02）', '1.10.0 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'beyond-the-hive',
+    type: 'update',
+    name: '巢都之外',
+    en: 'Beyond the Hive',
+    date: '2026-03-17',
+    sort: 20260317,
+    mode: 'major',
+    patch: '1.11.0',
+    brief: 'Expeditions 远征模式上线，战线正式离开特提乌姆。',
+    sections: [
+      { h: '内容', s: 0, p: '新增 Expeditions 远征玩法，配合阿托玛主星其他区域的关卡设计，把叙事从单座巢都扩展到星球尺度。' }
+    ],
+    keyFigures: ['morrow', 'masozi'],
+    missions: [],
+    related: ['no-mans-land'],
+    sources: ['Fatshark 官方公告（2026-03-17）', '1.11.0 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'depths-of-the-damned',
+    type: 'update',
+    name: '受诅咒的深处',
+    en: 'Depths of the Damned',
+    date: '2026-09-29',
+    sort: 20260929,
+    mode: 'major',
+    patch: '1.12.x',
+    brief: 'Spillway 关卡与「腐朽先知」Boss 登场，战线下沉到巢都底层。',
+    sections: [
+      { h: '内容', s: 1, p: '免费更新，新增 Spillway 关卡与 Prophet of Decay（腐朽先知）Boss，配套新武器与限时活动。' },
+      { h: '备注', s: 0, p: '职业条目单独收录：Skitarii（2026-06-23）、Sister Novitiate（2026-12 待上线）。' }
+    ],
+    keyFigures: ['grendyl'],
+    missions: ['spillway'],
+    related: ['beyond-the-hive', 'skitarii'],
+    sources: ['Fatshark 官方公告（2026-09-29）', 'Depths of the Damned 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'skitarii',
+    type: 'update',
+    name: '斯基塔里职业',
+    en: 'Skitarii Class',
+    date: '2026-06-23',
+    sort: 20260623,
+    mode: 'class',
+    patch: '1.12.0',
+    aliases: ['Skitarii', '护教军'],
+    brief: '第七个职业：机械教的义体步兵，配伺服颅骨与机械教造物。',
+    sections: [
+      { h: '内容', s: 0, p: '2026 年 6 月上线的新职业，代表机械神教的义体步兵（Skitarii）。拥有机械教专属武器与伺服颅骨随从，是职业线里第一次把机械教从 NPC 侧搬到玩家侧。' },
+      { h: '口径', s: 0, p: '职业上线与 1.12.0 补丁同期；具体天赋与武器清单以官方职业页为准。' }
+    ],
+    keyFigures: ['hadron'],
+    missions: [],
+    related: ['beyond-the-hive', 'depths-of-the-damned'],
+    sources: ['Fatshark 官方公告（2026-06-23）', '1.12.0 补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'sister-novitiate',
+    type: 'update',
+    name: '见习修女职业',
+    en: 'Sister Novitiate',
+    date: '2026-12',
+    sort: 20261200,
+    mode: 'class',
+    patch: '—',
+    brief: '第八个职业：修女会见习者，带「信仰之举」天赋。已公布，2026 年 12 月上线。',
+    sections: [
+      { h: '内容', s: 0, p: '2026 年 11 月公布、计划 12 月上线的第八个职业，来自修女会（Adepta Sororitas）的见习修女，拥有专属武器与「信仰之举」（Acts of Faith）天赋。' },
+      { h: '口径', s: 1, p: '本条按「已公布、待上线」归档：日期只精确到月份，sort 取 20261200；官方放包后替换为确切日期与补丁号。' }
+    ],
+    keyFigures: ['prine'],
+    missions: [],
+    related: ['depths-of-the-damned'],
+    sources: ['Fatshark 官方公告（2026-11）', '职业公布页'],
+    note: '尚未上线，内容以公布信息为准，上线后复核。',
+    updated: '2026-12-14'
+  }
+);

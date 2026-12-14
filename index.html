@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗潮档案 · 特提乌姆人物与剧情</title>
+<meta name="description" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比安六团、告诫会、版本更新时间轴与任务。纯文本无图排版，支持中英别名搜索与剧透分级。">
+<style>
+:root{
+  --bg:#f2f6fb; --card:#ffffff; --ink:#14233b; --sub:#5c6d86; --line:#dde6f2;
+  --brand:#0b57a4; --brand2:#1e88e5; --gold:#8a6a1f;
+  --ordo:#0b57a4; --chaos:#5b6b24; --civil:#5b3e78;
+  --r:14px; --sh:0 2px 10px rgba(16,40,74,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.7 "Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* 顶部 */
+.rule{height:4px;background:linear-gradient(90deg,var(--brand),var(--brand2) 55%,#63b3f0)}
+header{padding:22px 24px 0;max-width:1240px;margin:0 auto}
+.head-row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.mark{
+  width:52px;height:52px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(150deg,var(--brand),var(--brand2));
+  color:#fff;display:grid;place-items:center;font-weight:500;font-size:16px;letter-spacing:.5px;
+}
+h1{
+  margin:0;font-size:26px;line-height:1.2;font-weight:500;letter-spacing:.3px;
+  background:linear-gradient(92deg,#083a6f,var(--brand2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{margin:4px 0 0;color:var(--sub);font-size:13px}
+.head-tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{position:relative}
+.search input{
+  width:270px;padding:9px 34px 9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:14px;outline:none;transition:.15s;
+}
+.search input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(30,136,229,.12)}
+.search kbd{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font:11px/1 ui-monospace,monospace;color:#8296b0;border:1px solid var(--line);
+  border-radius:4px;padding:3px 5px;background:#f7fafd;
+}
+select.sp{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:13px;outline:none}
+
+/* 导航 */
+nav{max-width:1240px;margin:18px auto 0;padding:0 24px;display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{padding:10px 14px;color:var(--sub);font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:500}
+nav .cnt{font-size:11px;color:#93a5bd;margin-left:4px}
+main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
+
+/* 筛选 */
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:13px;transition:.15s}
+.chip:hover{border-color:#b9cfe8}
+.chip.on{background:#eaf3fd;border-color:#a9cdf0;color:var(--brand);font-weight:500}
+.filters .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+.meta-line{color:#8296b0;font-size:12.5px;margin:0 0 12px}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.card{
+  text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lc,var(--line));
+  border-radius:var(--r);padding:14px 16px 13px;box-shadow:var(--sh);transition:.16s;display:flex;flex-direction:column;gap:2px;
+}
+.card:hover{transform:translateY(-2px);border-color:#c9dcf1;box-shadow:0 8px 20px rgba(16,40,74,.09)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.badge{
+  min-width:34px;height:26px;padding:0 7px;border-radius:6px;display:inline-grid;place-items:center;
+  font-size:12.5px;letter-spacing:.5px;color:var(--lc);
+  background:color-mix(in srgb,var(--lc) 9%,#fff);border:1px solid color-mix(in srgb,var(--lc) 24%,#fff);
+}
+.loyal{font-size:11.5px;color:var(--lc);letter-spacing:.4px;text-align:right}
+.card h3{margin:0;font-size:15.5px;font-weight:500;line-height:1.35}
+.en{margin:0;color:#93a5bd;font-size:12px;font-family:"Segoe UI",ui-sans-serif;letter-spacing:.2px}
+.brief{margin:6px 0 8px;color:#41546e;font-size:13px;line-height:1.62;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:11.5px;color:var(--sub);background:#f3f7fc;border:1px solid #e6eef8;border-radius:4px;padding:1px 6px}
+.sp-flag{font-size:11px;color:var(--gold);border:1px solid #ecdfbe;background:#fdf8ec;border-radius:4px;padding:1px 6px}
+
+/* 时间轴 */
+.tl{position:relative;padding-left:28px;max-width:900px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,#c7dcf3,#e9f1fa)}
+.era{margin:26px 0 10px;font-size:13px;color:var(--brand);font-weight:500;letter-spacing:1px}
+.era:first-child{margin-top:0}
+.tl-item{position:relative;margin-bottom:10px}
+.tl-item::before{content:"";position:absolute;left:-28px;top:16px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--brand2)}
+.tl-item .card{border-left-width:1px;width:100%}
+.tl-time{font:12px/1 ui-monospace,monospace;color:#8296b0;letter-spacing:.3px}
+
+/* 抽层 */
+.overlay{position:fixed;inset:0;background:rgba(12,23,40,.26);opacity:0;pointer-events:none;transition:.2s;z-index:30}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:min(580px,100%);background:#fff;z-index:40;
+  transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;
+  border-left:1px solid var(--line);box-shadow:-12px 0 30px rgba(16,40,74,.10);
+}
+.drawer.on{transform:none}
+.d-head{padding:18px 22px 14px;border-bottom:1px solid var(--line);flex:0 0 auto;background:linear-gradient(180deg,#fbfdff,#fff)}
+.d-close{position:absolute;top:12px;right:14px;color:#8296b0;font-size:20px;line-height:1;padding:4px 8px;border-radius:6px}
+.d-close:hover{background:#f1f6fb;color:var(--ink)}
+.d-body{overflow-y:auto;padding:18px 22px 60px}
+.d-title{display:flex;gap:12px;align-items:flex-start;margin:0 0 2px}
+.d-title h2{margin:0;font-size:22px;font-weight:500;line-height:1.3}
+.d-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.d-meta span{font-size:12px;color:var(--sub);background:#f3f7fc;border:1px solid #e6eef8;border-radius:5px;padding:2px 8px}
+.sec{margin:20px 0 0}
+.sec h4{margin:0 0 6px;font-size:13.5px;font-weight:500;color:var(--brand);letter-spacing:.3px}
+.sec p{margin:0;color:#34465f;font-size:14px;line-height:1.85}
+.sp-wrap{position:relative;margin-top:4px}
+.sp-text{filter:blur(4.5px);user-select:none;transition:filter .2s}
+.sp-wrap.open .sp-text{filter:none}
+.sp-btn{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(253,250,242,.55);border:1px dashed #e6d6ae;border-radius:8px;
+  color:var(--gold);font-size:12.5px;letter-spacing:.3px;
+}
+.sp-wrap.open .sp-btn{display:none}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel a{font-size:12.5px;border:1px solid #dbe7f4;border-radius:6px;padding:3px 9px;background:#fafdff;color:#25537f}
+.rel a:hover{background:#eef6fe;border-color:#a9cdf0}
+.srcs{margin:0;padding-left:18px;color:#5c6d86;font-size:12.5px;line-height:1.9}
+.note{margin-top:16px;padding:10px 12px;background:#fdf8ec;border:1px solid #ecdfbe;border-radius:8px;color:#7a6320;font-size:12.5px}
+.updated{margin-top:22px;color:#a2b1c4;font-size:11.5px;border-top:1px dashed var(--line);padding-top:10px}
+.empty{padding:60px 20px;text-align:center;color:#8296b0}
+.empty b{display:block;color:#41546e;font-weight:500;margin-bottom:6px}
+.about{max-width:840px}
+.about h2{font-size:17px;font-weight:500;margin:26px 0 8px;color:var(--brand)}
+.about p,.about li{color:#34465f;font-size:14px}
+.about table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.about th,.about td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.about th{background:#f4f8fd;font-weight:500;color:var(--sub);white-space:nowrap}
+code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1px solid #e6eef8;border-radius:4px;padding:1px 5px;color:#25537f}
+@media (max-width:720px){
+  header{padding:18px 16px 0}
+  nav{padding:0 16px}
+  main{padding:14px 16px 70px}
+  h1{font-size:21px}
+  .head-tools{width:100%;margin-left:0}
+  .search{flex:1 1 100%}
+  .search input{width:100%}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="rule"></div>
+
+<header>
+  <div class="head-row">
+    <div class="mark">DT</div>
+    <div>
+      <h1>暗潮档案</h1>
+      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v0.5</p>
+    </div>
+    <div class="head-tools">
+      <div class="search">
+        <input id="q" type="search" placeholder="搜人物 / 英文名 / 版本 / 任务" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <select class="sp" id="spoiler" title="剧透等级">
+        <option value="0">剧透：全遮挡</option>
+        <option value="1" selected>剧透：标准</option>
+        <option value="2">剧透：全开</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="条目详情">
+  <button class="d-close" id="dclose" aria-label="关闭">×</button>
+  <div class="d-head" id="dhead"></div>
+  <div class="d-body" id="dbody"></div>
+</aside>
+
+<script src="data/schema.js"></script>
+<script src="data/factions.js"></script>
+<script src="data/missions.js"></script>
+<script src="data/updates.js"></script>
+<script src="data/characters.js"></script>
+<script>
+(function(){
+  const DB = window.DB || {characters:[],updates:[],missions:[],factions:[]};
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s==null?'':s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const CAMP = {
+    ordo:{label:'审判庭 / 帝国', cls:'ordo'},
+    chaos:{label:'混沌 / 叛军', cls:'chaos'},
+    civil:{label:'中立 / 平民', cls:'civil'}
+  };
+  const STATUS = {active:'在役', dead:'已死亡', escaped:'在逃', missing:'失踪', unknown:'状态不明'};
+  const UPMODE = {launch:'本体', major:'大版本', event:'事件', class:'新职业'};
+  const MMODE = {standard:'常规', event:'事件', endgame:'终局', boss:'Boss 战'};
+  const OBJ = {prologue:'序章', strike:'打击', raid:'突袭', assassination:'刺杀', disruption:'破坏',
+    investigation:'调查', repair:'修复', espionage:'谍报', boss:'Boss 战', '—':'—'};
+  const cmap={}, umap={}, mmap={}, fmap={};
+  DB.factions.forEach(f => fmap[f.id]=f);
+  DB.characters.forEach(c => cmap[c.id]=c);
+  DB.updates.forEach(u => umap[u.id]=u);
+  DB.missions.forEach(m => mmap[m.id]=m);
+  const spoilerMax = arr => (arr||[]).reduce((m,s) => Math.max(m, s.s||0), 0);
+  const dateCN = d => d ? d.replace(/-/g,'.') : '—';
+  const fname = id => fmap[id] ? fmap[id].name : id;
+
+  const VIEWS = [
+    {id:'chars', label:'人物', n:DB.characters.length},
+    {id:'story', label:'剧情', n:DB.updates.length},
+    {id:'missions', label:'任务', n:DB.missions.length},
+    {id:'factions', label:'势力', n:DB.factions.length},
+    {id:'about', label:'关于'}
+  ];
+
+  const state = {
+    view:'chars', q:'', camp:'all',
+    spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
+    open:null
+  };
+
+  /* 路由 */
+  function parseHash(){
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    if(!h) return;
+    const [a,b] = h.split('/');
+    if(a==='c' && cmap[b]){ state.view='chars'; state.open={kind:'c', id:b}; }
+    else if(a==='u' && umap[b]){ state.view='story'; state.open={kind:'u', id:b}; }
+    else if(a==='m' && mmap[b]){ state.view='missions'; state.open={kind:'m', id:b}; }
+    else if(VIEWS.some(v => v.id===a)){ state.view=a; state.open=null; }
+  }
+  function setHash(str, push){
+    const target = str ? '#/'+str : '';
+    if(push) history.pushState(null,'',target || location.pathname);
+    else history.replaceState(null,'',target || location.pathname);
+  }
+
+  /* 搜索 */
+  function haystack(x){
+    return [x.name, x.en, (x.aliases||[]).join(' '), (x.tags||[]).join(' '), x.brief,
+      x.role||'', x.zone||'', x.patch||'', x.mode||'',
+      x.faction ? fname(x.faction) : '',
+      (x.sections||[]).map(s => s.h+' '+s.p).join(' ')].join(' ').toLowerCase();
+  }
+  const match = x => {
+    const q = state.q.trim().toLowerCase();
+    return !q || q.split(/\s+/).every(t => haystack(x).includes(t));
+  };
+
+  /* 卡片 */
+  function charCard(c){
+    const lc = CAMP[c.camp].cls;
+    return `<button class="card" style="--lc:var(--${lc})" data-kind="c" data-id="${esc(c.id)}">
+      <div class="card-top"><span class="badge">${esc(c.badge||c.name.slice(0,1))}</span>
+        <span class="loyal">${esc(c.role)}</span></div>
+      <h3>${esc(c.name)}</h3>
+      <p class="en">${esc(c.en)}</p>
+      <p class="brief">${esc(c.brief)}</p>
+      <div class="tags">
+        <span class="tag">${esc(fname(c.faction))}</span>
+        ${(c.tags||[]).filter(t=>t!==fname(c.faction)).slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+        ${spoilerMax(c.sections)>=2 ? '<span class="sp-flag">含重度剧透</span>' : ''}
+      </div>
+    </button>`;
+  }
+  function updateCard(u){
+    return `<button class="card" style="--lc:var(--brand)" data-kind="u" data-id="${esc(u.id)}">
+      <div class="card-top"><span class="badge">${esc(u.patch)}</span>
+        <span class="tl-time">${esc(dateCN(u.date))}</span></div>
+      <h3>${esc(u.name)}</h3>
+      <p class="en">${esc(u.en)}</p>
+      <p class="brief">${esc(u.brief)}</p>
+      <div class="tags"><span class="tag">${UPMODE[u.mode]||u.mode}</span>
+        ${spoilerMax(u.sections)>=2 ? '<span class="sp-flag">含重度剧透</span>' : ''}</div>
+    </button>`;
+  }
+  function missionCard(m){
+    return `<button class="card" style="--lc:var(--brand)" data-kind="m" data-id="${esc(m.id)}">
+      <div class="card-top"><span class="badge">${esc(OBJ[m.obj]||'—')}</span>
+        <span class="loyal">${esc(m.zone)}</span></div>
+      <h3>${esc(m.name)}</h3>
+      <p class="en">${esc(m.en)}</p>
+      <p class="brief">${esc(m.brief)}</p>
+      <div class="tags">
+        <span class="tag">${esc(umap[m.update] ? umap[m.update].name : m.update)}</span>
+        ${(m.enemies||[]).map(id=>`<span class="tag">${esc(fname(id))}</span>`).join('')}
+        <span class="tag">${MMODE[m.mode]||esc(m.mode)}</span>
+      </div>
+    </button>`;
+  }
+
+  /* 视图 */
+  function viewChars(){
+    const list = DB.characters.filter(c => match(c) && (state.camp==='all' || c.camp===state.camp));
+    const chips = ['all','ordo','chaos','civil'].map(k =>
+      `<button class="chip ${state.camp===k?'on':''}" data-camp="${k}">${k==='all'?'全部':CAMP[k].label}</button>`).join('');
+    return `<div class="filters">${chips}</div>
+      <p class="meta-line">共 ${list.length} 位人物${state.q?` · 关键词「${esc(state.q)}」`:''}</p>
+      <div class="grid">${list.map(charCard).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>没有匹配的人物</b>换个关键词，或把立场调回「全部」。</div>`}`;
+  }
+  function viewStory(){
+    const list = DB.updates.filter(match).sort((a,b)=>a.sort-b.sort);
+    let lastYear = null, html = '<div class="tl">';
+    list.forEach(u => {
+      const y = String(u.date).slice(0,4);
+      if(y!==lastYear){ html += `<div class="era">${y} 年</div>`; lastYear=y; }
+      html += `<div class="tl-item">${updateCard(u)}</div>`;
+    });
+    return `<p class="meta-line">共 ${list.length} 个版本，按上线时间排序；暗潮为 live-service，剧情随更新推进</p>
+      ${html}</div>${list.length?'':`<div class="empty"><b>没有匹配的版本</b>试试「Carnival」「Havoc」「铸造」。</div>`}`;
+  }
+  function viewMissions(){
+    const list = DB.missions.filter(match);
+    return `<p class="meta-line">共 ${list.length} 个任务 · 按区域 / 目标类型 / 敌方势力交叉查找</p>
+      <div class="grid">${list.map(missionCard).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>没有匹配的任务</b>试试「商业区」「圣餐」「泄洪道」。</div>`}`;
+  }
+  function viewFactions(){
+    return ['ordo','chaos','civil'].map(camp => {
+      const fs = DB.factions.filter(f => f.camp===camp);
+      if(!fs.length) return '';
+      return `<div class="era">${CAMP[camp].label}</div><div class="grid">${fs.map(f => {
+        const n = DB.characters.filter(c => c.faction===f.id).length;
+        const mn = DB.missions.filter(m => (m.enemies||[]).includes(f.id)).length;
+        return `<button class="card" style="--lc:var(--${CAMP[camp].cls})" data-faction="${esc(f.id)}">
+          <div class="card-top"><span class="badge">${esc(f.badge||f.name.slice(0,1))}</span>
+            <span class="loyal">${n} 人${mn?` · ${mn} 个任务`:''}</span></div>
+          <h3>${esc(f.name)}</h3><p class="en">${esc(f.en)}</p>
+          <p class="brief">${esc(f.brief)}</p>
+        </button>`;
+      }).join('')}</div>`;
+    }).join('');
+  }
+  function viewAbout(){
+    return `<div class="about">
+      <h2>这是什么</h2>
+      <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的人物与剧情索引，范围限定在<b>阿托玛主星的莫比安域</b>：悲悼星号上的审判庭战帮、莫比安第六团与告诫会。不做整个 40K 宇宙的通用百科。</p>
+      <p>全部条目纯文本排版、不使用图片。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比安六团「六」、贵族「贵」）、立场色条与信息层级。</p>
+
+      <h2>两条时间线，不要混用</h2>
+      <table>
+        <tr><th style="width:130px">时间线</th><th>用法</th></tr>
+        <tr><td>现实时间线</td><td>版本更新按上线日期排序（2022-11-30 本体 → 2026-09-29 受诅咒的深处），剧情页与时间轴用这条</td></tr>
+        <tr><td>游戏内时间</td><td>官方未给出可用的精确年份，本站不填写、不推断；涉及年份一律写「版本」而不是「某年」</td></tr>
+      </table>
+
+      <h2>收录口径</h2>
+      <table>
+        <tr><th style="width:110px">优先级</th><th>信源</th><th style="width:150px">用法</th></tr>
+        <tr><td>1</td><td>Fatshark 官方公告、补丁说明、游戏内台词与简报</td><td>基准事实</td></tr>
+        <tr><td>2</td><td>官方美术/关卡设计日志、开发者直播</td><td>补充细节</td></tr>
+        <tr><td>3</td><td>Wiki（Lexicanum / Fandom）</td><td>只作线索，须回落到 1 才能定稿</td></tr>
+        <tr><td>—</td><td>视频解说、论坛转述</td><td>不作信源</td></tr>
+      </table>
+      <p>未确认的传闻写进 <code>note</code>，不进正文；同一概念全站只用一个叫法。译名优先官方中文，缺失时用通行译名并标注。</p>
+
+      <h2>剧透分级</h2>
+      <table>
+        <tr><th style="width:70px">等级</th><th>内容</th><th style="width:170px">默认</th></tr>
+        <tr><td>0</td><td>身份、所属、登场版本、系统设定</td><td>始终显示</td></tr>
+        <tr><td>1</td><td>主线转折：沃尔弗的去向、双胞胎的下场、内鬼事件</td><td>标准模式显示</td></tr>
+        <tr><td>2</td><td>更新剧情细节、Boss 战与结局描写</td><td>遮挡，点击展开</td></tr>
+      </table>
+      <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
+
+      <h2>当前数据</h2>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 势力 ${DB.factions.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>任务的 obj 为「—」者属目标类型待核，区域与所属版本均已核对；不猜测、不填补。</p>
+
+      <h2>版本路线</h2>
+      <table>
+        <tr><th style="width:88px">版本</th><th>范围</th><th style="width:70px">状态</th></tr>
+        <tr><td>v0.1</td><td>框架 + 五视图 + 启动校验</td><td>已完成</td></tr>
+        <tr><td>v0.3</td><td>舰上配角 5 人（卡里布 / 克拉尔 / 普莱恩 / 博罗维奇 / 伊尼戈）+ 2026 职业缺口（Skitarii / 见习修女）</td><td>已完成</td></tr>
+        <tr><td>v0.5</td><td>任务库全量 24 条 + 区域视图（Chasm Terminus / Hourglass / Metalfab 36 / Throneside / The Torrent / The Carnival）</td><td>任务库已完成</td></tr>
+        <tr><td>v0.8</td><td>敌人词条（Scab / Dreg 派系差异、精英与 Boss）+ 术语表（弃儿、Wyrmwood、行尸痘疫、Havoc）</td><td>待做</td></tr>
+        <tr><td>v1.0</td><td>职业线（8 个职业的背景与加入版本）+ 人物关系图 + 搜索优化</td><td>待做</td></tr>
+      </table>
+      <p class="updated">v0.5 · 任务库全量 · 2026-12-14</p>
+    </div>`;
+  }
+
+  /* 渲染 */
+  function renderNav(){
+    $('#nav').innerHTML = VIEWS.map(v =>
+      `<button class="${state.view===v.id?'on':''}" data-view="${v.id}">${v.label}${v.n?`<span class="cnt">${v.n}</span>`:''}</button>`).join('');
+  }
+  function sectionHTML(sec, i){
+    const locked = (sec.s||0) > state.spoiler;
+    return `<div class="sec"><h4>${esc(sec.h)}</h4>
+      <div class="sp-wrap ${locked?'':'open'}">
+        <div class="sp-text"><p>${esc(sec.p)}</p></div>
+        ${locked?`<button class="sp-btn" data-reveal>此段为剧透（等级 ${sec.s}）· 点击展开</button>`:''}
+      </div></div>`;
+  }
+
+  function renderDrawer(){
+    const d=$('#drawer'), ov=$('#overlay'), head=$('#dhead'), body=$('#dbody');
+    if(!state.open){ d.classList.remove('on'); ov.classList.remove('on'); document.body.style.overflow=''; return; }
+    const k = state.open.kind, map = k==='c'?cmap:k==='u'?umap:mmap;
+    const x = map[state.open.id];
+    if(!x){ state.open=null; return; }
+    const lc = k==='c' ? CAMP[x.camp].cls : 'brand';
+    let meta = '';
+    if(k==='c'){
+      meta = `<span>${esc(x.role)}</span><span>${esc(fname(x.faction))}</span><span>${STATUS[x.status]||esc(x.status)}</span>
+        ${x.firstSeen&&umap[x.firstSeen.update]?`<span>首见：${esc(umap[x.firstSeen.update].name)}</span>`:''}`;
+    } else if(k==='u'){
+      meta = `<span>${UPMODE[x.mode]||esc(x.mode)}</span><span>v${esc(x.patch)}</span><span>${esc(dateCN(x.date))}</span>`;
+    } else {
+      meta = `<span>${MMODE[x.mode]||esc(x.mode)}</span><span>${esc(x.zone)}</span>
+        <span>${esc(umap[x.update]?umap[x.update].name:x.update)}</span>
+        ${(x.enemies||[]).map(id=>`<span>${esc(fname(id))}</span>`).join('')}`;
+    }
+    head.innerHTML = `<div class="d-title">
+        <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || (k==='u'?'版本':k==='m'?'任务':'人'))}</span>
+        <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
+      </div>
+      <div class="d-meta">${meta}</div>`;
+
+    let html = `<p class="brief" style="font-size:14px;color:#2c3f57">${esc(x.brief)}</p>`;
+    html += (x.sections||[]).map(sectionHTML).join('');
+
+    if(k==='c'){
+      if((x.relations||[]).length){
+        html += `<div class="sec"><h4>关联人物</h4><div class="rel">${x.relations.map(r=>{
+          const t=cmap[r.id];
+          return t?`<a href="#/c/${esc(r.id)}" data-kind="c" data-id="${esc(r.id)}">${esc(t.name)} · ${esc(r.label)}</a>`
+                  :`<span class="tag">${esc(r.id)}（待收录）</span>`;
+        }).join('')}</div></div>`;
+      }
+      if((x.missions||[]).length){
+        html += `<div class="sec"><h4>相关任务</h4><div class="rel">${x.missions.map(id=>{
+          const m=mmap[id]; return m?`<a href="#/m/${esc(id)}" data-kind="m" data-id="${esc(id)}">${esc(m.name)}</a>`:'';
+        }).join('')}</div></div>`;
+      }
+      if((x.updates||[]).length){
+        html += `<div class="sec"><h4>相关版本</h4><div class="rel">${x.updates.map(id=>{
+          const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
+        }).join('')}</div></div>`;
+      }
+    }
+    if(k==='u'){
+      const figs=(x.keyFigures||[]).map(id=>cmap[id]).filter(Boolean);
+      if(figs.length) html += `<div class="sec"><h4>关键人物</h4><div class="rel">${figs.map(c=>
+        `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
+      if((x.missions||[]).length) html += `<div class="sec"><h4>新增 / 相关任务</h4><div class="rel">${x.missions.map(id=>{
+        const m=mmap[id]; return m?`<a href="#/m/${esc(id)}" data-kind="m" data-id="${esc(id)}">${esc(m.name)}</a>`:'';
+      }).join('')}</div></div>`;
+      if((x.related||[]).length) html += `<div class="sec"><h4>前后版本</h4><div class="rel">${x.related.map(id=>{
+        const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
+      }).join('')}</div></div>`;
+    }
+    if(k==='m'){
+      const figs=(x.keyFigures||[]).map(id=>cmap[id]).filter(Boolean);
+      if(figs.length) html += `<div class="sec"><h4>出场人物</h4><div class="rel">${figs.map(c=>
+        `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
+      html += `<div class="sec"><h4>所属版本</h4><div class="rel"><a href="#/u/${esc(x.update)}" data-kind="u" data-id="${esc(x.update)}">${esc(umap[x.update]?umap[x.update].name:x.update)}</a></div></div>`;
+    }
+    if((x.sources||[]).length){
+      html += `<div class="sec"><h4>信源</h4><ul class="srcs">${x.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`;
+    }
+    if(x.note) html += `<div class="note">口径备注：${esc(x.note)}</div>`;
+    html += `<p class="updated">最后核对：${esc(x.updated||'—')}</p>`;
+    body.innerHTML = html; body.scrollTop = 0;
+    d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
+  }
+
+  function render(){
+    renderNav();
+    const box=$('#app');
+    if(state.view==='chars') box.innerHTML=viewChars();
+    else if(state.view==='story') box.innerHTML=viewStory();
+    else if(state.view==='missions') box.innerHTML=viewMissions();
+    else if(state.view==='factions') box.innerHTML=viewFactions();
+    else box.innerHTML=viewAbout();
+    renderDrawer();
+  }
+
+  function open(kind,id,push){ state.open={kind,id}; setHash(kind+'/'+id, push!==false); render(); }
+  function close(){ state.open=null; setHash(state.view,false); render(); }
+
+  /* 交互 */
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-faction],[data-reveal]');
+    if(!t) return;
+    if(t.dataset.view){ state.view=t.dataset.view; state.open=null; setHash(state.view,true); render(); window.scrollTo({top:0}); return; }
+    if(t.dataset.camp){ state.camp=t.dataset.camp; render(); return; }
+    if(t.dataset.reveal){ t.closest('.sp-wrap').classList.add('open'); return; }
+    if(t.dataset.kind){ ev.preventDefault(); open(t.dataset.kind, t.dataset.id, true); return; }
+    if(t.dataset.faction){
+      const id=t.dataset.faction, f=fmap[id];
+      state.q=''; $('#q').value=''; state.open=null; state.view='chars'; setHash('chars',true);
+      renderNav();
+      const list=DB.characters.filter(c=>c.faction===id || (fmap[c.faction]&&fmap[c.faction].parent===id));
+      const mlist=DB.missions.filter(m=>(m.enemies||[]).includes(id));
+      $('#app').innerHTML=`<div class="filters"><button class="chip" data-view="factions">← 返回势力</button></div>
+        <p class="meta-line">${esc(f.name)} · ${esc(f.en)} · ${list.length} 位人物${mlist.length?` · ${mlist.length} 个任务`:''}</p>
+        <div class="grid">${list.map(charCard).join('')}</div>
+        ${list.length?'':`<div class="empty"><b>这个势力还没有人物条目</b>框架阶段只放了样例。</div>`}
+        ${mlist.length?`<div class="era">相关任务</div><div class="grid">${mlist.map(missionCard).join('')}</div>`:''}`;
+    }
+  });
+
+  $('#q').addEventListener('input', e => { state.q=e.target.value; render(); });
+  $('#spoiler').value = String(state.spoiler);
+  $('#spoiler').addEventListener('change', e => {
+    state.spoiler=Number(e.target.value);
+    localStorage.setItem('dt-spoiler', state.spoiler);
+    renderDrawer();
+  });
+  $('#dclose').addEventListener('click', close);
+  $('#overlay').addEventListener('click', close);
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape' && state.open) close();
+    if(e.key==='/' && document.activeElement!==$('#q')){ e.preventDefault(); $('#q').focus(); }
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); $('#q').focus(); }
+  });
+  window.addEventListener('popstate', () => { parseHash(); render(); });
+
+  parseHash();
+  render();
+  if(window.validateDB) window.validateDB(DB);
+})();
+</script>
+</body>
+</html>
