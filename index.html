@@ -162,7 +162,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v0.5</p>
+      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v0.8</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -190,12 +190,14 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 
 <script src="data/schema.js"></script>
 <script src="data/factions.js"></script>
+<script src="data/zones.js"></script>
+<script src="data/codex.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
 <script>
 (function(){
-  const DB = window.DB || {characters:[],updates:[],missions:[],factions:[]};
+  const DB = window.DB || {characters:[],updates:[],missions:[],factions:[],zones:[],codex:[]};
   const $ = s => document.querySelector(s);
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
   const CAMP = {
@@ -208,11 +210,13 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   const MMODE = {standard:'常规', event:'事件', endgame:'终局', boss:'Boss 战'};
   const OBJ = {prologue:'序章', strike:'打击', raid:'突袭', assassination:'刺杀', disruption:'破坏',
     investigation:'调查', repair:'修复', espionage:'谍报', boss:'Boss 战', '—':'—'};
-  const cmap={}, umap={}, mmap={}, fmap={};
+  const cmap={}, umap={}, mmap={}, fmap={}, zmap={}, xmap={};
   DB.factions.forEach(f => fmap[f.id]=f);
   DB.characters.forEach(c => cmap[c.id]=c);
   DB.updates.forEach(u => umap[u.id]=u);
   DB.missions.forEach(m => mmap[m.id]=m);
+  DB.zones.forEach(z => zmap[z.id]=z);
+  DB.codex.forEach(x => xmap[x.id]=x);
   const spoilerMax = arr => (arr||[]).reduce((m,s) => Math.max(m, s.s||0), 0);
   const dateCN = d => d ? d.replace(/-/g,'.') : '—';
   const fname = id => fmap[id] ? fmap[id].name : id;
@@ -221,12 +225,14 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     {id:'chars', label:'人物', n:DB.characters.length},
     {id:'story', label:'剧情', n:DB.updates.length},
     {id:'missions', label:'任务', n:DB.missions.length},
+    {id:'zones', label:'区域', n:DB.zones.length},
     {id:'factions', label:'势力', n:DB.factions.length},
+    {id:'codex', label:'词条', n:DB.codex.length},
     {id:'about', label:'关于'}
   ];
 
   const state = {
-    view:'chars', q:'', camp:'all',
+    view:'chars', q:'', camp:'all', codexCat:'all', zone:'all',
     spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
     open:null
   };
@@ -239,6 +245,8 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     if(a==='c' && cmap[b]){ state.view='chars'; state.open={kind:'c', id:b}; }
     else if(a==='u' && umap[b]){ state.view='story'; state.open={kind:'u', id:b}; }
     else if(a==='m' && mmap[b]){ state.view='missions'; state.open={kind:'m', id:b}; }
+    else if(a==='z' && zmap[b]){ state.view='zones'; state.open={kind:'z', id:b}; }
+    else if(a==='x' && xmap[b]){ state.view='codex'; state.open={kind:'x', id:b}; }
     else if(VIEWS.some(v => v.id===a)){ state.view=a; state.open=null; }
   }
   function setHash(str, push){
@@ -250,7 +258,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   /* 搜索 */
   function haystack(x){
     return [x.name, x.en, (x.aliases||[]).join(' '), (x.tags||[]).join(' '), x.brief,
-      x.role||'', x.zone||'', x.patch||'', x.mode||'',
+      x.role||'', x.zone||'', x.patch||'', x.mode||'', x.code||'', x.key||'', x.category||'',
       x.faction ? fname(x.faction) : '',
       (x.sections||[]).map(s => s.h+' '+s.p).join(' ')].join(' ').toLowerCase();
   }
@@ -300,6 +308,34 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       </div>
     </button>`;
   }
+  function zoneCard(z){
+    const n = DB.missions.filter(m => m.zone===z.key).length;
+    return `<button class="card" style="--lc:var(--brand)" data-kind="z" data-id="${esc(z.id)}">
+      <div class="card-top"><span class="badge">${esc(z.badge||'区')}</span>
+        <span class="loyal">${esc(z.code||'')}</span></div>
+      <h3>${esc(z.name)}</h3>
+      <p class="en">${esc(z.en)}</p>
+      <p class="brief">${esc(z.brief)}</p>
+      <div class="tags"><span class="tag">${n} 个任务</span>
+        ${spoilerMax(z.sections)>=2 ? '<span class="sp-flag">含重度剧透</span>' : ''}</div>
+    </button>`;
+  }
+  function codexCard(x){
+    const enemy = x.category==='enemy';
+    const lc = enemy ? 'chaos' : 'brand';
+    return `<button class="card" style="--lc:var(--${lc})" data-kind="x" data-id="${esc(x.id)}">
+      <div class="card-top"><span class="badge">${esc(x.badge||x.name.slice(0,1))}</span>
+        <span class="loyal">${enemy ? '敌人' + (x.faction?' · '+esc(fname(x.faction)):'') : '术语'}</span></div>
+      <h3>${esc(x.name)}</h3>
+      <p class="en">${esc(x.en)}</p>
+      <p class="brief">${esc(x.brief)}</p>
+      <div class="tags">
+        <span class="tag">${enemy ? '敌人图鉴' : '术语表'}</span>
+        ${(x.updates||[])[0]&&umap[x.updates[0]]?`<span class="tag">${esc(umap[x.updates[0]].name)}</span>`:''}
+        ${spoilerMax(x.sections)>=2 ? '<span class="sp-flag">含重度剧透</span>' : ''}
+      </div>
+    </button>`;
+  }
 
   /* 视图 */
   function viewChars(){
@@ -327,6 +363,23 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     return `<p class="meta-line">共 ${list.length} 个任务 · 按区域 / 目标类型 / 敌方势力交叉查找</p>
       <div class="grid">${list.map(missionCard).join('')}</div>
       ${list.length?'':`<div class="empty"><b>没有匹配的任务</b>试试「商业区」「圣餐」「泄洪道」。</div>`}`;
+  }
+  function viewZones(){
+    const list = DB.zones.filter(match);
+    const total = DB.missions.length;
+    return `<p class="meta-line">${list.length} 个区域 · ${total} 个任务按区域归档 · 点开看该区任务与说明</p>
+      <div class="grid">${list.map(zoneCard).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>没有匹配的区域</b>试试「激流」「狂欢」「沙漏」。</div>`}`;
+  }
+  function viewCodex(){
+    const cats = [{k:'all',label:'全部'},{k:'enemy',label:'敌人'},{k:'term',label:'术语'}];
+    const chips = cats.map(c =>
+      `<button class="chip ${state.codexCat===c.k?'on':''}" data-cat="${c.k}">${c.label}</button>`).join('');
+    const list = DB.codex.filter(x => match(x) && (state.codexCat==='all' || x.category===state.codexCat));
+    return `<div class="filters">${chips}</div>
+      <p class="meta-line">共 ${list.length} 条 · 敌人只写识别特征，不写数值（数值随补丁变动）</p>
+      <div class="grid">${list.map(codexCard).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「弃儿」。</div>`}`;
   }
   function viewFactions(){
     return ['ordo','chaos','civil'].map(camp => {
@@ -377,19 +430,19 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 势力 ${DB.factions.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>任务的 obj 为「—」者属目标类型待核，区域与所属版本均已核对；不猜测、不填补。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>任务的 obj 为「—」者属目标类型待核，区域与所属版本均已核对；敌人词条只做识别层，不写数值（数值随补丁变动）。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
       <table>
         <tr><th style="width:88px">版本</th><th>范围</th><th style="width:70px">状态</th></tr>
         <tr><td>v0.1</td><td>框架 + 五视图 + 启动校验</td><td>已完成</td></tr>
-        <tr><td>v0.3</td><td>舰上配角 5 人（卡里布 / 克拉尔 / 普莱恩 / 博罗维奇 / 伊尼戈）+ 2026 职业缺口（Skitarii / 见习修女）</td><td>已完成</td></tr>
-        <tr><td>v0.5</td><td>任务库全量 24 条 + 区域视图（Chasm Terminus / Hourglass / Metalfab 36 / Throneside / The Torrent / The Carnival）</td><td>任务库已完成</td></tr>
-        <tr><td>v0.8</td><td>敌人词条（Scab / Dreg 派系差异、精英与 Boss）+ 术语表（弃儿、Wyrmwood、行尸痘疫、Havoc）</td><td>待做</td></tr>
-        <tr><td>v1.0</td><td>职业线（8 个职业的背景与加入版本）+ 人物关系图 + 搜索优化</td><td>待做</td></tr>
+        <tr><td>v0.3</td><td>舰上配角 5 人 + 2026 职业缺口（Skitarii / 见习修女）</td><td>已完成</td></tr>
+        <tr><td>v0.5</td><td>任务库全量 24 条 + 区域视图（10 个区域，区域与任务双向互链）</td><td>已完成</td></tr>
+        <tr><td>v0.8</td><td>敌人图鉴 13 条（Dreg / Scab 派系差异、精英与 Boss）+ 术语表 9 条</td><td>已完成</td></tr>
+        <tr><td>v1.0</td><td>八职业背景线 + 人物关系视图 + 搜索优化（拼音）</td><td>待做</td></tr>
       </table>
-      <p class="updated">v0.5 · 任务库全量 · 2026-12-14</p>
+      <p class="updated">v0.8 · 区域 + 词条 · 2026-12-14</p>
     </div>`;
   }
 
@@ -410,23 +463,29 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   function renderDrawer(){
     const d=$('#drawer'), ov=$('#overlay'), head=$('#dhead'), body=$('#dbody');
     if(!state.open){ d.classList.remove('on'); ov.classList.remove('on'); document.body.style.overflow=''; return; }
-    const k = state.open.kind, map = k==='c'?cmap:k==='u'?umap:mmap;
+    const kind = state.open.kind;
+    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap}[kind];
     const x = map[state.open.id];
     if(!x){ state.open=null; return; }
-    const lc = k==='c' ? CAMP[x.camp].cls : 'brand';
+    const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' && x.category==='enemy' ? 'chaos' : 'brand');
     let meta = '';
-    if(k==='c'){
+    if(kind==='c'){
       meta = `<span>${esc(x.role)}</span><span>${esc(fname(x.faction))}</span><span>${STATUS[x.status]||esc(x.status)}</span>
         ${x.firstSeen&&umap[x.firstSeen.update]?`<span>首见：${esc(umap[x.firstSeen.update].name)}</span>`:''}`;
-    } else if(k==='u'){
+    } else if(kind==='u'){
       meta = `<span>${UPMODE[x.mode]||esc(x.mode)}</span><span>v${esc(x.patch)}</span><span>${esc(dateCN(x.date))}</span>`;
-    } else {
+    } else if(kind==='m'){
       meta = `<span>${MMODE[x.mode]||esc(x.mode)}</span><span>${esc(x.zone)}</span>
         <span>${esc(umap[x.update]?umap[x.update].name:x.update)}</span>
         ${(x.enemies||[]).map(id=>`<span>${esc(fname(id))}</span>`).join('')}`;
+    } else if(kind==='z'){
+      meta = `<span>${esc(x.code||'')}</span><span>${DB.missions.filter(m=>m.zone===x.key).length} 个任务</span>`;
+    } else {
+      meta = `<span>${x.category==='enemy'?'敌人图鉴':'术语表'}</span>${x.faction?`<span>${esc(fname(x.faction))}</span>`:''}`;
     }
+    const fallback = {u:'版本', m:'任务', z:'区域', x:'词条'}[kind] || '人';
     head.innerHTML = `<div class="d-title">
-        <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || (k==='u'?'版本':k==='m'?'任务':'人'))}</span>
+        <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
       </div>
       <div class="d-meta">${meta}</div>`;
@@ -434,7 +493,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     let html = `<p class="brief" style="font-size:14px;color:#2c3f57">${esc(x.brief)}</p>`;
     html += (x.sections||[]).map(sectionHTML).join('');
 
-    if(k==='c'){
+    if(kind==='c'){
       if((x.relations||[]).length){
         html += `<div class="sec"><h4>关联人物</h4><div class="rel">${x.relations.map(r=>{
           const t=cmap[r.id];
@@ -453,7 +512,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         }).join('')}</div></div>`;
       }
     }
-    if(k==='u'){
+    if(kind==='u'){
       const figs=(x.keyFigures||[]).map(id=>cmap[id]).filter(Boolean);
       if(figs.length) html += `<div class="sec"><h4>关键人物</h4><div class="rel">${figs.map(c=>
         `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
@@ -464,11 +523,33 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
       }).join('')}</div></div>`;
     }
-    if(k==='m'){
+    if(kind==='m'){
       const figs=(x.keyFigures||[]).map(id=>cmap[id]).filter(Boolean);
       if(figs.length) html += `<div class="sec"><h4>出场人物</h4><div class="rel">${figs.map(c=>
         `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
       html += `<div class="sec"><h4>所属版本</h4><div class="rel"><a href="#/u/${esc(x.update)}" data-kind="u" data-id="${esc(x.update)}">${esc(umap[x.update]?umap[x.update].name:x.update)}</a></div></div>`;
+      const z = DB.zones.find(g => g.key===x.zone);
+      if(z) html += `<div class="sec"><h4>所在区域</h4><div class="rel"><a href="#/z/${esc(z.id)}" data-kind="z" data-id="${esc(z.id)}">${esc(z.name)}</a></div></div>`;
+    }
+    if(kind==='z'){
+      const list = DB.missions.filter(m => m.zone===x.key);
+      if(list.length) html += `<div class="sec"><h4>本区任务（${list.length}）</h4><div class="rel">${list.map(m=>
+        `<a href="#/m/${esc(m.id)}" data-kind="m" data-id="${esc(m.id)}">${esc(m.name)}</a>`).join('')}</div></div>`;
+      const us = [...new Set(list.map(m => m.update))];
+      if(us.length) html += `<div class="sec"><h4>涉及版本</h4><div class="rel">${us.map(id=>{
+        const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
+      }).join('')}</div></div>`;
+    }
+    if(kind==='x'){
+      if(x.faction){
+        const f=fmap[x.faction];
+        html += `<div class="sec"><h4>所属势力</h4><div class="rel"><button class="tag" data-faction="${esc(x.faction)}">${esc(f?f.name:x.faction)} · 看该势力人物</button></div></div>`;
+      }
+      if((x.updates||[]).length){
+        html += `<div class="sec"><h4>相关版本</h4><div class="rel">${x.updates.map(id=>{
+          const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
+        }).join('')}</div></div>`;
+      }
     }
     if((x.sources||[]).length){
       html += `<div class="sec"><h4>信源</h4><ul class="srcs">${x.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`;
@@ -485,7 +566,9 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     if(state.view==='chars') box.innerHTML=viewChars();
     else if(state.view==='story') box.innerHTML=viewStory();
     else if(state.view==='missions') box.innerHTML=viewMissions();
+    else if(state.view==='zones') box.innerHTML=viewZones();
     else if(state.view==='factions') box.innerHTML=viewFactions();
+    else if(state.view==='codex') box.innerHTML=viewCodex();
     else box.innerHTML=viewAbout();
     renderDrawer();
   }
@@ -495,10 +578,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-faction],[data-reveal]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal]');
     if(!t) return;
     if(t.dataset.view){ state.view=t.dataset.view; state.open=null; setHash(state.view,true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.camp){ state.camp=t.dataset.camp; render(); return; }
+    if(t.dataset.cat){ state.codexCat=t.dataset.cat; render(); return; }
     if(t.dataset.reveal){ t.closest('.sp-wrap').classList.add('open'); return; }
     if(t.dataset.kind){ ev.preventDefault(); open(t.dataset.kind, t.dataset.id, true); return; }
     if(t.dataset.faction){

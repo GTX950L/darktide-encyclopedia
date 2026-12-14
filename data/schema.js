@@ -58,15 +58,41 @@ window.FIELD_DOCS = {
   faction: {
     必填: ['id', 'name', 'en', 'camp', 'brief'],
     说明: { parent: '上级势力 id（可选）', badge: '汉字徽标' }
+  },
+  zone: {
+    必填: ['id', 'key', 'name', 'en', 'brief', 'sections'],
+    说明: {
+      id: 'slug，URL：index.html#/z/the-torrent',
+      key: '与 missions.js 里 zone 字段逐字一致，校验器会逐条比对，防止区域名漂移',
+      code: '官方区号，如 Transit Hub HL-16-11 / Habzone HL-18-66',
+      badge: '汉字徽标：隘 / 沙 / 金 / 座 / 激 / 欢 / 虚 / 铸 / 泄 / 序'
+    }
+  },
+  codex: {
+    必填: ['id', 'category', 'name', 'en', 'badge', 'brief', 'sections', 'sources'],
+    说明: {
+      id: 'slug，URL：index.html#/x/dreg',
+      category: 'enemy 敌人图鉴 | term 术语表',
+      说明: '敌人只写识别特征与定位，不写数值（数值随补丁变动）；术语写清「在这款游戏里指什么」',
+      faction: '所属势力 id（仅敌人，可选）',
+      updates: '相关版本 id 数组'
+    }
   }
 };
 
 window.validateDB = function (db) {
   const errors = [], warns = [];
-  const ids = { faction: new Set(), character: new Set(), update: new Set(), mission: new Set() };
+  const ids = { faction: new Set(), character: new Set(), update: new Set(), mission: new Set(), zone: new Set(), codex: new Set() };
+  const zoneKeys = new Set();
   const dup = (kind, id) => { if (ids[kind].has(id)) errors.push(`[${kind}] id 重复: ${id}`); ids[kind].add(id); };
 
   db.factions.forEach(f => { if (!f.id || !f.name) errors.push('[faction] 缺少 id/name'); dup('faction', f.id); });
+  db.zones.forEach(z => {
+    if (!z.id || !z.name || !z.key) errors.push('[zone] 缺少 id/name/key');
+    dup('zone', z.id);
+    if (zoneKeys.has(z.key)) errors.push(`[zone] key 重复: ${z.key}`);
+    zoneKeys.add(z.key);
+  });
   db.updates.forEach(u => {
     if (!u.id || !u.name) errors.push('[update] 缺少 id/name');
     dup('update', u.id);
@@ -76,6 +102,7 @@ window.validateDB = function (db) {
     if (!m.id || !m.name) errors.push('[mission] 缺少 id/name');
     dup('mission', m.id);
     if (!ids.update.has(m.update)) errors.push(`[mission] ${m.id} 引用了不存在的版本: ${m.update}`);
+    if (!zoneKeys.has(m.zone)) errors.push(`[mission] ${m.id} 的 zone 不在 zones.js 中: ${m.zone}`);
     (m.enemies || []).forEach(id => { if (!ids.faction.has(id)) errors.push(`[mission] ${m.id} 的敌人势力不存在: ${id}`); });
   });
   db.characters.forEach(c => {
@@ -96,8 +123,15 @@ window.validateDB = function (db) {
     (u.missions || []).forEach(id => { if (!ids.mission.has(id)) errors.push(`[update] ${u.id} 的任务未收录: ${id}`); });
     (u.related || []).forEach(id => { if (!ids.update.has(id)) errors.push(`[update] ${u.id} 的 related 未收录: ${id}`); });
   });
+  db.codex.forEach(x => {
+    if (!x.id || !x.name) errors.push('[codex] 缺少 id/name');
+    dup('codex', x.id);
+    if (!['enemy', 'term'].includes(x.category)) errors.push(`[codex] ${x.id} 的 category 非法: ${x.category}`);
+    if (x.faction && !ids.faction.has(x.faction)) errors.push(`[codex] ${x.id} 的势力不存在: ${x.faction}`);
+    (x.updates || []).forEach(id => { if (!ids.update.has(id)) errors.push(`[codex] ${x.id} 引用了不存在的版本: ${id}`); });
+  });
 
-  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length}`, 'font-weight:600');
+  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length}`, 'font-weight:600');
   errors.forEach(m => console.error(m));
   warns.forEach(m => console.warn(m));
   return { errors, warns };

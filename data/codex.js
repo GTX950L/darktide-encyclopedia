@@ -1,0 +1,356 @@
+/* 词条：敌人图鉴（category: 'enemy'）+ 术语表（category: 'term'）。只写能确认的识别特征，不写数值。 */
+window.DB = window.DB || { factions: [], characters: [], updates: [], missions: [], zones: [], codex: [] };
+window.DB.codex = window.DB.codex || [];
+
+window.DB.codex.push(
+  /* ---------------- 敌人 ---------------- */
+  {
+    id: 'dreg',
+    type: 'codex', category: 'enemy',
+    name: '渣滓',
+    en: 'Dreg',
+    aliases: ['Dreg', '教派暴徒'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '渣',
+    brief: '告诫会的教派暴徒：人数多、偏近战，靠人海把小队磨死。',
+    sections: [
+      { h: '识别', s: 0, p: '衣衫褴褛、装备杂乱的教派信徒，武器以简陋的近战与粗制枪械为主。整体定位偏近战、数量多。' },
+      { h: '定位', s: 0, p: '官方在「阴森协议」补丁说明中明确过两派的分化方向：Dreg 会越来越偏近战，Scab 则维持精英卫队的定位。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴', '阴森协议补丁说明（两派定位）'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'scab',
+    type: 'codex', category: 'enemy',
+    name: '血痂',
+    en: 'Scab',
+    aliases: ['Scab', '叛军卫队', '莫比安叛军'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '痂',
+    brief: '莫比安第六团的叛军卫队：装甲更好、远程更凶，像正规军。',
+    sections: [
+      { h: '识别', s: 0, p: '仍穿着帝国卫队制式装备的叛军，防具与枪械明显优于教派暴徒，远程压制与精英单位比例更高。' },
+      { h: '定位', s: 0, p: '官方将其定位为「精英卫队」：与 Dreg 的近战人海形成两种威胁。补丁里对两者射程与硬直的处理也是分开调的。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴', '阴森协议补丁说明（两派定位）'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'poxwalker',
+    type: 'codex', category: 'enemy',
+    name: '痘疫行者',
+    en: 'Poxwalker',
+    aliases: ['Poxwalker', '瘟疫行者'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '痘',
+    brief: '被纳垢瘟疫驱动的行尸，单体很弱、成群就难缠。',
+    sections: [
+      { h: '识别', s: 0, p: '行动迟缓、以数量和抓挠为主的瘟疫造物，通常成批出现，负责拖住队形与消耗资源。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    note: '中文译名未见于官方，用「痘疫行者」与通行译法，待官方中文核对。',
+    updated: '2026-12-14'
+  },
+  {
+    id: 'rager',
+    type: 'codex', category: 'enemy',
+    name: '狂怒者',
+    en: 'Rager',
+    aliases: ['Rager', 'Dreg Rager', 'Scab Rager'],
+    camp: 'chaos',
+    badge: '怒',
+    brief: '高攻速的近战精英，冲上来就不讲道理。',
+    sections: [
+      { h: '识别', s: 0, p: '体型明显大于杂兵、攻击欲望极强的近战精英，两派各有版本；补丁说明曾单独调整其护甲类型与连击速度。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴', '阴森协议补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'pox-hound',
+    type: 'codex', category: 'enemy',
+    name: '痘疫猎犬',
+    en: 'Pox Hound',
+    aliases: ['Pox Hound', '猎犬'],
+    camp: 'chaos',
+    badge: '犬',
+    brief: '扑倒型敌人：被它按住就得靠队友救。',
+    sections: [
+      { h: '识别', s: 0, p: '高速突进的犬形瘟疫造物，命中后会把玩家压制在地，需要队友介入解除。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'trapper',
+    type: 'codex', category: 'enemy',
+    name: '捕兽者',
+    en: 'Trapper',
+    aliases: ['Trapper', '网手'],
+    camp: 'chaos',
+    badge: '捕',
+    brief: '远程束缚型：一张网把人和队伍切开。',
+    sections: [
+      { h: '识别', s: 0, p: '远程投网束缚玩家的特殊敌人，被网住后无法行动，需队友解救；威胁在于把落单的人从队形里摘出去。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'bulwark',
+    type: 'codex', category: 'enemy',
+    name: '盾卫',
+    en: 'Bulwark',
+    aliases: ['Bulwark', '盾牌兵'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '盾',
+    brief: '重甲持盾，正面几乎打不动，只能破防或绕后。',
+    sections: [
+      { h: '识别', s: 0, p: '前排重甲盾兵，正面抗伤能力极强，逼迫队伍换位、绕侧或用控制与破甲手段处理。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'reaper',
+    type: 'codex', category: 'enemy',
+    name: '收割者',
+    en: 'Reaper',
+    aliases: ['Reaper', '欧格林重机枪手'],
+    camp: 'chaos',
+    badge: '收',
+    brief: '欧格林体型的重机枪手，压得整条走廊抬不起头。',
+    sections: [
+      { h: '识别', s: 0, p: '持重机枪的欧格林单位，持续压制火力强；补丁中曾移除其后坐推退效果并调整射程衰减。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴', '阴森协议补丁说明'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'mutant',
+    type: 'codex', category: 'enemy',
+    name: '变异体',
+    en: 'Mutant',
+    aliases: ['Mutant', '冲锋怪'],
+    camp: 'chaos',
+    badge: '变',
+    brief: '高速冲锋并抓取投掷的变异体，专治站桩。',
+    sections: [
+      { h: '识别', s: 0, p: '高速直线冲锋的特殊敌人，抓到人后会拖走或投掷，逼迫队伍离开舒服的射击位。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'daemonhost',
+    type: 'codex', category: 'enemy',
+    name: '恶魔宿主',
+    en: 'Daemonhost',
+    aliases: ['Daemonhost', '宿主'],
+    camp: 'chaos',
+    badge: '魔',
+    brief: '被唤醒就极其难缠的 Boss 级特殊敌人，能不打就不打。',
+    sections: [
+      { h: '识别', s: 1, p: '被束缚的恶魔宿主，触发条件与唤醒机制特殊；一旦激活，威胁等级接近 Boss。属于「可以绕开」的遭遇设计。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'plague-ogryn',
+    type: 'codex', category: 'enemy',
+    name: '瘟疫欧格林',
+    en: 'Plague Ogryn',
+    aliases: ['Plague Ogryn', '瘟疫欧格林'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '欧',
+    brief: '被瘟疫腐化的欧格林，Boss 级近战威胁。',
+    sections: [
+      { h: '识别', s: 1, p: '体型巨大的腐化欧格林，属于任务终局常客的怪物型 Boss，以近战范围伤害为主。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'beast-of-nurgle',
+    type: 'codex', category: 'enemy',
+    name: '纳垢之兽',
+    en: 'Beast of Nurgle',
+    aliases: ['Beast of Nurgle', '纳垢兽'],
+    camp: 'chaos',
+    badge: '兽',
+    brief: '纳垢的巨型恶魔，出场就是「快跑」两个字。',
+    sections: [
+      { h: '识别', s: 1, p: '纳垢麾下的巨型恶魔，Boss 级敌人，行动缓慢但范围与生命值都极高。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人图鉴'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'prophet-of-decay',
+    type: 'codex', category: 'enemy',
+    name: '腐朽先知',
+    en: 'Prophet of Decay',
+    aliases: ['Prophet of Decay', '先知'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '先',
+    brief: '2026 年新 Boss，随「受诅咒的深处」下到泄洪道。',
+    sections: [
+      { h: '识别', s: 1, p: '2026 年 9 月「受诅咒的深处」加入的 Boss，与 Spillway 关卡配套；官方另有专门的功能介绍。' }
+    ],
+    updates: ['depths-of-the-damned'],
+    sources: ['Fatshark 官方公告（2026-09-29）', 'Prophet of Decay 功能介绍'],
+    note: '机制细节以官方功能介绍为准，本条目只做识别层收录。',
+    updated: '2026-12-14'
+  },
+
+  /* ---------------- 术语 ---------------- */
+  {
+    id: 'rejects',
+    type: 'codex', category: 'term',
+    name: '弃儿',
+    en: 'Rejects',
+    aliases: ['Rejects', '囚犯兵'],
+    badge: '弃',
+    brief: '审判庭从囚犯里征召的消耗品，玩家就是其中之一。',
+    sections: [
+      { h: '含义', s: 0, p: '被审判庭从死刑或苦役里挑出来的囚犯，以服役换取活命。格伦迪尔不指望他们活着回来——这是整部游戏的身份底色。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内序章与台词'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'wyrmwood',
+    type: 'codex', category: 'term',
+    name: '怀姆伍德',
+    en: 'Wyrmwood',
+    aliases: ['Wyrmwood', '线人网'],
+    badge: '网',
+    brief: '格伦迪尔布在莫比安域与帝国各地的匿名线人网。',
+    sections: [
+      { h: '含义', s: 0, p: '审判官的秘密线人体系，成员匿名潜伏，负责刺探异端、传递情报、物色可用之人。告诫会的存在最早就是由 Wyrmwood 线人上报的。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词', 'Lexicanum'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'walking-pox',
+    type: 'codex', category: 'term',
+    name: '行尸痘疫',
+    en: 'Walking Pox',
+    aliases: ['Walking Pox', '疫病'],
+    badge: '疫',
+    brief: '莫比安第六团回防后爆发的纳垢瘟疫，腐化的起点之一。',
+    sections: [
+      { h: '含义', s: 0, p: '特提乌姆下层爆发的纳垢疫病，与第六团叛变、告诫会扩散「赐福」交织在一起，是整条主线的病理背景。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词与任务简报', 'Lexicanum'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'havoc',
+    type: 'codex', category: 'term',
+    name: 'Havoc（终局模式）',
+    en: 'Havoc',
+    aliases: ['Havoc', '浩劫'],
+    badge: '浩',
+    brief: '阴森协议加入的终局玩法，逐级加难、给老手准备的天花板。',
+    sections: [
+      { h: '含义', s: 1, p: '2024 年 12 月随「阴森协议」上线的终局模式，以逐级递增的难度修正为核心。属于玩法层，不进剧情线。' }
+    ],
+    updates: ['grim-protocols'],
+    sources: ['Fatshark 官方公告（2024-12-03）', 'Havoc 开发者问答'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'auspex',
+    type: 'codex', category: 'term',
+    name: '鸟卜仪',
+    en: 'Auspex',
+    aliases: ['Auspex', '扫描仪'],
+    badge: '卜',
+    brief: '帝国标准扫描设备，调查类任务的核心道具。',
+    sections: [
+      { h: '含义', s: 0, p: '帝国通用的探测与扫描装置，在游戏里承担扫描取证的任务目标，也是哈德隆收集瘟疫数据的技术手段。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内任务', '40K 通用设定'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'penance',
+    type: 'codex', category: 'term',
+    name: '苦修',
+    en: 'Penance',
+    aliases: ['Penance', '赎罪'],
+    badge: '苦',
+    brief: '以苛刻条件换取奖励的挑战系统，2024 年「救赎之路」被扩写。',
+    sections: [
+      { h: '含义', s: 0, p: '游戏内的成就式挑战：用限定条件完成任务换外观与奖励。2024 年 4 月的「救赎之路」把这条线扩成叙事与奖励双轨。' }
+    ],
+    updates: ['path-of-redemption'],
+    sources: ['Fatshark 官方公告（2024-04）'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'moebian-domain',
+    type: 'codex', category: 'term',
+    name: '莫比安域',
+    en: 'Moebian Domain',
+    aliases: ['Moebian Domain', '莫比安星域'],
+    badge: '域',
+    brief: '阿托玛主星所在的星域，格伦迪尔战帮的作战范围。',
+    sections: [
+      { h: '含义', s: 0, p: '帝国的一个星域，阿托玛主星与特提乌姆巢都都在其中。战帮来此之前，已在另外四个星系镇压过异端起事。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词', 'Lexicanum'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'atoma-prime',
+    type: 'codex', category: 'term',
+    name: '阿托玛主星',
+    en: 'Atoma Prime',
+    aliases: ['Atoma Prime', '阿托玛'],
+    badge: '主',
+    brief: '暗潮的舞台行星：帝国重要的黎曼·鲁斯坦克产地。',
+    sections: [
+      { h: '含义', s: 0, p: '莫比安域内的巢都世界，行星上的制造厂生产黎曼·鲁斯坦克——这也解释了审判庭为何不肯直接灭绝令了事。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词与简报', 'Lexicanum'],
+    updated: '2026-12-14'
+  },
+  {
+    id: 'tertium',
+    type: 'codex', category: 'term',
+    name: '特提乌姆',
+    en: 'Hive Tertium',
+    aliases: ['Hive Tertium', '特提乌姆巢都'],
+    badge: '巢',
+    brief: '阿托玛主星的首都巢都，玩家所有任务都在这座城里。',
+    sections: [
+      { h: '含义', s: 0, p: '行星首府巢都，从上层王座区到下层泄洪道构成纵向战场。腐化从下层开始，一路向上蔓延到贵族与档案馆。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词', '官方区域说明'],
+    updated: '2026-12-14'
+  }
+);
