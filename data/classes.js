@@ -140,9 +140,9 @@ window.DB.classes.push(
   {
     id: 'skitarii',
     type: 'class',
-    name: '斯基塔里',
+    name: '护教军',
     en: 'Skitarii',
-    aliases: ['Skitarii', '护教军'],
+    aliases: ['Skitarii', '斯基塔里'],
     badge: '机',
     role: '机械教 / 义体',
     added: 'skitarii',

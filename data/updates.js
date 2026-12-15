@@ -267,13 +267,13 @@ window.DB.updates.push(
   {
     id: 'skitarii',
     type: 'update',
-    name: '斯基塔里职业',
+    name: '护教军职业',
     en: 'Skitarii Class',
     date: '2026-06-23',
     sort: 20260623,
     mode: 'class',
     patch: '1.12.0',
-    aliases: ['Skitarii', '护教军'],
+    aliases: ['Skitarii', '斯基塔里'],
     brief: '第七个职业：机械教的义体步兵，配伺服颅骨与机械教造物。',
     sections: [
       { h: '内容', s: 0, p: '2026 年 6 月上线的新职业，代表机械神教的义体步兵（Skitarii）。拥有机械教专属武器与伺服颅骨随从，是职业线里第一次把机械教从 NPC 侧搬到玩家侧。' },
