@@ -254,6 +254,33 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 [data-theme="dark"] code{background:#1a2534;border-color:#2a3748;color:#9cc9f5}
 [data-theme="dark"] .about th{background:#1a2534}
 [data-theme="dark"] .empty b{color:#bccadc}
+/* 交互优化 */
+nav{position:sticky;top:0;z-index:22;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:2px}
+.qclear{position:absolute;right:34px;top:50%;transform:translateY(-50%);width:20px;height:20px;line-height:18px;border-radius:50%;color:#8296b0;font-size:14px;padding:0}
+.qclear:hover{background:#eef4fb;color:var(--ink)}
+[data-theme="dark"] .qclear:hover{background:#1c2836}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.card:focus-visible{transform:none}
+.d-link{margin-left:auto;flex:0 0 auto;font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:3px 8px;align-self:flex-start}
+.d-link:hover{color:var(--brand);border-color:#b9cfe8}
+.topbtn{position:fixed;right:18px;bottom:22px;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(16,40,74,.14);color:var(--brand);font-size:17px;z-index:25}
+.topbtn:hover{border-color:#b9cfe8}
+.sechits{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--sh)}
+.sechits h4{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--brand)}
+.hitlist{display:flex;flex-wrap:wrap;gap:6px}
+.hitlist button{font-size:12.5px;border:1px solid #dbe7f4;border-radius:6px;padding:3px 9px;background:#fafdff;color:#25537f;display:inline-flex;gap:5px;align-items:center}
+.hitlist button:hover{background:#eef6fe;border-color:#a9cdf0}
+.hitlist .hk{font-size:10.5px;color:#8296b0;border:1px solid var(--line);border-radius:3px;padding:0 4px}
+[data-theme="dark"] .hitlist button{background:#17283b;border-color:#2a3f57;color:#9cc9f5}
+[data-theme="dark"] .hitlist button:hover{background:#1d334b;border-color:#3d6b98}
+[data-theme="dark"] .hitlist .hk{color:#8194ab}
+@media (max-width:720px){
+  .search kbd{display:none}
+  .qclear{right:8px}
+  .search input{padding-right:32px}
+  .d-link{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -264,12 +291,13 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.10</p>
+      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.11</p>
     </div>
     <div class="head-tools">
       <div class="search">
         <input id="q" type="search" placeholder="搜人物 / 英文 / 拼音 / 版本 / 任务" autocomplete="off">
         <kbd>/</kbd>
+        <button class="qclear" id="qclear" hidden aria-label="清空搜索" title="清空搜索">×</button>
       </div>
       <select class="sp" id="spoiler" title="剧透等级">
         <option value="0">剧透：全遮挡</option>
@@ -285,6 +313,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 <nav id="nav"></nav>
 <main id="app"></main>
 
+<button class="topbtn" id="topBtn" hidden aria-label="回到顶部" title="回到顶部">↑</button>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="条目详情">
   <button class="d-close" id="dclose" aria-label="关闭">×</button>
@@ -768,13 +797,15 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <tr><td>v1.8</td><td>活动与补漏：限时活动 10 条进时间轴 + 外部广播台词 5 条 + 词条 6 条（帝皇 / 泰伦虫族 / 欧格林 / 第 21 团 / 莫比亚钢 / 掠天者）+ 任务「钢铁疾驰」</td><td>已完成</td></tr>
         <tr><td>v1.9</td><td>补完：2025 限时活动 10 条 + Cry Havoc! + 敌人图鉴 10 条 + 圣梅塞利纳 / 水帮 / 战役与特别行动 3 条 + 9 个性格描述 + 台词搜索 + 界面外壳中英切换 + GitHub Actions 校验</td><td>已完成</td></tr>
         <tr><td>v1.10</td><td>清尾：9 条活动/版本待核清零；上级修女、赫凯特军士入档；势力补水帮 / 修女会 / 掠天者；Deadside 区域；6 条定性出身（不服从 / 信仰错置 / 煽动 / 拾潮人）+ 15 条台词；渣滓与血痂补变体段；sitemap / canonical / og:url；推送上线</td><td>已完成</td></tr>
-        <tr><td>v1.11</td><td>可做：视图正文层英文翻译（当前中 / EN 只切界面外壳）</td><td>待做</td></tr>
+        <tr><td>v1.11</td><td>界面优化：导航栏吸顶、跨栏目搜索命中、搜索框一键清空、抽屉「复制链接」、回到顶部按钮、键盘焦点环与 Esc 清空、焦点归还、减弱动效适配</td><td>已完成</td></tr>
+        <tr><td>v1.12</td><td>可做：视图正文层英文翻译（当前中 / EN 只切界面外壳）</td><td>待做</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
         <tr><td>v1.7</td><td>新增人物：褴褛王、沃滕（沃滕元帅）、玛拉·文奇、罗丁·卡纳克、琳达·卡纳克；卡纳克双胞胎合并条目改写（旧文案称「本体终局被击杀」有误，改为 Orthus 战败 → 罗丁复活为腐朽先知 → 琳达下落未知）；<b>腐朽先知身份</b>记为罗丁·卡纳克（官方开发者日志）；卡纳克双胞胎台词 6 条；新增词条：亚空间、纳垢、大裂隙与不屈纪元、审判庭三大修会、国教与修女会、星界军与政委、阿斯塔特与灰骑士、万机之神与机魂、帝国法、污染兴奋剂、废弃者流言、混沌孽生；版本补 6 条（信号 / 万机之神的祝福 / 战争工具 / 废弃者联合 / 翻涌风暴 / 职业重制）；剧情视图加「剧情弧」6 条</td></tr>
+        <tr><td>v1.11</td><td>操作界面优化：固定在顶部的导航、搜索时顶部显示「全部栏目命中」可直达条目（当前页筛选 + 台词命中保留）、搜索框清空按钮（Esc 也可清）、抽屉头部「复制链接」、滚动后出现回到顶部、按钮和输入框焦点环、关闭抽屉后焦点归还、遵守系统「减弱动效」</td></tr>
         <tr><td>v1.10</td><td>9 条活动/版本待核清零：卡特尔强化兴奋剂、轰鸣巨人（Rumbling Giants 条件）、不退的尸潮、通讯中断（骇入被污染设备）、告诫会升格（社区攻略）、烈焰（Inferno 条件）、腐烂护甲（Crusher/Mauler/Scab Rager 的侵蚀甲）、点燃引线（Explosive Uprising）；救赎之路补丁号改 1.3.0；新增人物「上级修女」（无姓名，Marta Svetek 配音）；新增势力：水帮 / 国教修女会 / 掠天者；新增区域「死境荒野（Deadside）」；新增四条出身：不服从 / 信仰错置 / 煽动 / 拾潮人；新增 15 条台词（哈洛薇特 8 / 杜坎 4 / 凯克斯 1 / 塞弗妮 2 / 莫罗简报 1）；废弃者流言补赫凯特军士；渣滓与血痂词条补「变体」；加 sitemap.xml、canonical、og:url，robots 指 sitemap；推送上线</td></tr>
         <tr><td>v1.9</td><td>限时活动补齐 2025 年（唤醒的巨人、不退的尸潮、剧场一日、通讯中断、告诫会升格、烈焰、腐烂护甲、点燃引线、走私军火、被窃的口粮）与 2024 年 Cry Havoc!；新增敌人图鉴 10 条（自爆者、毒气喷火兵、毒气投弹兵、狙击手、等离子枪手、连长、重锤兵、重甲兵、枪手、霰弹手）；新增词条：圣梅塞利纳、水帮、战役与特别行动；补 9 个职业性格的简述（标「本站简述」）；搜索加台词命中；右上角加中 / EN 界面外壳切换；加 GitHub Actions 校验</td></tr>
         <tr><td>v1.8</td><td>限时活动 10 条进时间轴（斩首远征 / 赎罪日 / 卡特尔的恩惠 / 轰鸣巨人 / 纳垢之力 / 亵渎圣礼 / 蹒跚惊惧 / 奥秘废墟 / 祖父的礼物 / 守护信徒）；新增词条：帝皇、泰伦虫族与基因窃取者、欧格林与亚人、莫比亚第 21 团、莫比亚钢、掠天者，远征词条补 Deadside 与 Tech-Remnants；新增任务「钢铁疾驰」（Rolling Steel，归入解锁与装填，并入无人之境战役第一章）；外部广播场景补 Wyrmwood 传输与 Tertium Vox 截获通讯 5 条；激流区补别名「狂潮区」</td></tr>
@@ -792,7 +823,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.10 · 清尾与上线 · 2026-12-15</p>
+      <p class="updated">v1.11 · 操作界面优化 · 2026-12-15</p>
     </div>`;
   }
 
@@ -810,9 +841,38 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     const lb = $('#langBtn');
     if(lb){ lb.textContent = LANG==='en' ? '中文' : 'EN'; lb.title = LANG==='en' ? 'Switch UI chrome back to Chinese' : '界面外壳语言：中文 / English（条目内容仍为中文）'; }
   }
+  function searchAll(raw){
+    const q = String(raw||'').trim().toLowerCase(); if(!q) return [];
+    const toks = q.split(/\s+/), compact = q.replace(/\s+/g,'');
+    const all = [].concat(
+      DB.characters.map(x=>({k:'c',x})), DB.updates.map(x=>({k:'u',x})), DB.missions.map(x=>({k:'m',x})),
+      DB.zones.map(x=>({k:'z',x})), DB.codex.map(x=>({k:'x',x})),
+      DB.classes.map(x=>({k:'j',x})), DB.origins.map(x=>({k:'o',x})), DB.scenes.map(x=>({k:'s',x}))
+    );
+    const out = [];
+    for(const it of all){
+      const h = haystack(it.x);
+      let ok = toks.every(t => h.includes(t));
+      if(!ok && compact.length>=2 && it.x._py && it.x._py.includes(compact)) ok = true;
+      if(ok) out.push(it);
+    }
+    return out;
+  }
+  function globalHits(){
+    const raw = String(state.q||'').trim();
+    if(raw.length < 1) return '';
+    const hits = searchAll(raw);
+    if(!hits.length) return '';
+    const K = {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'};
+    const shown = hits.slice(0, 14);
+    return `<div class="sechits"><h4>全部栏目命中（${hits.length}${hits.length>14?'，示前 14 条':''}）· 点开直接看条目</h4><div class="hitlist">${shown.map(it=>
+      `<button data-kind="${it.k}" data-id="${esc(it.x.id)}"><span class="hk">${K[it.k]}</span>${esc(it.x.name)}</button>`).join('')}</div></div>`;
+  }
   function renderNav(){
     $('#nav').innerHTML = VIEWS.map(v =>
       `<button class="${state.view===v.id?'on':''}" data-view="${v.id}">${esc(navLabel(v))}${v.n?`<span class="cnt">${v.n}</span>`:''}</button>`).join('');
+    const onb = $('#nav button.on');
+    if(onb && onb.scrollIntoView) onb.scrollIntoView({block:'nearest', inline:'center'});
   }
   function lineHits(){
     const qq = String(state.q||'').trim().toLowerCase();
@@ -866,6 +926,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     head.innerHTML = `<div class="d-title">
         <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
+        <button class="d-link" data-copy title="复制此条目的链接">复制链接</button>
       </div>
       <div class="d-meta">${meta}</div>`;
 
@@ -996,6 +1057,8 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     else if(state.view==='dialogue') box.innerHTML=viewDialogue();
     else if(state.view==='relations') box.innerHTML=viewRelations();
     else box.innerHTML=viewAbout();
+    const ghit = globalHits();
+    if(ghit) box.insertAdjacentHTML('afterbegin', ghit);
     const hit = lineHits();
     if(hit) box.insertAdjacentHTML('afterbegin', hit);
     renderDrawer();
@@ -1003,13 +1066,30 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     applyChrome();
   }
 
-  function open(kind,id,push){ state.open={kind,id}; setHash(kind+'/'+id, push!==false); render(); }
-  function close(){ state.open=null; setHash(state.view,false); render(); }
+  function fallbackCopy(text, cb){
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    ta.remove();
+  }
+  function copyLink(btn){
+    const done = () => { btn.textContent='已复制 ✓'; clearTimeout(copyLink._t); copyLink._t=setTimeout(()=>{ if(btn.isConnected) btn.textContent='复制链接'; }, 1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(done).catch(()=>fallbackCopy(location.href, done));
+    } else fallbackCopy(location.href, done);
+  }
+  function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; setHash(kind+'/'+id, push!==false); render(); }
+  function close(){
+    const ret = state._ret; state._ret = null;
+    state.open=null; setHash(state.view,false); render();
+    if(ret && ret.isConnected && ret.focus){ ret.focus({preventScroll:true}); }
+  }
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy]');
     if(!t) return;
+    if(t.dataset.copy!==undefined){ copyLink(t); return; }
     if(t.dataset.view){ state.view=t.dataset.view; state.open=null; setHash(state.view,true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.rel){ state.relCenter=t.dataset.rel; state.view='relations'; state.open=null; setHash('relations',true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.camp){ state.camp=t.dataset.camp; render(); return; }
@@ -1018,7 +1098,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     if(t.dataset.kind){ ev.preventDefault(); open(t.dataset.kind, t.dataset.id, true); return; }
     if(t.dataset.faction){
       const id=t.dataset.faction, f=fmap[id];
-      state.q=''; $('#q').value=''; state.open=null; state.view='chars'; setHash('chars',true);
+      state.q=''; $('#q').value=''; $('#qclear').hidden=true; state.open=null; state.view='chars'; setHash('chars',true);
       renderNav();
       const list=DB.characters.filter(c=>c.faction===id || (fmap[c.faction]&&fmap[c.faction].parent===id));
       const mlist=DB.missions.filter(m=>(m.enemies||[]).includes(id));
@@ -1030,7 +1110,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     }
   });
 
-  $('#q').addEventListener('input', e => { state.q=e.target.value; render(); });
+  $('#q').addEventListener('input', e => { state.q=e.target.value; $('#qclear').hidden = !e.target.value; render(); });
+  $('#qclear').addEventListener('click', () => { state.q=''; $('#q').value=''; $('#qclear').hidden=true; render(); $('#q').focus(); });
+  const topBtn = $('#topBtn');
+  window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 520; }, {passive:true});
+  topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
   $('#spoiler').value = String(state.spoiler);
   $('#spoiler').addEventListener('change', e => {
     state.spoiler=Number(e.target.value);
@@ -1047,6 +1131,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   $('#overlay').addEventListener('click', close);
   document.addEventListener('keydown', e => {
     if(e.key==='Escape' && state.open) close();
+    if(e.key==='Escape' && document.activeElement===$('#q') && state.q){ state.q=''; $('#q').value=''; $('#qclear').hidden=true; render(); return; }
     if(e.key==='/' && document.activeElement!==$('#q')){ e.preventDefault(); $('#q').focus(); }
     if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); $('#q').focus(); }
   });
