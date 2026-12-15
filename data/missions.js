@@ -177,7 +177,7 @@ window.DB.missions.push(
     sections: [{ h: '目标', s: 0, p: '地形以高层走廊与平台为主，远程视野好、近战退路窄。任务类型为谍报（Espionage）：潜入通讯复合体，用数据审问器提取数据，再向主机阵列上传假情报。' }],
     keyFigures: [],
     sources: ['游戏内任务', '官方地图说明'],
-    note: '口径：任务类型按 wiki / 任务板记为谍报（Espionage）；首发于 2022-12-15「The Signal」更新。',
+    note: '口径：任务类型按 wiki / 任务板记为谍报（Espionage）；首发于「信号」（The Signal）更新。',
     updated: '2026-12-14'
   },
   {
@@ -293,7 +293,7 @@ window.DB.missions.push(
     mode: 'standard',
     obj: 'investigation',
     brief: '调查任务：在王座区档案馆里取证，把腐化链条挖出来。',
-    sections: [{ h: '目标', s: 0, p: '2023 年加入的任务，以调查取证为主线，档案馆的书架与回廊提供了大量可破坏掩体。' }],
+    sections: [{ h: '目标', s: 0, p: '以调查取证为主线的任务，档案馆的书架与回廊提供了大量可破坏掩体。' }],
     keyFigures: [],
     sources: ['Fatshark 官方公告（2023）', '社区地图攻略'],
     updated: '2026-12-14'
@@ -363,7 +363,7 @@ window.DB.missions.push(
     obj: 'repair',
     brief: '跨区虚空地带 Ω-12 的沉睡铸造复合体：把它重新唤醒（即此前预告的 Atelium Foundryplex Omega V）。',
     sections: [
-      { h: '背景', s: 0, p: '2024-06-25「机械神的秘密」上线的新任务。官方补丁说明写明它即此前以 Atelium Foundryplex Omega V 之名预告的关卡——两者是同一张地图。目的地是一座沉睡已久的机械教铸造复合体（Machinaria Gloriana 之一），任务目标是把它唤醒。' },
+      { h: '背景', s: 0, p: '官方说明写明它是此前以 Atelium Foundryplex Omega V 之名预告的关卡——两者是同一张地图。目的地是一座沉睡已久的机械教铸造复合体（Machinaria Gloriana 之一），任务目标是把它唤醒。' },
       { h: '特征', s: 0, p: '冰冻环境；有任务发布者随队进入玩法空间；终局事件可变（官方补丁说明原话为 "variable end event"）。任务类型为修复（Repair）。' }
     ],
     keyFigures: ['hadron'],
@@ -387,7 +387,7 @@ window.DB.missions.push(
     sections: [
       { h: '目标', s: 0, p: '任务一开始小队就被投放到高速行驶的列车「转运车 RTX-590」（Transit Mover RTX-590）上，从车尾一节节打到车头，阻止列车撞上中转站、避免毒气释放。属行动任务（Operations）。' },
       { h: '机制', s: 0, p: '沿途约三次拆弹：用数据询问器把屏幕上的白圈稳在中心（越靠中心越快，碰边则暂停），一次约 30–35 秒；任务强调快速推进、别分散。' },
-      { h: '版本', s: 0, p: '2024-09-26 随「解锁与装填」上线；2025-12「无人之境」把它并入三章战役「通往无人之境之路」第一章（第 53 团在站台一侧抵御异端劫车），战役常驻。' }
+      { h: '版本', s: 0, p: '随「解锁与装填」上线；「无人之境」把它并入三章战役「通往无人之境之路」第一章（第 53 团在站台一侧抵御异端劫车），战役常驻。' }
     ],
     keyFigures: [],
     sources: ['Fatshark 开发者日志（Introducing Rolling Steel）', '1.10.0 补丁说明（The Road to No Man\'s Land）'],
@@ -406,7 +406,7 @@ window.DB.missions.push(
     obj: '—',
     brief: '无人之境战役的终章：护送骑士指挥官德拉戈的黎曼鲁斯「狮心」号，攻入告诫会占据的旧堡垒。',
     sections: [
-      { h: '目标', s: 0, p: '随 2025-12-02 补丁 1.10.0 上线的行动任务（Operations）。目标：掩护德拉戈的黎曼鲁斯战车「狮心」号（Lionheart）进入康索拉之愚（Consora\'s Folly），拔除告诫会在此建立的据点——一座失落战争留下的旧堡垒。' },
+      { h: '目标', s: 0, p: '「无人之境」更新的行动任务（Operations）。目标：掩护德拉戈的黎曼鲁斯战车「狮心」号（Lionheart）进入康索拉之愚（Consora\'s Folly），拔除告诫会在此建立的据点——一座失落战争留下的旧堡垒。' },
       { h: '口径', s: 0, p: '行动（Operations）不属常规七类目标，任务板上不按 strike / raid 等归档，故 obj 记「—」并在此说明。' }
     ],
     keyFigures: ['dragor'],

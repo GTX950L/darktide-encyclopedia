@@ -74,7 +74,7 @@ window.DB.scenes.push(
     badge: '活',
     brief: '节庆事件与 Mortis Trials 等模式的专属台词：主持者发声，随版本和活动轮换。',
     sections: [
-      { h: '例子', s: 0, p: '2025-12-02「无人之境」的赎罪日事件由 Prine 署名发文（「我主国教的大人们对特提恩的苦难发出了赎罪日的号令……」）；Mortis Trials（2025-03 噩梦与幻象）由 Sefoni 主持，并在「舰长的秘密」里放进 Brahms 的记忆回声；此外还有以 Prine 名义的 Hestia\'s Decollation Crusade 等。' }
+      { h: '例子', s: 0, p: '「无人之境」期间的赎罪日事件由 Prine 署名发文（「我主国教的大人们对特提恩的苦难发出了赎罪日的号令……」）；死灵试炼由 Sefoni 主持，并在「舰长的秘密」里放进 Brahms 的记忆回声；此外还有以 Prine 名义的 Hestia\'s Decollation Crusade 等。' }
     ],
     who: ['prine', 'sefoni', 'brahms'],
     sources: ['Fatshark 公告（1.10.0 赎罪日 / Battle for Tertium 舰长的秘密）', '游戏内限时事件'],

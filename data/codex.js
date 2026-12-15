@@ -211,8 +211,8 @@ window.DB.codex.push(
     badge: '先',
     brief: '泄洪道终点 Boss；官方开发者日志明确：腐朽先知不是别人，正是复活的罗丁·卡纳克。',
     sections: [
-      { h: '识别', s: 0, p: '2026-09-29「受诅咒的深处」加入的 Boss，与泄洪道关卡配套；纳垢的灵能者，战斗分三阶段，会化作蝇群瞬移，被官方形容为「更像其他游戏里的 raid boss」。' },
-      { h: '身份', s: 1, p: '官方开发者日志原话：腐朽先知 Boss 不是别人，正是罗丁·卡纳克——2024-12「黑暗圣餐」里只被半途打断的仪式让他占据了一具臃肿腐烂的新躯体，并获得灵能；配音仍是 Jack Myers。人物条目见「罗丁·卡纳克」。' }
+      { h: '识别', s: 0, p: '随「受诅咒的深处」登场的 Boss，与泄洪道关卡配套；纳垢的灵能者，战斗分三阶段，会化作蝇群瞬移，被官方形容为「更像其他游戏里的 raid boss」。' },
+      { h: '身份', s: 1, p: '官方开发者日志原话：腐朽先知 Boss 不是别人，正是罗丁·卡纳克——「黑暗圣餐」里只被半途打断的仪式让他占据了一具臃肿腐烂的新躯体，并获得灵能。人物条目见「罗丁·卡纳克」。' }
     ],
     updates: ['depths-of-the-damned'],
     sources: ['Fatshark 官方公告（2026-09-29）', 'Fatshark 开发者日志（Feature Highlight: Prophet of Decay Boss）'],
@@ -275,7 +275,7 @@ window.DB.codex.push(
     badge: '浩',
     brief: '阴森协议加入的终局玩法，逐级加难、给老手准备的天花板。',
     sections: [
-      { h: '含义', s: 1, p: '2024 年 12 月随「阴森协议」上线的终局模式，以逐级递增的难度修正为核心。属于玩法层，不进剧情线。' }
+      { h: '含义', s: 1, p: '随「阴森协议」登场的终局模式，以逐级递增的难度修正为核心。属于玩法层，不进剧情线。' }
     ],
     updates: ['grim-protocols'],
     sources: ['Fatshark 官方公告（2024-12-03）', 'Havoc 开发者问答'],
@@ -303,9 +303,9 @@ window.DB.codex.push(
     en: 'Penance',
     aliases: ['Penance', '赎罪'],
     badge: '苦',
-    brief: '以苛刻条件换取奖励的挑战系统，2024 年「救赎之路」被扩写。',
+    brief: '以苛刻条件换取奖励的挑战系统，「救赎之路」版本将其扩写。',
     sections: [
-      { h: '含义', s: 0, p: '游戏内的成就式挑战：用限定条件完成任务换外观与奖励。2024 年 4 月的「救赎之路」把这条线扩成叙事与奖励双轨。' }
+      { h: '含义', s: 0, p: '游戏内的成就式挑战：用限定条件完成任务换外观与奖励。「救赎之路」把这条线扩成叙事与奖励双轨。' }
     ],
     updates: ['path-of-redemption'],
     sources: ['Fatshark 官方公告（2024-04）'],
@@ -367,7 +367,7 @@ window.DB.codex.push(
     sections: [
       { h: '是什么', s: 0, p: '每个职业自带 3–4 个可选性格（如老兵的尖兵 / 兵油子 / 割喉者，见习修女的圣徒 / 士兵 / 殉道者 / 幸存者），本质是一套配音与台词档案。官方原话：性格是职业的一部分（"the Personalities are part of the Class"）。' },
       { h: '和背景的区别', s: 0, p: '家园世界、童年、成长、决定性时刻四段背景只影响人设、少量台词语气与个别外观；不改变数值。真正实质影响语音、对话与互动的，是职业 + 性格。' },
-      { h: '数量', s: 0, p: '老兵、狂信徒、灵能者、仲裁官、巢都渣滓各 3 个；欧格林 4 个（2025-12-02 追加 The Heavy）；护教军、见习修女各 4 个。' }
+      { h: '数量', s: 0, p: '老兵、狂信徒、灵能者、仲裁官、巢都渣滓各 3 个；欧格林 4 个（后来追加 The Heavy）；护教军、见习修女各 4 个。' }
     ],
     updates: ['launch', 'no-mans-land'],
     sources: ['官方开发者日志（VOICES OF THE 41ST MILLENNIUM）', '官方公告（Hive Scum / Novitiate / Skitarii 职业页）'],
@@ -400,7 +400,7 @@ window.DB.codex.push(
     brief: '任务板上附加的环境与敌情修正，改变战斗条件，也是语音氛围的一部分。',
     sections: [
       { h: '是什么', s: 0, p: '任务卡上附带的条件修饰，改变这一局的战斗环境或敌情构成。社区常见整理包括：通风净化（Ventilation Purge）、电源中断（Power Supply Interruption）、高强度（Hi-Intensity）、突击队试炼（Shock Troop Gauntlet）、怪物（Monstrous）、纳垢赐福（Nurgle-Blessed）等。' },
-      { h: '与 Havoc 的关系', s: 1, p: '2024 年 12 月「阴森协议」加入的终局模式 Havoc 有自己独立的修正池，逐级叠加难度修正——与普通任务板的修正不是同一套。' },
+      { h: '与 Havoc 的关系', s: 1, p: '「阴森协议」加入的终局模式 Havoc 有自己独立的修正池，逐级叠加难度修正——与普通任务板的修正不是同一套。' },
       { h: '和对话的关系', s: 0, p: '玩家社区认为不同修正会带来对应氛围台词，但官方未逐条说明；本站只记「修正是体验变量」，不把「修正必改某句台词」写成事实。' }
     ],
     updates: ['launch', 'grim-protocols'],
@@ -451,7 +451,7 @@ window.DB.codex.push(
     badge: '祝',
     brief: '武器与圣物上的两条改造线：祝福是特殊词条，专长是数值词条；在圣所由海德昂处理。',
     sections: [
-      { h: '是什么', s: 0, p: '每把武器可带祝福（Blessings，带独特效果，如击杀爆炸、换弹加速）与专长（Perks，基础数值词条，如伤害、暴击）；圣物（Curios）另有自己的词条。2024-09「解锁与装填」对这套系统做过大改。' },
+      { h: '是什么', s: 0, p: '每把武器可带祝福（Blessings，带独特效果，如击杀爆炸、换弹加速）与专长（Perks，基础数值词条，如伤害、暴击）；圣物（Curios）另有自己的词条。「解锁与装填」对这套系统做过大改。' },
       { h: '在哪做', s: 0, p: '在哀星号圣所（Shrine of the Omnissiah）由海德昂处操作；具体规则随补丁调整，此处不抄数值。' }
     ],
     updates: ['launch', 'unlocked-and-loaded'],
@@ -467,7 +467,7 @@ window.DB.codex.push(
     badge: '试',
     brief: '塞弗妮主持的波次生存模式：没有路线与目标，守住阵地撑过一波波敌人。',
     sections: [
-      { h: '是什么', s: 0, p: '2025-03-25「噩梦与幻象」加入的生存模式：队伍在塞弗妮编织的幻境里顶住递增的敌潮，奖励与增益以「放纵」（indulgence）命名。' },
+      { h: '是什么', s: 0, p: '随「噩梦与幻象」加入的生存模式：队伍在塞弗妮编织的幻境里顶住递增的敌潮，奖励与增益以「放纵」（indulgence）命名。' },
       { h: '入口', s: 0, p: '信任 13 解锁，在灵能室（Psykhanium）进入；「舰长的秘密」也在这套模式里放进了布拉姆斯的记忆回声。' }
     ],
     updates: ['nightmares-and-visions'],
@@ -481,10 +481,10 @@ window.DB.codex.push(
     en: 'Expeditions',
     aliases: ['Expeditions', 'Expedition', 'Deadside Run'],
     badge: '征',
-    brief: '2026-03「巢都之外」加入的远行玩法：比常规任务更长、更远，带着自己的节奏与奖励。',
+    brief: '随「巢都之外」加入的远行玩法：比常规任务更长、更远，带着自己的节奏与奖励。',
     sections: [
       { h: '是什么', s: 0, p: '比常规任务板更长的远行行动（如 Deadside Run），把战线拉出特提恩、扩展到亚托玛主星其他区域；官方定位是「延伸的远征行动」，有自己的节奏与奖励。' },
-      { h: '场景与玩法', s: 0, p: '战场离开特提恩，进入巢都外的荒野 Deadside（开发日志：无情荒野、无尽辐射沙漠）；在网格地图上从起始节点推进，靠收集 Tech-Remnants 开启新节点；2026-04-14 补丁 1.11.4 引入首轮地图轮换——旧节点清空、换上新节点与新修正，Tech-Remnants 与轮换绑定。' },
+      { h: '场景与玩法', s: 0, p: '战场离开特提恩，进入巢都外的荒野 Deadside（官方介绍：无情荒野、无尽辐射沙漠）；在网格地图上从起始节点推进，靠收集 Tech-Remnants 开启新节点；后来引入地图轮换——旧节点清空、换上新节点与新修正，Tech-Remnants 与轮换绑定。' },
       { h: '和任务板的区别', s: 0, p: 'Expeditions 是玩法模式，不按 strike / raid 那七类归档，所以版本的 missions 字段留空，单独成条。' }
     ],
     updates: ['beyond-the-hive'],
@@ -565,7 +565,7 @@ window.DB.codex.push(
     brief: '帝国的国教；修女会是它的武装修会，「见习修女」职业即出自此。',
     sections: [
       { h: '是什么', s: 0, p: '帝国国教掌管对帝皇的崇拜；修女会（Adepta Sororitas）是其全女性武装修会——穿动力甲的才是正式修女，尚未获准穿甲的新人便是见习修女（Novitiate）。' },
-      { h: '在暗潮里', s: 0, p: '普莱恩是赎罪圣所的圣梅塞利纳修女；见习修女 2026-12-07 作为第八职业上线，专属「信仰之举」与信仰资源。' }
+      { h: '在暗潮里', s: 0, p: '普莱恩是赎罪圣所的圣梅塞利纳修女；见习修女职业登舰时，带来专属「信仰之举」与信仰资源。' }
     ],
     updates: ['launch', 'sister-novitiate'],
     sources: ['Fatshark 官方公告（Sisters Novitiate）', '游戏内设定'],
@@ -581,7 +581,7 @@ window.DB.codex.push(
     brief: '帝国的常规军：莫比亚第六团叛变、第 53 团仍在效忠，政委杜坎就在舰上。',
     sections: [
       { h: '是什么', s: 0, p: '星界军（旧称帝国卫队）是帝国规模最大的常规军；政委（Commissar）负责督战、纪律与士气。' },
-      { h: '在暗潮里', s: 0, p: '莫比亚第六团回防特提恩后叛变；第 53 团（钢头团）仍在效忠，政委杜坎 2024-12 带 Havoc 进驻哀星号；莫罗是哈米吉多顿出身的军士长。' }
+      { h: '在暗潮里', s: 0, p: '莫比亚第六团回防特提恩后叛变；第 53 团（钢头团）仍在效忠，政委杜坎带 Havoc 模式进驻哀星号；莫罗是哈米吉多顿出身的军士长。' }
     ],
     updates: ['launch', 'grim-protocols'],
     sources: ['游戏内台词与设定', 'Fatshark 官方公告'],
@@ -630,7 +630,7 @@ window.DB.codex.push(
     brief: '帝国的根本法典；法务部仲裁官就是拿它砸人的执法者。',
     sections: [
       { h: '是什么', s: 0, p: '帝国法（Lex Imperialis）是帝国的根本法典，法务部（Adeptus Arbites）负责执行它——目的不是保护弱小，而是让帝国机器不停转。' },
-      { h: '在暗潮里', s: 0, p: '2025-06 仲裁官职业登舰，随队的是沃滕元帅与驻舰代表佐林；官方开发者日志点明法务部与审判庭之间存在管辖权摩擦。' }
+      { h: '在暗潮里', s: 0, p: '仲裁官职业登舰时，随队的是沃滕元帅与驻舰代表佐林；官方法务部传记点明法务部与审判庭之间存在管辖权摩擦。' }
     ],
     updates: ['battle-for-tertium'],
     sources: ['Fatshark 开发者日志（Behind the Arbitrators）', '游戏内设定'],
@@ -678,7 +678,7 @@ window.DB.codex.push(
     aliases: ['Chaos Spawn', '孽生'],
     camp: 'chaos', faction: 'admonition',
     badge: '孽',
-    brief: '第四种巨兽（Monstrosity），2023-05「废弃者联合」加入：狂暴、动作快、会抓取，抓取不被打断还会回血。',
+    brief: '第四种巨兽（Monstrosity），随「废弃者联合」加入：狂暴、动作快、会抓取，抓取不被打断还会回血。',
     sections: [
       { h: '识别', s: 0, p: '狂暴型巨兽，没有瘟疫欧格林或纳垢巨兽那么肉，但攻击快、行为发疯，带抓取；抓取若不被打断会给自己回血。' },
       { h: '来历', s: 0, p: '官方公告说它源自续作《末世鼠疫2》的熟悉面孔，但重做了跃击、连招与适配欧格林的抓取动画。' }
@@ -730,7 +730,7 @@ window.DB.codex.push(
     brief: '帝国认可的亚人种：块头大、心性单纯、极度忠诚——也是游戏里四个可选职业之一。',
     sections: [
       { h: '是什么', s: 0, p: '亚人（Abhuman）是基因偏离标准人类、却仍被帝国承认的种群；欧格林（Ogryn）是其中最显眼的一支：身形巨大、心智朴素、对帝皇极度忠诚。' },
-      { h: '在暗潮里', s: 0, p: '欧格林是可玩职业，四个可选性格（含 2025-12 追加的 The Heavy，由 Tim Bentinck 配音）；语音里常见「帝皇保佑狠人」式的朴素信仰，以及对「大老板」的依赖。' }
+      { h: '在暗潮里', s: 0, p: '欧格林是可玩职业，四个可选性格（含后来追加的 The Heavy）；语音里常见「帝皇保佑狠人」式的朴素信仰，以及对「大老板」的依赖。' }
     ],
     updates: ['launch', 'no-mans-land'],
     sources: ['Fatshark 官方公告（No Man\'s Land / 新性格 The Heavy）', '游戏内台词'],
@@ -745,12 +745,12 @@ window.DB.codex.push(
     badge: '廿',
     brief: '被感染的莫比亚第 21 团：Havoc 修正里顶替行尸痘出场的「感染者」。',
     sections: [
-      { h: '是什么', s: 0, p: '莫比亚第 21 团；另有一套以它命名的外观包（Vanguard Bundle，2023-11 前后上架）。' },
+      { h: '是什么', s: 0, p: '莫比亚第 21 团；另有一套以它命名的外观包（Vanguard Bundle）。' },
       { h: '在暗潮里', s: 0, p: '「阴森协议」Havoc 的修正「被感染的莫比亚第 21 团」（Infected Moebian 21sts）会让它们替换行尸痘与新感染者出场——同是莫比亚人，同是「赐福」的产物。' }
     ],
     updates: ['grim-protocols'],
     sources: ['1.6.0 补丁说明（Grim Protocols 的 Havoc 修正）', 'Fandom Version History（Vanguard Bundle）'],
-    note: '外观包上架时间记「2023-11 前后」，未精确到日。',
+    note: '外观包上架时间未精确到日。',
     updated: '2026-12-15'
   },
   {
@@ -812,7 +812,7 @@ window.DB.codex.push(
     brief: '特提恩的犯罪辛迪加之一，起家于管理巢都的水循环与净化设施；现任首领是褴褛王。',
     sections: [
       { h: '是什么', s: 0, p: '社区译自官方设定文：水帮原本负责管理特提恩的水循环与净化设施（这些设施大多在激流区 HL-18-66），后来沦为横征暴敛的犯罪辛迪加，在内斗中四分五裂。' },
-      { h: '在暗潮里', s: 0, p: '告诫会早年假扮下巢帮派，向当时号称「破烂王」的水帮头目提供军援，助其扫平对手后翻脸政变、接管水帮，把纳垢「赐福」注进供水系统；2026「受诅咒的深处」里，水帮残部在褴褛王带领下成了审判庭有条件的盟友。巢都渣滓职业也可出身水帮。' }
+      { h: '在暗潮里', s: 0, p: '告诫会早年假扮下巢帮派，向当时号称「破烂王」的水帮头目提供军援，助其扫平对手后翻脸政变、接管水帮，把纳垢「赐福」注进供水系统；「受诅咒的深处」里，水帮残部在褴褛王带领下成了审判庭有条件的盟友。巢都渣滓职业也可出身水帮。' }
     ],
     updates: ['traitor-curse', 'no-mans-land', 'depths-of-the-damned'],
     sources: ['B 站（fandom 翻译：特提恩巢都设定·激流区）', '官方公告（Depths of the Damned / Spillway 关卡设计）'],
@@ -826,9 +826,9 @@ window.DB.codex.push(
     en: 'Campaigns & Special Assignments',
     aliases: ['Special Assignments', 'Campaign', '战役', '特别行动'],
     badge: '役',
-    brief: '把几张任务按章节串成剧情线的玩法；2024-12 起改名为「特别行动」，战役常驻可玩。',
+    brief: '把几张任务按章节串成剧情线的玩法；后来改名为「特别行动」，战役常驻可玩。',
     sections: [
-      { h: '是什么', s: 0, p: '原本叫「战役播放列表」（Campaign Playlist），2025-12 起改名「特别行动」（Special Assignments），收录两条剧情线：「泰特乌姆之战」（Battle for Tertium）与「通往无人之境之路」（The Road to No Man\'s Land，三章：钢铁疾驰 → Excise Vault Spireside-13 → 无人之境行动）。' },
+      { h: '是什么', s: 0, p: '原本叫「战役播放列表」（Campaign Playlist），后改名「特别行动」（Special Assignments），收录两条剧情线：「泰特乌姆之战」（Battle for Tertium）与「通往无人之境之路」（The Road to No Man\'s Land，三章：钢铁疾驰 → Excise Vault Spireside-13 → 无人之境行动）。' },
       { h: '在暗潮里', s: 0, p: '按章节推进、依次解锁，剧情是新内容的主要载体；战役为常驻内容，不随赛季下线。' }
     ],
     updates: ['launch', 'no-mans-land'],
@@ -908,7 +908,7 @@ window.DB.codex.push(
     aliases: ['Plasma Gunner', 'Scab Plasma Gunner'],
     camp: 'chaos', faction: 'moebian-6th',
     badge: '离',
-    brief: '2025-09「职责所系」加入的新精英：扛等离子枪，高伤害、瞄准动作与发光枪身是最好的预警。',
+    brief: '随「职责所系」加入的新精英：扛等离子枪，高伤害、瞄准动作与发光枪身是最好的预警。',
     sections: [
       { h: '识别', s: 0, p: '第六团制服、携带发光等离子武器；开火前有明显瞄准动作。官方在 1.9.2 热修调整过它的瞄准时间、射击冷却、威力与穿墙等表现。' },
       { h: '来历', s: 0, p: '官方年度总结称它 "quickly began to terrorize players"；「走私军火」活动里，叛徒第六团洗劫的正是等离子武器库。' }
