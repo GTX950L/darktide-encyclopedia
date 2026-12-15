@@ -109,6 +109,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
 .pzh{color:var(--brand);margin-right:8px}
 .pdesc{color:var(--sub)}
 .ocard .brief{-webkit-line-clamp:2}
+.dchip{display:inline-block;margin-right:6px;font-size:11.5px;color:var(--brand);background:#f3f7fc;border:1px solid #e0ebf6;border-radius:4px;padding:1px 6px;text-decoration:none}
+.dchip:hover{background:#eaf3fd;border-color:#a9cdf0}
 
 /* 关系视图 */
 .relwrap{max-width:760px;margin:4px 0 20px;overflow-x:auto}
@@ -185,7 +187,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.1</p>
+      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.2</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -218,14 +220,16 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 <script src="data/codex.js"></script>
 <script src="data/classes.js"></script>
 <script src="data/origins.js"></script>
+<script src="data/dialogue.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
 <script>
 (function(){
-  const DB = window.DB || {characters:[],updates:[],missions:[],factions:[],zones:[],codex:[],classes:[],origins:[]};
+  const DB = window.DB || {characters:[],updates:[],missions:[],factions:[],zones:[],codex:[],classes:[],origins:[],scenes:[]};
   DB.classes = DB.classes || [];
   DB.origins = DB.origins || [];
+  DB.scenes = DB.scenes || [];
   const $ = s => document.querySelector(s);
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
   const CAMP = {
@@ -238,7 +242,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   const MMODE = {standard:'常规', event:'事件', endgame:'终局', boss:'Boss 战'};
   const OBJ = {prologue:'序章', strike:'打击', raid:'突袭', assassination:'刺杀', disruption:'破坏',
     investigation:'调查', repair:'修复', espionage:'谍报', boss:'Boss 战', '—':'—'};
-  const cmap={}, umap={}, mmap={}, fmap={}, zmap={}, xmap={}, jmap={}, omap={};
+  const cmap={}, umap={}, mmap={}, fmap={}, zmap={}, xmap={}, jmap={}, omap={}, smap={};
   DB.factions.forEach(f => fmap[f.id]=f);
   DB.characters.forEach(c => cmap[c.id]=c);
   DB.updates.forEach(u => umap[u.id]=u);
@@ -247,6 +251,10 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   DB.codex.forEach(x => xmap[x.id]=x);
   DB.classes.forEach(k => jmap[k.id]=k);
   DB.origins.forEach(o => omap[o.id]=o);
+  DB.scenes.forEach(s => smap[s.id]=s);
+  const SCN = window.CHAR_DIALOGUE || {};
+  const SCN_NOTES = window.CHAR_DIALOGUE_NOTES || {};
+  DB.characters.forEach(c => { c.dialogue = SCN[c.id] || []; });
   const STAGE = {}; (window.ORIGIN_STAGES || []).forEach(s => STAGE[s.id]=s);
   const STAGE_NOTES = window.ORIGIN_STAGE_NOTES || {};
   const spoilerMax = arr => (arr||[]).reduce((m,s) => Math.max(m, s.s||0), 0);
@@ -262,6 +270,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     {id:'codex', label:'词条', n:DB.codex.length},
     {id:'classes', label:'职业', n:DB.classes.length},
     {id:'player', label:'玩家'},
+    {id:'dialogue', label:'对话', n:DB.scenes.length},
     {id:'relations', label:'关系'},
     {id:'about', label:'关于'}
   ];
@@ -284,6 +293,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     else if(a==='x' && xmap[b]){ state.view='codex'; state.open={kind:'x', id:b}; }
     else if(a==='j' && jmap[b]){ state.view='classes'; state.open={kind:'j', id:b}; }
     else if(a==='o' && omap[b]){ state.view='player'; state.open={kind:'o', id:b}; }
+    else if(a==='s' && smap[b]){ state.view='dialogue'; state.open={kind:'s', id:b}; }
     else if(VIEWS.some(v => v.id===a)){ state.view=a; state.open=null; }
   }
   function setHash(str, push){
@@ -301,7 +311,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     }
     return full ? full + ' ' + init : '';
   }
-  [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes).forEach(o => {
+  [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes, DB.origins, DB.scenes).forEach(o => {
     o._py = pyOf([o.name, (o.aliases||[]).join(' '), o.brief||''].join(' '));
   });
   function haystack(x){
@@ -409,6 +419,17 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <p class="brief">${esc(o.brief)}</p>
     </button>`;
   }
+  function sceneCard(s){
+    const n = DB.characters.filter(c => (c.dialogue||[]).some(d => d.scene===s.id)).length;
+    return `<button class="card" style="--lc:var(--brand)" data-kind="s" data-id="${esc(s.id)}">
+      <div class="card-top"><span class="badge">${esc(s.badge||'话')}</span>
+        <span class="loyal">${n} 人在说</span></div>
+      <h3>${esc(s.name)}</h3>
+      <p class="en">${esc(s.en)}</p>
+      <p class="brief">${esc(s.brief)}</p>
+      <div class="tags"><span class="tag">${(s.sections||[]).length} 段说明</span></div>
+    </button>`;
+  }
 
   /* 视图 */
   function viewChars(){
@@ -495,6 +516,18 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       </table>
       <p class="meta-line">相关词条：<a href="#/x/personality" data-kind="x" data-id="personality">性格</a> · <a href="#/x/banter" data-kind="x" data-id="banter">队内对话</a> · <a href="#/x/modifier" data-kind="x" data-id="modifier">任务修正</a></p>
     </div>`;
+    return html;
+  }
+
+  function viewDialogue(){
+    const list = DB.scenes.filter(match);
+    let html = `<div class="about" style="max-width:960px">
+      <h2>NPC 场景对话怎么收</h2>
+      <p>不逐字抄台词库。按<b>触发场景</b>分六类：舰上待机、任务简报、任务中插话、信任里程碑、限时活动与特殊模式、外部广播。每个场景一条说明（谁在说、何时触发、随什么变），人物页再挂上各自的「场景 → 要点」。台词原文只在要点里短引，逐字全集去看注明的来源。</p>
+      <p class="meta-line">区分：玩家角色之间的闲聊叫「队内对话」（banter），见词条；这里是 NPC 对玩家、对彼此的台词。</p>
+    </div>`;
+    html += `<div class="grid">${list.map(sceneCard).join('')}</div>`;
+    if(!list.length) html += `<div class="empty"><b>没有匹配的场景</b>试试「舰上」「简报」「信任」。</div>`;
     return html;
   }
 
@@ -604,8 +637,8 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值。不猜测、不填补。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值；NPC 场景对话只收要点与短引，不逐字抄台词库。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
       <table>
@@ -615,10 +648,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <tr><td>v0.5</td><td>任务库 24 条 + 区域视图 10 个区域</td><td>已完成</td></tr>
         <tr><td>v0.8</td><td>敌人图鉴 13 条 + 术语表 9 条</td><td>已完成</td></tr>
         <tr><td>v1.0</td><td>八职业背景线 + 以人为中心的关系图 + 拼音搜索</td><td>已完成</td></tr>
-        <tr><td>v1.1</td><td>玩家角色：四段背景与罪名 21 项 + 八职业 27 个性格档案 + 性格 / 队内对话 / 任务修正 词条</td><td>已完成</td></tr>
-        <tr><td>v1.2</td><td>待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法</td><td>待做</td></tr>
+        <tr><td>v1.1</td><td>玩家角色：背景选项 21 项 + 八职业 27 个性格档案 + 性格 / 队内对话 / 任务修正 词条</td><td>已完成</td></tr>
+        <tr><td>v1.2</td><td>NPC 场景对话：6 类触发场景（含外部广播）+ 17 位人物的场景 → 要点，无台词者写原因</td><td>已完成</td></tr>
+        <tr><td>v1.3</td><td>待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法</td><td>待做</td></tr>
       </table>
-      <p class="updated">v1.1 · 玩家角色与对话 · 2026-12-15</p>
+      <p class="updated">v1.2 · NPC 场景对话 · 2026-12-15</p>
     </div>`;
   }
 
@@ -640,7 +674,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     const d=$('#drawer'), ov=$('#overlay'), head=$('#dhead'), body=$('#dbody');
     if(!state.open){ d.classList.remove('on'); ov.classList.remove('on'); document.body.style.overflow=''; return; }
     const kind = state.open.kind;
-    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap}[kind];
+    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap, s:smap}[kind];
     const x = map[state.open.id];
     if(!x){ state.open=null; return; }
     const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' && x.category==='enemy' ? 'chaos' : 'brand');
@@ -660,10 +694,12 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       meta = `<span>${x.category==='enemy'?'敌人图鉴':'术语表'}</span>${x.faction?`<span>${esc(fname(x.faction))}</span>`:''}`;
     } else if(kind==='o'){
       meta = `<span>阶段：${esc(STAGE[x.stage]?STAGE[x.stage].label:x.stage)}</span>${x.applies?`<span>适用：${esc(x.applies)}</span>`:''}`;
+    } else if(kind==='s'){
+      meta = `<span>${DB.characters.filter(c=>(c.dialogue||[]).some(d=>d.scene===x.id)).length} 人在说</span><span>触发场景</span>`;
     } else {
       meta = `<span>${esc(x.role)}</span><span>加入：${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
     }
-    const fallback = {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身'}[kind] || '人';
+    const fallback = {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'}[kind] || '人';
     head.innerHTML = `<div class="d-title">
         <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
@@ -690,6 +726,14 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         html += `<div class="sec"><h4>相关版本</h4><div class="rel">${x.updates.map(id=>{
           const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
         }).join('')}</div></div>`;
+      }
+      if((x.dialogue||[]).length){
+        html += `<div class="sec"><h4>场景对话（${x.dialogue.length}）</h4><ul class="plist">${x.dialogue.map(d=>{
+          const s = smap[d.scene];
+          return `<li><a class="dchip" href="#/s/${esc(d.scene)}" data-kind="s" data-id="${esc(d.scene)}">${esc(s?s.name:d.scene)}</a>${esc(d.note)}</li>`;
+        }).join('')}</ul></div>`;
+      } else if(SCN_NOTES[x.id]){
+        html += `<div class="sec"><h4>场景对话</h4><p style="color:var(--sub)">${esc(SCN_NOTES[x.id])}</p></div>`;
       }
     }
     if(kind==='u'){
@@ -719,6 +763,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       if(us.length) html += `<div class="sec"><h4>涉及版本</h4><div class="rel">${us.map(id=>{
         const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
       }).join('')}</div></div>`;
+    }
+    if(kind==='s'){
+      const who = DB.characters.filter(c => (c.dialogue||[]).some(d => d.scene===x.id));
+      if(who.length) html += `<div class="sec"><h4>谁在这个场景里说话（${who.length}）</h4><div class="rel">${who.map(c=>
+        `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
     }
     if(kind==='x'){
       if(x.faction){
@@ -760,6 +809,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     else if(state.view==='codex') box.innerHTML=viewCodex();
     else if(state.view==='classes') box.innerHTML=viewClasses();
     else if(state.view==='player') box.innerHTML=viewPlayer();
+    else if(state.view==='dialogue') box.innerHTML=viewDialogue();
     else if(state.view==='relations') box.innerHTML=viewRelations();
     else box.innerHTML=viewAbout();
     renderDrawer();

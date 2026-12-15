@@ -97,6 +97,15 @@ window.FIELD_DOCS = {
       personalities: '（class 专用）[{ en, zh, brief? }]，可选性格/语音档案；无官方描述时只写 en 与 zh',
       verified: '未核实项不要入库；未核实的候选写进 ORIGIN_STAGE_NOTES，并标注待核'
     }
+  },
+  scene: {
+    必填: ['id', 'name', 'en', 'badge', 'brief', 'sections', 'sources'],
+    说明: {
+      id: 'hub | briefing | in-mission | trust | event | vox，URL：index.html#/s/<id>',
+      who: '在这个场景里说过话的人物 id 数组（人物条目本身不重复维护场景归属，dialogue 字段由 dialogue.js 的 CHAR_DIALOGUE 启动时并入）',
+      dialogue: '（character 专用）[{ scene, note }]，场景化对话要点，来自 data/dialogue.js；不收逐字长台词',
+      口径: '没有已核实台词的人物不要编对话，写进 CHAR_DIALOGUE_NOTES 说明原因'
+    }
   }
 };
 
@@ -162,8 +171,25 @@ window.validateDB = function (db) {
     dup('origin', o.id);
     if (!stages.has(o.stage)) errors.push(`[origin] ${o.id} 的 stage 非法: ${o.stage}`);
   });
+  const sceneIds = new Set();
+  const CD = window.CHAR_DIALOGUE || {};
+  (db.scenes || []).forEach(s => {
+    if (!s.id || !s.name) errors.push('[scene] 缺少 id/name');
+    if (sceneIds.has(s.id)) errors.push(`[scene] id 重复: ${s.id}`);
+    sceneIds.add(s.id);
+    (s.who || []).forEach(id => { if (!ids.character.has(id)) errors.push(`[scene] ${s.id} 的 who 引用了不存在的人物: ${id}`); });
+    // who 与 CHAR_DIALOGUE 必须互相对得上，防止「谁在说」两处漂移
+    const derived = new Set(Object.keys(CD).filter(cid => (CD[cid] || []).some(d => d.scene === s.id)));
+    const who = new Set(s.who || []);
+    derived.forEach(id => { if (!who.has(id)) warns.push(`[scene] ${s.id} 的 who 漏了 ${id}（人物对话里有、who 没列）`); });
+    who.forEach(id => { if (!derived.has(id)) warns.push(`[scene] ${s.id} 的 who 多了 ${id}（who 列了、人物对话里没有该场景）`); });
+  });
+  Object.keys(CD).forEach(cid => {
+    if (!ids.character.has(cid)) errors.push(`[dialogue] CHAR_DIALOGUE 引用了不存在的人物: ${cid}`);
+    CD[cid].forEach(d => { if (!sceneIds.has(d.scene)) errors.push(`[dialogue] ${cid} 的 scene 不存在: ${d.scene}`); });
+  });
 
-  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length}`, 'font-weight:600');
+  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length}`, 'font-weight:600');
   errors.forEach(m => console.error(m));
   warns.forEach(m => console.warn(m));
   return { errors, warns };
