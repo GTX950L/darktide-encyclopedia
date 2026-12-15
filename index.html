@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>暗潮档案 · 特提乌姆人物与剧情</title>
-<meta name="description" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比安六团、告诫会、版本更新时间轴与任务。纯文本无图排版，支持中英别名搜索与剧透分级。">
+<title>暗潮档案 · 特提恩人物与剧情</title>
+<meta name="description" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比亚六团、告诫会、版本更新时间轴与任务。纯文本无图排版，支持中英别名搜索与剧透分级。">
 <style>
 :root{
   --bg:#f2f6fb; --card:#ffffff; --ink:#14233b; --sub:#5c6d86; --line:#dde6f2;
@@ -115,6 +115,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
 .qline{padding:3px 0}
 .qzh{font-size:13px;color:#2c3f57;line-height:1.6}
 .qen{display:block;font-size:11.5px;color:#93a5bd;line-height:1.5;font-family:"Segoe UI",ui-sans-serif,sans-serif;margin:1px 0 3px}
+.qref{display:inline-block;margin-left:6px;font-size:10.5px;color:#9fb1c6;border:1px solid #e3ecf7;border-radius:3px;padding:0 4px;vertical-align:1px}
 .qwho{display:inline-block;margin-right:7px;font-size:12px;color:var(--brand);font-weight:500;vertical-align:top}
 
 /* 关系视图 */
@@ -192,7 +193,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.4</p>
+      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.5</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -481,7 +482,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     return `<div class="filters">${chips}</div>
       <p class="meta-line">共 ${list.length} 条 · 敌人只写识别特征，不写数值（数值随补丁变动）</p>
       <div class="grid">${list.map(codexCard).join('')}</div>
-      ${list.length?'':`<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「弃儿」。</div>`}`;
+      ${list.length?'':`<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「废弃者」。</div>`}`;
   }
   function viewClasses(){
     const list = DB.classes.filter(match);
@@ -493,7 +494,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     const stages = window.ORIGIN_STAGES || [];
     let html = `<div class="about" style="max-width:960px">
       <h2>玩家角色是怎么做出来的</h2>
-      <p>暗潮没有固定主角。你创建的是审判庭的「弃儿」（仲裁官例外，他们不是囚犯）。创建顺序大致是：<b>职业 → 背景（家园世界 / 童年 / 成长 / 决定性时刻）→ 罪名与判决 → 外观 → 性格（语音档案）</b>。</p>
+      <p>暗潮没有固定主角。你创建的是审判庭的「废弃者」（仲裁官例外，他们不是囚犯）。创建顺序大致是：<b>职业 → 背景（家园世界 / 童年 / 成长 / 决定性时刻）→ 罪名与判决 → 外观 → 性格（语音档案）</b>。</p>
       <p>四段背景<b>不改变任何数值</b>，只影响人设与少量台词语气；真正决定语音与互动风格的是职业 + 性格。官方从未公布完整背景选项池：下面只收录能核到的项目，未核实的候选写在各阶段末尾的备注里，不入库。</p>
     </div>`;
     stages.forEach((st, idx) => {
@@ -531,7 +532,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     const list = DB.scenes.filter(match);
     let html = `<div class="about" style="max-width:960px">
       <h2>NPC 场景对话怎么收</h2>
-      <p>不逐字抄全量台词库，但从公开转录（Fandom/BreezeWiki 的 Vox Chatter 段、任务台词页、Fatshark 论坛转录帖）摘录了带出处的英文原文，并逐条翻成中文（按战锤 40K 用语：帝皇、审判庭、异形、欧格林、圣梅塞利纳、弃儿等）。英文保留转录里的拼写与标点、不改写；中文忠实原句、不补残句。按<b>触发场景</b>分六类：舰上待机、任务简报、任务中插话、信任里程碑、限时活动与特殊模式、外部广播。</p>
+      <p>不逐字抄全量台词库，但从公开转录（Fandom/BreezeWiki 的 Vox Chatter 段、任务台词页、Fatshark 论坛转录帖）摘录了带出处的英文原文，并逐条配上中文。中译优先采用 B 站《人物志：军士长莫罗》的中文整理（视作游戏内中文字幕的公开整理，个别术语按全站统一名归一），其余为本站译，逐条标记来源；英文保留转录里的拼写与标点、不改写。按<b>触发场景</b>分六类：舰上待机、任务简报、任务中插话、信任里程碑、限时活动与特殊模式、外部广播。</p>
       <p class="meta-line">区分：玩家角色之间的闲聊叫「队内对话」（banter），见词条；这里是 NPC 对玩家、对彼此的台词。</p>
     </div>`;
     html += `<div class="grid">${list.map(sceneCard).join('')}</div>`;
@@ -615,8 +616,8 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   function viewAbout(){
     return `<div class="about">
       <h2>这是什么</h2>
-      <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的人物与剧情索引，范围限定在<b>阿托玛主星的莫比安域</b>：悲悼星号上的审判庭战帮、莫比安第六团与告诫会。不做整个 40K 宇宙的通用百科。</p>
-      <p>全部条目纯文本排版、不使用图片。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比安六团「六」、贵族「贵」）、立场色条与信息层级。</p>
+      <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的人物与剧情索引，范围限定在<b>亚托玛主星的莫比亚域</b>：哀星号上的审判庭战帮、莫比亚第六团与告诫会。不做整个 40K 宇宙的通用百科。</p>
+      <p>全部条目纯文本排版、不使用图片。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。</p>
 
       <h2>两条时间线，不要混用</h2>
       <table>
@@ -646,7 +647,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 
       <h2>当前数据</h2>
       <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。不猜测、不填补。</p>
+      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区），旧称保留为检索别名。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
       <table>
@@ -659,10 +660,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <tr><td>v1.1</td><td>玩家角色：背景选项 21 项 + 八职业 27 个性格档案 + 性格 / 队内对话 / 任务修正 词条</td><td>已完成</td></tr>
         <tr><td>v1.2</td><td>NPC 场景对话：6 类触发场景（含外部广播）+ 17 位人物的场景 → 要点，无台词者写原因</td><td>已完成</td></tr>
         <tr><td>v1.3</td><td>台词原文：从公开转录摘录英文原句，按人物 × 场景挂在抽屉里（不翻译、保留拼写）</td><td>已完成</td></tr>
-        <tr><td>v1.4</td><td>台词中译：81 条逐条译为中文，按 40K 用语统一（帝皇 / 审判庭 / 异形 / 欧格林 / 圣梅塞利纳 / 弃儿），中译为主、英文原句为辅</td><td>已完成</td></tr>
-        <tr><td>v1.5</td><td>待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法</td><td>待做</td></tr>
+        <tr><td>v1.4</td><td>台词中译：81 条逐条译为中文，按 40K 用语统一，中译为主、英文原句为辅</td><td>已完成</td></tr>
+        <tr><td>v1.5</td><td>官方中译对齐：全站专名切换（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区），32 条台词中译改用 B 站《人物志：军士长莫罗》整理并标来源</td><td>已完成</td></tr>
+        <tr><td>v1.6</td><td>待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法</td><td>待做</td></tr>
       </table>
-      <p class="updated">v1.4 · 台词中译 · 2026-12-15</p>
+      <p class="updated">v1.5 · 官方中译对齐 · 2026-12-15</p>
     </div>`;
   }
 
@@ -741,7 +743,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         html += `<div class="sec"><h4>场景对话（${x.dialogue.length}）</h4><ul class="plist">${x.dialogue.map(d=>{
           const s = smap[d.scene];
           const qs = LINES.filter(l => l.who===x.id && l.scene===d.scene);
-          const qhtml = qs.length ? `<div class="qlines">${qs.map(l=>`<div class="qline"><span class="qzh">“${esc(l.zh||'')}”</span><span class="qen">${esc(l.text)}</span></div>`).join('')}</div>` : '';
+          const qhtml = qs.length ? `<div class="qlines">${qs.map(l=>`<div class="qline"><span class="qzh">“${esc(l.zh||'')}”</span>${l.ref?'<span class="qref">中译：B站整理</span>':''}<span class="qen">${esc(l.text)}</span></div>`).join('')}</div>` : '';
           return `<li><a class="dchip" href="#/s/${esc(d.scene)}" data-kind="s" data-id="${esc(d.scene)}">${esc(s?s.name:d.scene)}</a>${esc(d.note)}${qhtml}</li>`;
         }).join('')}</ul></div>`;
       } else if(SCN_NOTES[x.id]){
@@ -783,8 +785,8 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       const lns = LINES.filter(l => l.scene===x.id);
       if(lns.length) html += `<div class="sec"><h4>台词原文（${lns.length} 条 · 中译 + 英文）</h4><ul class="plist">${lns.map(l=>{
         const c = cmap[l.who];
-        return `<li><span class="qwho">${esc(c?c.name:l.who)}</span><span class="qzh">“${esc(l.zh||'')}”</span><span class="qen">${esc(l.text)}</span></li>`;
-      }).join('')}</ul></div>`;
+        return `<li><span class="qwho">${esc(c?c.name:l.who)}</span><span class="qzh">“${esc(l.zh||'')}”</span>${l.ref?'<span class="qref">中译：B站整理</span>':''}<span class="qen">${esc(l.text)}</span></li>`;
+      }).join('')}</ul><p class="meta-line">标「中译：B站整理」的取自 B 站《人物志：军士长莫罗》中文整理，个别术语按全站统一名归一；其余为本站译。</p></div>`;
     }
     if(kind==='x'){
       if(x.faction){

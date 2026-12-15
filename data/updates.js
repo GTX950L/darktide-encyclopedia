@@ -12,10 +12,10 @@ window.DB.updates.push(
     mode: 'launch',
     patch: '1.0',
     aliases: ['本体', '首发', 'Tancred Bastion'],
-    brief: '囚船被劫、沃尔弗逃脱、弃儿入伍——整条主线的起点。',
+    brief: '囚船被劫、沃尔弗逃脱、废弃者入伍——整条主线的起点。',
     sections: [
-      { h: '开局', s: 0, p: '玩家角色作为囚犯被押上运输船坦瑞德堡号，船上同时押送着莫比安第六团的指挥层。第六团突袭劫船，救走指挥官比隆·沃尔弗上尉，玩家在混乱中救出阐释官佐拉，以此换取免死，被征召进格伦迪尔的战帮。' },
-      { h: '战役结构', s: 0, p: '玩家以「弃儿」身份在悲悼星号接受任务，逐步取得战帮信任：夺取补给、调查恶魔瘟疫、刺杀沃尔弗的心腹。中途发现舰上有内鬼，拷问官兰尼克主导排查，最终揪出并处决叛徒。' },
+      { h: '开局', s: 0, p: '玩家角色作为囚犯被押上运输船坦瑞德堡号，船上同时押送着莫比亚第六团的指挥层。第六团突袭劫船，救走指挥官比隆·沃尔弗上尉，玩家在混乱中救出阐释官佐拉，以此换取免死，被征召进格伦迪尔的战帮。' },
+      { h: '战役结构', s: 0, p: '玩家以「废弃者」身份在哀星号接受任务，逐步取得战帮信任：夺取补给、调查恶魔瘟疫、刺杀沃尔弗的心腹。中途发现舰上有内鬼，拷问官兰尼克主导排查，最终揪出并处决叛徒。' },
       { h: '结局', s: 1, p: '战役终局击杀沃尔弗的两名心腹——卡纳克双胞胎，玩家被正式接纳为审判庭成员。此后新任务以季度更新形式持续加入，各自独立成篇但共享同一条元叙事。' }
     ],
     keyFigures: ['grendyl', 'zola', 'rannick', 'brahms', 'morrow', 'hadron', 'wolfer', 'karnak-twins'],
@@ -34,7 +34,7 @@ window.DB.updates.push(
     mode: 'major',
     patch: '1.2.x',
     aliases: ['Traitor Curse', '一周年更新'],
-    brief: '一周年两部曲：开 Carnival 新区域，第一次正面讲莫比安六团的动机。',
+    brief: '一周年两部曲：开 Carnival 新区域，第一次正面讲莫比亚六团的动机。',
     sections: [
       { h: '第一部', s: 0, p: '2023 年 11 月上线，加入新过场影片、Carnival 区域与其中的 Mercantile 任务，并把老兵的技能树重做为基石（Keystone）结构。过场首次交代第六团为何倒向混沌。' },
       { h: '第二部', s: 0, p: '2023 年 12 月上线，继续推进 Carnival 剧情线，为紧接着的 Orthus 攻势做铺垫。' }
@@ -75,7 +75,7 @@ window.DB.updates.push(
     sort: 20240417,
     mode: 'major',
     patch: '1.2.x',
-    brief: '补完「弃儿」的身份叙事，扩展惩戒（Penance）系统。',
+    brief: '补完「废弃者」的身份叙事，扩展惩戒（Penance）系统。',
     sections: [
       { h: '内容', s: 0, p: '以「赎罪」为主题的大版本，扩充惩戒进度与相关奖励，强化玩家角色从囚犯到审判庭成员的叙事线。' },
       { h: '备注', s: 0, p: '版本号未在公告中给出唯一值，标注为 1.2.x；补丁编号需按官方 patch notes 复核。' }
@@ -137,7 +137,7 @@ window.DB.updates.push(
     patch: '1.6.0',
     brief: '加入终局模式 Havoc 与 Carnival 新任务「黑暗圣餐」，二周年更新。',
     sections: [
-      { h: 'Havoc', s: 1, p: '新增终局玩法 Havoc：逐级递增的修正与更高难度，面向已熟悉特提乌姆的老手。' },
+      { h: 'Havoc', s: 1, p: '新增终局玩法 Havoc：逐级递增的修正与更高难度，面向已熟悉特提恩的老手。' },
       { h: '任务与武器', s: 0, p: '新任务 Dark Communion 回到 Carnival 深处；新增双手动力剑、双手力场剑与欧格林重机枪三个武器族。' }
     ],
     keyFigures: ['grendyl', 'wolfer'],
@@ -169,15 +169,15 @@ window.DB.updates.push(
   {
     id: 'battle-for-tertium',
     type: 'update',
-    name: '特提乌姆之战',
+    name: '特提恩之战',
     en: 'Battle for Tertium',
     date: '2025-06-23',
     sort: 20250623,
     mode: 'major',
     patch: '1.8.x',
-    brief: '主线正面推进特提乌姆战局，同时开放仲裁官职业。',
+    brief: '主线正面推进特提恩战局，同时开放仲裁官职业。',
     sections: [
-      { h: '内容', s: 0, p: '免费更新推进特提乌姆战局，同期上线第五个职业「仲裁官」（Arbites），带警犬 Cyber-Mastiff 与防暴盾等专属装备。' },
+      { h: '内容', s: 0, p: '免费更新推进特提恩战局，同期上线第五个职业「仲裁官」（Arbites），带警犬 Cyber-Mastiff 与防暴盾等专属装备。' },
       { h: '口径', s: 0, p: '职业上线与剧情更新的日期同为 2025-06-23，合并为一条版本条目，具体补丁号标注 1.8.x。' }
     ],
     keyFigures: ['grendyl', 'wolfer'],
@@ -195,9 +195,9 @@ window.DB.updates.push(
     sort: 20250923,
     mode: 'major',
     patch: '1.9.x',
-    brief: '以审判庭职责为主题的免费更新，继续补完弃儿的身份线。',
+    brief: '以审判庭职责为主题的免费更新，继续补完废弃者的身份线。',
     sections: [
-      { h: '内容', s: 0, p: '免费更新，围绕「职责」与弃儿的效忠叙事展开，配套系统与奖励调整。具体任务清单以官方 patch notes 为准。' }
+      { h: '内容', s: 0, p: '免费更新，围绕「职责」与废弃者的效忠叙事展开，配套系统与奖励调整。具体任务清单以官方 patch notes 为准。' }
     ],
     keyFigures: ['rannick', 'morrow'],
     missions: [],
@@ -214,9 +214,9 @@ window.DB.updates.push(
     sort: 20251202,
     mode: 'major',
     patch: '1.10.0',
-    brief: '开辟特提乌姆城墙外的新战区，同时开放第六个职业「巢都渣滓」。',
+    brief: '开辟特提恩城墙外的新战区，同时开放第六个职业「巢都渣滓」。',
     sections: [
-      { h: '内容', s: 0, p: '新增 No Man\'s Land 战区，把战场从巢都内部推到城外；同期上线巢都渣滓（Hive Scum）职业，代表阿托玛的犯罪集团「康克莱夫」，可双持武器并自制兴奋剂。' },
+      { h: '内容', s: 0, p: '新增 No Man\'s Land 战区，把战场从巢都内部推到城外；同期上线巢都渣滓（Hive Scum）职业，代表亚托玛的犯罪集团「康克莱夫」，可双持武器并自制兴奋剂。' },
       { h: '口径', s: 0, p: '职业与地图同日上线，合并为一条版本条目。' }
     ],
     keyFigures: ['brahms'],
@@ -234,9 +234,9 @@ window.DB.updates.push(
     sort: 20260317,
     mode: 'major',
     patch: '1.11.0',
-    brief: 'Expeditions 远征模式上线，战线正式离开特提乌姆。',
+    brief: 'Expeditions 远征模式上线，战线正式离开特提恩。',
     sections: [
-      { h: '内容', s: 0, p: '新增 Expeditions 远征玩法，配合阿托玛主星其他区域的关卡设计，把叙事从单座巢都扩展到星球尺度。' }
+      { h: '内容', s: 0, p: '新增 Expeditions 远征玩法，配合亚托玛主星其他区域的关卡设计，把叙事从单座巢都扩展到星球尺度。' }
     ],
     keyFigures: ['morrow', 'masozi'],
     missions: [],

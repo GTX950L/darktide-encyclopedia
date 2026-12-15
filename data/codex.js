@@ -26,10 +26,10 @@ window.DB.codex.push(
     type: 'codex', category: 'enemy',
     name: '血痂',
     en: 'Scab',
-    aliases: ['Scab', '叛军卫队', '莫比安叛军'],
+    aliases: ['Scab', '叛军卫队', '莫比亚叛军'],
     camp: 'chaos', faction: 'moebian-6th',
     badge: '痂',
-    brief: '莫比安第六团的叛军卫队：装甲更好、远程更凶，像正规军。',
+    brief: '莫比亚第六团的叛军卫队：装甲更好、远程更凶，像正规军。',
     sections: [
       { h: '识别', s: 0, p: '仍穿着帝国卫队制式装备的叛军，防具与枪械明显优于教派暴徒，远程压制与精英单位比例更高。' },
       { h: '定位', s: 0, p: '官方将其定位为「精英卫队」：与 Dreg 的近战人海形成两种威胁。补丁里对两者射程与硬直的处理也是分开调的。' }
@@ -221,9 +221,9 @@ window.DB.codex.push(
   {
     id: 'rejects',
     type: 'codex', category: 'term',
-    name: '弃儿',
+    name: '废弃者',
     en: 'Rejects',
-    aliases: ['Rejects', '囚犯兵'],
+    aliases: ['Rejects', '弃儿', '流放者', '囚犯兵'],
     badge: '弃',
     brief: '审判庭从囚犯里征召的消耗品，玩家就是其中之一。',
     sections: [
@@ -240,7 +240,7 @@ window.DB.codex.push(
     en: 'Wyrmwood',
     aliases: ['Wyrmwood', '线人网'],
     badge: '网',
-    brief: '格伦迪尔布在莫比安域与帝国各地的匿名线人网。',
+    brief: '格伦迪尔布在莫比亚域与帝国各地的匿名线人网。',
     sections: [
       { h: '含义', s: 0, p: '审判官的秘密线人体系，成员匿名潜伏，负责刺探异端、传递情报、物色可用之人。告诫会的存在最早就是由 Wyrmwood 线人上报的。' }
     ],
@@ -255,9 +255,9 @@ window.DB.codex.push(
     en: 'Walking Pox',
     aliases: ['Walking Pox', '疫病'],
     badge: '疫',
-    brief: '莫比安第六团回防后爆发的纳垢瘟疫，腐化的起点之一。',
+    brief: '莫比亚第六团回防后爆发的纳垢瘟疫，腐化的起点之一。',
     sections: [
-      { h: '含义', s: 0, p: '特提乌姆下层爆发的纳垢疫病，与第六团叛变、告诫会扩散「赐福」交织在一起，是整条主线的病理背景。' }
+      { h: '含义', s: 0, p: '特提恩下层爆发的纳垢疫病，与第六团叛变、告诫会扩散「赐福」交织在一起，是整条主线的病理背景。' }
     ],
     updates: ['launch'],
     sources: ['游戏内台词与任务简报', 'Lexicanum'],
@@ -287,7 +287,7 @@ window.DB.codex.push(
     badge: '卜',
     brief: '帝国标准扫描设备，调查类任务的核心道具。',
     sections: [
-      { h: '含义', s: 0, p: '帝国通用的探测与扫描装置，在游戏里承担扫描取证的任务目标，也是哈德隆收集瘟疫数据的技术手段。' }
+      { h: '含义', s: 0, p: '帝国通用的探测与扫描装置，在游戏里承担扫描取证的任务目标，也是海德昂收集瘟疫数据的技术手段。' }
     ],
     updates: ['launch'],
     sources: ['游戏内任务', '40K 通用设定'],
@@ -311,13 +311,13 @@ window.DB.codex.push(
   {
     id: 'moebian-domain',
     type: 'codex', category: 'term',
-    name: '莫比安域',
+    name: '莫比亚域',
     en: 'Moebian Domain',
-    aliases: ['Moebian Domain', '莫比安星域'],
+    aliases: ['Moebian Domain', '莫比亚星域'],
     badge: '域',
-    brief: '阿托玛主星所在的星域，格伦迪尔战帮的作战范围。',
+    brief: '亚托玛主星所在的星域，格伦迪尔战帮的作战范围。',
     sections: [
-      { h: '含义', s: 0, p: '帝国的一个星域，阿托玛主星与特提乌姆巢都都在其中。战帮来此之前，已在另外四个星系镇压过异端起事。' }
+      { h: '含义', s: 0, p: '帝国的一个星域，亚托玛主星与特提恩巢都都在其中。战帮来此之前，已在另外四个星系镇压过异端起事。' }
     ],
     updates: ['launch'],
     sources: ['游戏内台词', 'Lexicanum'],
@@ -326,13 +326,13 @@ window.DB.codex.push(
   {
     id: 'atoma-prime',
     type: 'codex', category: 'term',
-    name: '阿托玛主星',
+    name: '亚托玛主星',
     en: 'Atoma Prime',
-    aliases: ['Atoma Prime', '阿托玛'],
+    aliases: ['Atoma Prime', '亚托玛', '阿托玛', '阿托玛主星'],
     badge: '主',
     brief: '暗潮的舞台行星：帝国重要的黎曼·鲁斯坦克产地。',
     sections: [
-      { h: '含义', s: 0, p: '莫比安域内的巢都世界，行星上的制造厂生产黎曼·鲁斯坦克——这也解释了审判庭为何不肯直接灭绝令了事。' }
+      { h: '含义', s: 0, p: '莫比亚域内的巢都世界，行星上的制造厂生产黎曼·鲁斯坦克——这也解释了审判庭为何不肯直接灭绝令了事。' }
     ],
     updates: ['launch'],
     sources: ['游戏内台词与简报', 'Lexicanum'],
@@ -341,11 +341,11 @@ window.DB.codex.push(
   {
     id: 'tertium',
     type: 'codex', category: 'term',
-    name: '特提乌姆',
+    name: '特提恩',
     en: 'Hive Tertium',
-    aliases: ['Hive Tertium', '特提乌姆巢都'],
+    aliases: ['Hive Tertium', '特提恩巢都', '特提乌姆', '特提乌姆巢都'],
     badge: '巢',
-    brief: '阿托玛主星的首都巢都，玩家所有任务都在这座城里。',
+    brief: '亚托玛主星的首都巢都，玩家所有任务都在这座城里。',
     sections: [
       { h: '含义', s: 0, p: '行星首府巢都，从上层王座区到下层泄洪道构成纵向战场。腐化从下层开始，一路向上蔓延到贵族与档案馆。' }
     ],

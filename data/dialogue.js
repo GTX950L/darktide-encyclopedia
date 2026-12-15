@@ -9,10 +9,10 @@ window.DB.scenes.push(
     name: '舰上待机',
     en: 'Hub Vox Chatter',
     badge: '待',
-    brief: '悲悼星号上的公开频道广播与随机闲聊：谁在说、说什么，随剧情推进和版本更新变化。',
+    brief: '哀星号上的公开频道广播与随机闲聊：谁在说、说什么，随剧情推进和版本更新变化。',
     sections: [
       { h: '是什么', s: 0, p: '两类：一是全舰公开频道的通告式广播（多为 Rannick 的训话与 Morrow 的纪律/出勤提醒）；二是两个 NPC 在舰上面对面站着、走近就自动触发的闲聊（拌嘴、训话、工作交接）。不推进任务，但交代人物关系与眼下局势。' },
-      { h: '谁在说', s: 0, p: 'Rannick 的广播句句带刺（「我宁愿现实一点」「我已经准备好牺牲你们所有人」）；Morrow 催出勤、警告别做 Krall 的副业、否认卡纳克双胞胎还活着的传言；Morrow 与 Hadron 为武器与 vox 效率拌嘴；Brahms 训 Masozi 违反舰规；Masozi 与 Hadron 为「谁维护风暴猛禽」吵；Prine 与 Melk 聊阿托玛政治和弃儿；Zola 到处催报表。' },
+      { h: '谁在说', s: 0, p: 'Rannick 的广播句句带刺（「我宁愿现实一点」「我已经准备好牺牲你们所有人」）；Morrow 催出勤、警告别做 Krall 的副业、否认卡纳克双胞胎还活着的传言；Morrow 与 Hadron 为武器与 vox 效率拌嘴；Brahms 训 Masozi 违反舰规；Masozi 与 Hadron 为「谁维护风暴猛禽」吵；Prine 与 Melk 聊亚托玛政治和废弃者；Zola 到处催报表。' },
       { h: '会变', s: 0, p: '内容按版本增补：Patch 14 一次加了 40+ 条「Hub Announcements」与 450+ 条新对话；后续每个大更新也会追加（例如「无人之境」给欧格林加了「重装兵」性格）。所以这是一套活的台词池，不是固定脚本。' }
     ],
     who: ['rannick', 'morrow', 'hadron', 'masozi', 'brahms', 'zola', 'prine', 'melk', 'krall'],
@@ -58,7 +58,7 @@ window.DB.scenes.push(
     badge: '信',
     brief: '信任等级（最高 30）解锁的舰上过场：从入役到正式成为侍僧，每个节点由不同 NPC 评估你。',
     sections: [
-      { h: '是什么', s: 0, p: '信任等级即审判庭对弃儿的信任度，节点会触发舰上过场（Patch 13 后为 Hub Station 系列）。这些过场是 NPC 对玩家态度变化的主要载体：从「你不值得记住名字」到「正式侍僧」。' },
+      { h: '是什么', s: 0, p: '信任等级即审判庭对废弃者的信任度，节点会触发舰上过场（Patch 13 后为 Hub Station 系列）。这些过场是 NPC 对玩家态度变化的主要载体：从「你不值得记住名字」到「正式侍僧」。' },
       { h: '节点', s: 0, p: '1：Grendyl 预录全息讯息主持入役；Prine 介绍赎罪圣所；Morrow 介绍任务终端。2：Zola 介绍军械库（Brunt 露面）。4：Hadron 第一次评估（因迟到而遗憾不能立即处决）。8：Morrow 讲装备并激将。11：Zola 讲情报网与 Melk 的合约。14：Rannick 查到舰上有人向地面泄密。18：Masozi 在机库劝玩家更努力。21：Hadron 二次评估、评价转好。26：Morrow 承认玩家有进步。30：正式成为侍僧，叛徒被 Rannick 当众处置。' }
     ],
     who: ['grendyl', 'prine', 'morrow', 'zola', 'brunt', 'hadron', 'rannick', 'masozi'],
@@ -74,7 +74,7 @@ window.DB.scenes.push(
     badge: '活',
     brief: '节庆事件与 Mortis Trials 等模式的专属台词：主持者发声，随版本和活动轮换。',
     sections: [
-      { h: '例子', s: 0, p: '2025-12-02「无人之境」的赎罪日事件由 Prine 署名发文（「我主国教的大人们对特提乌姆的苦难发出了赎罪日的号令……」）；Mortis Trials（2025-03 噩梦与幻象）由 Sefoni 主持，并在「舰长的秘密」里放进 Brahms 的记忆回声；此外还有以 Prine 名义的 Hestia\'s Decollation Crusade 等。' }
+      { h: '例子', s: 0, p: '2025-12-02「无人之境」的赎罪日事件由 Prine 署名发文（「我主国教的大人们对特提恩的苦难发出了赎罪日的号令……」）；Mortis Trials（2025-03 噩梦与幻象）由 Sefoni 主持，并在「舰长的秘密」里放进 Brahms 的记忆回声；此外还有以 Prine 名义的 Hestia\'s Decollation Crusade 等。' }
     ],
     who: ['prine', 'sefoni', 'brahms'],
     sources: ['Fatshark 公告（1.10.0 赎罪日 / Battle for Tertium 舰长的秘密）', '游戏内限时事件'],
@@ -88,7 +88,7 @@ window.DB.scenes.push(
     badge: '波',
     brief: '不是舰上 NPC 的声音：Wyrmwood 线人的加密汇报与截获通讯，用来铺背景。',
     sections: [
-      { h: '是什么', s: 0, p: 'Wyrmwood 传输（I–VII）：无名线人向悲悼星号汇报特提乌姆有异端、瘟疫不响应常规治疗、第六团在援助行动中倒戈等。Tertium Vox Intercept：截获的舰内通讯片段（如「别再把金级特工往王座区送了……告诉 Morrow 让他放弃儿进去」）。' },
+      { h: '是什么', s: 0, p: 'Wyrmwood 传输（I–VII）：无名线人向哀星号汇报特提恩有异端、瘟疫不响应常规治疗、第六团在援助行动中倒戈等。Tertium Vox Intercept：截获的舰内通讯片段（如「别再把金级特工往王座区送了……告诉 Morrow 让他放废弃者进去」）。' },
       { h: '口径', s: 0, p: '这些发送者不是格伦迪尔随从里的任何一个 NPC，因此不计入人物条目的 dialogue；只作为场景类型与背景线索收录。' }
     ],
     who: [],
@@ -101,7 +101,7 @@ window.DB.scenes.push(
  * 没列出的人物 = 没有已核实的台词场景，原因见 CHAR_DIALOGUE_NOTES。 */
 window.CHAR_DIALOGUE = {
   grendyl: [
-    { scene: 'trust', note: '信任 1「Circle of Trust I」：以预录全息讯息主持弃儿集体入役，影像在男、女、欧格林之间切换。' }
+    { scene: 'trust', note: '信任 1「Circle of Trust I」：以预录全息讯息主持废弃者集体入役，影像在男、女、欧格林之间切换。' }
   ],
   rannick: [
     { scene: 'hub', note: '公开频道广播几乎全是训话：「Grendyl 对你们期望很高，我比较现实」「我已准备好牺牲你们所有人」。' },
@@ -116,13 +116,13 @@ window.CHAR_DIALOGUE = {
     { scene: 'hub', note: '到处催报表：催 Masozi 的事后报告、催 Hadron 的会、岔开 Morrow 的抱怨。' }
   ],
   brahms: [
-    { scene: 'hub', note: '训 Masozi 违反舰规、催 Hallowette 别荒废管事职责，强调悲悼星号「从不低效」。' },
-    { scene: 'event', note: 'Mortis Trials 的「舰长的秘密」里留下记忆回声：她怎么继承悲悼星号、在隐瞒什么。' }
+    { scene: 'hub', note: '训 Masozi 违反舰规、催 Hallowette 别荒废管事职责，强调哀星号「从不低效」。' },
+    { scene: 'event', note: 'Mortis Trials 的「舰长的秘密」里留下记忆回声：她怎么继承哀星号、在隐瞒什么。' }
   ],
   morrow: [
     { scene: 'hub', note: '公开频道通告：催出勤、警告别做 Krall 的副业、要求沃尔弗的目击只报给他、禁止传双胞胎还活着的谣言。' },
     { scene: 'briefing', note: '常规任务简报与任务终端说明由他主讲。' },
-    { scene: 'trust', note: '信任 1 介绍任务终端；信任 8 讲装备并激将；信任 26 承认弃儿有进步。' },
+    { scene: 'trust', note: '信任 1 介绍任务终端；信任 8 讲装备并激将；信任 26 承认废弃者有进步。' },
     { scene: 'in-mission', note: '常驻任务控制，给目标概述与中途指令。' }
   ],
   hadron: [
@@ -131,14 +131,14 @@ window.CHAR_DIALOGUE = {
     { scene: 'in-mission', note: '黑暗圣餐里操作解码器；部分任务客串任务控制。' }
   ],
   melk: [
-    { scene: 'hub', note: '与 Prine 聊阿托玛政治，劝她别对弃儿上心。' },
+    { scene: 'hub', note: '与 Prine 聊亚托玛政治，劝她别对废弃者上心。' },
     { scene: 'in-mission', note: '与 Hallowette 搭档担任任务控制，互相拆台（狂欢区相关任务）。' }
   ],
   brunt: [
     { scene: 'trust', note: '信任 2 军械库过场露面、信任 14 随 Rannick 查密室；舰上固定台词很少，公开引语多来自武器描述。' }
   ],
   sefoni: [
-    { scene: 'event', note: '灵能室试炼与 Mortis Trials 的主持者，把弃儿称作「玩物」。' },
+    { scene: 'event', note: '灵能室试炼与 Mortis Trials 的主持者，把废弃者称作「玩物」。' },
     { scene: 'in-mission', note: '部分任务里以脑内低语出现，多是不祥预兆；没有固定逐句台词表。' }
   ],
   masozi: [
@@ -148,11 +148,11 @@ window.CHAR_DIALOGUE = {
     { scene: 'trust', note: '信任 18 在机库见玩家，劝「再努力点」；叛徒仍在舰上。' }
   ],
   krall: [
-    { scene: 'hub', note: '理发-外科服务与「人格净化」相关对白；Rannick 与 Morrow 的舰上闲聊提到他给弃儿提供人格净化，Rannick 默许留作后门。' }
+    { scene: 'hub', note: '理发-外科服务与「人格净化」相关对白；Rannick 与 Morrow 的舰上闲聊提到他给废弃者提供人格净化，Rannick 默许留作后门。' }
   ],
   prine: [
-    { scene: 'trust', note: '信任 1 介绍赎罪圣所：以圣梅塞利纳之名记录弃儿的赎罪事迹。' },
-    { scene: 'hub', note: '与 Melk 谈阿托玛政治；与 Rannick 对答「他们至死方休」。' },
+    { scene: 'trust', note: '信任 1 介绍赎罪圣所：以圣梅塞利纳之名记录废弃者的赎罪事迹。' },
+    { scene: 'hub', note: '与 Melk 谈亚托玛政治；与 Rannick 对答「他们至死方休」。' },
     { scene: 'event', note: '赎罪日（1.10.0）与 Hestia\'s Decollation Crusade 等活动的发文与动员者。' },
     { scene: 'in-mission', note: '部分任务中以 vox 出现，以圣言激励打击小队。' }
   ]
