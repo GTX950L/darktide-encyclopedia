@@ -644,7 +644,7 @@ window.DB.characters.push(
     en: 'The Ragged King',
     aliases: ['褴褛王', '破烂王', 'Ragged King'],
     camp: 'civil',
-    faction: 'cartels',
+    faction: 'water-cartel',
     role: '水帮首领',
     badge: '褴',
     status: 'active',
@@ -750,6 +750,33 @@ window.DB.characters.push(
     updates: ['orthus-offensive'],
     sources: ['Fatshark 官方公告（Orthus Offensive）', '游戏内任务台词'],
     note: '性别/姓名归属来自 Orthus 攻势台词的社区整理（Rinda 为女性）；后续下落待官方后续剧情。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'sister-superior',
+    type: 'npc',
+    name: '上级修女',
+    en: 'Sister Superior',
+    aliases: ['Sister Superior', '上级修女', '修女长'],
+    camp: 'ordo',
+    faction: 'sororitas',
+    role: '上级修女',
+    badge: '修',
+    status: 'active',
+    firstSeen: { update: 'sister-novitiate', date: '2026-12-07' },
+    tags: ['见习修女', '序章', '配音：Marta Svetek'],
+    brief: '见习修女序章里那位上级修女，由 Marta Svetek 配音；官方没有公开她的姓名。',
+    sections: [
+      { h: '身份', s: 0, p: '国教修会里的「上级修女」（Sister Superior），见习修女序章剧情中的上位角色。官方开发者日志明确她由 Marta Svetek 配音，并说明她不是可选性格。' },
+      { h: '序章里的她', s: 0, p: '官方日志提到：她认为「圣徒」（The Saint）性格「注定要成大事」；而「幸存者」（The Survivor）不受她待见，因此在见习修女阶段停留得比多数人更久。' }
+    ],
+    relations: [
+      { id: 'prine', label: '同属修会' }
+    ],
+    missions: [],
+    updates: ['sister-novitiate'],
+    sources: ['Fatshark 开发者日志（Feature Highlight: Sisters Novitiate Personalities）'],
+    note: '姓名官方未公开；公开转录未见逐句台词。',
     updated: '2026-12-15'
   }
 );

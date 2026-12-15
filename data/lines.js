@@ -1,6 +1,6 @@
 /* 台词原文 + 中译：英文原句只从公开转录（Fandom/BreezeWiki Vox Chatter、任务台词页、Fatshark 论坛转录帖）摘取，
- * 保留转录中的拼写/标点；zh 为中文译文：标 ref:"bili" 的取自 B 站《人物志：军士长莫罗》中文整理（个别术语按全站统一名归一），其余为本站译。
- * 单位：{ scene, who, zh, text, ref? }。scene 对应 dialogue.js 的场景 id，who 对应人物 id；vox 外部广播的 who 为 null。 */
+ * zh 为中文译文：标 ref:"bili" 的取自 B 站《人物志：军士长莫罗》中文整理，其余为本站译；vox 外部广播 who 为 null。
+ * 单位：{ scene, who, zh, text, ref? }。 */
 window.LINES = [
   { scene: "hub", who: "rannick", zh: "舰上来了这么多新面孔。可惜，我一个名字也不会去记。", text: "We have so many new faces aboard. Such a pity I will never learn your names." },
   { scene: "hub", who: "rannick", zh: "记住：英勇，不是履行职责的好向导。", text: "Remember: Heroism is a poor guide to duty." },
@@ -114,4 +114,20 @@ window.LINES = [
   { scene: "vox", who: null, zh: "……被派来协助应对危机的星界军部队反戈相向……我重复一遍：莫比亚第六团——那个最忠诚、最负盛名的团——叛变了！帝皇在上，救救我们！", text: "…the Astra Militarum assets assigned to assist the crisis situation have turned on us. ... I repeat, the Moebian Sixth, that most loyal and celebrated regiment, has turned! Throne save us!" },
   { scene: "vox", who: null, zh: "……我仍然确信，是援军把这场异端带进来的。他们就是带菌者……", text: "…I remain convinced that the Guard units have brought this heresy with them. They are the carriers…" },
   { scene: "vox", who: null, zh: "（截获通讯）卡恩瓦军士，是你吗？——我们不能再往王座区送金级特工了……告诉莫罗他可以动手了。让他把那些废弃者派进去。", text: "Sergeant Canva, is that you? ... We can't keep sending auric-class operatives into Throneside... Tell Morrow that he's clear to proceed. Tell him to send in the rejects." },
+  { scene: "hub", who: "hallowette", zh: "越和你打交道，越觉得绿皮可爱。", text: "You know, the more I talk to you Morrow, the more I warm to greenskins.", ref: "bili" },
+  { scene: "hub", who: "hallowette", zh: "莫罗，又动我的货？", text: "Morrow, you been interfering with my shipments?", ref: "bili" },
+  { scene: "hub", who: "hallowette", zh: "童叟无欺，亲爱的。少多管闲事。", text: "Nothing wrong with my prices, my darling. And I'll thank you to mind your own business.", ref: "bili" },
+  { scene: "hub", who: "hallowette", zh: "关你屁事。", text: "Maybe I does maybe I doesn't. Ain't your business either way.", ref: "bili" },
+  { scene: "hub", who: "hallowette", zh: "正好有专业人士……价格嘛……", text: "I know just the fellow to get the job done ... for the right price, of course.", ref: "bili" },
+  { scene: "hub", who: "hallowette", zh: "随你。但最好别倚靠护栏……或在气闸室逗留……", text: "Have it your way. Just don't lean too heavily on a handrail, or linger in an airlock, you hear?", ref: "bili" },
+  { scene: "hub", who: "hallowette", zh: "毫不知情。（低声）才怪。", text: "Not a thing, but I'll look into it. [Sotto] Yeah, get right on it, I will.", ref: "bili" },
+  { scene: "hub", who: "hallowette", zh: "会去的……小矮子……等我忙完。", text: "I'll be there, little man ... In my own good time.", ref: "bili" },
+  { scene: "hub", who: "dukane", zh: "太好了。我这就来。", text: "Excellent. I'm on my way." },
+  { scene: "hub", who: "dukane", zh: "但愿不必走到那一步。这是军事行动，不是私掠者的消遣。", text: "Let us hope such measures do not become necessary. This is a military campaign, not some privateer's hobby." },
+  { scene: "hub", who: "dukane", zh: "我查阅了你的档案，军士长。大段内容似乎……缺失。", text: "I've been reviewing your record, sergeant-major. Large sections of it appear to be ... missing." },
+  { scene: "hub", who: "dukane", zh: "军士长，你究竟是怎么进了格伦迪尔审判官的麾下？", text: "Just how did you find yourself in Inquisitor Grendyl's service, sergeant-major?" },
+  { scene: "hub", who: "kayex", zh: "预备机仆的胡言罢了，多言而不实。", text: "So pre-servitors often say, and spread falsehoods in the telling.", ref: "bili" },
+  { scene: "hub", who: "sefoni", zh: "你可感受到莫罗的疲惫？他的责任太重了。", text: "Do you sense Morrow's weariness? His burdens are heavy.", ref: "bili" },
+  { scene: "hub", who: "sefoni", zh: "都说他会屹立不倒。但如果他倒下了呢？", text: "Morrow will endure, they say. But what if he does not?", ref: "bili" },
+  { scene: "briefing", who: "morrow", zh: "HL-36的黎曼鲁斯战斗坦克对格伦迪尔的计划至关重要，赶紧去处理。", text: "The Leman Russ battle Tanks at HL-36 are a vital part to Grendyl's Plans, so get to it.", ref: "bili" },
 ];

@@ -93,5 +93,17 @@ window.DB.origins.push(
   /* ---------------- 罪名与判决（仅核实 1 项） ---------------- */
   { id: 'dereliction-of-duty', type: 'origin', stage: 'sentence', name: '失职', en: 'Dereliction of Duty', brief: '失职通常判死；你被上级诬告擅离职守，因证词可疑改判苦役，押上坦瑞德堡号。',
     sections: [{ h: '设定', s: 0, p: '失职的惩罚通常是死刑，但有时可用苦役营服役抵偿。你得罪了上层巢都的某位上级，被诬告擅离职守；由于对方的证词本身可疑，法庭判了苦役而非死刑——于是你被送上囚船坦瑞德堡号。' }],
-    sources: ['官方角色档案（Fatshark 论坛）'], updated: '2026-12-15' }
+    sources: ['官方角色档案（Fatshark 论坛）'], updated: '2026-12-15' },
+  { id: 'insubordination', type: 'origin', stage: 'sentence', name: '不服从', en: 'Insubordination', brief: '四类判决之一：违抗命令。官方只公开了罪名列表，逐项文案未展开。',
+    sections: [{ h: '口径', s: 0, p: 'Hypertext 根据 Fatshark 角色定制博客截图列出四类判决：Dereliction of Duty（失职）、Insubordination（不服从）、Misplaced Faith（信仰错置）、Sedition（煽动）。除失职外，其余三类官方未给逐项文案，此处只记罪名，不补写。' }],
+    sources: ['Hypertext（角色定制报道所列四类判决）', '官方开发者博客（Character Customization）'], note: '中文名为本站暂译。', updated: '2026-12-15' },
+  { id: 'misplaced-faith', type: 'origin', stage: 'sentence', name: '信仰错置', en: 'Misplaced Faith', brief: '四类判决之一：信仰出了偏差——审错对象、信错东西，都算。',
+    sections: [{ h: '口径', s: 0, p: '四类判决之一，罪名见官方角色定制截图；具体案情文案官方未公开，不补写。' }],
+    sources: ['Hypertext（角色定制报道所列四类判决）', '官方开发者博客（Character Customization）'], note: '中文名为本站暂译。', updated: '2026-12-15' },
+  { id: 'sedition', type: 'origin', stage: 'sentence', name: '煽动', en: 'Sedition', brief: '四类判决之一：煽动反对帝国——在特提恩，这四个字足够送人上囚船。',
+    sections: [{ h: '口径', s: 0, p: '四类判决之一，罪名见官方角色定制截图；具体案情文案官方未公开，不补写。' }],
+    sources: ['Hypertext（角色定制报道所列四类判决）', '官方开发者博客（Character Customization）'], note: '中文名为本站暂译。', updated: '2026-12-15' },
+  { id: 'tide-gatherer', type: 'origin', stage: 'childhood', name: '拾潮人', en: 'Tide Gatherer', brief: '童年选项之一（社区角色档案所见）：在潮水退去后拾取滩涂上的东西。',
+    sections: [{ h: '口径', s: 0, p: '玩家公开角色档案（Ogryn）里出现过的童年项，不在官方档案示例 4 项之内；官方未给逐项说明，中文名为暂译。' }],
+    sources: ['Games Lantern 公开角色档案（社区）'], note: '社区来源，待官方逐项说明。', updated: '2026-12-15' }
 );

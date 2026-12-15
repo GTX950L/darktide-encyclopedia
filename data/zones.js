@@ -163,5 +163,22 @@ window.DB.zones.push(
     ],
     sources: ['Fatshark 官方公告（1.10.0 补丁说明 / No Man\'s Land）'],
     updated: '2026-12-15'
+  },
+  {
+    id: 'deadside',
+    type: 'zone',
+    key: 'Deadside · 死境荒野',
+    name: '死境荒野',
+    en: 'Deadside',
+    badge: '野',
+    code: 'Deadside',
+    brief: '巢都之外的荒野，Expeditions 远征模式的战场：辐射沙漠、无常气候与散落的科技遗存。',
+    sections: [
+      { h: '地理', s: 0, p: '离开巢都特提恩之后的荒野。官方开发者日志形容它「无情荒野、无尽辐射沙漠、无数秘密」；悲悼星号的远程传感器因当地气候剧烈波动，难以稳定更新地图。' },
+      { h: '玩法', s: 0, p: '2026-03-17「巢都之外」上线的 Expeditions 远征模式在此展开：在网格节点上推进，收集 Tech-Remnants 开启新节点；2026-04-14 补丁 1.11.4 引入首轮地图轮换。目前没有常规任务板任务，所以本区任务列为空。' }
+    ],
+    sources: ['Fatshark 官方公告（Beyond the Hive / 1.11.0、1.11.4 补丁说明）'],
+    note: '区域名 Deadside 沿用官方英文（中文暂译「死境荒野」）；具体远征节点无公开官方名称，未单列。',
+    updated: '2026-12-15'
   }
 );

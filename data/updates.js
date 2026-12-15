@@ -74,7 +74,7 @@ window.DB.updates.push(
     date: '2024-04-17',
     sort: 20240417,
     mode: 'major',
-    patch: '1.2.x',
+    patch: '1.3.0',
     brief: '补完「废弃者」的身份叙事，扩展惩戒（Penance）系统。',
     sections: [
       { h: '内容', s: 0, p: '以「赎罪」为主题的大版本，扩充惩戒进度与相关奖励，强化玩家角色从囚犯到审判庭成员的叙事线。' },
@@ -84,7 +84,7 @@ window.DB.updates.push(
     missions: [],
     related: ['orthus-offensive', 'secrets-of-machine-god'],
     sources: ['Fatshark 官方公告（2024-04）', 'Path of Redemption 补丁说明'],
-    note: 'patch 显示为 1.2.x，具体编号待核。',
+    note: '补丁号 1.3.0（Patch #18；Version History 记 2024-04-16，官方页记 04-17）。',
     updated: '2026-12-14'
   },
   {
@@ -163,7 +163,7 @@ window.DB.updates.push(
     missions: [],
     related: ['grim-protocols', 'battle-for-tertium'],
     sources: ['Fatshark 官方公告（2025-03-25）', '1.7.0 补丁说明'],
-    note: 'Mortis Trials 的中文官方译名待核，暂用音译「莫提斯试炼」并保留英文。',
+    note: 'Mortis Trials 中文按B站中文整理写作「死灵试炼」，见「死灵试炼」词条。',
     updated: '2026-12-14'
   },
   {
@@ -473,19 +473,20 @@ window.DB.updates.push(
     type: 'update',
     name: '卡特尔的恩惠',
     en: "Cartel's Favour",
-    date: '2026-02-05',
-    sort: 20260205,
+    date: '2026-01-29',
+    sort: 20260129,
     mode: 'event',
     patch: '—',
-    brief: '卡特尔主题限时活动；官方新闻页有条目。',
+    brief: '卡特尔把强化针剂发遍特提恩：所有兴奋剂效果提升，并附带毒气抗性。',
     sections: [
-      { h: '口径', s: 0, p: '官方新闻页列有该 Special Live Event；具体任务条件与完整奖励本轮未逐项核实，不补写。' }
+      { h: '文案', s: 0, p: '「卡特尔打开了他们的库房，放出强化兴奋剂帮我们对抗日益高涨的浪潮。不甘心上城区这副样子，也想证明自己的价值，卡特尔药剂师调了一批特殊强化兴奋剂，分发到特提恩各处。它们对告诫会近来对民众施放的毒气袭击尤其有效。带上它们去试试吧。」' },
+      { h: '玩法', s: 0, p: '活动期间所有可用兴奋剂（含卡特尔特供）都被强化：效果提升，并附带毒气抗性层数；奖励国库券、塑钢、金刚石，最终档给全新徽记框。' },
+      { h: '口径', s: 0, p: '官方活动页日期与正文自相矛盾（页面标 2026-03-13，正文却写「到 2 月 16 日」）；Steam 活动预告显示 2026-01-29 至 02-16，本条目按 01-29 记。' }
     ],
     keyFigures: [],
     missions: [],
     related: ['no-mans-land'],
-    sources: ['官方新闻页（playdarktide.com/news）'],
-    note: '待核：玩法与剧情细节未取到。',
+    sources: ['官方活动页（Special Live Event: Cartel\'s Favour）', 'Steam 活动预告'],
     updated: '2026-12-15'
   },
   {
@@ -493,19 +494,19 @@ window.DB.updates.push(
     type: 'update',
     name: '轰鸣巨人',
     en: 'Rumbling Giants',
-    date: '2026-02-26',
-    sort: 20260226,
+    date: '2026-02-27',
+    sort: 20260227,
     mode: 'event',
     patch: '—',
-    brief: '巨人主题限时活动；「纳垢之力」的文案提到了它的余波。',
+    brief: '带 Rumbling Giants 条件的任务：欧格林征召兵潮、连环爆炸与巨型怪物传闻，活动至 3/17。',
     sections: [
-      { h: '线索', s: 0, p: '官方新闻页有「Live Now」条目；下一个活动「纳垢之力」开头写道：「Rumbling Giants 的喧嚣混乱之后，特提恩的街道异常安静。」具体条件未核实，不补写。' }
+      { h: '文案', s: 0, p: '「叛徒最新的猛攻要把巢都的地基都震松了——除非你们下去拦住他们。苦艾特工报告了空前的破坏：成群被征召的欧格林、大规模爆炸，以及多次目击到巨大的怪物。」' },
+      { h: '玩法', s: 0, p: '完成带 Rumbling Giants 条件的任务；奖励国库券、塑钢、金刚石，最终档给纪念徽记。Steam 活动页显示 2026-02-27 至 03-17（比公告早一日）。' }
     ],
     keyFigures: [],
     missions: [],
     related: ['nurgles-might'],
-    sources: ['官方新闻页', '官方公告（Nurgle\'s Might 开头文案）'],
-    note: '待核：玩法细节未取到。',
+    sources: ['官方公告（Special Live Event: Rumbling Giants Live Now）', 'Steam 活动页'],
     updated: '2026-12-15'
   },
   {
@@ -679,13 +680,13 @@ window.DB.updates.push(
     patch: '—',
     brief: '回归活动：被污染的第 21 团士兵成群压上，高强度尸潮。',
     sections: [
-      { h: '口径', s: 0, p: '官方 2025 年度总结列名的回归活动，日期按社区活动列表记 2025-02-20 前后；官方公告正文未逐条核到，玩法细节不补写。' }
+      { h: '口径', s: 0, p: '官方 2025 年度总结列名的回归活动（仅名称与年份有官方出处）；日期 2025-02-20 前后来自社区活动列表，正文未检到可靠一手资料，玩法不补写。' }
     ],
     keyFigures: [],
     missions: [],
     related: [],
     sources: ['官方 2025 Wrap-up（活动名单）', '社区活动列表（IDC Games）'],
-    note: '待核：具体条件与奖励。',
+    note: '官方只列了名；除名称外无一手正文，宁缺勿造。',
     updated: '2026-12-15'
   },
   {
@@ -717,15 +718,15 @@ window.DB.updates.push(
     sort: 20250424,
     mode: 'event',
     patch: '—',
-    brief: '以通讯中断为背景的限时活动（官方公告 2025-04-24）。',
+    brief: '叛徒第六团用被污染的技术破坏巢都通讯：找到被污染通讯器、完成骇入并通关，每台设备 1 分。',
     sections: [
-      { h: '口径', s: 0, p: '官方公告与 2025 年度总结确认了名称与发布日期；玩法细节未逐条核到，不补写。' }
+      { h: '文案', s: 0, p: '「叛徒第六团用被污染的技术破坏了巢都通讯。你得把这些技术异端揪出来，恢复巢都的正常通讯。」' },
+      { h: '玩法', s: 0, p: '在任务中找到被污染的通讯设备（Tainted Communications Devices），完成骇入程序，再完成任务；每台设备记 1 点进度。活动 2025-04-24 至 05-08；奖励国库券、塑钢、金刚石与徽记。' }
     ],
     keyFigures: [],
     missions: [],
     related: [],
-    sources: ['官方公告（Special Live Event: Communication Breakdown）', '官方 2025 Wrap-up'],
-    note: '待核：条件与奖励。',
+    sources: ['官方公告（Special Live Event - Communication breakdown）'],
     updated: '2026-12-15'
   },
   {
@@ -737,15 +738,17 @@ window.DB.updates.push(
     sort: 20250522,
     mode: 'event',
     patch: '—',
-    brief: '以告诫会及其升格仪式为主题的限时活动。',
+    brief: '以告诫会的黑暗仪式与颅骨收集为主题的限时活动（2025-05-22 起约 18 天）。',
     sections: [
-      { h: '口径', s: 0, p: '官方新闻页有专属公告（2025-05-22），年度总结列为 2025 年活动之一；玩法细节未逐条核到，不补写。' }
+      { h: '玩法（社区攻略）', s: 0, p: '任务带 Dark Ritual 标记：地图各处、箱子与敌人尸体上散落告诫会的颅骨；直接攻击颅骨无效，需靠近按 E 摧毁。地图上的纳垢图腾拆除后给 250 个颅骨，并会刷出混沌卵、告诫会勇士等强敌。' },
+      { h: '奖励', s: 0, p: '巴哈姆特攻略帖称：累计 12,000 颅骨拿 500 Aquilas，另有 9,000 颅骨徽章。' },
+      { h: '口径', s: 0, p: '官方新闻页有专属公告，但公开检索未取得官方一手正文；以上玩法与奖励为社区口径。' }
     ],
     keyFigures: [],
     missions: [],
     related: [],
-    sources: ['官方公告（Special Live Event - Admonition Ascendant）', '官方 2025 Wrap-up'],
-    note: '待核：条件与奖励。',
+    sources: ['官方公告（Special Live Event - Admonition Ascendant）', '巴哈姆特攻略帖（社区）'],
+    note: '玩法与奖励数字来自社区攻略，非官方公告原文。',
     updated: '2026-12-15'
   },
   {
@@ -753,19 +756,19 @@ window.DB.updates.push(
     type: 'update',
     name: '烈焰',
     en: 'Inferno',
-    date: '2025-06-22',
-    sort: 20250622,
+    date: '2025-06-23',
+    sort: 20250623,
     mode: 'event',
     patch: '—',
-    brief: '火与烈焰主题的限时活动（约与「泰特乌姆之战」同期）。',
+    brief: '特提恩的街道在燃烧：带 Inferno 条件的任务，奖励最后档给头像框。',
     sections: [
-      { h: '口径', s: 0, p: '官方新闻页有该活动条目，年度总结列名；日期按新闻索引记 2025-06-22，玩法细节未核到，不补写。' }
+      { h: '文案', s: 0, p: '「特提恩的街道着火了。不管是异端的算计还是帝国执法者太过火，都无所谓了。任务还得跑，下去小心——你们是直接空降进火场。」' },
+      { h: '玩法', s: 0, p: '完成带 Inferno 条件的任务；奖励国库券、塑钢、金刚石，最终档给头像框。官方页写 2025-06-23 起、到 07-07；Steam 活动页显示结束 07-14（口径不一，并存）。' }
     ],
     keyFigures: [],
     missions: [],
     related: ['battle-for-tertium'],
-    sources: ['官方新闻索引', '官方 2025 Wrap-up'],
-    note: '待核：条件与奖励。',
+    sources: ['官方公告（Special Live Event - Inferno）', 'Steam 活动页'],
     updated: '2026-12-15'
   },
   {
@@ -777,15 +780,15 @@ window.DB.updates.push(
     sort: 20250724,
     mode: 'event',
     patch: '—',
-    brief: '纳垢的「赐福」再次回归：敌人获得毒性强化。',
+    brief: 'Rotten Armour 条件：重锤兵、重甲兵与第六团狂徒穿上「腐烂护甲」——变慢但更硬，流出的血也不干净。',
     sections: [
-      { h: '玩法', s: 0, p: '活动主题为纳垢赐福带来的毒性强化；2025-09-23「职责所系」更新把它作为 Havoc 修正再次加入——敌人带高额减伤，受伤后减伤逐步降低（官方对修正的说明）。' }
+      { h: '文案', s: 0, p: '「腐化变异了，连敌人身上的护甲都被扭曲。当心这些腐烂恶心的威胁：活动期间任务里的 Crusher、Mauler 与 Scab Rager 会披上被侵蚀的护甲，动作变慢但硬得多！也别碰他们流出的秽物——溅出来的血未必无害。」' },
+      { h: '玩法', s: 0, p: '完成带 Rotten Armour 条件的任务，可与 Hunting Grounds、毒气等修正叠加；奖励国库券、塑钢、金刚石，最终档给头像框。官方页写 2025-07-24 至 08-11（Steam 列表显示到 08-14 前后）；2025-09-23 又作为 Havoc 修正回归。' }
     ],
     keyFigures: [],
     missions: [],
     related: ['bound-by-duty'],
-    sources: ['官方新闻索引', '官方公告（Bound by Duty Update）'],
-    note: '起始日按新闻索引记 2025-07-24，起止日未逐条核到。',
+    sources: ['官方公告（Special Event Live Now: Rotten Armor）', '官方公告（Bound by Duty Update）'],
     updated: '2026-12-15'
   },
   {
@@ -797,15 +800,15 @@ window.DB.updates.push(
     sort: 20250821,
     mode: 'event',
     patch: '—',
-    brief: '以「点燃引线 / 引爆」为主题的限时活动（2025-08-21）。',
+    brief: 'Explosive Uprising 条件：苦艾特工报告降落区的爆炸物异常地多，活动 2025-08-21 起（Steam 显示至 09-07）。',
     sections: [
-      { h: '口径', s: 0, p: '官方新闻索引有该活动条目，年度总结列名；玩法细节不足以可靠还原，不补写。' }
+      { h: '文案', s: 0, p: '「特提恩的街道越来越劲爆了。苦艾特工报告，降落区出现异常多的爆炸物。」' },
+      { h: '玩法', s: 0, p: '完成带 Explosive Uprising 条件的任务；奖励国库券、塑钢、金刚石，最终档给徽记。官方页写 8 月 21 日开始，Steam 活动列表显示至 2025-09-07。' }
     ],
     keyFigures: [],
     missions: [],
     related: [],
-    sources: ['官方新闻索引', '官方 2025 Wrap-up'],
-    note: '待核：条件与奖励。',
+    sources: ['官方公告（Special Live Event: Light the Fuse）', 'Steam 活动页'],
     updated: '2026-12-15'
   },
   {

@@ -22,20 +22,21 @@ darktide-encyclopedia/
 ├─ data/
 │  ├─ schema.js          字段说明 + validateDB() 启动校验
 │  ├─ pinyin.js          汉字→拼音字典（生成物，scripts/gen_pinyin.py 产出，勿手改）
-│  ├─ factions.js        势力（9 个，按 3 类立场分组）
-│  ├─ zones.js           区域（key 与任务 zone 字段逐字一致）
+│  ├─ factions.js        势力（12 个，按 3 类立场分组）
+│  ├─ zones.js           区域（11 个；key 与任务 zone 字段逐字一致）
 │  ├─ codex.js           词条（敌人图鉴 24 + 术语 37）
 │  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
-│  ├─ origins.js         玩家创建：四段背景 + 罪名（21 项），阶段定义与待核备注也在此
-│  ├─ dialogue.js        NPC 场景对话：6 类场景 + CHAR_DIALOGUE（人物→场景要点，17 人有、10 人写明无台词原因）
-│  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（112 条，按 scene × who 标注，ref 标来源；vox 场景 who 为 null）
-│  ├─ updates.js         版本 / 剧情线（按现实上线日期排序）
+│  ├─ origins.js         玩家创建：四段背景 + 罪名（25 项，含 4 类判决），阶段定义与备注也在此
+│  ├─ dialogue.js        NPC 场景对话：6 类场景 + CHAR_DIALOGUE（人物→场景要点，17 人有、11 人写明无台词原因）
+│  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（128 条，按 scene × who 标注，ref 标来源；vox 场景 who 为 null）
+│  ├─ updates.js         版本 / 剧情线 / 限时活动（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
-│  └─ characters.js      人物（27 条）
+│  └─ characters.js      人物（28 条）
 ├─ scripts/
 │  ├─ gen_pinyin.py      重生成 pinyin.js（pip install pypinyin 后运行）
 │  └─ validate.js        一键校验（node scripts/validate.js，有错退出码 1）
-├─ favicon.svg / robots.txt
+├─ .github/workflows/validate.yml   推送时自动跑校验
+├─ favicon.svg / robots.txt / sitemap.xml
 ├─ README.md
 └─ .nojekyll
 ```
@@ -176,10 +177,11 @@ darktide-encyclopedia/
 - **v1.6（已完成）** 补齐：5 位 NPC（哈洛薇特 / 杜坎 / 凯克斯 / 佐林 / 德拉戈）+ 3 个势力（第 53 团 / 法务部仲裁官 / 卡特尔）+ 任务「无人之境行动」与区域「康索拉之愚」+ 5 条机制词条（信任等级 / 难度等级 / 祝福与专长 / 死灵试炼 / 远征）+ 待核收口 + `scripts/validate.js` + 深色主题 + 移动端 + favicon / robots / meta
 - **v1.7（已完成）** 剧情补完：褴褛王 / 沃滕 / 玛拉·文奇 / 罗丁与琳达分列 + 腐朽先知身份（= 罗丁·卡纳克，官方开发者日志）+ 剧情弧 6 条 + 世界观词条 10 条 + 废弃者流言 + 混沌孽生 + 早期版本 6 条 + 双胞胎台词 6 条
 - **v1.8（已完成）** 活动与补漏：限时活动 10 条进时间轴 + 外部广播台词 5 条 + 词条 6 条（帝皇 / 泰伦虫族与基因窃取者 / 欧格林与亚人 / 莫比亚第 21 团 / 莫比亚钢 / 掠天者）+ 任务「钢铁疾驰」（Rolling Steel，并入无人之境战役第一章）+ 远征词条补 Deadside 与 Tech-Remnants
-- **v1.9（当前）** 补完：2025 年 10 条限时活动 + Cry Havoc! + 敌人图鉴 10 条 + 圣梅塞利纳 / 水帮 / 战役与特别行动 3 条 + 9 个性格简述 + 台词搜索 + 中 / EN 界面外壳切换 + GitHub Actions 校验
-- **v1.10** 剩余：sitemap（待上线地址）；界面内容层未翻译（外壳切换只改栏目 / 搜索框 / 剧透选项）
+- **v1.9（已完成）** 补完：2025 年 10 条限时活动 + Cry Havoc! + 敌人图鉴 10 条 + 圣梅塞利纳 / 水帮 / 战役与特别行动 3 条 + 9 个性格简述 + 台词搜索 + 中 / EN 界面外壳切换 + GitHub Actions 校验
+- **v1.10（当前）** 清尾：活动/版本待核清零 + 上级修女 / 势力 3 / 死境荒野区域 / 4 条出身 / 15 条台词 + sitemap 与 canonical + 推送上线
+- **v1.11** 可做：视图正文层英文翻译（当前中 / EN 只切界面外壳）
 
-当前数据：人物 27 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 10 · 势力 9 · 词条 61（敌人 24 / 术语 37）· 职业 8（含 27 个性格）· 出身 21 · 场景 6 · 台词 112 · 关系 63 条。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 28 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 12 · 词条 61（敌人 24 / 术语 37）· 职业 8（含 27 个性格）· 出身 25 · 场景 6 · 台词 128 · 关系 64 条。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 

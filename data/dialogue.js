@@ -15,7 +15,7 @@ window.DB.scenes.push(
       { h: '谁在说', s: 0, p: 'Rannick 的广播句句带刺（「我宁愿现实一点」「我已经准备好牺牲你们所有人」）；Morrow 催出勤、警告别做 Krall 的副业、否认卡纳克双胞胎还活着的传言；Morrow 与 Hadron 为武器与 vox 效率拌嘴；Brahms 训 Masozi 违反舰规；Masozi 与 Hadron 为「谁维护风暴猛禽」吵；Prine 与 Melk 聊亚托玛政治和废弃者；Zola 到处催报表。' },
       { h: '会变', s: 0, p: '内容按版本增补：Patch 14 一次加了 40+ 条「Hub Announcements」与 450+ 条新对话；后续每个大更新也会追加（例如「无人之境」给欧格林加了「重装兵」性格）。所以这是一套活的台词池，不是固定脚本。' }
     ],
-    who: ['rannick', 'morrow', 'hadron', 'masozi', 'brahms', 'zola', 'prine', 'melk', 'krall', 'hallowette', 'dukane', 'kayex'],
+    who: ['rannick', 'morrow', 'hadron', 'masozi', 'brahms', 'zola', 'prine', 'melk', 'krall', 'hallowette', 'dukane', 'kayex', 'sefoni'],
     sources: ['游戏内舰上广播与闲聊', 'Fatshark 公告（Patch 14：40+ Hub Announcements）', '社区台词整理（Fandom / BreezeWiki）'],
     note: '台词为实时触发，同一段可能在别的舰上节点再次听到；按版本增补，不逐句抄录。',
     updated: '2026-12-15'
@@ -139,6 +139,7 @@ window.CHAR_DIALOGUE = {
   ],
   sefoni: [
     { scene: 'event', note: '灵能室试炼与 Mortis Trials 的主持者，把废弃者称作「玩物」。' },
+    { scene: 'hub', note: '偶尔在舰上以低语提起别人（如「你可感受到莫罗的疲惫？」）——原字段标为「塞福尼传言」。' },
     { scene: 'in-mission', note: '部分任务里以脑内低语出现，多是不祥预兆；没有固定逐句台词表。' }
   ],
   masozi: [
@@ -185,6 +186,7 @@ window.CHAR_DIALOGUE_NOTES = {
   dragor: '在无人之境行动里随队作战；公开转录未见其台词。',
   vortern: '未在舰上出场；只见于开发者日志与事件文本，公开台词未收录。',
   'ragged-king': '在泄洪道任务内以通讯与过场出现；公开转录未见逐句台词。',
-  'mara-vinci': '只在过场与小卖部柜台出现，没有场景台词要点。'
+  'mara-vinci': '只在过场与小卖部柜台出现，没有场景台词要点。',
+  'sister-superior': '只在见习修女序章出场；姓名未公开，逐句台词未见公开转录。'
 };
 

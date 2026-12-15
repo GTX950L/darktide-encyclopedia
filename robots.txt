@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://gtx950l.github.io/darktide-encyclopedia/sitemap.xml

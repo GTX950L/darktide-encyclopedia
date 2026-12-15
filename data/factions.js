@@ -10,5 +10,8 @@ window.DB.factions.push(
   { id: 'atoma-nobility', name: '亚托玛贵族', en: 'Atoman Nobility', camp: 'civil', badge: '贵', brief: '马尔格雷夫与巴尔克特等家族，被指为腐化提供落脚点的内应。' },
   { id: 'moebian-53rd', name: '莫比亚第 53 团', en: 'Moebian 53rd', camp: 'ordo', badge: '五', aliases: ['53团', '钢头团', 'Moebian 53rd'], brief: '仍在效忠帝国的莫比亚团；政委杜坎带部进驻哀星号，与战帮既合作又摩擦。' },
   { id: 'arbites', name: '法务部仲裁官', en: 'Adeptus Arbites', camp: 'ordo', badge: '法', aliases: ['Arbites', '仲裁官'], brief: '执行帝国法（Lex Imperialis）的执法者；2025-06 起以第五职业身份登舰，并派代表驻船。' },
-  { id: 'cartels', name: '卡特尔与康克莱夫', en: 'Cartels / The Conclave', camp: 'civil', badge: '帮', aliases: ['Conclave', '康克莱夫', '巢都黑帮', '水帮', 'Water Cartel'], brief: '把持特提恩地下生意的犯罪集团；巢都渣滓职业即来自被称作「康克莱夫」的卡特尔头目会；其中水帮掌控水循环设施，首领是褴褛王。' }
+  { id: 'cartels', name: '卡特尔与康克莱夫', en: 'Cartels / The Conclave', camp: 'civil', badge: '帮', aliases: ['Conclave', '康克莱夫', '巢都黑帮', '水帮', 'Water Cartel'], brief: '把持特提恩地下生意的犯罪集团；巢都渣滓职业即来自被称作「康克莱夫」的卡特尔头目会；其中水帮掌控水循环设施，首领是褴褛王。' },
+  { id: 'sororitas', name: '国教修女会', en: 'Adepta Sororitas', camp: 'ordo', badge: '修', aliases: ['Sororitas', 'Adepta Sororitas', '修女会', '见习修女'], brief: '国教的武装修会；2026-12 起以「见习修女」职业登舰，普莱恩与上级修女都属于这条线。' },
+  { id: 'water-cartel', name: '水帮', en: 'Water Cartel', camp: 'civil', badge: '水', aliases: ['Water Cartel', '水卡特尔'], brief: '特提恩的犯罪辛迪加之一，起家于管理巢都的水循环与净化设施；现任首领是褴褛王，2026 年与审判庭有条件结盟。' },
+  { id: 'sky-reavers', name: '掠天者', en: 'Sky Reavers', camp: 'civil', badge: '掠', aliases: ['Sky Reavers'], brief: '只在舰上对话里被点名的空中掠袭者；来历与立场官方未展开。' }
 );
