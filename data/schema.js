@@ -188,8 +188,13 @@ window.validateDB = function (db) {
     if (!ids.character.has(cid)) errors.push(`[dialogue] CHAR_DIALOGUE 引用了不存在的人物: ${cid}`);
     CD[cid].forEach(d => { if (!sceneIds.has(d.scene)) errors.push(`[dialogue] ${cid} 的 scene 不存在: ${d.scene}`); });
   });
+  (window.LINES || []).forEach((ln, i) => {
+    if (!ln.text) errors.push(`[lines] 第 ${i + 1} 条缺少 text`);
+    if (!sceneIds.has(ln.scene)) errors.push(`[lines] 第 ${i + 1} 条 scene 不存在: ${ln.scene}`);
+    if (!ids.character.has(ln.who)) errors.push(`[lines] 第 ${i + 1} 条 who 不存在: ${ln.who}`);
+  });
 
-  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length}`, 'font-weight:600');
+  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length} / 台词 ${(window.LINES || []).length}`, 'font-weight:600');
   errors.forEach(m => console.error(m));
   warns.forEach(m => console.warn(m));
   return { errors, warns };

@@ -111,6 +111,10 @@ main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
 .ocard .brief{-webkit-line-clamp:2}
 .dchip{display:inline-block;margin-right:6px;font-size:11.5px;color:var(--brand);background:#f3f7fc;border:1px solid #e0ebf6;border-radius:4px;padding:1px 6px;text-decoration:none}
 .dchip:hover{background:#eaf3fd;border-color:#a9cdf0}
+.qlines{margin:6px 0 2px;padding-left:10px;border-left:2px solid #e2ecf7}
+.qline{font-size:12.5px;color:#41546e;line-height:1.6;font-family:"Segoe UI",ui-sans-serif,sans-serif;padding:2px 0}
+.qwho{display:inline-block;margin-right:7px;font-size:12px;color:var(--brand);font-weight:500;vertical-align:top}
+.qtext{font-size:12.5px;color:#41546e;font-family:"Segoe UI",ui-sans-serif,sans-serif;line-height:1.7}
 
 /* 关系视图 */
 .relwrap{max-width:760px;margin:4px 0 20px;overflow-x:auto}
@@ -187,7 +191,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.2</p>
+      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.3</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -221,6 +225,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 <script src="data/classes.js"></script>
 <script src="data/origins.js"></script>
 <script src="data/dialogue.js"></script>
+<script src="data/lines.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
@@ -255,6 +260,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   const SCN = window.CHAR_DIALOGUE || {};
   const SCN_NOTES = window.CHAR_DIALOGUE_NOTES || {};
   DB.characters.forEach(c => { c.dialogue = SCN[c.id] || []; });
+  const LINES = window.LINES || [];
   const STAGE = {}; (window.ORIGIN_STAGES || []).forEach(s => STAGE[s.id]=s);
   const STAGE_NOTES = window.ORIGIN_STAGE_NOTES || {};
   const spoilerMax = arr => (arr||[]).reduce((m,s) => Math.max(m, s.s||0), 0);
@@ -421,13 +427,14 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   }
   function sceneCard(s){
     const n = DB.characters.filter(c => (c.dialogue||[]).some(d => d.scene===s.id)).length;
+    const nl = LINES.filter(l => l.scene===s.id).length;
     return `<button class="card" style="--lc:var(--brand)" data-kind="s" data-id="${esc(s.id)}">
       <div class="card-top"><span class="badge">${esc(s.badge||'话')}</span>
         <span class="loyal">${n} 人在说</span></div>
       <h3>${esc(s.name)}</h3>
       <p class="en">${esc(s.en)}</p>
       <p class="brief">${esc(s.brief)}</p>
-      <div class="tags"><span class="tag">${(s.sections||[]).length} 段说明</span></div>
+      <div class="tags"><span class="tag">${(s.sections||[]).length} 段说明</span>${nl?`<span class="tag">${nl} 条原文</span>`:''}</div>
     </button>`;
   }
 
@@ -523,7 +530,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     const list = DB.scenes.filter(match);
     let html = `<div class="about" style="max-width:960px">
       <h2>NPC 场景对话怎么收</h2>
-      <p>不逐字抄台词库。按<b>触发场景</b>分六类：舰上待机、任务简报、任务中插话、信任里程碑、限时活动与特殊模式、外部广播。每个场景一条说明（谁在说、何时触发、随什么变），人物页再挂上各自的「场景 → 要点」。台词原文只在要点里短引，逐字全集去看注明的来源。</p>
+      <p>不逐字抄全量台词库，但从公开转录（Fandom/BreezeWiki 的 Vox Chatter 段、任务台词页、Fatshark 论坛转录帖）摘录了带出处的<b>英文原文</b>，保留转录中的拼写与标点、不翻译；中文要点见每条的「场景 → 要点」。按<b>触发场景</b>分六类：舰上待机、任务简报、任务中插话、信任里程碑、限时活动与特殊模式、外部广播。</p>
       <p class="meta-line">区分：玩家角色之间的闲聊叫「队内对话」（banter），见词条；这里是 NPC 对玩家、对彼此的台词。</p>
     </div>`;
     html += `<div class="grid">${list.map(sceneCard).join('')}</div>`;
@@ -637,8 +644,8 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值；NPC 场景对话只收要点与短引，不逐字抄台词库。不猜测、不填补。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句（不翻译、不改写拼写）。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
       <table>
@@ -650,9 +657,10 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <tr><td>v1.0</td><td>八职业背景线 + 以人为中心的关系图 + 拼音搜索</td><td>已完成</td></tr>
         <tr><td>v1.1</td><td>玩家角色：背景选项 21 项 + 八职业 27 个性格档案 + 性格 / 队内对话 / 任务修正 词条</td><td>已完成</td></tr>
         <tr><td>v1.2</td><td>NPC 场景对话：6 类触发场景（含外部广播）+ 17 位人物的场景 → 要点，无台词者写原因</td><td>已完成</td></tr>
-        <tr><td>v1.3</td><td>待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法</td><td>待做</td></tr>
+        <tr><td>v1.3</td><td>台词原文：从公开转录摘录英文原句，按人物 × 场景挂在抽屉里（不翻译、保留拼写）</td><td>已完成</td></tr>
+        <tr><td>v1.4</td><td>待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法</td><td>待做</td></tr>
       </table>
-      <p class="updated">v1.2 · NPC 场景对话 · 2026-12-15</p>
+      <p class="updated">v1.3 · 台词原文 · 2026-12-15</p>
     </div>`;
   }
 
@@ -730,7 +738,9 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       if((x.dialogue||[]).length){
         html += `<div class="sec"><h4>场景对话（${x.dialogue.length}）</h4><ul class="plist">${x.dialogue.map(d=>{
           const s = smap[d.scene];
-          return `<li><a class="dchip" href="#/s/${esc(d.scene)}" data-kind="s" data-id="${esc(d.scene)}">${esc(s?s.name:d.scene)}</a>${esc(d.note)}</li>`;
+          const qs = LINES.filter(l => l.who===x.id && l.scene===d.scene);
+          const qhtml = qs.length ? `<div class="qlines">${qs.map(l=>`<div class="qline">“${esc(l.text)}”</div>`).join('')}</div>` : '';
+          return `<li><a class="dchip" href="#/s/${esc(d.scene)}" data-kind="s" data-id="${esc(d.scene)}">${esc(s?s.name:d.scene)}</a>${esc(d.note)}${qhtml}</li>`;
         }).join('')}</ul></div>`;
       } else if(SCN_NOTES[x.id]){
         html += `<div class="sec"><h4>场景对话</h4><p style="color:var(--sub)">${esc(SCN_NOTES[x.id])}</p></div>`;
@@ -768,6 +778,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       const who = DB.characters.filter(c => (c.dialogue||[]).some(d => d.scene===x.id));
       if(who.length) html += `<div class="sec"><h4>谁在这个场景里说话（${who.length}）</h4><div class="rel">${who.map(c=>
         `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
+      const lns = LINES.filter(l => l.scene===x.id);
+      if(lns.length) html += `<div class="sec"><h4>台词原文（${lns.length} 条 · 英文）</h4><ul class="plist">${lns.map(l=>{
+        const c = cmap[l.who];
+        return `<li><span class="qwho">${esc(c?c.name:l.who)}</span><span class="qtext">“${esc(l.text)}”</span></li>`;
+      }).join('')}</ul></div>`;
     }
     if(kind==='x'){
       if(x.faction){
