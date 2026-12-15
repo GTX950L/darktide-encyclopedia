@@ -15,7 +15,7 @@ window.DB.scenes.push(
       { h: '谁在说', s: 0, p: 'Rannick 的广播句句带刺（「我宁愿现实一点」「我已经准备好牺牲你们所有人」）；Morrow 催出勤、警告别做 Krall 的副业、否认卡纳克双胞胎还活着的传言；Morrow 与 Hadron 为武器与 vox 效率拌嘴；Brahms 训 Masozi 违反舰规；Masozi 与 Hadron 为「谁维护风暴猛禽」吵；Prine 与 Melk 聊亚托玛政治和废弃者；Zola 到处催报表。' },
       { h: '会变', s: 0, p: '内容按版本增补：Patch 14 一次加了 40+ 条「Hub Announcements」与 450+ 条新对话；后续每个大更新也会追加（例如「无人之境」给欧格林加了「重装兵」性格）。所以这是一套活的台词池，不是固定脚本。' }
     ],
-    who: ['rannick', 'morrow', 'hadron', 'masozi', 'brahms', 'zola', 'prine', 'melk', 'krall'],
+    who: ['rannick', 'morrow', 'hadron', 'masozi', 'brahms', 'zola', 'prine', 'melk', 'krall', 'hallowette', 'dukane', 'kayex'],
     sources: ['游戏内舰上广播与闲聊', 'Fatshark 公告（Patch 14：40+ Hub Announcements）', '社区台词整理（Fandom / BreezeWiki）'],
     note: '台词为实时触发，同一段可能在别的舰上节点再次听到；按版本增补，不逐句抄录。',
     updated: '2026-12-15'
@@ -46,7 +46,7 @@ window.DB.scenes.push(
       { h: '谁在说', s: 0, p: 'Morrow、Zola、Rannick 常驻；Hadron、Prine、Masozi、Melk（与 Hallowette 搭档）也会客串任务控制。例如黑暗圣餐里 Hadron 操作解码器、Zola 遇伏求援被 Rannick 压回去；Orthus 里 Zola 与 Rannick 在频道里一来一回地争。' },
       { h: '特殊形式', s: 0, p: 'Sefoni 在部分任务里以直接「脑内低语」出现（非 vox），内容多为不祥预兆；这类台词没有固定逐句表。' }
     ],
-    who: ['morrow', 'zola', 'rannick', 'hadron', 'prine', 'masozi', 'melk', 'sefoni'],
+    who: ['morrow', 'zola', 'rannick', 'hadron', 'prine', 'masozi', 'melk', 'sefoni', 'kayex'],
     sources: ['游戏内任务中语音', '社区台词整理（Orthus Offensive / Dark Communion 条目）'],
     updated: '2026-12-15'
   },
@@ -61,7 +61,7 @@ window.DB.scenes.push(
       { h: '是什么', s: 0, p: '信任等级即审判庭对废弃者的信任度，节点会触发舰上过场（Patch 13 后为 Hub Station 系列）。这些过场是 NPC 对玩家态度变化的主要载体：从「你不值得记住名字」到「正式侍僧」。' },
       { h: '节点', s: 0, p: '1：Grendyl 预录全息讯息主持入役；Prine 介绍赎罪圣所；Morrow 介绍任务终端。2：Zola 介绍军械库（Brunt 露面）。4：Hadron 第一次评估（因迟到而遗憾不能立即处决）。8：Morrow 讲装备并激将。11：Zola 讲情报网与 Melk 的合约。14：Rannick 查到舰上有人向地面泄密。18：Masozi 在机库劝玩家更努力。21：Hadron 二次评估、评价转好。26：Morrow 承认玩家有进步。30：正式成为侍僧，叛徒被 Rannick 当众处置。' }
     ],
-    who: ['grendyl', 'prine', 'morrow', 'zola', 'brunt', 'hadron', 'rannick', 'masozi'],
+    who: ['grendyl', 'prine', 'morrow', 'zola', 'brunt', 'hadron', 'rannick', 'masozi', 'dukane'],
     sources: ['游戏内 Path of Trust 过场', '社区整理（Fandom Path of Trust 条目）'],
     note: '等级节点来自社区整理，实际触发以游戏内为准。',
     updated: '2026-12-15'
@@ -155,6 +155,17 @@ window.CHAR_DIALOGUE = {
     { scene: 'hub', note: '与 Melk 谈亚托玛政治；与 Rannick 对答「他们至死方休」。' },
     { scene: 'event', note: '赎罪日（1.10.0）与 Hestia\'s Decollation Crusade 等活动的发文与动员者。' },
     { scene: 'in-mission', note: '部分任务中以 vox 出现，以圣言激励打击小队。' }
+  ],
+  hallowette: [
+    { scene: 'hub', note: '与莫罗互相使绊：货被扣、人被挡、互相威胁上报舰长与审判官；对佐拉则谈「特殊订单」，给小队的额外训练也是她收钱办事。' }
+  ],
+  dukane: [
+    { scene: 'hub', note: '盘问莫罗的哈米吉多顿过往与「大段缺失」的档案；催他交人、催佐拉来报到；嫌战帮打的「算什么仗」。' },
+    { scene: 'trust', note: '信任 30 解锁她的 Havoc 终端——Havoc 是「由政委划归星界军管辖」的任务。' }
+  ],
+  kayex: [
+    { scene: 'hub', note: '机库吊索与锚定器的维修纠纷绕到他头上；他嫌海德昂方法论「荒诞致命」，海德昂不满他插手实验。' },
+    { scene: 'in-mission', note: '窄巷 6-19 里与海德昂同为任务控制之一。' }
   ]
 };
 
@@ -163,6 +174,8 @@ window.CHAR_DIALOGUE_NOTES = {
   'karnak-twins': '只有战斗/过场台词（Orthus 攻势里 Rodin 与 Rinda 的挑衅），无舰上场景。',
   kharib: '未见公开台词记录，场景对话待核。',
   borovitch: '公开台词记录极少，场景对话待核。',
-  inigo: '公开台词记录极少，场景对话待核。'
+  inigo: '公开台词记录极少，场景对话待核。',
+  zorin: '公开转录未见逐句台词；官方开发者日志只介绍他是仲裁官驻舰代表。',
+  dragor: '在无人之境行动里随队作战；公开转录未见其台词。'
 };
 

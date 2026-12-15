@@ -96,13 +96,13 @@ window.DB.updates.push(
     sort: 20240625,
     mode: 'major',
     patch: '1.4.0',
-    brief: '废弃的机械教研究站 Atelium Foundryplex Omega V 开放，机械教线加深。',
+    brief: '新增任务 Clandestium Gloriana（此前称 Atelium Foundryplex Omega V）：唤醒沉睡的机械教铸造复合体。',
     sections: [
-      { h: '任务', s: 0, p: '新增任务：深入 Atelium Foundryplex Omega V 的废弃机械教研究站。' },
-      { h: '武器', s: 0, p: '加入爆弹手枪、双持镐、震击锤、双管霰弹枪与欧格林的双手武器等。' }
+      { h: '任务', s: 0, p: '新增任务 Clandestium Gloriana——官方补丁说明写明它即此前预告的 Atelium Foundryplex Omega V：深入被遗忘的铸造复合体（Machinaria Gloriana 之一）并将其重新唤醒；冰冻环境、有发布者随队、终局事件可变。' },
+      { h: '武器', s: 0, p: '加入爆弹手枪、双管霰弹枪、震击锤与欧格林镐类等武器。' }
     ],
     keyFigures: ['hadron'],
-    missions: ['atelium-foundryplex'],
+    missions: ['clandestium-gloriana'],
     related: ['path-of-redemption', 'unlocked-and-loaded'],
     sources: ['Fatshark 官方公告（2024-06-25）', '1.4.x 补丁说明'],
     updated: '2026-12-14'
@@ -214,13 +214,13 @@ window.DB.updates.push(
     sort: 20251202,
     mode: 'major',
     patch: '1.10.0',
-    brief: '开辟特提恩城墙外的新战区，同时开放第六个职业「巢都渣滓」。',
+    brief: '开辟特提恩城墙外的新战区与无人之境行动，同时开放第六个职业「巢都渣滓」。',
     sections: [
-      { h: '内容', s: 0, p: '新增 No Man\'s Land 战区，把战场从巢都内部推到城外；同期上线巢都渣滓（Hive Scum）职业，代表亚托玛的犯罪集团「康克莱夫」，可双持武器并自制兴奋剂。' },
-      { h: '口径', s: 0, p: '职业与地图同日上线，合并为一条版本条目。' }
+      { h: '内容', s: 0, p: '新增无人之境战区与行动任务「无人之境行动」：护送骑士指挥官德拉戈与黎曼鲁斯战车「狮心」号攻入康索拉之愚；同线战役还有前两章 Rolling Steel 与 Excise Vault Spireside-13。同期上线巢都渣滓（Hive Scum）职业，代表亚托玛的犯罪集团「康克莱夫」，可双持武器并自制兴奋剂。' },
+      { h: '口径', s: 0, p: '职业与地图同日上线，合并为一条版本条目；行动任务不属于常规七类目标，任务 obj 记「—」（见任务条目 note）。' }
     ],
-    keyFigures: ['brahms'],
-    missions: [],
+    keyFigures: ['brahms', 'dragor'],
+    missions: ['no-mans-land'],
     related: ['bound-by-duty', 'beyond-the-hive'],
     sources: ['Fatshark 官方公告（2025-12-02）', '1.10.0 补丁说明'],
     updated: '2026-12-14'
@@ -236,13 +236,14 @@ window.DB.updates.push(
     patch: '1.11.0',
     brief: 'Expeditions 远征模式上线，战线正式离开特提恩。',
     sections: [
-      { h: '内容', s: 0, p: '新增 Expeditions 远征玩法，配合亚托玛主星其他区域的关卡设计，把叙事从单座巢都扩展到星球尺度。' }
+      { h: '内容', s: 0, p: '新增 Expeditions 远征玩法：比常规任务更长的远行行动（如 Deadside Run），带自己的节奏与奖励；配合亚托玛主星其他区域的关卡设计，把叙事从单座巢都扩展到星球尺度。' },
+      { h: '口径', s: 0, p: 'Expeditions 是玩法模式而非任务板上的单张地图，因此本条 missions 留空，模式本身见词条「远征（Expeditions）」。' }
     ],
     keyFigures: ['morrow', 'masozi'],
     missions: [],
     related: ['no-mans-land'],
     sources: ['Fatshark 官方公告（2026-03-17）', '1.11.0 补丁说明'],
-    updated: '2026-12-14'
+    updated: '2026-12-15'
   },
   {
     id: 'depths-of-the-damned',

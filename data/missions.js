@@ -172,12 +172,12 @@ window.DB.missions.push(
     zone: 'Throneside · 王座区',
     enemies: ['admonition', 'moebian-6th'],
     mode: 'standard',
-    obj: '—',
-    brief: '王座区的通讯设施关卡，夺回并守住数据链路。',
-    sections: [{ h: '目标', s: 0, p: '地形以高层走廊与平台为主，远程视野好、近战退路窄。具体任务类型未在官方资料中固定表述，obj 留空待核。' }],
+    obj: 'espionage',
+    brief: '王座区的通讯设施关卡：潜入、取数、上传假情报。',
+    sections: [{ h: '目标', s: 0, p: '地形以高层走廊与平台为主，远程视野好、近战退路窄。任务类型为谍报（Espionage）：潜入通讯复合体，用数据审问器提取数据，再向主机阵列上传假情报。' }],
     keyFigures: [],
     sources: ['游戏内任务', '官方地图说明'],
-    note: 'obj 待核：社区分类为「鸟卜仪解码」，与任务系统的正式类型不完全对应。',
+    note: '口径：任务类型按 wiki / 任务板记为谍报（Espionage）；首发于 2022-12-15「The Signal」更新。',
     updated: '2026-12-14'
   },
   {
@@ -274,12 +274,12 @@ window.DB.missions.push(
     zone: 'The Carnival · 狂欢区',
     enemies: ['moebian-6th', 'admonition'],
     mode: 'standard',
-    obj: '—',
-    brief: 'Carnival 的窄巷区：扫描并破坏教派在街区深处的布置。',
-    sections: [{ h: '目标', s: 0, p: '与商业区同批上线。巷道密集、垂直层次多，是 Carnival 里最容易被包夹的地图之一。具体任务类型待核。' }],
+    obj: 'disruption',
+    brief: '狂欢区的窄巷区：摧毁异端的兴奋剂（blighted stimm）生产设施。',
+    sections: [{ h: '目标', s: 0, p: '与商业区同批上线。巷道密集、垂直层次多，是 Carnival 里最容易被包夹的地图之一。任务类型为破坏（Disruption）：在狂欢区后巷搜寻并摧毁异端的兴奋剂生产设施。' }],
     keyFigures: [],
     sources: ['Fatshark 官方公告（2023-11）', '社区地图攻略'],
-    note: 'obj 待核：社区记为「鸟卜仪扫描 + 破坏」。',
+    note: '口径：任务类型按 wiki / 任务板记为破坏（Disruption）；任务内 Kayex 会作为任务控制之一出现。',
     updated: '2026-12-14'
   },
   {
@@ -336,22 +336,6 @@ window.DB.missions.push(
 
   /* ---- 2024 ---- */
   {
-    id: 'atelium-foundryplex',
-    type: 'mission',
-    name: '阿特利乌姆铸造复合体 Ω-V',
-    en: 'Atelium Foundryplex Omega V',
-    update: 'secrets-of-machine-god',
-    zone: 'Atelium Foundryplex Omega V',
-    enemies: ['admonition'],
-    mode: 'standard',
-    obj: '—',
-    brief: '探索一座废弃的机械教研究站——机械教线索最集中的关卡。',
-    sections: [{ h: '背景', s: 0, p: '随「机械神的秘密」上线。关卡设定在废弃的机械教研究设施内，是版本线里少数直接服务机械教叙事的地图。' }],
-    keyFigures: ['hadron'],
-    sources: ['Fatshark 官方公告（2024-06-25）', '1.4.x 补丁说明'],
-    updated: '2026-12-14'
-  },
-  {
     id: 'dark-communion',
     type: 'mission',
     name: '黑暗圣餐',
@@ -360,9 +344,9 @@ window.DB.missions.push(
     zone: 'The Carnival · 狂欢区',
     enemies: ['admonition'],
     mode: 'event',
-    obj: '—',
-    brief: '回到 Carnival 最深处，打断告诫会的「黑暗圣餐」仪式。',
-    sections: [{ h: '背景', s: 1, p: '随「阴森协议」上线，把战线拉回 Carnival 的阴暗角落，敌人以教派信徒的人海为主。' }],
+    obj: 'investigation',
+    brief: '回到 Carnival 最深处，调查并打断告诫会的「黑暗圣餐」仪式。',
+    sections: [{ h: '背景', s: 1, p: '随「阴森协议」上线，把战线拉回 Carnival 的阴暗角落，敌人以教派信徒的人海为主。任务类型为调查（Investigation）：前往梅塞利纳复仇大教堂一带调查被污染的兴奋剂与仪式，最终打断它。' }],
     keyFigures: [],
     sources: ['Fatshark 官方公告（2024-12-03）', '1.6.0 补丁说明'],
     updated: '2026-12-14'
@@ -376,16 +360,39 @@ window.DB.missions.push(
     zone: 'Inter-Zone Void Sector Ω-12',
     enemies: ['admonition', 'moebian-6th'],
     mode: 'standard',
-    obj: '—',
-    brief: '跨区虚空地带 Ω-12 的隐秘设施，2024 年加入的任务。',
-    sections: [{ h: '背景', s: 0, p: '区域不属于特提恩常规街区，而是跨区虚空地带的一座隐秘设施，环境与巢都内部差异明显。' }],
-    keyFigures: [],
-    sources: ['社区任务与区域整理', 'Fatshark 官方公告（2024）'],
-    note: '所属版本待核：2024 年内上线，可能归「机械神的秘密」或「阴森协议」，此处暂挂前者。',
-    updated: '2026-12-14'
+    obj: 'repair',
+    brief: '跨区虚空地带 Ω-12 的沉睡铸造复合体：把它重新唤醒（即此前预告的 Atelium Foundryplex Omega V）。',
+    sections: [
+      { h: '背景', s: 0, p: '2024-06-25「机械神的秘密」上线的新任务。官方补丁说明写明它即此前以 Atelium Foundryplex Omega V 之名预告的关卡——两者是同一张地图。目的地是一座沉睡已久的机械教铸造复合体（Machinaria Gloriana 之一），任务目标是把它唤醒。' },
+      { h: '特征', s: 0, p: '冰冻环境；有任务发布者随队进入玩法空间；终局事件可变（官方补丁说明原话为 "variable end event"）。任务类型为修复（Repair）。' }
+    ],
+    keyFigures: ['hadron'],
+    sources: ['Fatshark 官方公告（2024-06-25，Secrets of the Machine God 补丁说明）'],
+    note: '旧名 Atelium Foundryplex Omega V 为预告期称呼，已并入本条；本站此前误收为两张独立任务与区域，v1.6 合并。',
+    updated: '2026-12-15'
   },
 
   /* ---- 2026 ---- */
+  {
+    id: 'no-mans-land',
+    type: 'mission',
+    name: '无人之境行动',
+    en: "Operation: No Man's Land",
+    update: 'no-mans-land',
+    zone: "Consora's Folly · 康索拉之愚",
+    enemies: ['admonition'],
+    mode: 'event',
+    obj: '—',
+    brief: '无人之境战役的终章：护送骑士指挥官德拉戈的黎曼鲁斯「狮心」号，攻入告诫会占据的旧堡垒。',
+    sections: [
+      { h: '目标', s: 0, p: '随 2025-12-02 补丁 1.10.0 上线的行动任务（Operations）。目标：掩护德拉戈的黎曼鲁斯战车「狮心」号（Lionheart）进入康索拉之愚（Consora\'s Folly），拔除告诫会在此建立的据点——一座失落战争留下的旧堡垒。' },
+      { h: '口径', s: 0, p: '行动（Operations）不属常规七类目标，任务板上不按 strike / raid 等归档，故 obj 记「—」并在此说明。' }
+    ],
+    keyFigures: ['dragor'],
+    sources: ['Fatshark 官方公告（1.10.0 补丁说明 / Free Update: No Man\'s Land）'],
+    note: 'obj 的「—」是「不属于七类常规目标」而非待核；同线前两章：第一章 Rolling Steel（本站未单独收录）、第二章 Excise Vault Spireside-13。',
+    updated: '2026-12-15'
+  },
   {
     id: 'spillway',
     type: 'mission',
@@ -394,12 +401,13 @@ window.DB.missions.push(
     update: 'depths-of-the-damned',
     zone: 'Spillway',
     enemies: ['admonition'],
-    mode: 'standard',
-    obj: '—',
+    mode: 'boss',
+    obj: 'boss',
     brief: '战线下沉到巢都底层的泄洪道，直面「腐朽先知」。',
     sections: [{ h: '背景', s: 1, p: '随「受诅咒的深处」上线的新关卡，配套 Prophet of Decay Boss 与限时活动。官方关卡设计日志专门讲过 Spillway 的环境与视觉。' }],
     keyFigures: [],
     sources: ['Fatshark 官方公告（2026-09-29）', 'Spillway 关卡设计日志'],
+    note: 'obj 记 boss：终点是专属首领 Prophet of Decay（腐朽先知）；游戏正式七类目标里没有 boss 类，这里按「带首领终点的任务」记。',
     updated: '2026-12-14'
   }
 );

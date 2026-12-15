@@ -7,5 +7,8 @@ window.DB.factions.push(
   { id: 'mechanicus', name: '机械神教', en: 'Adeptus Mechanicus', camp: 'ordo', badge: '机', brief: '技术考古学家海德昂与生物贤者卡里布在舰上采样、分析纳垢瘟疫。' },
   { id: 'admonition', name: '告诫会', en: 'The Admonition', camp: 'chaos', badge: '邪', brief: '在特提恩下层扎根的纳垢教派，借水质与兴奋剂扩散「赐福」。' },
   { id: 'moebian-6th', name: '莫比亚第六团', en: 'Moebian 6th', camp: 'chaos', badge: '六', aliases: ['莫比安第六团', 'Moebian Sixth'], brief: '回防特提恩后叛变的帝国卫队团，沃尔弗上尉麾下的叛军主力。' },
-  { id: 'atoma-nobility', name: '亚托玛贵族', en: 'Atoman Nobility', camp: 'civil', badge: '贵', brief: '马尔格雷夫与巴尔克特等家族，被指为腐化提供落脚点的内应。' }
+  { id: 'atoma-nobility', name: '亚托玛贵族', en: 'Atoman Nobility', camp: 'civil', badge: '贵', brief: '马尔格雷夫与巴尔克特等家族，被指为腐化提供落脚点的内应。' },
+  { id: 'moebian-53rd', name: '莫比亚第 53 团', en: 'Moebian 53rd', camp: 'ordo', badge: '五', aliases: ['53团', '钢头团', 'Moebian 53rd'], brief: '仍在效忠帝国的莫比亚团；政委杜坎带部进驻哀星号，与战帮既合作又摩擦。' },
+  { id: 'arbites', name: '法务部仲裁官', en: 'Adeptus Arbites', camp: 'ordo', badge: '法', aliases: ['Arbites', '仲裁官'], brief: '执行帝国法（Lex Imperialis）的执法者；2025-06 起以第五职业身份登舰，并派代表驻船。' },
+  { id: 'cartels', name: '卡特尔与康克莱夫', en: 'Cartels / The Conclave', camp: 'civil', badge: '帮', aliases: ['Conclave', '康克莱夫', '巢都黑帮'], brief: '把持特提恩地下生意的犯罪集团；巢都渣滓职业即来自被称作「康克莱夫」的卡特尔头目会。' }
 );

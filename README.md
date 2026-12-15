@@ -22,18 +22,20 @@ darktide-encyclopedia/
 ├─ data/
 │  ├─ schema.js          字段说明 + validateDB() 启动校验
 │  ├─ pinyin.js          汉字→拼音字典（生成物，scripts/gen_pinyin.py 产出，勿手改）
-│  ├─ factions.js        势力（按 3 类立场分组）
+│  ├─ factions.js        势力（9 个，按 3 类立场分组）
 │  ├─ zones.js           区域（key 与任务 zone 字段逐字一致）
-│  ├─ codex.js           词条（敌人图鉴 13 + 术语 12）
+│  ├─ codex.js           词条（敌人图鉴 13 + 术语 17）
 │  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
 │  ├─ origins.js         玩家创建：四段背景 + 罪名（21 项），阶段定义与待核备注也在此
-│  ├─ dialogue.js        NPC 场景对话：6 类场景 + CHAR_DIALOGUE（人物→场景要点，12 人有、5 人写明无台词原因）
-│  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（81 条，按 scene × who 标注）
+│  ├─ dialogue.js        NPC 场景对话：6 类场景 + CHAR_DIALOGUE（人物→场景要点，15 人有、7 人写明无台词原因）
+│  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（101 条，按 scene × who 标注，ref 标来源）
 │  ├─ updates.js         版本 / 剧情线（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
-│  └─ characters.js      人物（17 条）
+│  └─ characters.js      人物（22 条）
 ├─ scripts/
-│  └─ gen_pinyin.py      重生成 pinyin.js（pip install pypinyin 后运行）
+│  ├─ gen_pinyin.py      重生成 pinyin.js（pip install pypinyin 后运行）
+│  └─ validate.js        一键校验（node scripts/validate.js，有错退出码 1）
+├─ favicon.svg / robots.txt
 ├─ README.md
 └─ .nojekyll
 ```
@@ -61,7 +63,9 @@ darktide-encyclopedia/
 
 ## 数据规范
 
-完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果。九类条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`。
+完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果；命令行跑 `node scripts/validate.js`（有错退出码 1）。九类条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`。
+
+校验器除了字段与 id 引用，还会比对：区域 `key` 与任务 `zone` 逐字一致、场景 `who` 与人物 `CHAR_DIALOGUE` 双向一致、每条台词必须有 `zh` 且 `scene` / `who` 存在。
 
 **人物**
 
@@ -127,7 +131,7 @@ darktide-encyclopedia/
 
 | 时间线 | 用法 |
 |---|---|
-| 现实时间线 | 版本按上线日期排（2022-11-30 本体 → 2026-09-29 受诅咒的深处），剧情页与时间轴用这条 |
+| 现实时间线 | 版本按上线日期排（2022-11-30 本体 → 2026-12-07 见习修女职业），剧情页与时间轴用这条 |
 | 游戏内时间 | 官方未给出可用精确年份，**本站不填写、不推断**；涉及年份写「版本」而非「某年」 |
 
 ## 收录口径
@@ -168,10 +172,11 @@ darktide-encyclopedia/
 - **v1.2（已完成）** NPC 场景对话：6 类触发场景（含外部广播）+ 12 位人物的场景 → 要点、5 位写明无台词原因
 - **v1.3（已完成）** 台词原文：从公开转录摘录 81 条英文原句（舰上待机 64 / 任务简报 4 / 任务中插话 6 / 信任里程碑 6 / 限时活动 1），按人物 × 场景挂进抽屉
 - **v1.4（已完成）** 台词中译：81 条逐条译为中文，统一 40K 用语，界面中译为主、英文为辅
-- **v1.5（当前）** 官方中译对齐：全站专名切换为官方中译（旧称进 aliases），32 条台词中译改用 B 站《人物志：军士长莫罗》整理并标 `ref`
-- **v1.6** 待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法
+- **v1.5（已完成）** 官方中译对齐：全站专名切换为官方中译（旧称进 aliases），32 条台词中译改用 B 站《人物志：军士长莫罗》整理并标 `ref`
+- **v1.6（当前）** 补齐：5 位 NPC（哈洛薇特 / 杜坎 / 凯克斯 / 佐林 / 德拉戈）+ 3 个势力（第 53 团 / 法务部仲裁官 / 卡特尔）+ 任务「无人之境行动」与区域「康索拉之愚」+ 5 条机制词条（信任等级 / 难度等级 / 祝福与专长 / 死灵试炼 / 远征）+ 待核收口 + `scripts/validate.js` + 深色主题 + 移动端 + favicon / robots / meta
+- **v1.7** 可选：界面层中英切换、更多 NPC 台词转录
 
-当前数据：人物 17 · 版本 15 · 任务 24 · 区域 10 · 势力 6 · 词条 25（敌人 13 / 术语 12）· 职业 8（含 27 个性格）· 出身 21 · 场景 6 · 台词 81 · 关系 40 条。任务中 6 条目标类型标 `—`（待核），区域与所属版本已核对。
+当前数据：人物 22 · 版本 15 · 任务 24 · 区域 10 · 势力 9 · 词条 30（敌人 13 / 术语 17）· 职业 8（含 27 个性格）· 出身 21 · 场景 6 · 台词 101 · 关系 52 条。任务中仅「无人之境行动」的 obj 为 `—`（属 Operations，不归常规七类，非待核）。
 
 ## 部署
 

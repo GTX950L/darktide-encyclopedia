@@ -37,10 +37,10 @@ window.DB.origins.push(
   { id: 'cadia', type: 'origin', stage: 'homeworld', name: '卡迪亚', en: 'Cadia', brief: '已毁灭的要塞世界，它的陨落标志着不屈纪元（黑暗帝国）的开始。',
     sections: [
       { h: '设定', s: 0, p: '曾经是帝国最著名的要塞世界，被称为帝国之门的守门人。它的毁灭标志着不屈纪元的开端。' },
-      { h: '选择影响', s: 1, p: '据攻略站整理，选卡迪亚会在捏脸时解锁额外的紫色瞳色，并让老兵多一条语音选项（The Cut Throat 即卡迪亚出身）。此说法来自攻略站与二手整理，待官方资料复核。' }
+      { h: '选择影响', s: 1, p: '只有选卡迪亚才会在捏人界面解锁紫色瞳色（PC Gamer 报道明确；设定上卡迪亚人因紧邻恐惧之眼而演化出紫瞳）；用老兵游玩时，对话会提及卡迪亚的陨落，社区另称老兵因此多一个性格选项（The Cut Throat 即卡迪亚出身）。' }
     ],
-    sources: ['游侠网家园世界说明', 'Prima Games（Cadia 额外语音选项）'],
-    note: '紫瞳与额外语音属攻略站口径，官方公告未逐字确认，标为待核。', updated: '2026-12-15' },
+    sources: ['PC Gamer（Cadia 紫瞳与老兵台词）', '官方开发者日志（The Cut Throat 为卡迪亚人）'],
+    note: '紫瞳已由 PC Gamer 报道确认；「老兵多一个性格选项」为社区口径，未见官方公告逐字确认。', updated: '2026-12-15' },
   { id: 'mornax', type: 'origin', stage: 'homeworld', name: '莫尔纳克斯', en: 'Mornax', brief: '微小而残酷的采矿世界，以地狱般的条件产出坚韧阴郁的人。',
     sections: [{ h: '设定', s: 0, p: '微小的采矿世界，环境严酷到出名，产出的居民以坚韧、阴郁著称。' }],
     sources: ['官方角色档案（Fatshark 论坛）', '游侠网 / Prima Games 家园世界说明'], updated: '2026-12-15' },

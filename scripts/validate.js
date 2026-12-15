@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+/* 一键校验：node scripts/validate.js
+ * 依次加载 data/*.js，调用 schema.js 的 validateDB()；有 errors 退出码 1，可接 CI。
+ */
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const root = path.resolve(__dirname, '..');
+const files = [
+  'schema.js', 'pinyin.js', 'factions.js', 'zones.js', 'codex.js', 'classes.js',
+  'origins.js', 'dialogue.js', 'lines.js', 'missions.js', 'updates.js', 'characters.js'
+];
+
+const sandbox = { window: {}, console: { log() {}, error() {}, warn() {} } };
+vm.createContext(sandbox);
+for (const f of files) {
+  const p = path.join(root, 'data', f);
+  try {
+    vm.runInContext(fs.readFileSync(p, 'utf8'), sandbox, { filename: f });
+  } catch (e) {
+    console.error(`✗ 语法错误 ${f}: ${e.message}`);
+    process.exit(1);
+  }
+}
+
+const DB = sandbox.window.DB || {};
+const res = sandbox.window.validateDB(DB);
+const sum = {
+  '人物': DB.characters ? DB.characters.length : 0,
+  '版本': DB.updates ? DB.updates.length : 0,
+  '任务': DB.missions ? DB.missions.length : 0,
+  '区域': DB.zones ? DB.zones.length : 0,
+  '势力': DB.factions ? DB.factions.length : 0,
+  '词条': DB.codex ? DB.codex.length : 0,
+  '职业': DB.classes ? DB.classes.length : 0,
+  '出身': DB.origins ? DB.origins.length : 0,
+  '场景': DB.scenes ? DB.scenes.length : 0,
+  '台词': sandbox.window.LINES ? sandbox.window.LINES.length : 0
+};
+console.log((res.errors.length ? '❌' : '✅') + ' 校验结果：' + Object.entries(sum).map(([k, v]) => `${k} ${v}`).join(' · '));
+console.log(`errors ${res.errors.length} / warns ${res.warns.length}`);
+res.errors.forEach(e => console.log('  E ' + e));
+res.warns.forEach(w => console.log('  W ' + w));
+process.exit(res.errors.length ? 1 : 0);

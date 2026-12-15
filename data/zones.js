@@ -126,27 +126,10 @@ window.DB.zones.push(
     brief: '巢都区与区之间的空腔地带，藏着不属于常规街区的隐秘设施。',
     sections: [
       { h: '地理', s: 0, p: '不在特提恩常规街区序列里，而是跨区之间的虚空地带。空间尺度与光照条件都和巢都内部不同。' },
-      { h: '战况', s: 0, p: '目前仅「隐秘所·格洛丽安娜」一个任务，机制与所属版本仍待核。' }
+      { h: '战况', s: 0, p: '仅「隐秘所·格洛丽安娜」一个任务：2024-06-25「机械神的秘密」上线，目标是唤醒沉睡的机械教铸造复合体（此前预告名 Atelium Foundryplex Omega V）；旧名已并入该任务，不再单列区域。' }
     ],
-    sources: ['社区区域整理', 'Fatshark 官方公告（2024）'],
-    note: '区域内任务仅 1 条，版本归属待核。',
-    updated: '2026-12-14'
-  },
-  {
-    id: 'atelium',
-    type: 'zone',
-    key: 'Atelium Foundryplex Omega V',
-    name: '阿特利乌姆铸造复合体 Ω-V',
-    en: 'Atelium Foundryplex Omega V',
-    badge: '铸',
-    code: 'Omega V',
-    brief: '废弃的机械教研究站，机械教线索最集中的一处设施。',
-    sections: [
-      { h: '地理', s: 0, p: '机械教的研究与铸造设施，废弃后成为教派与叛军的活动空间。' },
-      { h: '战况', s: 0, p: '2024 年「机械神的秘密」开放，全区域仅一条任务，但环境叙事密度高。' }
-    ],
-    sources: ['Fatshark 官方公告（2024-06-25）'],
-    updated: '2026-12-14'
+    sources: ['Fatshark 官方公告（2024-06-25）', '社区区域整理'],
+    updated: '2026-12-15'
   },
   {
     id: 'spillway',
@@ -163,5 +146,21 @@ window.DB.zones.push(
     ],
     sources: ['Fatshark 官方公告（2026-09-29）', 'Spillway 关卡设计日志'],
     updated: '2026-12-14'
+  },
+  {
+    id: 'consora',
+    type: 'zone',
+    key: "Consora's Folly · 康索拉之愚",
+    name: '康索拉之愚',
+    en: "Consora's Folly",
+    badge: '愚',
+    code: 'Consora\'s Folly',
+    brief: '特提恩城墙外的废弃街区，无人之境行动在此展开。',
+    sections: [
+      { h: '地理', s: 0, p: '古老而战痕累累的特提恩里，整片街区都可能因年久失修而废弃；康索拉之愚就是其中一片，位于城墙之外的新战区。' },
+      { h: '战况', s: 0, p: '2025-12-02 补丁 1.10.0 的无人之境行动在这里打响：告诫会占据了废墟，并把一座失落战争留下的旧堡垒当作据点。区域目前仅「无人之境行动」1 个任务。' }
+    ],
+    sources: ['Fatshark 官方公告（1.10.0 补丁说明 / No Man\'s Land）'],
+    updated: '2026-12-15'
   }
 );

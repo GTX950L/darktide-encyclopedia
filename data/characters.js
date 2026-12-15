@@ -169,7 +169,7 @@ window.DB.characters.push(
       { id: 'grendyl', label: '服务于其行动' },
       { id: 'morrow', label: '同僚' }
     ],
-    missions: ['atelium-foundryplex'],
+    missions: ['clandestium-gloriana'],
     updates: ['launch', 'secrets-of-machine-god'],
     sources: ['游戏内台词', 'Fatshark 官方公告'],
     updated: '2026-12-14'
@@ -466,5 +466,144 @@ window.DB.characters.push(
     sources: ['Lexicanum（随从名单）'],
     note: '中文译名未见于官方，按通行音译，待官方中文版核对。',
     updated: '2026-12-14'
+  },
+  {
+    id: 'hallowette',
+    type: 'npc',
+    name: '艾丽斯·哈洛薇特',
+    en: 'Commodore Alice Hallowette',
+    aliases: ['哈洛薇特', 'Hallowette', 'Lady Alice', '艾丽斯夫人'],
+    camp: 'civil',
+    faction: 'mourningstar',
+    role: '准将 / 管事',
+    badge: '准',
+    status: 'active',
+    firstSeen: { update: 'launch', date: '2022-11-30' },
+    tags: ['哀星号', '舰上交易', 'Commodore\'s Vestures'],
+    brief: '哀星号的准将、舰上高级货与「特殊订单」的实际经手人；和莫罗互相使绊。',
+    sections: [
+      { h: '身份', s: 0, p: '被称为「准将」（Commodore）与「艾丽斯夫人」；掌管舰上的高级货轮换（Commodore\'s Vestures），也替人倒腾「特殊订单」。' },
+      { h: '舰上关系', s: 1, p: '与莫罗长期互相嘲讽：她嫌莫罗的人挡了生意、乱扣她的货，莫罗嫌她抬价、倒卖军需；布拉姆斯会敲打她别忘了管事职责。对佐拉则是生意伙伴：给废弃者做额外训练，条件是「只要 Aquila 还在流动」。' }
+    ],
+    relations: [
+      { id: 'brahms', label: '上级' },
+      { id: 'morrow', label: '冲突' },
+      { id: 'zola', label: '生意伙伴' }
+    ],
+    missions: [],
+    updates: ['launch'],
+    sources: ['游戏内舰上对话', 'Fandom（Sergeant Major Morrow / Explicator Zola 条目）', 'B 站《人物志：军士长莫罗》'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'dukane',
+    type: 'npc',
+    name: '达琳达·杜坎',
+    en: 'Commissar Darinda Dukane',
+    aliases: ['杜坎', '杜坎政委', 'Dukane', 'Commissar Dukane'],
+    camp: 'ordo',
+    faction: 'moebian-53rd',
+    role: '政委',
+    badge: '政',
+    status: 'active',
+    firstSeen: { update: 'grim-protocols', date: '2024-12-03' },
+    tags: ['第53团', '政委', 'Havoc'],
+    brief: '莫比亚第 53 团的政委；2024-12「阴森协议」随 Havoc 模式进驻哀星号，看不上审判庭战帮的作派。',
+    sections: [
+      { h: '身份', s: 0, p: '星界军政委，莫比亚第 53 团（钢头团）的指挥官。2024-12-03「阴森协议」把她与 Havoc 模式带到哀星号：Havoc 任务是「由政委划归星界军管辖」的，信任 30 解锁的也是杜坎的 Havoc 终端。' },
+      { h: '舰上关系', s: 1, p: '与莫罗有大量舰上对话：盘问他的哈米吉多顿经历、指出他的档案「大段缺失」、催他把人交出来，并嫌战帮「打的算什么仗」；同时不断催佐拉来见她。与兰尼克之间维持着公事公办、彼此提防的关系。' }
+    ],
+    relations: [
+      { id: 'morrow', label: '同袍 / 摩擦' },
+      { id: 'zola', label: '施压对象' },
+      { id: 'rannick', label: '互相戒备' },
+      { id: 'dragor', label: '同团' }
+    ],
+    missions: [],
+    updates: ['grim-protocols'],
+    sources: ['游戏内舰上对话', 'Fatshark 公告（Grim Protocols / Havoc 说明）', 'B 站《人物志：军士长莫罗》'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'kayex',
+    type: 'npc',
+    name: '凯克斯',
+    en: 'Enginseer Kayex',
+    aliases: ['凯克斯', 'Kayex', 'Kayex-8', '工程贤者'],
+    camp: 'ordo',
+    faction: 'mechanicus',
+    role: '工程贤者',
+    badge: '凯',
+    status: 'active',
+    firstSeen: { update: 'launch', date: '2022-11-30' },
+    tags: ['机械教', '机库维修', '窄巷 6-19'],
+    brief: '哀星号上的工程贤者：管机库吊索与锚定器的维护，和海德昂互相看不顺眼。',
+    sections: [
+      { h: '身份', s: 0, p: '机械教工程贤者（Enginseer），负责舰上偏实务的维护与修缮，与海德昂那种「技术考古」路线不同。' },
+      { h: '舰上关系', s: 0, p: '莫罗替他转达马佐齐对机库吊索、锚定器的投诉；他嫌海德昂方法论「荒诞致命」，海德昂则不满他插手自己的实验。窄巷 6-19 里，他与海德昂同为任务控制。' }
+    ],
+    relations: [
+      { id: 'hadron', label: '同行 / 不和' },
+      { id: 'morrow', label: '同舰' },
+      { id: 'masozi', label: '维修纠纷' }
+    ],
+    missions: ['warren-6-19'],
+    updates: ['launch'],
+    sources: ['游戏内舰上对话', 'Fandom（Warren 6-19 / Sergeant Major Morrow 条目）', 'B 站《人物志：军士长莫罗》'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'zorin',
+    type: 'npc',
+    name: '佐林',
+    en: 'Proctor-Exactant Zorin',
+    aliases: ['佐林', 'Zorin', '法务检察官'],
+    camp: 'ordo',
+    faction: 'arbites',
+    role: '法务检察官 / 驻舰代表',
+    badge: '法',
+    status: 'active',
+    firstSeen: { update: 'battle-for-tertium', date: '2025-06-23' },
+    tags: ['仲裁官', '驻舰代表', '法务部'],
+    brief: '法务部仲裁官在哀星号的代表，向指挥官沃特恩汇报，监督舰上仲裁官的行动。',
+    sections: [
+      { h: '身份', s: 0, p: '法务检察官（Proctor-Exactant），仲裁官指挥官沃特恩（Marshal Vortern）派驻哀星号的代表，指挥麾下的仲裁官。' },
+      { h: '戏份', s: 1, p: '官方开发者日志的原话大意：他短期内未必会有巨大影响，但会时刻提醒所有人——帝皇的审判已经在舰上。' }
+    ],
+    relations: [
+      { id: 'rannick', label: '同舰 / 提防' }
+    ],
+    missions: [],
+    updates: ['battle-for-tertium'],
+    sources: ['Fatshark 开发者日志（Dev blog: Behind the Arbitrators）'],
+    note: '公开转录中未见其逐句台词，场景对话待核。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'dragor',
+    type: 'npc',
+    name: '德拉戈',
+    en: 'Knight Commander Dragor',
+    aliases: ['德拉戈', 'Dragor', '骑士指挥官'],
+    camp: 'ordo',
+    faction: 'moebian-53rd',
+    role: '骑士指挥官',
+    badge: '骑',
+    status: 'active',
+    firstSeen: { update: 'no-mans-land', date: '2025-12-02' },
+    tags: ['第53团', '黎曼鲁斯', '无人之境'],
+    brief: '莫比亚第 53 团的骑士指挥官，带着黎曼鲁斯战车「狮心」号打无人之境行动。',
+    sections: [
+      { h: '身份', s: 0, p: '骑士指挥官（Knight Commander）。1.10.0「无人之境」行动中与打击小队同行，指挥黎曼鲁斯战车「狮心」号（Lionheart）攻入康索拉之愚。' },
+      { h: '口径', s: 1, p: '公开资料未见其舰上对话转录；所属团按同批剧情归入第 53 团，待后续核对。' }
+    ],
+    relations: [
+      { id: 'dukane', label: '同团' }
+    ],
+    missions: ['no-mans-land'],
+    updates: ['no-mans-land'],
+    sources: ['Fatshark 官方公告（1.10.0 补丁说明 / No Man\'s Land）'],
+    note: '所属团按同批剧情归入第53团，待核；无已核实场景台词。',
+    updated: '2026-12-15'
   }
 );

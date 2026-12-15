@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>暗潮档案 · 特提恩人物与剧情</title>
-<meta name="description" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比亚六团、告诫会、版本更新时间轴与任务。纯文本无图排版，支持中英别名搜索与剧透分级。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b57a4">
+<meta name="description" id="meta-desc" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比亚六团、告诫会、版本更新时间轴与任务。纯文本无图排版，支持中英别名搜索、拼音搜索、剧透分级与中英对照台词。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="暗潮档案">
+<meta property="og:title" id="meta-og-title" content="暗潮档案 · 特提恩人物与剧情">
+<meta property="og:description" id="meta-og-desc" content="《战锤 40K：暗潮》人物、剧情、任务、区域、词条、职业、出身与 NPC 场景对话档案。">
+<meta name="twitter:card" content="summary">
 <style>
 :root{
   --bg:#f2f6fb; --card:#ffffff; --ink:#14233b; --sub:#5c6d86; --line:#dde6f2;
@@ -182,7 +189,57 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   .search{flex:1 1 100%}
   .search input{width:100%}
   .grid{grid-template-columns:1fr}
+  nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{white-space:nowrap;flex:0 0 auto}
+  .drawer{width:100%}
+  .d-head{padding:16px 16px 12px}
+  .d-body{padding:14px 16px 50px}
+  .tbtn{height:36px;min-width:36px}
 }
+/* 主题切换按钮 */
+.tbtn{height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:15px;line-height:1;transition:.15s}
+.tbtn:hover{color:var(--brand);border-color:#b9cfe8}
+/* 深色主题：覆盖硬编码浅色值 */
+[data-theme="dark"]{
+  --bg:#0e141d; --card:#151d28; --ink:#dbe6f3; --sub:#8fa2b8; --line:#26303f;
+  --brand:#63a9ef; --brand2:#3d8fdc; --gold:#d9b76a;
+  --ordo:#5aa2ea; --chaos:#93a656; --civil:#a98bd8;
+  --sh:0 2px 10px rgba(0,0,0,.35);
+}
+[data-theme="dark"] .rule{background:linear-gradient(90deg,#0b57a4,#3d8fdc 55%,#1c5f96)}
+[data-theme="dark"] h1{background:linear-gradient(92deg,#a9d4ff,#3d8fdc);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="dark"] .search input,[data-theme="dark"] select.sp,[data-theme="dark"] .tbtn{background:#141e2b;color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .search kbd{background:#18232f;color:#8fa2b8}
+[data-theme="dark"] .chip{background:#141e2b;color:var(--sub)}
+[data-theme="dark"] .chip:hover{border-color:#3a5170}
+[data-theme="dark"] .chip.on{background:#173453;border-color:#2f6696;color:#8ec5ff}
+[data-theme="dark"] .card:hover{border-color:#35506e;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+[data-theme="dark"] .badge{background:color-mix(in srgb,var(--lc) 22%,#0f1722);border-color:color-mix(in srgb,var(--lc) 38%,#0f1722)}
+[data-theme="dark"] .brief,[data-theme="dark"] .sec p,[data-theme="dark"] .plist li,[data-theme="dark"] .rellist,[data-theme="dark"] .about p,[data-theme="dark"] .about li,[data-theme="dark"] .qzh{color:#bccadc}
+[data-theme="dark"] .en,[data-theme="dark"] .psub,[data-theme="dark"] .meta-line,[data-theme="dark"] .nav .cnt,[data-theme="dark"] .tl-time{color:#8194ab}
+[data-theme="dark"] .tag,[data-theme="dark"] .dchip,[data-theme="dark"] .relnote,[data-theme="dark"] .d-meta span,[data-theme="dark"] .pblock,[data-theme="dark"] .card{background:#141e2b;border-color:#26303f}
+[data-theme="dark"] .card{background:var(--card)}
+[data-theme="dark"] .tag{color:var(--sub);background:#1a2534;border-color:#2a3748}
+[data-theme="dark"] .dchip{color:#8ec5ff;background:#17283b;border-color:#2a3f57}
+[data-theme="dark"] .dchip:hover{background:#1d334b;border-color:#3d6b98}
+[data-theme="dark"] .qen{color:#7d91a9}
+[data-theme="dark"] .qref{color:#7f95ad;border-color:#2a3748}
+[data-theme="dark"] .pen{color:var(--ink)}
+[data-theme="dark"] .sp-flag{color:#d9b76a;border-color:#5a4a25;background:#2a2416}
+[data-theme="dark"] .tl::before{background:linear-gradient(180deg,#2a3748,#1a2431)}
+[data-theme="dark"] .tl-item::before{background:#151d28}
+[data-theme="dark"] .overlay{background:rgba(0,0,0,.55)}
+[data-theme="dark"] .drawer{background:#121a25;box-shadow:-12px 0 30px rgba(0,0,0,.45)}
+[data-theme="dark"] .d-head{background:linear-gradient(180deg,#16202d,#121a25)}
+[data-theme="dark"] .d-close:hover{background:#1c2836}
+[data-theme="dark"] .sp-btn{background:rgba(42,36,22,.72);border-color:#5a4a25}
+[data-theme="dark"] .rel a{background:#17283b;border-color:#2a3f57;color:#9cc9f5}
+[data-theme="dark"] .rel a:hover{background:#1d334b;border-color:#3d6b98}
+[data-theme="dark"] .note{background:#2a2416;border-color:#5a4a25;color:#d9b76a}
+[data-theme="dark"] code{background:#1a2534;border-color:#2a3748;color:#9cc9f5}
+[data-theme="dark"] .about th{background:#1a2534}
+[data-theme="dark"] .empty b{color:#bccadc}
 </style>
 </head>
 <body>
@@ -193,7 +250,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.5</p>
+      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.6</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -205,6 +262,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <option value="1" selected>剧透：标准</option>
         <option value="2">剧透：全开</option>
       </select>
+      <button class="tbtn" id="themeBtn" title="切换深色 / 浅色" aria-label="切换深色浅色">◐</button>
     </div>
   </div>
 </header>
@@ -622,7 +680,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <h2>两条时间线，不要混用</h2>
       <table>
         <tr><th style="width:130px">时间线</th><th>用法</th></tr>
-        <tr><td>现实时间线</td><td>版本更新按上线日期排序（2022-11-30 本体 → 2026-09-29 受诅咒的深处），剧情页与时间轴用这条</td></tr>
+        <tr><td>现实时间线</td><td>版本更新按上线日期排序（2022-11-30 本体 → 2026-12-07 见习修女职业），剧情页与时间轴用这条</td></tr>
         <tr><td>游戏内时间</td><td>官方未给出可用的精确年份，本站不填写、不推断；涉及年份一律写「版本」而不是「某年」</td></tr>
       </table>
 
@@ -647,24 +705,43 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 
       <h2>当前数据</h2>
       <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。不猜测、不填补。</p>
+      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1）。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」因属行动（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
       <table>
         <tr><th style="width:88px">版本</th><th>范围</th><th style="width:70px">状态</th></tr>
         <tr><td>v0.1</td><td>框架 + 启动校验 + 五视图</td><td>已完成</td></tr>
         <tr><td>v0.3</td><td>舰上配角 5 人 + 2026 职业缺口</td><td>已完成</td></tr>
-        <tr><td>v0.5</td><td>任务库 24 条 + 区域视图 10 个区域</td><td>已完成</td></tr>
-        <tr><td>v0.8</td><td>敌人图鉴 13 条 + 术语表 9 条</td><td>已完成</td></tr>
-        <tr><td>v1.0</td><td>八职业背景线 + 以人为中心的关系图 + 拼音搜索</td><td>已完成</td></tr>
-        <tr><td>v1.1</td><td>玩家角色：背景选项 21 项 + 八职业 27 个性格档案 + 性格 / 队内对话 / 任务修正 词条</td><td>已完成</td></tr>
-        <tr><td>v1.2</td><td>NPC 场景对话：6 类触发场景（含外部广播）+ 17 位人物的场景 → 要点，无台词者写原因</td><td>已完成</td></tr>
-        <tr><td>v1.3</td><td>台词原文：从公开转录摘录英文原句，按人物 × 场景挂在抽屉里（不翻译、保留拼写）</td><td>已完成</td></tr>
-        <tr><td>v1.4</td><td>台词中译：81 条逐条译为中文，按 40K 用语统一，中译为主、英文原句为辅</td><td>已完成</td></tr>
-        <tr><td>v1.5</td><td>官方中译对齐：全站专名切换（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区），32 条台词中译改用 B 站《人物志：军士长莫罗》整理并标来源</td><td>已完成</td></tr>
-        <tr><td>v1.6</td><td>待核收口：6 条任务目标类型、Clandestium 版本归属、卡迪亚紫瞳说法</td><td>待做</td></tr>
+        <tr><td>v0.5</td><td>任务库 + 区域视图</td><td>已完成</td></tr>
+        <tr><td>v0.8</td><td>敌人图鉴 + 术语表 + 区域视图</td><td>已完成</td></tr>
+        <tr><td>v1.0</td><td>八职业背景线 + 关系图 + 拼音搜索</td><td>已完成</td></tr>
+        <tr><td>v1.1</td><td>玩家角色：背景选项 + 性格档案 + 机制词条</td><td>已完成</td></tr>
+        <tr><td>v1.2</td><td>NPC 场景对话 6 类 + 人物场景要点</td><td>已完成</td></tr>
+        <tr><td>v1.3</td><td>台词原文：公开转录英文原句</td><td>已完成</td></tr>
+        <tr><td>v1.4</td><td>台词中译：81 条逐条译为中文</td><td>已完成</td></tr>
+        <tr><td>v1.5</td><td>官方中译对齐：全站专名切换，32 条台词改用 B 站整理</td><td>已完成</td></tr>
+        <tr><td>v1.6</td><td>补齐：5 位 NPC + 3 个势力 + 无人之境行动与康索拉之愚 + 5 条机制词条 + 待核收口（任务类型 / Clandestium / 卡迪亚）+ 校验脚本 + 深色主题 + 移动端 + 分享元信息</td><td>已完成</td></tr>
+        <tr><td>v1.7</td><td>可选：界面层中英切换、更多 NPC 台词转录</td><td>待做</td></tr>
       </table>
-      <p class="updated">v1.5 · 官方中译对齐 · 2026-12-15</p>
+
+      <h2>变更记录</h2>
+      <table>
+        <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.6</td><td>新增人物：艾丽斯·哈洛薇特、达琳达·杜坎、凯克斯、佐林、德拉戈；新增势力：莫比亚第 53 团、法务部仲裁官、卡特尔与康克莱夫；新增任务「无人之境行动」与区域「康索拉之愚」；新增词条：信任等级、难度等级、祝福与专长、死灵试炼、远征；<b>勘误</b>：Atelium Foundryplex Omega V 与 Clandestium Gloriana 实为同一任务，已合并（原误作两条）；任务目标类型补齐（谍报 / 破坏 / 调查 / 修复 / boss）；卡迪亚紫瞳改记已核实；新增 <code>scripts/validate.js</code>、深色主题、移动端优化、favicon / sitemap / 分享元信息</td></tr>
+        <tr><td>v1.5</td><td>专名切换官方中译：哀星号、特提恩、亚托玛、哈米吉多顿、废弃者、海德昂、哈洛薇特、马佐齐、莫比亚、沙漏区；Wyrmwood→苦艾（苦艾特工），Explicator→刑讯者；32 条台词中译改用 B 站《人物志：军士长莫罗》整理</td></tr>
+        <tr><td>v1.3–1.4</td><td>NPC 台词：81 条公开转录英文原句 + 中文译文；先为本站译，后按来源逐条标记</td></tr>
+        <tr><td>v1.2</td><td>NPC 场景对话 6 类：舰上待机、任务简报、任务中插话、信任里程碑、限时活动、外部广播</td></tr>
+      </table>
+
+      <h2>工程与访问</h2>
+      <table>
+        <tr><th style="width:110px">项</th><th>说明</th></tr>
+        <tr><td>校验</td><td>data 改动后跑 <code>node scripts/validate.js</code>；校验器会比对区域 key 与任务 zone、场景 who 与人物对话要点、台词 scene/who 引用</td></tr>
+        <tr><td>搜索</td><td>中文 / 英文 / 别名 / 拼音（<code>zuola</code>、<code>agstzl</code>）；旧译名已留作别名</td></tr>
+        <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
+        <tr><td>分享</td><td>有 favicon.svg、robots.txt 与 og / description 元信息；hash 路由的页面给社交平台的抓取预览可能只能拿到站点级标题；sitemap 需等上线地址确定后再生成</td></tr>
+      </table>
+      <p class="updated">v1.6 · 内容补齐与工程收尾 · 2026-12-15</p>
     </div>`;
   }
 
@@ -817,6 +894,20 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
   }
 
+  const BASE_DESC = (document.getElementById('meta-desc') && document.getElementById('meta-desc').getAttribute('content')) || '';
+  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', player:'玩家', dialogue:'对话', relations:'关系', about:'关于'};
+  function updateMeta(){
+    const v = VIEW_TITLE[state.view] || '档案';
+    let title = `${v} · 暗潮档案`;
+    let desc = BASE_DESC;
+    if(state.open){
+      const x = ({c:cmap,u:umap,m:mmap,z:zmap,x:xmap,j:jmap,o:omap,s:smap}[state.open.kind]||{})[state.open.id];
+      if(x){ title = `${x.name} · ${v} · 暗潮档案`; if(x.brief) desc = x.brief; }
+    }
+    document.title = title;
+    const set = (id, val) => { const el = document.getElementById(id); if(el) el.setAttribute('content', val); };
+    set('meta-desc', desc); set('meta-og-title', title); set('meta-og-desc', desc);
+  }
   function render(){
     renderNav();
     const box=$('#app');
@@ -832,6 +923,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     else if(state.view==='relations') box.innerHTML=viewRelations();
     else box.innerHTML=viewAbout();
     renderDrawer();
+    updateMeta();
   }
 
   function open(kind,id,push){ state.open={kind,id}; setHash(kind+'/'+id, push!==false); render(); }
@@ -868,6 +960,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     localStorage.setItem('dt-spoiler', state.spoiler);
     renderDrawer();
   });
+  /* 主题：未设置时跟随系统，点 ◐ 手动切换（记 localStorage） */
+  const applyTheme = t => { document.documentElement.dataset.theme = t; localStorage.setItem('dt-theme', t); };
+  const savedTheme = localStorage.getItem('dt-theme');
+  applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
   $('#dclose').addEventListener('click', close);
   $('#overlay').addEventListener('click', close);
   document.addEventListener('keydown', e => {

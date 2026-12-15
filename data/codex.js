@@ -404,5 +404,87 @@ window.DB.codex.push(
     sources: ['游戏内任务板', '玩家社区修正整理（Steam 指南 / 苦修合集）'],
     note: '修正名单与台词关系来自社区整理，官方未逐条公示，待核。',
     updated: '2026-12-15'
+  },
+  {
+    id: 'trust',
+    type: 'codex', category: 'term',
+    name: '信任等级',
+    en: 'Path of Trust',
+    aliases: ['Path of Trust', '信任', '等级'],
+    badge: '信',
+    brief: '1 到 30 级的角色成长线：等级就是审判庭对你的信任，节点解锁过场、功能与难度。',
+    sections: [
+      { h: '是什么', s: 0, p: '信任等级（最高 30）既是账号等级也是剧情进度：升到节点会触发舰上过场，由不同 NPC 出面（1 级格伦迪尔全息入役、4 级海德昂评估、14 级兰尼克查内鬼、30 级正式成为侍僧等），并解锁军械库、灵能室、梅尔克合约、Havoc 终端等功能。' },
+      { h: '和难度', s: 0, p: '不同难度档随信任等级解锁，具体档位见「难度等级」词条。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内 Path of Trust', 'Fandom（Path of Trust 条目）'],
+    note: '具体节点以游戏内为准；社区整理的等级表偶有出入。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'difficulty',
+    type: 'codex', category: 'term',
+    name: '难度等级',
+    en: 'Difficulty Tiers',
+    aliases: ['Uprising', 'Malice', 'Heresy', 'Damnation', 'Auric'],
+    badge: '难',
+    brief: '任务板上的四档常规难度（另加金级变体），随信任等级逐步解锁。',
+    sections: [
+      { h: '档位', s: 0, p: '常规四档：Uprising（起义）、Malice（恶意）、Heresy（异端）、Damnation（天罚），后者另有金级（Auric）变体。中文名为通行译法，游戏内中文以官方为准。' },
+      { h: '解锁', s: 0, p: '随信任等级逐步开放：Uprising 在 1 级、Malice 约 6–7 级、Heresy 约 15–16 级、Damnation 约 24 级。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内任务板', 'Fandom（Path of Trust 条目）'],
+    note: '中文难度名未见于官方中文资料，标为通行译法待核；解锁等级以游戏内为准。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'blessing',
+    type: 'codex', category: 'term',
+    name: '祝福与专长',
+    en: 'Blessings & Perks',
+    aliases: ['Blessings', 'Perks', '军械改造'],
+    badge: '祝',
+    brief: '武器与圣物上的两条改造线：祝福是特殊词条，专长是数值词条；在圣所由海德昂处理。',
+    sections: [
+      { h: '是什么', s: 0, p: '每把武器可带祝福（Blessings，带独特效果，如击杀爆炸、换弹加速）与专长（Perks，基础数值词条，如伤害、暴击）；圣物（Curios）另有自己的词条。2024-09「解锁与装填」对这套系统做过大改。' },
+      { h: '在哪做', s: 0, p: '在哀星号圣所（Shrine of the Omnissiah）由海德昂处操作；具体规则随补丁调整，此处不抄数值。' }
+    ],
+    updates: ['launch', 'unlocked-and-loaded'],
+    sources: ['游戏内圣所', 'Fatshark 公告（Unlocked and Loaded）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'mortis-trials',
+    type: 'codex', category: 'term',
+    name: '死灵试炼',
+    en: 'Mortis Trials',
+    aliases: ['Mortis Trials', '试炼', '波次生存'],
+    badge: '试',
+    brief: '塞弗妮主持的波次生存模式：没有路线与目标，守住阵地撑过一波波敌人。',
+    sections: [
+      { h: '是什么', s: 0, p: '2025-03-25「噩梦与幻象」加入的生存模式：队伍在塞弗妮编织的幻境里顶住递增的敌潮，奖励与增益以「放纵」（indulgence）命名。' },
+      { h: '入口', s: 0, p: '信任 13 解锁，在灵能室（Psykhanium）进入；「舰长的秘密」也在这套模式里放进了布拉姆斯的记忆回声。' }
+    ],
+    updates: ['nightmares-and-visions'],
+    sources: ['Fatshark 官方公告（Nightmares & Visions / Mortis Trials 介绍）', '游戏内模式'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'expeditions',
+    type: 'codex', category: 'term',
+    name: '远征',
+    en: 'Expeditions',
+    aliases: ['Expeditions', 'Expedition', 'Deadside Run'],
+    badge: '征',
+    brief: '2026-03「巢都之外」加入的远行玩法：比常规任务更长、更远，带着自己的节奏与奖励。',
+    sections: [
+      { h: '是什么', s: 0, p: '比常规任务板更长的远行行动（如 Deadside Run），把战线拉出特提恩、扩展到亚托玛主星其他区域；官方定位是「延伸的远征行动」，有自己的节奏与奖励。' },
+      { h: '和任务板的区别', s: 0, p: 'Expeditions 是玩法模式，不按 strike / raid 那七类归档，所以版本的 missions 字段留空，单独成条。' }
+    ],
+    updates: ['beyond-the-hive'],
+    sources: ['Fatshark 官方公告（2026-03-17，Beyond the Hive / 1.11.0）', '社区模式整理'],
+    updated: '2026-12-15'
   }
 );
