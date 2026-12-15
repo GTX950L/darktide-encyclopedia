@@ -18,14 +18,15 @@
 
 ```
 darktide-encyclopedia/
-├─ index.html            渲染层：样式 + 九视图 + hash 路由 + 详情抽屉
+├─ index.html            渲染层：样式 + 十视图 + hash 路由 + 详情抽屉
 ├─ data/
 │  ├─ schema.js          字段说明 + validateDB() 启动校验
 │  ├─ pinyin.js          汉字→拼音字典（生成物，scripts/gen_pinyin.py 产出，勿手改）
 │  ├─ factions.js        势力（按 3 类立场分组）
 │  ├─ zones.js           区域（key 与任务 zone 字段逐字一致）
-│  ├─ codex.js           词条（敌人图鉴 13 + 术语 9）
-│  ├─ classes.js         职业（8 个可玩职业，只写背景与定位）
+│  ├─ codex.js           词条（敌人图鉴 13 + 术语 12）
+│  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
+│  ├─ origins.js         玩家创建：四段背景 + 罪名（21 项），阶段定义与待核备注也在此
 │  ├─ updates.js         版本 / 剧情线（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
 │  └─ characters.js      人物（17 条）
@@ -37,7 +38,7 @@ darktide-encyclopedia/
 
 新增内容只加数据，不动渲染层。
 
-## 九个视图
+## 十个视图
 
 | 视图 | 作用 | 路由 |
 |---|---|---|
@@ -47,16 +48,17 @@ darktide-encyclopedia/
 | 区域 | 10 个区域，卡上显示任务数，点进去看本区任务与涉及版本 | `#/zones` |
 | 势力 | 按立场分组，点进去看该势力人物与相关任务 | `#/factions` |
 | 词条 | 敌人图鉴 + 术语表，可按「敌人 / 术语」筛选 | `#/codex` |
-| 职业 | 8 个可玩职业，卡上标注加入版本与日期 | `#/classes` |
+| 职业 | 8 个可玩职业，含各自的可选性格档案 | `#/classes` |
+| 玩家 | 角色创建五段（家园世界 / 童年 / 成长 / 决定性时刻 / 罪名）+ 八职业性格总表 + 对话变量表 | `#/player` |
 | 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心 | `#/relations` |
 | 关于 | 收录口径、剧透分级、数据规范、路线 | `#/about` |
-| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>` |
+| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>`、`#/o/<id>` |
 
 `/` 或 `Ctrl+K` 聚焦搜索，`Esc` 关抽屉。搜索覆盖中文名、英文名、别名、标签、正文，以及**拼音**：全拼（`zuola` → 奥古斯汀·佐拉）和首字母（`agstzl`）都能命中。字典来自 `data/pinyin.js`，数据里出现新汉字后要重跑 `python scripts/gen_pinyin.py`（依赖 `pypinyin`）；多音字按常用读音处理，如「长」按 chang。
 
 ## 数据规范
 
-完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果。七类条目：`character` / `faction` / `zone` / `codex` / `class` / `update` / `mission`。
+完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果。八类条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `update` / `mission`。
 
 **人物**
 
@@ -94,7 +96,13 @@ darktide-encyclopedia/
 - `category: 'term'` 术语，写清「在这款游戏里指什么」，不是 40K 通用设定摘抄。
 - 两者都可挂 `updates` 指回版本。
 
-**职业（class）** — `id / name / en / badge / role / added / brief / sections / sources`。`added` 必须是 `updates.js` 里的版本 id；**只写背景与定位，不写天赋节点与数值**。
+**职业（class）** — `id / name / en / badge / role / added / brief / sections / sources`，以及 `personalities: [{ en, zh, brief? }]`。`added` 必须是 `updates.js` 里的版本 id；**只写背景与定位，不写天赋节点与数值**。性格是可选语音档案，无官方描述的性格只写 `en` 与 `zh`。
+
+**玩家背景（origin）** — `id / stage / name / en / brief / sections / sources`，可选 `applies`（与家园世界联动的阶段才填）。`stage` 取 `homeworld / childhood / growing-up / defining-moment / sentence`，阶段中文名、顺序与**待核备注**放在 `origins.js` 的 `ORIGIN_STAGES` 与 `ORIGIN_STAGE_NOTES`。
+
+- 官方从未公布完整背景选项池：**只收能核到的项**；只有社区线索的候选项写进 `ORIGIN_STAGE_NOTES`，不入库。
+- 四段背景不改变数值——这是口径底线。真正决定语音与互动的是「职业 + 性格」；「出身决定台词」属二手说法，只能进 `note`。
+- 中文性格名是通行译法，官方中文未统一；斯基塔里四性格英文名来自社区维基，已在 `note` 标注。
 
 **关系视图**不单独存数据，直接从 `characters.js` 的 `relations` 双向推导：中心人物指向别人用他的 `relations`，指向中心的人由全库反查得到。所以补一条 `relations` 两端的关系图同时生效，不用双写。
 
@@ -125,6 +133,7 @@ darktide-encyclopedia/
 - 未确认的传闻写进 `note`，不进正文。例：沃尔弗记为 `escaped`（官方未确认死亡），不写「已击杀」。
 - 游戏机制不冒充剧情：卡纳克双胞胎的 Boss 可重复挑战，剧情状态仍为已死亡。
 - 敌人词条不写数值：血量、伤害、射程随补丁变动，写进来必然过期，只保留识别特征与定位。
+- 玩家背景不改变数值：真正影响语音与互动的是「职业 + 性格」；「出身决定台词」属二手口径，只进 `note`。
 - 口径有分歧时并列说明，不擅自选边。例：部分 Wiki 同时把兰尼克与佐拉写作「second-in-command」，本站表述为「核心副手」。
 
 ## 剧透分级
@@ -143,10 +152,11 @@ darktide-encyclopedia/
 - **v0.3（已完成）** 舰上配角 5 人（卡里布、克拉尔、普莱恩、博罗维奇、伊尼戈）+ 2026 职业缺口（Skitarii、见习修女）
 - **v0.5（已完成）** 任务库全量 24 条 + 区域视图 10 个区域，区域与任务双向互链
 - **v0.8（已完成）** 敌人图鉴 13 条（Dreg / Scab 派系差异、精英与 Boss）+ 术语表 9 条
-- **v1.0（当前）** 八职业背景线 + 以人为中心的关系图（SVG，无图片）+ 拼音搜索（全拼 / 首字母）
-- **v1.1** 待核项收口 + 可选英文层
+- **v1.0（已完成）** 八职业背景线 + 以人为中心的关系图（SVG，无图片）+ 拼音搜索（全拼 / 首字母）
+- **v1.1（当前）** 玩家角色线：四段背景与罪名 21 项（家园世界 8 / 童年 4 / 成长 4 / 决定性时刻 4 / 罪名 1）+ 八职业 27 个性格档案 + 性格 / 队内对话 / 任务修正 3 条词条
+- **v1.2** 待核收口：6 条任务目标类型、Clandestium 版本归属、见习修女上线日、卡迪亚紫瞳说法
 
-当前数据：人物 17 · 版本 15 · 任务 24 · 区域 10 · 势力 6 · 词条 22（敌人 13 / 术语 9）· 职业 8 · 关系 40 条。任务中 6 条目标类型标 `—`（待核），区域与所属版本已核对。
+当前数据：人物 17 · 版本 15 · 任务 24 · 区域 10 · 势力 6 · 词条 25（敌人 13 / 术语 12）· 职业 8（含 27 个性格）· 出身 21 · 关系 40 条。任务中 6 条目标类型标 `—`（待核），区域与所属版本已核对。
 
 ## 部署
 

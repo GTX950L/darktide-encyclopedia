@@ -87,12 +87,22 @@ window.FIELD_DOCS = {
       badge: '汉字徽标：老 / 狂 / 灵 / 欧 / 仲 / 滓 / 机 / 修',
       说明: '只写背景与定位，不写天赋节点与数值（随补丁变动）'
     }
+  },
+  origin: {
+    必填: ['id', 'stage', 'name', 'en', 'brief', 'sections', 'sources'],
+    说明: {
+      id: 'slug，URL：index.html#/o/crucis',
+      stage: 'homeworld | childhood | growing-up | defining-moment | sentence（选项顺序与中文名见 origins.js 的 ORIGIN_STAGES）',
+      applies: '可用星球（仅童年等与家园世界联动的阶段填写）',
+      personalities: '（class 专用）[{ en, zh, brief? }]，可选性格/语音档案；无官方描述时只写 en 与 zh',
+      verified: '未核实项不要入库；未核实的候选写进 ORIGIN_STAGE_NOTES，并标注待核'
+    }
   }
 };
 
 window.validateDB = function (db) {
   const errors = [], warns = [];
-  const ids = { faction: new Set(), character: new Set(), update: new Set(), mission: new Set(), zone: new Set(), codex: new Set(), class: new Set() };
+  const ids = { faction: new Set(), character: new Set(), update: new Set(), mission: new Set(), zone: new Set(), codex: new Set(), class: new Set(), origin: new Set() };
   const zoneKeys = new Set();
   const dup = (kind, id) => { if (ids[kind].has(id)) errors.push(`[${kind}] id 重复: ${id}`); ids[kind].add(id); };
 
@@ -144,9 +154,16 @@ window.validateDB = function (db) {
     if (!k.id || !k.name) errors.push('[class] 缺少 id/name');
     dup('class', k.id);
     if (!ids.update.has(k.added)) errors.push(`[class] ${k.id} 的加入版本不存在: ${k.added}`);
+    (k.personalities || []).forEach(p => { if (!p.en) errors.push(`[class] ${k.id} 的性格缺少英文名`); });
+  });
+  const stages = new Set((window.ORIGIN_STAGES || []).map(s => s.id));
+  (db.origins || []).forEach(o => {
+    if (!o.id || !o.name) errors.push('[origin] 缺少 id/name');
+    dup('origin', o.id);
+    if (!stages.has(o.stage)) errors.push(`[origin] ${o.id} 的 stage 非法: ${o.stage}`);
   });
 
-  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length}`, 'font-weight:600');
+  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length}`, 'font-weight:600');
   errors.forEach(m => console.error(m));
   warns.forEach(m => console.warn(m));
   return { errors, warns };

@@ -352,5 +352,56 @@ window.DB.codex.push(
     updates: ['launch'],
     sources: ['游戏内台词', '官方区域说明'],
     updated: '2026-12-14'
+  },
+  {
+    id: 'personality',
+    type: 'codex', category: 'term',
+    name: '性格（语音档案）',
+    en: 'Personality',
+    aliases: ['Personality', '语音档案', 'Voice Profile'],
+    badge: '性',
+    brief: '创建角色时挑的「语音性格」：决定你在任务里怎么说话、怎么骂人。',
+    sections: [
+      { h: '是什么', s: 0, p: '每个职业自带 3–4 个可选性格（如老兵的尖兵 / 兵油子 / 割喉者，见习修女的圣徒 / 士兵 / 殉道者 / 幸存者），本质是一套配音与台词档案。官方原话：性格是职业的一部分（"the Personalities are part of the Class"）。' },
+      { h: '和背景的区别', s: 0, p: '家园世界、童年、成长、决定性时刻四段背景只影响人设、少量台词语气与个别外观；不改变数值。真正实质影响语音、对话与互动的，是职业 + 性格。' },
+      { h: '数量', s: 0, p: '老兵、狂信徒、灵能者、仲裁官、巢都渣滓各 3 个；欧格林 4 个（2025-12-02 追加 The Heavy）；斯基塔里、见习修女各 4 个。' }
+    ],
+    updates: ['launch', 'no-mans-land'],
+    sources: ['官方开发者日志（VOICES OF THE 41ST MILLENNIUM）', '官方公告（Hive Scum / Novitiate / Skitarii 职业页）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'banter',
+    type: 'codex', category: 'term',
+    name: '队内对话',
+    en: 'Banter',
+    aliases: ['Banter', '闲聊', '互呛'],
+    badge: '聊',
+    brief: '任务途中角色之间自动触发的闲聊与互呛，按「谁和谁」的关系写。',
+    sections: [
+      { h: '是什么', s: 0, p: '跑图时队友之间自己聊起来的台词，官方称有「成千上万条」。角色会按职业与性格互相起绰号：对喜欢的职业和讨厌的职业用不同叫法，这些称呼决定了大部分对话的底色。' },
+      { h: '行为触发', s: 0, p: '除了性格组合，行为也会触发台词：有人抢弹药、误伤队友、倒地不救、站位太远，或灵能者过度用灵能时，队友会开口提醒甚至骂人。' }
+    ],
+    updates: ['launch'],
+    sources: ['官方开发者日志（PLAYER CHARACTERS & VO）', '官方 Hive Scum / Novitiate 开发者日志'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'modifier',
+    type: 'codex', category: 'term',
+    name: '任务修正',
+    en: 'Mission Modifier',
+    aliases: ['Modifier', 'Condition', '修正词条'],
+    badge: '修',
+    brief: '任务板上附加的环境与敌情修正，改变战斗条件，也是语音氛围的一部分。',
+    sections: [
+      { h: '是什么', s: 0, p: '任务卡上附带的条件修饰，改变这一局的战斗环境或敌情构成。社区常见整理包括：通风净化（Ventilation Purge）、电源中断（Power Supply Interruption）、高强度（Hi-Intensity）、突击队试炼（Shock Troop Gauntlet）、怪物（Monstrous）、纳垢赐福（Nurgle-Blessed）等。' },
+      { h: '与 Havoc 的关系', s: 1, p: '2024 年 12 月「阴森协议」加入的终局模式 Havoc 有自己独立的修正池，逐级叠加难度修正——与普通任务板的修正不是同一套。' },
+      { h: '和对话的关系', s: 0, p: '玩家社区认为不同修正会带来对应氛围台词，但官方未逐条说明；本站只记「修正是体验变量」，不把「修正必改某句台词」写成事实。' }
+    ],
+    updates: ['launch', 'grim-protocols'],
+    sources: ['游戏内任务板', '玩家社区修正整理（Steam 指南 / 苦修合集）'],
+    note: '修正名单与台词关系来自社区整理，官方未逐条公示，待核。',
+    updated: '2026-12-15'
   }
 );
