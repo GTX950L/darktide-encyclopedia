@@ -73,7 +73,7 @@ darktide-encyclopedia/
   en: 'Explicator Orgustine Zola',
   camp: 'ordo',                       // ordo 审判庭 | chaos 混沌叛军 | civil 中立平民
   faction: 'inquisition',             // 必须是 factions.js 中的 id
-  role: '阐释官',
+  role: '刑讯者',
   badge: '审',
   status: 'active',                   // active | dead | escaped | missing | unknown
   firstSeen: { update: 'launch', date: '2022-11-30' },
@@ -112,7 +112,7 @@ darktide-encyclopedia/
 - 人物侧的对话要点不写在 `characters.js`，而是集中在 `dialogue.js` 的 `CHAR_DIALOGUE`（`{ 人物id: [{ scene, note }] }`），启动时并入 `characters[].dialogue`；没有已核实台词的人物写进 `CHAR_DIALOGUE_NOTES` 说明原因（沃尔弗、双胞胎、卡里布、博罗维奇、伊尼戈）。
 - **不逐字抄台词库**：只写「场景 → 要点」，原文最多短引一句并注明来源；台词随版本增补（Patch 14 一次加了 40+ 条 Hub Announcements），全集看来源链接。
 - **台词原文（lines.js）**：`window.LINES = [{ scene, who, zh, text, ref? }]`，英文原句只从公开转录（Fandom/BreezeWiki 的 Vox Chatter 段、任务台词页、Fatshark 论坛转录帖）摘取，保留转录中的拼写与标点（含 `[Sotto]`、`...`），不改写；`zh` 为中文译文——标 `ref: 'bili'` 的取自 B 站《人物志：军士长莫罗》中文整理（视作游戏内中文字幕的公开整理，个别术语按全站统一名归一，如 Krall→克拉尔、流放者→废弃者），其余为本站译；`ref` 缺省即本站译。不补残句、不改原意。界面以中译为主、英文原句作小字对照。不做全量台词库，也不解包游戏文件。
-- **专名口径**：全站专名以官方中译为准——哀星号（Mourningstar）、特提恩（Tertium）、亚托玛（Atoma）、哈米吉多顿（Armageddon）、废弃者（Rejects）、海德昂（Hadron）、哈洛薇特（Hallowette）、马佐齐（Masozi）、莫比亚（Moebian）、沙漏区（Hourglass）；旧称（悲悼星号、特提乌姆、阿托玛、阿玛吉顿、弃儿、哈德隆、马索齐、莫比安、沙漏港）保留在相关条目的 `aliases` 里供搜索命中。
+- **专名口径**：全站专名以官方中译为准——哀星号（Mourningstar）、特提恩（Tertium）、亚托玛（Atoma）、哈米吉多顿（Armageddon）、废弃者（Rejects）、海德昂（Hadron）、哈洛薇特（Hallowette）、马佐齐（Masozi）、莫比亚（Moebian）、沙漏区（Hourglass）、苦艾（Wyrmwood，成员称苦艾特工）；Explicator 作「刑讯者」（Interrogator 仍作「拷问官」）；旧称（悲悼星号、特提乌姆、阿托玛、阿玛吉顿、弃儿、哈德隆、马索齐、莫比安、沙漏港、怀姆伍德、阐释官）保留在相关条目的 `aliases` 里供搜索命中。
 
 **关系视图**不单独存数据，直接从 `characters.js` 的 `relations` 双向推导：中心人物指向别人用他的 `relations`，指向中心的人由全库反查得到。所以补一条 `relations` 两端的关系图同时生效，不用双写。
 

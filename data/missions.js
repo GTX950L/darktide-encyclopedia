@@ -14,7 +14,7 @@ window.DB.missions.push(
     mode: 'standard',
     obj: 'prologue',
     brief: '序章：囚船被劫，玩家在这里救下佐拉、换来一条命。',
-    sections: [{ h: '定位', s: 0, p: '教学任务，也是全篇的起点。押送莫比亚第六团指挥层的囚船遭突袭，沃尔弗被救走，玩家趁乱救出阐释官佐拉。' }],
+    sections: [{ h: '定位', s: 0, p: '教学任务，也是全篇的起点。押送莫比亚第六团指挥层的囚船遭突袭，沃尔弗被救走，玩家趁乱救出刑讯者佐拉。' }],
     keyFigures: ['zola', 'wolfer'],
     sources: ['游戏内序章', '官方发售公告'],
     updated: '2026-12-14'

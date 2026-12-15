@@ -67,18 +67,18 @@ window.DB.characters.push(
     type: 'npc',
     name: '奥古斯汀·佐拉',
     en: 'Explicator Orgustine Zola',
-    aliases: ['佐拉', 'Zola'],
+    aliases: ['佐拉', 'Zola', '阐释官'],
     camp: 'ordo',
     faction: 'inquisition',
-    role: '阐释官',
+    role: '刑讯者',
     badge: '审',
     status: 'active',
     firstSeen: { update: 'launch', date: '2022-11-30' },
-    tags: ['阐释官', '废弃者招募', '坦瑞德堡号'],
-    brief: '在坦瑞德堡号上被玩家救下的阐释官，也是把废弃者拉进审判庭的人。',
+    tags: ['刑讯者', '废弃者招募', '坦瑞德堡号'],
+    brief: '在坦瑞德堡号上被玩家救下的刑讯者，也是把废弃者拉进审判庭的人。',
     sections: [
       { h: '登场', s: 0, p: '莫比亚第六团劫持坦瑞德堡号时，玩家角色在混乱中救出佐拉。她随后以免除死刑为条件，将玩家征召进格伦迪尔的战帮——这是整条主线成立的前提。' },
-      { h: '职责', s: 0, p: '阐释官负责解读审判庭的意志并转化为行动：招募、简报、在战帮与审判官之间传话。' }
+      { h: '职责', s: 0, p: '刑讯者负责解读审判庭的意志并转化为行动：招募、简报、在战帮与审判官之间传话。' }
     ],
     relations: [
       { id: 'grendyl', label: '上级' },

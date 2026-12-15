@@ -14,7 +14,7 @@ window.FIELD_DOCS = {
       aliases: '别名 / 头衔 / 缩写，参与搜索',
       camp: 'ordo 审判庭与帝国机构 | chaos 混沌与叛军 | civil 中立与平民',
       faction: '势力 id，必须在 factions.js 中存在',
-      role: '身份标签，直接显示在卡片上：审判官 / 拷问官 / 阐释官 / 舰长 / 军士长 / 技术考古学家 / 军需官 / 军械商 / 灵能者 / 驾驶员 / 叛军指挥官 / Boss',
+      role: '身份标签，直接显示在卡片上：审判官 / 拷问官 / 刑讯者 / 舰长 / 军士长 / 技术考古学家 / 军需官 / 军械商 / 灵能者 / 驾驶员 / 叛军指挥官 / Boss',
       badge: '无图徽标，1-3 字：审 / 舰 / 机 / 邪 / 六 / 贵',
       status: 'active | dead | escaped | missing | unknown',
       firstSeen: '首次登场：{ update: 版本 id, date: YYYY-MM-DD }',

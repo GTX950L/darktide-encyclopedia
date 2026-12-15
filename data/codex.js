@@ -236,11 +236,11 @@ window.DB.codex.push(
   {
     id: 'wyrmwood',
     type: 'codex', category: 'term',
-    name: '怀姆伍德',
+    name: '苦艾',
     en: 'Wyrmwood',
-    aliases: ['Wyrmwood', '线人网'],
+    aliases: ['Wyrmwood', '苦艾特工', '怀姆伍德', '线人网'],
     badge: '网',
-    brief: '格伦迪尔布在莫比亚域与帝国各地的匿名线人网。',
+    brief: '格伦迪尔布在莫比亚域与帝国各地的匿名线人网，成员称「苦艾特工」。',
     sections: [
       { h: '含义', s: 0, p: '审判官的秘密线人体系，成员匿名潜伏，负责刺探异端、传递情报、物色可用之人。告诫会的存在最早就是由 Wyrmwood 线人上报的。' }
     ],
