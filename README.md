@@ -18,22 +18,26 @@
 
 ```
 darktide-encyclopedia/
-├─ index.html            渲染层：样式 + 七视图 + hash 路由 + 详情抽屉
+├─ index.html            渲染层：样式 + 九视图 + hash 路由 + 详情抽屉
 ├─ data/
 │  ├─ schema.js          字段说明 + validateDB() 启动校验
+│  ├─ pinyin.js          汉字→拼音字典（生成物，scripts/gen_pinyin.py 产出，勿手改）
 │  ├─ factions.js        势力（按 3 类立场分组）
 │  ├─ zones.js           区域（key 与任务 zone 字段逐字一致）
 │  ├─ codex.js           词条（敌人图鉴 13 + 术语 9）
+│  ├─ classes.js         职业（8 个可玩职业，只写背景与定位）
 │  ├─ updates.js         版本 / 剧情线（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
 │  └─ characters.js      人物（17 条）
+├─ scripts/
+│  └─ gen_pinyin.py      重生成 pinyin.js（pip install pypinyin 后运行）
 ├─ README.md
 └─ .nojekyll
 ```
 
 新增内容只加数据，不动渲染层。
 
-## 七个视图
+## 九个视图
 
 | 视图 | 作用 | 路由 |
 |---|---|---|
@@ -43,14 +47,16 @@ darktide-encyclopedia/
 | 区域 | 10 个区域，卡上显示任务数，点进去看本区任务与涉及版本 | `#/zones` |
 | 势力 | 按立场分组，点进去看该势力人物与相关任务 | `#/factions` |
 | 词条 | 敌人图鉴 + 术语表，可按「敌人 / 术语」筛选 | `#/codex` |
+| 职业 | 8 个可玩职业，卡上标注加入版本与日期 | `#/classes` |
+| 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心 | `#/relations` |
 | 关于 | 收录口径、剧透分级、数据规范、路线 | `#/about` |
-| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>` |
+| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>` |
 
-`/` 或 `Ctrl+K` 聚焦搜索，`Esc` 关抽屉。搜索覆盖中文名、英文名、别名、标签、正文。
+`/` 或 `Ctrl+K` 聚焦搜索，`Esc` 关抽屉。搜索覆盖中文名、英文名、别名、标签、正文，以及**拼音**：全拼（`zuola` → 奥古斯汀·佐拉）和首字母（`agstzl`）都能命中。字典来自 `data/pinyin.js`，数据里出现新汉字后要重跑 `python scripts/gen_pinyin.py`（依赖 `pypinyin`）；多音字按常用读音处理，如「长」按 chang。
 
 ## 数据规范
 
-完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果。六类条目：`character` / `faction` / `zone` / `codex` / `update` / `mission`。
+完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果。七类条目：`character` / `faction` / `zone` / `codex` / `class` / `update` / `mission`。
 
 **人物**
 
@@ -87,6 +93,10 @@ darktide-encyclopedia/
 - `category: 'enemy'` 敌人图鉴，可带 `faction`。**只写识别特征与定位，不写血量和伤害数值**——数值随补丁变动，写进来必然过期。
 - `category: 'term'` 术语，写清「在这款游戏里指什么」，不是 40K 通用设定摘抄。
 - 两者都可挂 `updates` 指回版本。
+
+**职业（class）** — `id / name / en / badge / role / added / brief / sections / sources`。`added` 必须是 `updates.js` 里的版本 id；**只写背景与定位，不写天赋节点与数值**。
+
+**关系视图**不单独存数据，直接从 `characters.js` 的 `relations` 双向推导：中心人物指向别人用他的 `relations`，指向中心的人由全库反查得到。所以补一条 `relations` 两端的关系图同时生效，不用双写。
 
 ### 硬规则
 
@@ -132,10 +142,11 @@ darktide-encyclopedia/
 - **v0.1（已完成）** 框架 + 启动校验 + 五视图
 - **v0.3（已完成）** 舰上配角 5 人（卡里布、克拉尔、普莱恩、博罗维奇、伊尼戈）+ 2026 职业缺口（Skitarii、见习修女）
 - **v0.5（已完成）** 任务库全量 24 条 + 区域视图 10 个区域，区域与任务双向互链
-- **v0.8（当前）** 敌人图鉴 13 条（Dreg / Scab 派系差异、精英与 Boss）+ 术语表 9 条
-- **v1.0** 八职业背景线 + 人物关系视图 + 搜索优化（拼音）
+- **v0.8（已完成）** 敌人图鉴 13 条（Dreg / Scab 派系差异、精英与 Boss）+ 术语表 9 条
+- **v1.0（当前）** 八职业背景线 + 以人为中心的关系图（SVG，无图片）+ 拼音搜索（全拼 / 首字母）
+- **v1.1** 待核项收口 + 可选英文层
 
-当前数据：人物 17 · 版本 15 · 任务 24 · 区域 10 · 势力 6 · 词条 22（敌人 13 / 术语 9）。任务中 6 条目标类型标 `—`（待核），区域与所属版本已核对。
+当前数据：人物 17 · 版本 15 · 任务 24 · 区域 10 · 势力 6 · 词条 22（敌人 13 / 术语 9）· 职业 8 · 关系 40 条。任务中 6 条目标类型标 `—`（待核），区域与所属版本已核对。
 
 ## 部署
 
@@ -143,6 +154,6 @@ darktide-encyclopedia/
 
 ## 待定
 
-- 仓库名：`darktide-encyclopedia`（备选 `darktide-archive`）
+- 是否需要英文层（当前只做中文）
 - 是否把 `characters.js` 按立场拆文件（人物过 60 条再拆）
-- 是否需要英文版（当前只做中文）
+- 生成物约定：`pinyin.js` 由脚本生成、不要手改；以后再加生成物也照此办理

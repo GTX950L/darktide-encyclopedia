@@ -98,6 +98,17 @@ main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
 .tl-item .card{border-left-width:1px;width:100%}
 .tl-time{font:12px/1 ui-monospace,monospace;color:#8296b0;letter-spacing:.3px}
 
+/* 关系视图 */
+.relwrap{max-width:760px;margin:4px 0 20px;overflow-x:auto}
+.relsvg{width:100%;min-width:560px;height:auto;display:block}
+.relcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}
+.relcols h4{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--brand)}
+.rellist{list-style:none;margin:0;padding:0;font-size:13px;color:#34465f}
+.rellist li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.relnote{margin-left:8px;color:var(--sub);font-size:12px;background:#f3f7fc;border:1px solid #e6eef8;border-radius:4px;padding:1px 6px}
+.muted{color:#a2b1c4}
+@media (max-width:720px){.relcols{grid-template-columns:1fr}}
+
 /* 抽层 */
 .overlay{position:fixed;inset:0;background:rgba(12,23,40,.26);opacity:0;pointer-events:none;transition:.2s;z-index:30}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -162,11 +173,11 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v0.8</p>
+      <p class="sub">特提乌姆 · 莫比安域 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.0</p>
     </div>
     <div class="head-tools">
       <div class="search">
-        <input id="q" type="search" placeholder="搜人物 / 英文名 / 版本 / 任务" autocomplete="off">
+        <input id="q" type="search" placeholder="搜人物 / 英文 / 拼音 / 版本 / 任务" autocomplete="off">
         <kbd>/</kbd>
       </div>
       <select class="sp" id="spoiler" title="剧透等级">
@@ -189,15 +200,18 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 </aside>
 
 <script src="data/schema.js"></script>
+<script src="data/pinyin.js"></script>
 <script src="data/factions.js"></script>
 <script src="data/zones.js"></script>
 <script src="data/codex.js"></script>
+<script src="data/classes.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
 <script>
 (function(){
-  const DB = window.DB || {characters:[],updates:[],missions:[],factions:[],zones:[],codex:[]};
+  const DB = window.DB || {characters:[],updates:[],missions:[],factions:[],zones:[],codex:[],classes:[]};
+  DB.classes = DB.classes || [];
   const $ = s => document.querySelector(s);
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
   const CAMP = {
@@ -210,13 +224,14 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   const MMODE = {standard:'常规', event:'事件', endgame:'终局', boss:'Boss 战'};
   const OBJ = {prologue:'序章', strike:'打击', raid:'突袭', assassination:'刺杀', disruption:'破坏',
     investigation:'调查', repair:'修复', espionage:'谍报', boss:'Boss 战', '—':'—'};
-  const cmap={}, umap={}, mmap={}, fmap={}, zmap={}, xmap={};
+  const cmap={}, umap={}, mmap={}, fmap={}, zmap={}, xmap={}, jmap={};
   DB.factions.forEach(f => fmap[f.id]=f);
   DB.characters.forEach(c => cmap[c.id]=c);
   DB.updates.forEach(u => umap[u.id]=u);
   DB.missions.forEach(m => mmap[m.id]=m);
   DB.zones.forEach(z => zmap[z.id]=z);
   DB.codex.forEach(x => xmap[x.id]=x);
+  DB.classes.forEach(k => jmap[k.id]=k);
   const spoilerMax = arr => (arr||[]).reduce((m,s) => Math.max(m, s.s||0), 0);
   const dateCN = d => d ? d.replace(/-/g,'.') : '—';
   const fname = id => fmap[id] ? fmap[id].name : id;
@@ -228,11 +243,13 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     {id:'zones', label:'区域', n:DB.zones.length},
     {id:'factions', label:'势力', n:DB.factions.length},
     {id:'codex', label:'词条', n:DB.codex.length},
+    {id:'classes', label:'职业', n:DB.classes.length},
+    {id:'relations', label:'关系'},
     {id:'about', label:'关于'}
   ];
 
   const state = {
-    view:'chars', q:'', camp:'all', codexCat:'all', zone:'all',
+    view:'chars', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
     spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
     open:null
   };
@@ -247,6 +264,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     else if(a==='m' && mmap[b]){ state.view='missions'; state.open={kind:'m', id:b}; }
     else if(a==='z' && zmap[b]){ state.view='zones'; state.open={kind:'z', id:b}; }
     else if(a==='x' && xmap[b]){ state.view='codex'; state.open={kind:'x', id:b}; }
+    else if(a==='j' && jmap[b]){ state.view='classes'; state.open={kind:'j', id:b}; }
     else if(VIEWS.some(v => v.id===a)){ state.view=a; state.open=null; }
   }
   function setHash(str, push){
@@ -255,7 +273,18 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     else history.replaceState(null,'',target || location.pathname);
   }
 
-  /* 搜索 */
+  /* 搜索：文本 + 拼音（全拼与首字母，字典来自 data/pinyin.js，由脚本生成） */
+  const PY = window.PINYIN || {};
+  function pyOf(text){
+    let full='', init='';
+    for(const ch of String(text)){
+      if(/[\u4e00-\u9fff]/.test(ch)){ const p = PY[ch]; if(p){ full += p; init += p[0]; } }
+    }
+    return full ? full + ' ' + init : '';
+  }
+  [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes).forEach(o => {
+    o._py = pyOf([o.name, (o.aliases||[]).join(' '), o.brief||''].join(' '));
+  });
   function haystack(x){
     return [x.name, x.en, (x.aliases||[]).join(' '), (x.tags||[]).join(' '), x.brief,
       x.role||'', x.zone||'', x.patch||'', x.mode||'', x.code||'', x.key||'', x.category||'',
@@ -264,7 +293,10 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   }
   const match = x => {
     const q = state.q.trim().toLowerCase();
-    return !q || q.split(/\s+/).every(t => haystack(x).includes(t));
+    if(!q) return true;
+    if(q.split(/\s+/).every(t => haystack(x).includes(t))) return true;
+    const compact = q.replace(/\s+/g, '');
+    return !!(x._py && x._py.includes(compact));
   };
 
   /* 卡片 */
@@ -336,6 +368,17 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       </div>
     </button>`;
   }
+  function classCard(k){
+    const u = umap[k.added];
+    return `<button class="card" style="--lc:var(--brand)" data-kind="j" data-id="${esc(k.id)}">
+      <div class="card-top"><span class="badge">${esc(k.badge||'职')}</span>
+        <span class="loyal">${esc(k.role)}</span></div>
+      <h3>${esc(k.name)}</h3>
+      <p class="en">${esc(k.en)}</p>
+      <p class="brief">${esc(k.brief)}</p>
+      <div class="tags"><span class="tag">${esc(u?u.name:k.added)}</span>${u?`<span class="tag">${esc(dateCN(u.date))}</span>`:''}</div>
+    </button>`;
+  }
 
   /* 视图 */
   function viewChars(){
@@ -380,6 +423,70 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <p class="meta-line">共 ${list.length} 条 · 敌人只写识别特征，不写数值（数值随补丁变动）</p>
       <div class="grid">${list.map(codexCard).join('')}</div>
       ${list.length?'':`<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「弃儿」。</div>`}`;
+  }
+  function viewClasses(){
+    const list = DB.classes.filter(match);
+    return `<p class="meta-line">共 ${list.length} 个职业 · 基础四职业（本体）+ 四个后续职业 · 只写背景与定位，不写天赋数值</p>
+      <div class="grid">${list.map(classCard).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>没有匹配的职业</b>试试「灵能」「机械」「修女」。</div>`}`;
+  }
+
+  /* 关系视图：以某个人物为中心的一度关系图（SVG，无图片） */
+  const CAMP_COLOR = {ordo:'#0b57a4', chaos:'#5b6b24', civil:'#5b3e78'};
+  function relLinks(id){
+    const map = new Map();
+    const add = (otherId, label, dir) => {
+      if(!cmap[otherId] || otherId===id) return;
+      if(!map.has(otherId)) map.set(otherId, {id:otherId, out:[], in:[]});
+      const arr = map.get(otherId)[dir];
+      if(label && !arr.includes(label)) arr.push(label);
+    };
+    (cmap[id].relations||[]).forEach(r => add(r.id, r.label, 'out'));
+    DB.characters.forEach(o => (o.relations||[]).forEach(r => { if(r.id===id) add(o.id, r.label, 'in'); }));
+    return [...map.values()];
+  }
+  function trunc(s, n){ const a=[...String(s)]; return a.length>n ? a.slice(0,n-1).join('')+'…' : a.join(''); }
+  function relSvg(id, nb){
+    const cx=340, cy=280, R=210, W=124, H=34;
+    const c = cmap[id];
+    let out = `<svg viewBox="0 0 680 560" class="relsvg" role="img" aria-label="${esc(c.name)}一度关系图"><text x="340" y="26" text-anchor="middle" font-size="12" fill="#8296b0">点任意节点，以他为中心重排</text>`;
+    const pos = nb.map((n,i) => { const a = -Math.PI/2 + i*2*Math.PI/nb.length; return {x: cx + R*Math.cos(a), y: cy + R*Math.sin(a), n}; });
+    pos.forEach(p => { out += `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#c9d8ea" stroke-width="1.5"/>`; });
+    out += `<rect x="${cx-70}" y="${cy-22}" width="140" height="44" rx="10" fill="#eef6ff" stroke="#9cc5ec"/>
+      <circle cx="${cx-48}" cy="${cy}" r="13" fill="${CAMP_COLOR[CAMP[c.camp].cls]}"/>
+      <text x="${cx-48}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#ffffff">${esc(c.badge||'人')}</text>
+      <text x="${cx-30}" y="${cy}" dominant-baseline="central" font-size="13" fill="#14233b">${esc(trunc(c.name, 7))}</text>`;
+    pos.forEach(p => {
+      const t = cmap[p.n.id];
+      out += `<g style="cursor:pointer" data-rel="${esc(t.id)}">
+        <title>${esc(t.name)} · ${esc(t.role)}</title>
+        <rect x="${(p.x-W/2).toFixed(1)}" y="${(p.y-H/2).toFixed(1)}" width="${W}" height="${H}" rx="8" fill="#ffffff" stroke="#dbe6f2"/>
+        <circle cx="${(p.x-46).toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="${CAMP_COLOR[CAMP[t.camp].cls]}"/>
+        <text x="${(p.x-46).toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#ffffff">${esc(t.badge||'人')}</text>
+        <text x="${(p.x-32).toFixed(1)}" y="${p.y.toFixed(1)}" dominant-baseline="central" font-size="11" fill="#14233b">${esc(trunc(t.name, 8))}</text>
+      </g>`;
+    });
+    return out + '</svg>';
+  }
+  function viewRelations(){
+    if(!cmap[state.relCenter]) state.relCenter = DB.characters[0].id;
+    const me = cmap[state.relCenter];
+    const nb = relLinks(state.relCenter);
+    const chips = DB.characters.map(c =>
+      `<button class="chip ${c.id===state.relCenter?'on':''}" data-rel="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+    const total = DB.characters.reduce((s,c) => s + (c.relations||[]).filter(r => cmap[r.id]).length, 0);
+    const outs = nb.filter(n => n.out.length);
+    const ins = nb.filter(n => n.in.length);
+    const li = (n, dir) => dir==='out'
+      ? `<li><b>${esc(me.name)}</b> → ${esc(cmap[n.id].name)}<span class="relnote">${esc(n.out.join(' / '))}</span></li>`
+      : `<li>${esc(cmap[n.id].name)} → <b>${esc(me.name)}</b><span class="relnote">${esc(n.in.join(' / '))}</span></li>`;
+    return `<p class="meta-line">全站 ${total} 条人物关系 · 当前中心：${esc(me.name)} · 点上方的名称或图里的节点换中心</p>
+      <div class="filters">${chips}</div>
+      ${nb.length ? `<div class="relwrap">${relSvg(state.relCenter, nb)}</div>
+      <div class="relcols">
+        <div><h4>中心指向（${outs.length}）</h4><ul class="rellist">${outs.map(n=>li(n,'out')).join('')||'<li class="muted">无</li>'}</ul></div>
+        <div><h4>指向中心（${ins.length}）</h4><ul class="rellist">${ins.map(n=>li(n,'in')).join('')||'<li class="muted">无</li>'}</ul></div>
+      </div>` : `<div class="empty"><b>「${esc(me.name)}」还没有关系记录</b>在 characters.js 里给他补 relations 字段就会出现。</div>`}`;
   }
   function viewFactions(){
     return ['ordo','chaos','civil'].map(camp => {
@@ -430,19 +537,20 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>任务的 obj 为「—」者属目标类型待核，区域与所属版本均已核对；敌人词条只做识别层，不写数值（数值随补丁变动）。不猜测、不填补。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。任务的 obj 为「—」者属目标类型待核；敌人词条只做识别层，不写数值。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
       <table>
         <tr><th style="width:88px">版本</th><th>范围</th><th style="width:70px">状态</th></tr>
-        <tr><td>v0.1</td><td>框架 + 五视图 + 启动校验</td><td>已完成</td></tr>
-        <tr><td>v0.3</td><td>舰上配角 5 人 + 2026 职业缺口（Skitarii / 见习修女）</td><td>已完成</td></tr>
-        <tr><td>v0.5</td><td>任务库全量 24 条 + 区域视图（10 个区域，区域与任务双向互链）</td><td>已完成</td></tr>
-        <tr><td>v0.8</td><td>敌人图鉴 13 条（Dreg / Scab 派系差异、精英与 Boss）+ 术语表 9 条</td><td>已完成</td></tr>
-        <tr><td>v1.0</td><td>八职业背景线 + 人物关系视图 + 搜索优化（拼音）</td><td>待做</td></tr>
+        <tr><td>v0.1</td><td>框架 + 启动校验 + 五视图</td><td>已完成</td></tr>
+        <tr><td>v0.3</td><td>舰上配角 5 人 + 2026 职业缺口</td><td>已完成</td></tr>
+        <tr><td>v0.5</td><td>任务库 24 条 + 区域视图 10 个区域</td><td>已完成</td></tr>
+        <tr><td>v0.8</td><td>敌人图鉴 13 条 + 术语表 9 条</td><td>已完成</td></tr>
+        <tr><td>v1.0</td><td>八职业背景线 + 以人为中心的关系图 + 拼音搜索</td><td>已完成</td></tr>
+        <tr><td>v1.1</td><td>待核项收口（6 条任务目标类型、Clandestium 版本归属、见习修女上线日期）+ 可选英文层</td><td>待做</td></tr>
       </table>
-      <p class="updated">v0.8 · 区域 + 词条 · 2026-12-14</p>
+      <p class="updated">v1.0 · 职业 + 关系 + 拼音 · 2026-12-15</p>
     </div>`;
   }
 
@@ -464,7 +572,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     const d=$('#drawer'), ov=$('#overlay'), head=$('#dhead'), body=$('#dbody');
     if(!state.open){ d.classList.remove('on'); ov.classList.remove('on'); document.body.style.overflow=''; return; }
     const kind = state.open.kind;
-    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap}[kind];
+    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap}[kind];
     const x = map[state.open.id];
     if(!x){ state.open=null; return; }
     const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' && x.category==='enemy' ? 'chaos' : 'brand');
@@ -480,10 +588,12 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         ${(x.enemies||[]).map(id=>`<span>${esc(fname(id))}</span>`).join('')}`;
     } else if(kind==='z'){
       meta = `<span>${esc(x.code||'')}</span><span>${DB.missions.filter(m=>m.zone===x.key).length} 个任务</span>`;
-    } else {
+    } else if(kind==='x'){
       meta = `<span>${x.category==='enemy'?'敌人图鉴':'术语表'}</span>${x.faction?`<span>${esc(fname(x.faction))}</span>`:''}`;
+    } else {
+      meta = `<span>${esc(x.role)}</span><span>加入：${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
     }
-    const fallback = {u:'版本', m:'任务', z:'区域', x:'词条'}[kind] || '人';
+    const fallback = {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业'}[kind] || '人';
     head.innerHTML = `<div class="d-title">
         <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
@@ -551,6 +661,10 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         }).join('')}</div></div>`;
       }
     }
+    if(kind==='j'){
+      const u = umap[x.added];
+      if(u) html += `<div class="sec"><h4>加入版本</h4><div class="rel"><a href="#/u/${esc(u.id)}" data-kind="u" data-id="${esc(u.id)}">${esc(u.name)}（${esc(dateCN(u.date))}）</a></div></div>`;
+    }
     if((x.sources||[]).length){
       html += `<div class="sec"><h4>信源</h4><ul class="srcs">${x.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`;
     }
@@ -569,6 +683,8 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     else if(state.view==='zones') box.innerHTML=viewZones();
     else if(state.view==='factions') box.innerHTML=viewFactions();
     else if(state.view==='codex') box.innerHTML=viewCodex();
+    else if(state.view==='classes') box.innerHTML=viewClasses();
+    else if(state.view==='relations') box.innerHTML=viewRelations();
     else box.innerHTML=viewAbout();
     renderDrawer();
   }
@@ -578,9 +694,10 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel]');
     if(!t) return;
     if(t.dataset.view){ state.view=t.dataset.view; state.open=null; setHash(state.view,true); render(); window.scrollTo({top:0}); return; }
+    if(t.dataset.rel){ state.relCenter=t.dataset.rel; state.view='relations'; state.open=null; setHash('relations',true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.camp){ state.camp=t.dataset.camp; render(); return; }
     if(t.dataset.cat){ state.codexCat=t.dataset.cat; render(); return; }
     if(t.dataset.reveal){ t.closest('.sp-wrap').classList.add('open'); return; }
