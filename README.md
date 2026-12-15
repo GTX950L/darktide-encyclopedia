@@ -1,5 +1,7 @@
 # 暗潮档案 · 特提恩人物与剧情
 
+**在线地址（直接打开就能用）：<https://gtx950l.github.io/darktide-encyclopedia/>**
+
 《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的非官方中文资料站。范围只限**亚托玛主星的莫比亚域**：哀星号上的审判庭战帮、叛变的莫比亚第六团、告诫会教派，以及 2022 年发售至今的版本剧情线。
 
 纯静态、**无图片**、无构建、无依赖，GitHub Pages 直接从 `main` 根目录部署。本地直接双击 `index.html` 即可（数据是普通 `<script src>`，`file://` 下不会被 CORS 拦）。
