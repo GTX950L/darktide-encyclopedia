@@ -197,6 +197,15 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
   .d-body{padding:14px 16px 50px}
   .tbtn{height:36px;min-width:36px}
 }
+/* 剧情弧 */
+.arcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:0 0 24px}
+.arc{border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;background:var(--card);padding:12px 14px;box-shadow:var(--sh)}
+.arc h4{margin:0 0 2px;font-size:14px;font-weight:500}
+.arc .span{font-size:11.5px;color:#93a5bd;letter-spacing:.2px}
+.arc p{margin:6px 0 8px;font-size:12.5px;color:#41546e;line-height:1.65}
+.arc .rel a{font-size:11.5px}
+[data-theme="dark"] .arc p{color:#bccadc}
+[data-theme="dark"] .arc .span{color:#8194ab}
 /* 主题切换按钮 */
 .tbtn{height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:15px;line-height:1;transition:.15s}
 .tbtn:hover{color:var(--brand);border-color:#b9cfe8}
@@ -250,7 +259,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.6</p>
+      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.7</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -303,7 +312,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
     civil:{label:'中立 / 平民', cls:'civil'}
   };
   const STATUS = {active:'在役', dead:'已死亡', escaped:'在逃', missing:'失踪', unknown:'状态不明'};
-  const UPMODE = {launch:'本体', major:'大版本', event:'事件', class:'新职业'};
+  const UPMODE = {launch:'本体', major:'大版本', event:'事件', class:'新职业', content:'内容更新', patch:'补丁'};
   const MMODE = {standard:'常规', event:'事件', endgame:'终局', boss:'Boss 战'};
   const OBJ = {prologue:'序章', strike:'打击', raid:'突袭', assassination:'刺杀', disruption:'破坏',
     investigation:'调查', repair:'修复', espionage:'谍报', boss:'Boss 战', '—':'—'};
@@ -508,16 +517,42 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
       <div class="grid">${list.map(charCard).join('')}</div>
       ${list.length?'':`<div class="empty"><b>没有匹配的人物</b>换个关键词，或把立场调回「全部」。</div>`}`;
   }
+  const ARCS = [
+    { t: '序章 · 坦瑞德堡号', span: '2022-11-30 本体', p: '囚船被莫比亚第六团劫走沃尔弗，玩家救下佐拉、以废弃者身份入役；格伦迪尔只以预录全息现声。',
+      links: [['u','launch'],['m','tancred-bastion'],['c','grendyl']] },
+    { t: '沃尔弗与叛徒诅咒', span: '2023-11-13 → 2025-12', p: '第六团回防特提恩后叛变；沃尔弗的心腹卡纳克双胞胎在狂欢区登场（叛徒诅咒），之后战线一路外推到无人之境与巢都之外。',
+      links: [['u','traitor-curse'],['c','wolfer'],['u','no-mans-land']] },
+    { t: '卡纳克双胞胎 → 腐朽先知', span: '2023-12-13 → 2026-09-29', p: 'Orthus 攻势击杀罗丁与琳达；2024-12 黑暗圣餐的仪式让罗丁复活（仪式被半途打断）；2026-09 受诅咒的深处里，罗丁以「腐朽先知」成为泄洪道终点 Boss。',
+      links: [['u','orthus-offensive'],['m','dark-communion'],['m','spillway'],['c','rodin-karnak']] },
+    { t: '舰上内鬼', span: '信任等级 14 → 30', p: '兰尼克查出舰上有人向地面泄密；30 级过场揭穿小卖部店主玛拉·文奇并当众处决，她随后以赎罪机仆回到柜台。',
+      links: [['c','rannick'],['c','mara-vinci'],['s','trust']] },
+    { t: '受诅咒的深处 · 激流区与褴褛王', span: '2026-09-29', p: '水帮成员在古坝下的下水道失踪，小队下到激流区协助褴褛王；终点是借仪式复活的罗丁——腐朽先知。',
+      links: [['c','ragged-king'],['u','depths-of-the-damned'],['m','spillway']] },
+    { t: '外援与势力扩军', span: '2024-12 → 2025-12', p: '杜坎政委带第 53 团与 Havoc 登舰；法务部仲裁官以第五职业介入（沃滕元帅、佐林）；巢都渣滓代表犯罪集团「康克莱夫」加盟。',
+      links: [['c','dukane'],['u','battle-for-tertium'],['j','arbites'],['j','hive-scum']] }
+  ];
+  function arcLinks(links){
+    const maps = {u:umap, m:mmap, c:cmap, j:jmap, s:smap, x:xmap, o:omap, z:zmap};
+    return links.map(([k,id]) => {
+      const x = (maps[k]||{})[id]; if(!x) return '';
+      const href = k==='s' ? `#/s/${esc(id)}` : `#/${k}/${esc(id)}`;
+      return `<a href="${href}" data-kind="${k}" data-id="${esc(id)}">${esc(x.name)}</a>`;
+    }).join('');
+  }
   function viewStory(){
+    let html = `<div class="about" style="max-width:960px"><h2>剧情弧</h2>
+      <p>时间轴是按现实上线日期排的更新清单；下面这六条才是把事件串起来的因果线。</p></div>
+      <div class="arcs">${ARCS.map(a=>`<div class="arc"><h4>${esc(a.t)}</h4><div class="span">${esc(a.span)}</div>
+        <p>${esc(a.p)}</p><div class="rel">${arcLinks(a.links)}</div></div>`).join('')}</div>`;
     const list = DB.updates.filter(match).sort((a,b)=>a.sort-b.sort);
-    let lastYear = null, html = '<div class="tl">';
+    let lastYear = null;
+    html += `<div class="era">全部版本（按时间）</div><p class="meta-line">共 ${list.length} 个版本；暗潮为 live-service，剧情随更新推进</p><div class="tl">`;
     list.forEach(u => {
       const y = String(u.date).slice(0,4);
       if(y!==lastYear){ html += `<div class="era">${y} 年</div>`; lastYear=y; }
       html += `<div class="tl-item">${updateCard(u)}</div>`;
     });
-    return `<p class="meta-line">共 ${list.length} 个版本，按上线时间排序；暗潮为 live-service，剧情随更新推进</p>
-      ${html}</div>${list.length?'':`<div class="empty"><b>没有匹配的版本</b>试试「Carnival」「Havoc」「铸造」。</div>`}`;
+    return `${html}</div>${list.length?'':`<div class="empty"><b>没有匹配的版本</b>试试「Carnival」「Havoc」「铸造」。</div>`}`;
   }
   function viewMissions(){
     const list = DB.missions.filter(match);
@@ -720,13 +755,15 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <tr><td>v1.3</td><td>台词原文：公开转录英文原句</td><td>已完成</td></tr>
         <tr><td>v1.4</td><td>台词中译：81 条逐条译为中文</td><td>已完成</td></tr>
         <tr><td>v1.5</td><td>官方中译对齐：全站专名切换，32 条台词改用 B 站整理</td><td>已完成</td></tr>
-        <tr><td>v1.6</td><td>补齐：5 位 NPC + 3 个势力 + 无人之境行动与康索拉之愚 + 5 条机制词条 + 待核收口（任务类型 / Clandestium / 卡迪亚）+ 校验脚本 + 深色主题 + 移动端 + 分享元信息</td><td>已完成</td></tr>
-        <tr><td>v1.7</td><td>可选：界面层中英切换、更多 NPC 台词转录</td><td>待做</td></tr>
+        <tr><td>v1.6</td><td>补齐：5 位 NPC + 3 个势力 + 无人之境行动与康索拉之愚 + 5 条机制词条 + 待核收口 + 校验脚本 + 深色主题 + 移动端 + 分享元信息</td><td>已完成</td></tr>
+        <tr><td>v1.7</td><td>剧情补完：褴褛王 / 沃滕 / 玛拉·文奇 / 罗丁与琳达分列；腐朽先知身份；剧情弧 6 条；世界观词条 10 条 + 废弃者流言 + 混沌孽生；早期版本补到 The Signal 等 6 条；双胞胎台词 6 条</td><td>已完成</td></tr>
+        <tr><td>v1.8</td><td>可选：界面层中英切换、sitemap（待上线地址）</td><td>待做</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.7</td><td>新增人物：褴褛王、沃滕（沃滕元帅）、玛拉·文奇、罗丁·卡纳克、琳达·卡纳克；卡纳克双胞胎合并条目改写（旧文案称「本体终局被击杀」有误，改为 Orthus 战败 → 罗丁复活为腐朽先知 → 琳达下落未知）；<b>腐朽先知身份</b>记为罗丁·卡纳克（官方开发者日志）；卡纳克双胞胎台词 6 条；新增词条：亚空间、纳垢、大裂隙与不屈纪元、审判庭三大修会、国教与修女会、星界军与政委、阿斯塔特与灰骑士、万机之神与机魂、帝国法、污染兴奋剂、废弃者流言、混沌孽生；版本补 6 条（信号 / 万机之神的祝福 / 战争工具 / 废弃者联合 / 翻涌风暴 / 职业重制）；剧情视图加「剧情弧」6 条</td></tr>
         <tr><td>v1.6</td><td>新增人物：艾丽斯·哈洛薇特、达琳达·杜坎、凯克斯、佐林、德拉戈；新增势力：莫比亚第 53 团、法务部仲裁官、卡特尔与康克莱夫；新增任务「无人之境行动」与区域「康索拉之愚」；新增词条：信任等级、难度等级、祝福与专长、死灵试炼、远征；<b>勘误</b>：Atelium Foundryplex Omega V 与 Clandestium Gloriana 实为同一任务，已合并（原误作两条）；任务目标类型补齐（谍报 / 破坏 / 调查 / 修复 / boss）；卡迪亚紫瞳改记已核实；新增 <code>scripts/validate.js</code>、深色主题、移动端优化、favicon / sitemap / 分享元信息</td></tr>
         <tr><td>v1.5</td><td>专名切换官方中译：哀星号、特提恩、亚托玛、哈米吉多顿、废弃者、海德昂、哈洛薇特、马佐齐、莫比亚、沙漏区；Wyrmwood→苦艾（苦艾特工），Explicator→刑讯者；32 条台词中译改用 B 站《人物志：军士长莫罗》整理</td></tr>
         <tr><td>v1.3–1.4</td><td>NPC 台词：81 条公开转录英文原句 + 中文译文；先为本站译，后按来源逐条标记</td></tr>
@@ -741,7 +778,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt 与 og / description 元信息；hash 路由的页面给社交平台的抓取预览可能只能拿到站点级标题；sitemap 需等上线地址确定后再生成</td></tr>
       </table>
-      <p class="updated">v1.6 · 内容补齐与工程收尾 · 2026-12-15</p>
+      <p class="updated">v1.7 · 剧情补完与世界观词条 · 2026-12-15</p>
     </div>`;
   }
 

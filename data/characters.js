@@ -312,28 +312,30 @@ window.DB.characters.push(
     type: 'boss',
     name: '卡纳克双胞胎',
     en: 'The Karnak Twins',
-    aliases: ['卡纳克双子', 'Karnak Twins', '双胞胎'],
+    aliases: ['卡纳克双子', 'Karnak Twins', '双胞胎', '罗丁与琳达'],
     camp: 'chaos',
     faction: 'moebian-6th',
     role: 'Boss / 沃尔弗心腹',
     badge: '六',
-    status: 'dead',
-    firstSeen: { update: 'launch', date: '2022-11-30' },
+    status: 'unknown',
+    firstSeen: { update: 'orthus-offensive', date: '2023-12-13' },
     tags: ['Boss', '莫比亚第六团', 'Orthus'],
-    brief: '沃尔弗的两名心腹，本体战役的终局对手，后来被单独做成 Boss 关卡。',
+    brief: '沃尔弗的两名心腹——罗丁与琳达，2023-12「Orthus 攻势」的专属 Boss；罗丁后来以「腐朽先知」复活回归。',
     sections: [
-      { h: '定位', s: 1, p: '莫比亚第六团中最危险的两名战力，替沃尔弗执行关键行动。本体战役终局被玩家击杀，是主线第一阶段的收束。' },
-      { h: 'Orthus 攻势', s: 1, p: '2023 年 12 月的「Orthus 攻势」把这场战斗独立成专属 Boss 任务，可重复挑战。剧情状态仍按战役结果记为已死亡。' }
+      { h: '身份', s: 0, p: '莫比亚第六团的高级副官、沃尔弗的心腹，出身特提恩上巢的卡纳克家族——罗丁与琳达这对双胞胎。两人分别收录在「罗丁·卡纳克」「琳达·卡纳克」。' },
+      { h: 'Orthus 攻势', s: 1, p: '2023-12-13 上线的专属 Boss 任务：佐拉未经批准派队去抓活口，兰尼克当场要求撤回并解除她的指挥；任务是先后与两人交手。两人战败，但随后被劝诫会的仪式染指。' },
+      { h: '之后', s: 1, p: '2024-12「黑暗圣餐」的仪式让罗丁复活（仪式只被半途打断）；2026「受诅咒的深处」里罗丁以「腐朽先知」身份成为泄洪道终点 Boss。琳达的后续下落官方未交代，此处记为未知。' }
     ],
     relations: [
-      { id: 'wolfer', label: '效忠' },
-      { id: 'grendyl', label: '被其战帮击杀' }
+      { id: 'rodin-karnak', label: '罗丁' },
+      { id: 'rinda-karnak', label: '琳达' },
+      { id: 'wolfer', label: '效忠' }
     ],
     missions: ['orthus-offensive'],
-    updates: ['launch', 'orthus-offensive'],
-    sources: ['游戏内战役与 Boss 任务', 'Fatshark 官方公告（2023-12）'],
-    note: '两名个体的具体名字待逐条核实，暂以一个条目收录。',
-    updated: '2026-12-14'
+    updates: ['orthus-offensive', 'grim-protocols', 'depths-of-the-damned'],
+    sources: ['Fatshark 官方公告（Orthus Offensive / Prophet of Decay 开发者日志）', '游戏内任务台词'],
+    note: '合并条目，方便从「双胞胎」一次看完；两人个体见罗丁·卡纳克、琳达·卡纳克。',
+    updated: '2026-12-15'
   },
   {
     id: 'kharib',
@@ -560,14 +562,14 @@ window.DB.characters.push(
     aliases: ['佐林', 'Zorin', '法务检察官'],
     camp: 'ordo',
     faction: 'arbites',
-    role: '法务检察官 / 驻舰代表',
+    role: '首席执法官 / 驻舰代表',
     badge: '法',
     status: 'active',
     firstSeen: { update: 'battle-for-tertium', date: '2025-06-23' },
     tags: ['仲裁官', '驻舰代表', '法务部'],
-    brief: '法务部仲裁官在哀星号的代表，向指挥官沃特恩汇报，监督舰上仲裁官的行动。',
+    brief: '法务部仲裁官驻哀星号的首席执法官，向沃滕元帅汇报，监督舰上仲裁官的行动。',
     sections: [
-      { h: '身份', s: 0, p: '法务检察官（Proctor-Exactant），仲裁官指挥官沃特恩（Marshal Vortern）派驻哀星号的代表，指挥麾下的仲裁官。' },
+      { h: '身份', s: 0, p: '首席执法官（Proctor-Exactant），沃滕元帅（Marshal Vortern）派驻哀星号的代表，指挥麾下的仲裁官。职称与元帅译名据 Fatshark 官方中文开发者日志。' },
       { h: '戏份', s: 1, p: '官方开发者日志的原话大意：他短期内未必会有巨大影响，但会时刻提醒所有人——帝皇的审判已经在舰上。' }
     ],
     relations: [
@@ -604,6 +606,150 @@ window.DB.characters.push(
     updates: ['no-mans-land'],
     sources: ['Fatshark 官方公告（1.10.0 补丁说明 / No Man\'s Land）'],
     note: '所属团按同批剧情归入第53团，待核；无已核实场景台词。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'vortern',
+    type: 'npc',
+    name: '沃滕',
+    en: 'Marshal Vortern',
+    aliases: ['沃滕元帅', '沃滕', 'Vortern'],
+    camp: 'ordo',
+    faction: 'arbites',
+    role: '元帅',
+    badge: '元',
+    status: 'active',
+    firstSeen: { update: 'battle-for-tertium', date: '2025-06-23' },
+    tags: ['法务部', '仲裁官', '亚托玛'],
+    brief: '法务部在亚托玛的元帅；起初按兵不动，2025 年决定让仲裁官直接参战，并派佐林驻舰。',
+    sections: [
+      { h: '身份', s: 0, p: '法务部元帅（Marshal），统辖亚托玛的仲裁官。官方开发者日志（中文版）写作「沃滕元帅」。' },
+      { h: '与审判庭', s: 1, p: '此前一直袖手旁观，让格伦迪尔战帮处理入侵；2025-06 起决定让法务部「发挥更积极的作用」，同时仍不认可审判庭把囚犯当私兵的做法。派驻哀星号的代表是首席执法官佐林。' }
+    ],
+    relations: [
+      { id: 'zorin', label: '下属 / 驻舰代表' },
+      { id: 'grendyl', label: '管辖权摩擦' },
+      { id: 'rannick', label: '管辖权摩擦' }
+    ],
+    missions: [],
+    updates: ['battle-for-tertium'],
+    sources: ['Fatshark 官方开发者日志（Behind the Arbitrators，官方中文版）'],
+    note: '未在舰上直接出场；公开台词未见转录。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'ragged-king',
+    type: 'npc',
+    name: '褴褛王',
+    en: 'The Ragged King',
+    aliases: ['褴褛王', '破烂王', 'Ragged King'],
+    camp: 'civil',
+    faction: 'cartels',
+    role: '水帮首领',
+    badge: '褴',
+    status: 'active',
+    firstSeen: { update: 'depths-of-the-damned', date: '2026-09-29' },
+    tags: ['水帮', '激流区', '受诅咒的深处'],
+    brief: '水帮（Water Cartel）首领，盘踞激流区；2026「受诅咒的深处」里成为审判庭有条件的盟友。',
+    sections: [
+      { h: '身份', s: 0, p: '官方关卡设计日志原话："The leader of the Water Cartel, the Ragged King"——水帮首领。水帮发源于管理特提恩的水循环与净化设施，主要盘踞激流区（The Torrent）。' },
+      { h: '与审判庭', s: 0, p: '2026-09-29「受诅咒的深处」：水帮成员在古坝下的下水道里接连失踪，打击小队受命下到激流区深处「协助褴褛王」并查清真相；泄洪道里他提供通行许可，并与普莱恩一同提供通讯支援。是临时盟友，不是审判庭的人。' },
+      { h: '旧账', s: 1, p: '据社区译自官方设定文的激流区文本：告诫会早年假扮下巢帮派，向当时号称「破烂王」的水帮头目提供军援，助其扫平内斗对手；待其坐稳后翻脸政变将他杀死、接管水帮。旧设与 2026 年的出场存在矛盾，官方未解释——两种说法并列，不强行圆。' }
+    ],
+    relations: [
+      { id: 'prine', label: '泄洪道内共同支援' }
+    ],
+    missions: ['spillway'],
+    updates: ['depths-of-the-damned'],
+    sources: ['Fatshark 官方公告（Depths of the Damned / Spillway 关卡设计 Feature Highlight）', 'B 站（fandom 翻译：特提恩巢都设定·激流区）'],
+    note: '译名：官方中文公告未出现该角色译法；简中社区通行「褴褛王」（旧译「破烂王」），此处从「褴褛王」。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'mara-vinci',
+    type: 'npc',
+    name: '玛拉·文奇',
+    en: 'Mara Vinci',
+    aliases: ['玛拉·文奇', '马拉·文奇', '文奇', 'Mara Vinci', '赎罪单元 MV 1', 'Atonement Unit MV 1'],
+    camp: 'chaos',
+    faction: 'moebian-6th',
+    role: '小卖部店主 / 叛徒',
+    badge: '玛',
+    status: 'dead',
+    firstSeen: { update: 'class-overhaul', date: '2023-10-03' },
+    tags: ['内鬼', '小卖部', '赎罪机仆'],
+    brief: '哀星号小卖部（Commissary）的店主，实为向沃尔弗递送情报的内鬼；30 级被兰尼克当众处决，后以赎罪机仆回到柜台。',
+    sections: [
+      { h: '身份', s: 0, p: '表面上是与玩家一同服役的狂信徒出身废弃者，靠战功换来舰上小卖部（Commissary，用游戏内货币兑换外观的商店）的轻松差事；暗地里替沃尔弗传递哀星号情报、破坏任务（社区维基整理）。' },
+      { h: '内鬼线', s: 1, p: '兰尼克排查内鬼期间发现有人截获舰上通讯转给地面；他查到一间画满混沌符文的房间，线索最终指向小卖部。30 级过场里，兰尼克当众揭穿她，她在逃跑时被从背后射杀。' },
+      { h: '之后', s: 2, p: '死后以赎罪机仆「赎罪单元 MV 1」（Atonement Unit MV 1）的形态重新出现在小卖部柜台，继续「赎罪」。内容来自社区维基，游戏内可见。' }
+    ],
+    relations: [
+      { id: 'rannick', label: '揭穿并处决' },
+      { id: 'wolfer', label: '通敌' }
+    ],
+    missions: [],
+    updates: ['class-overhaul'],
+    sources: ['Villains Wiki / BreezeWiki（Mara Vinci 条目）', '游戏内 30 级过场'],
+    note: '官方中文未见统一译名，社区通译「玛拉·文奇」；通敌者身份按第六团阵营归入混沌方，并非其正式成员。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'rodin-karnak',
+    type: 'npc',
+    name: '罗丁·卡纳克',
+    en: 'Rodin Karnak',
+    aliases: ['罗丁', 'Rodin', 'Rodin Karnak', '腐朽先知（本体）'],
+    camp: 'chaos',
+    faction: 'moebian-6th',
+    role: '副官 / 双胞胎之一',
+    badge: '罗',
+    status: 'active',
+    firstSeen: { update: 'orthus-offensive', date: '2023-12-13' },
+    tags: ['卡纳克双胞胎', '腐朽先知', '毒气'],
+    brief: '卡纳克双胞胎之一、沃尔弗的心腹；被击杀后借仪式复活，2026 年以「腐朽先知」之姿回归。',
+    sections: [
+      { h: '身份', s: 0, p: '卡纳克双胞胎之一，莫比亚第六团高级副官、沃尔弗的心腹，出身特提恩上巢的卡纳克家族；擅长毒气（Orthus 攻势里喊过「I love tox gas!」）。' },
+      { h: '死与复活', s: 1, p: '2023-12-13「Orthus 攻势」中战败被杀；2024-12-03「黑暗圣餐」里，劝诫会举行仪式让他复活——仪式只被玩家半途打断，他的灵魂逃出教堂。' },
+      { h: '腐朽先知', s: 2, p: '2026-09-29「受诅咒的深处」开发者日志原话：泄洪道终点的 Boss「腐朽先知」不是别人，正是罗丁·卡纳克；仪式让他占据一具臃肿腐烂、带着纳垢丰厚赐福的新躯体，并获得灵能。战斗分三阶段，他会化作蝇群瞬移，配音仍是 Jack Myers。' }
+    ],
+    relations: [
+      { id: 'rinda-karnak', label: '双胞胎' },
+      { id: 'wolfer', label: '上级' }
+    ],
+    missions: ['orthus-offensive', 'spillway'],
+    updates: ['orthus-offensive', 'grim-protocols', 'depths-of-the-damned'],
+    sources: ['Fatshark 官方开发者日志（Feature Highlight: Prophet of Decay Boss）', '游戏内任务台词（Orthus Offensive）'],
+    note: '「腐朽先知 = 罗丁·卡纳克」由官方开发者日志明确；复活与回归过程见各版本条目。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'rinda-karnak',
+    type: 'npc',
+    name: '琳达·卡纳克',
+    en: 'Rinda Karnak',
+    aliases: ['琳达', 'Rinda', 'Rinda Karnak'],
+    camp: 'chaos',
+    faction: 'moebian-6th',
+    role: '双胞胎之一',
+    badge: '琳',
+    status: 'unknown',
+    firstSeen: { update: 'orthus-offensive', date: '2023-12-13' },
+    tags: ['卡纳克双胞胎', 'Orthus 攻势'],
+    brief: '卡纳克双胞胎之一、沃尔弗的心腹；「Orthus 攻势」中与罗丁先后迎战打击小队，后续下落官方未交代。',
+    sections: [
+      { h: '身份', s: 0, p: '卡纳克双胞胎之一，与罗丁同为沃尔弗的心腹、莫比亚第六团高级副官（社区资料：出身特提恩上巢的卡纳克家族）。' },
+      { h: 'Orthus 攻势', s: 1, p: '2023-12-13 的专属任务里，她嘲讽称「肉下锅了。就在他说的位置……」；战败时留下「弱虫，你在第六团活不过一天！」一类的话，随后由佐拉下令撤离小队。' },
+      { h: '之后', s: 1, p: '2024-12「黑暗圣餐」的复活仪式被用来复活罗丁；琳达此后下落官方没有交代，本站记为「未知」。' }
+    ],
+    relations: [
+      { id: 'rodin-karnak', label: '双胞胎' },
+      { id: 'wolfer', label: '上级' }
+    ],
+    missions: ['orthus-offensive'],
+    updates: ['orthus-offensive'],
+    sources: ['Fatshark 官方公告（Orthus Offensive）', '游戏内任务台词'],
+    note: '性别/姓名归属来自 Orthus 攻势台词的社区整理（Rinda 为女性）；后续下落待官方后续剧情。',
     updated: '2026-12-15'
   }
 );

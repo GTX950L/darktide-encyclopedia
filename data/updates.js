@@ -307,5 +307,125 @@ window.DB.updates.push(
     sources: ['Fatshark 官方公告（2026-11-12 公布 / 2026-12-07 上线）', '免费补丁 1.14.0 说明'],
     note: '上线后细节以补丁说明与职业页为准。',
     updated: '2026-12-15'
+  },
+  {
+    id: 'the-signal',
+    type: 'update',
+    name: '信号',
+    en: 'The Signal',
+    date: '2022-12-15',
+    sort: 20221215,
+    mode: 'content',
+    patch: '1.0.20',
+    aliases: ['The Signal', 'Community Update #6', '信号更新'],
+    brief: '发售后首个内容更新：通讯复合体 154/2f 与新状况「狩猎时刻」。',
+    sections: [
+      { h: '内容', s: 0, p: '新增任务 Comms-Plex 154/2f：潜入通讯复合体，登上 HL-19-24 档案馆屋顶，把情报传给帝国盟友。两把新武器：狂信徒双手动力锤 Indignatus Mk IVe Crusher、欧格林单手动力锤 Achlys Mk I Power Maul。锻造菜单加入「精炼」（Refine）；开放 2–4 人私人游戏；新状况 Hunting Grounds（瘟疫猎犬数量增加）；聊天、跳过开场动画等体验修补。' },
+      { h: '口径', s: 0, p: '官方补丁号 1.0.20；原定 12-14，因武器测试推迟到 12-15。' }
+    ],
+    keyFigures: [],
+    missions: ['comms-plex-154-2f'],
+    related: ['launch', 'traitor-curse'],
+    sources: ['Steam 官方公告（Patch 1.0.20 The Signal）', 'Fatshark 论坛'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'blessings-of-omnissiah',
+    type: 'update',
+    name: '万机之神的祝福',
+    en: 'Blessings of the Omnissiah',
+    date: '2023-02-22',
+    sort: 20230222,
+    mode: 'patch',
+    patch: '1.0.30',
+    brief: '锻造收尾：获得与重铸祝福、战备栏，任务板扩到 16 个任务。',
+    sections: [
+      { h: '内容', s: 0, p: '加入武器祝福的获取与重铸；战备栏（Wargear Sets，最多 5 套）；布伦特军械库可按型号（Mk）直接买武器；西尔·梅尔克周合约重做；神龛费用按装备评分调整；任务板任务数 12→16；表情动作上线。' }
+    ],
+    keyFigures: ['brunt', 'melk', 'hadron'],
+    missions: [],
+    related: ['the-signal', 'tools-of-war'],
+    sources: ['官方补丁说明（Patch #4 / 1.0.30）', 'devtrackers 存档'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'tools-of-war',
+    type: 'update',
+    name: '战争工具',
+    en: 'Tools of War',
+    date: '2023-03-22',
+    sort: 20230322,
+    mode: 'content',
+    patch: '—',
+    brief: '10 个新武器型号、新状况组合，灵能者「危机消除」重做。',
+    sections: [
+      { h: '内容', s: 0, p: '10 个新武器型号（含 Deimos Mk IV / Illisi Mk V 力场剑、雷霆锤、战斗霰弹枪、双联重机枪等）；新状况组合轮换（Shock Troop Gauntlet、Ventilation Purge with Snipers 等）；灵能者「危机消除」机制重做；军械交易所迁到神龛旁；AMD FSR 2.2 与 RTX 全局光照。' }
+    ],
+    keyFigures: ['hadron'],
+    missions: [],
+    related: ['blessings-of-omnissiah', 'rejects-unite'],
+    sources: ['官方公告（Tools of War / Patch #6）'],
+    note: '内容包的具体补丁号未逐位核对，记「—」。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'rejects-unite',
+    type: 'update',
+    name: '废弃者联合',
+    en: 'Rejects Unite',
+    date: '2023-05-29',
+    sort: 20230529,
+    mode: 'content',
+    patch: '1.1.0',
+    brief: '两张新任务（赛科拉克斯档案馆、升降机 31 号）与第四种巨兽「混沌孽生」。',
+    sections: [
+      { h: '内容', s: 0, p: '新任务 Archivum Sycorax（王座区档案馆：查证异端是否得到巢都内部协助）与 Ascension Riser 31（隘口枢纽：截获运往巢都盟友的棱晶水晶）；第四种怪物 Chaos Spawn（混沌孽生）加入敌人池；三场社区活动；军需官外观商店改版。' }
+    ],
+    keyFigures: [],
+    missions: ['archivum-sycorax', 'ascension-riser-31'],
+    related: ['tools-of-war', 'traitor-curse'],
+    sources: ['Steam 官方公告（Content Drop - Rejects Unite / Patch #10）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'into-the-maelstrom',
+    type: 'update',
+    name: '翻涌风暴',
+    en: 'Into the Maelstrom',
+    date: '2023-08-07',
+    sort: 20230807,
+    mode: 'patch',
+    patch: '—',
+    brief: 'Maelstrom 与金级（Auric）行动上线；任务板动态刷新、账号通用钱包。',
+    sections: [
+      { h: '内容', s: 0, p: '新任务类型 Maelstrom（风暴）与金级（Auric）行动；任务板动态刷新；快捷加入奖励；精炼可指定具体特质；武器可改两个特质/祝福；账号级通用钱包（合并各角色货币）；升级经验下调。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['class-overhaul', 'traitor-curse'],
+    sources: ['官方公告（Patch #12 Into the Maelstrom）'],
+    note: '补丁号未逐位核对，记「—」。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'class-overhaul',
+    type: 'update',
+    name: '职业重制',
+    en: 'Class Overhaul',
+    date: '2023-10-03',
+    sort: 20231003,
+    mode: 'major',
+    patch: '—',
+    brief: '发售以来最大更新：四职业改天赋树，并同步登陆 Xbox。',
+    sections: [
+      { h: '内容', s: 1, p: '四职业全面改为天赋树（每级成长加点至 30 级），新技能与基石；同步登陆 Xbox Series X/S。' },
+      { h: '小卖部', s: 0, p: 'Patch 13/14 期间，哀星号小卖部（Commissary）由玛拉·文奇接手经营。' }
+    ],
+    keyFigures: ['mara-vinci'],
+    missions: [],
+    related: ['into-the-maelstrom', 'traitor-curse'],
+    sources: ['官方公告（Patch #13 Class Overhaul）'],
+    note: '补丁号未逐位核对，记「—」。',
+    updated: '2026-12-15'
   }
 );

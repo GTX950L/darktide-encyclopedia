@@ -46,7 +46,7 @@ window.DB.scenes.push(
       { h: '谁在说', s: 0, p: 'Morrow、Zola、Rannick 常驻；Hadron、Prine、Masozi、Melk（与 Hallowette 搭档）也会客串任务控制。例如黑暗圣餐里 Hadron 操作解码器、Zola 遇伏求援被 Rannick 压回去；Orthus 里 Zola 与 Rannick 在频道里一来一回地争。' },
       { h: '特殊形式', s: 0, p: 'Sefoni 在部分任务里以直接「脑内低语」出现（非 vox），内容多为不祥预兆；这类台词没有固定逐句表。' }
     ],
-    who: ['morrow', 'zola', 'rannick', 'hadron', 'prine', 'masozi', 'melk', 'sefoni', 'kayex'],
+    who: ['morrow', 'zola', 'rannick', 'hadron', 'prine', 'masozi', 'melk', 'sefoni', 'kayex', 'rodin-karnak', 'rinda-karnak'],
     sources: ['游戏内任务中语音', '社区台词整理（Orthus Offensive / Dark Communion 条目）'],
     updated: '2026-12-15'
   },
@@ -166,6 +166,12 @@ window.CHAR_DIALOGUE = {
   kayex: [
     { scene: 'hub', note: '机库吊索与锚定器的维修纠纷绕到他头上；他嫌海德昂方法论「荒诞致命」，海德昂不满他插手实验。' },
     { scene: 'in-mission', note: '窄巷 6-19 里与海德昂同为任务控制之一。' }
+  ],
+  'rodin-karnak': [
+    { scene: 'in-mission', note: 'Orthus 攻势里与琳达先后迎战的 Boss 台词：毒气、下锅、猎杀；2026 年以「腐朽先知」回归泄洪道。' }
+  ],
+  'rinda-karnak': [
+    { scene: 'in-mission', note: 'Orthus 攻势里的挑衅与战败台词；后续下落官方未交代。' }
   ]
 };
 
@@ -175,7 +181,10 @@ window.CHAR_DIALOGUE_NOTES = {
   kharib: '未见公开台词记录，场景对话待核。',
   borovitch: '公开台词记录极少，场景对话待核。',
   inigo: '公开台词记录极少，场景对话待核。',
-  zorin: '公开转录未见逐句台词；官方开发者日志只介绍他是仲裁官驻舰代表。',
-  dragor: '在无人之境行动里随队作战；公开转录未见其台词。'
+  zorin: '公开转录未见逐句台词；官方开发者日志只介绍他是沃滕元帅的驻舰代表。',
+  dragor: '在无人之境行动里随队作战；公开转录未见其台词。',
+  vortern: '未在舰上出场；只见于开发者日志与事件文本，公开台词未收录。',
+  'ragged-king': '在泄洪道任务内以通讯与过场出现；公开转录未见逐句台词。',
+  'mara-vinci': '只在过场与小卖部柜台出现，没有场景台词要点。'
 };
 

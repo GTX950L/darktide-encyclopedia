@@ -204,15 +204,16 @@ window.DB.codex.push(
     type: 'codex', category: 'enemy',
     name: '腐朽先知',
     en: 'Prophet of Decay',
-    aliases: ['Prophet of Decay', '先知'],
+    aliases: ['Prophet of Decay', '先知', '罗丁·卡纳克'],
     camp: 'chaos', faction: 'admonition',
     badge: '先',
-    brief: '2026 年新 Boss，随「受诅咒的深处」下到泄洪道。',
+    brief: '泄洪道终点 Boss；官方开发者日志明确：腐朽先知不是别人，正是复活的罗丁·卡纳克。',
     sections: [
-      { h: '识别', s: 1, p: '2026 年 9 月「受诅咒的深处」加入的 Boss，与 Spillway 关卡配套；官方另有专门的功能介绍。' }
+      { h: '识别', s: 0, p: '2026-09-29「受诅咒的深处」加入的 Boss，与泄洪道关卡配套；纳垢的灵能者，战斗分三阶段，会化作蝇群瞬移，被官方形容为「更像其他游戏里的 raid boss」。' },
+      { h: '身份', s: 1, p: '官方开发者日志原话：腐朽先知 Boss 不是别人，正是罗丁·卡纳克——2024-12「黑暗圣餐」里只被半途打断的仪式让他占据了一具臃肿腐烂的新躯体，并获得灵能；配音仍是 Jack Myers。人物条目见「罗丁·卡纳克」。' }
     ],
     updates: ['depths-of-the-damned'],
-    sources: ['Fatshark 官方公告（2026-09-29）', 'Prophet of Decay 功能介绍'],
+    sources: ['Fatshark 官方公告（2026-09-29）', 'Fatshark 开发者日志（Feature Highlight: Prophet of Decay Boss）'],
     note: '机制细节以官方功能介绍为准，本条目只做识别层收录。',
     updated: '2026-12-14'
   },
@@ -485,6 +486,201 @@ window.DB.codex.push(
     ],
     updates: ['beyond-the-hive'],
     sources: ['Fatshark 官方公告（2026-03-17，Beyond the Hive / 1.11.0）', '社区模式整理'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'warp',
+    type: 'codex', category: 'term',
+    name: '亚空间',
+    en: 'Warp',
+    aliases: ['Warp', 'Immaterium', '非物质界'],
+    badge: '亚',
+    brief: '混沌诸神所在的非物质界；灵能者的力量与风险都来自它。',
+    sections: [
+      { h: '是什么', s: 0, p: '与实体宇宙平行的灵魂/精神领域，又称非物质界。灵能者从亚空间汲取力量，也随时可能被它反噬；飞船靠盖勒场在亚空间航行，风暴能把船吞掉几个世纪。' },
+      { h: '在暗潮里', s: 0, p: '特提恩的瘟疫、「低语」、莫罗年龄之谜的传闻都绕不开亚空间；灵能试炼与死灵试炼都在灵能者编织的幻境里进行。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内设定与台词', '40K 通用设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'nurgle',
+    type: 'codex', category: 'term',
+    name: '纳垢',
+    en: 'Nurgle',
+    aliases: ['Nurgle', '瘟疫之主', '腐朽之主', '赐福'],
+    badge: '瘟',
+    brief: '混沌四神之一：瘟疫、腐朽与扭曲的「爱」；特提恩这场瘟疫的源头。',
+    sections: [
+      { h: '是什么', s: 0, p: '混沌邪神之一，被称为瘟疫之主、腐朽之主：以疾病与腐朽表达他扭曲的「爱」，信徒把瘟疫称作他的「赐福」。' },
+      { h: '在暗潮里', s: 0, p: '告诫会（Admonition）把行尸痘等纳垢「赐福」注入特提恩的水循环，行尸痘、腐烂的瘟疫产物与终局 Boss 都源自于此。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词与设定', 'Fatshark 官方公告'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'cicatrix',
+    type: 'codex', category: 'term',
+    name: '大裂隙与不屈纪元',
+    en: 'Cicatrix Maledictum / Indomitus Era',
+    aliases: ['Cicatrix Maledictum', 'Great Rift', '大裂隙', '不屈纪元', '黑暗帝国', '卡迪亚陨落'],
+    badge: '裂',
+    brief: '卡迪亚陨落 → 大裂隙撕开银河 → 不屈纪元（黑暗帝国）开始；卡迪亚出身的玩家就活在这条伤口上。',
+    sections: [
+      { h: '是什么', s: 0, p: '卡迪亚毁灭之后，亚空间大裂隙「灾厄之痕」撕裂银河，帝国进入被称为「不屈纪元」的时代，常被叫作黑暗帝国。' },
+      { h: '在暗潮里', s: 0, p: '创建角色的家园世界可选卡迪亚：选它才解锁紫色瞳色（PC Gamer 报道），用老兵游玩时对话会提及卡迪亚的陨落。' }
+    ],
+    updates: ['launch'],
+    sources: ['PC Gamer（Darktide 设定报道）', '40K 通用设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'inquisition-orders',
+    type: 'codex', category: 'term',
+    name: '审判庭三大修会',
+    en: 'Inquisition Orders',
+    aliases: ['Ordo Hereticus', 'Ordo Malleus', 'Ordo Xenos', '异端审判庭', '恶魔审判庭', '异形审判庭'],
+    badge: '审',
+    brief: '异端、恶魔、异形三个修会；暗潮里出场的是异端审判庭。',
+    sections: [
+      { h: '是什么', s: 0, p: '审判庭按猎杀对象分三大修会：异端审判庭（Ordo Hereticus，猎巫与内患）、恶魔审判庭（Ordo Malleus，对抗混沌恶魔）、异形审判庭（Ordo Xenos，对抗异形）。' },
+      { h: '在暗潮里', s: 0, p: '格伦迪尔属异端审判庭；队伍里的职阶如拷问官（Interrogator）、刑讯者（Explicator）都是审判庭的中层。其余两修会只在设定层面存在，剧情未正面涉及。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词与设定', '40K 通用设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'ecclesiarchy',
+    type: 'codex', category: 'term',
+    name: '国教与修女会',
+    en: 'Ecclesiarchy & Adepta Sororitas',
+    aliases: ['Ecclesiarchy', 'Adepta Sororitas', '国教', '修女会', '帝国国教'],
+    badge: '教',
+    brief: '帝国的国教；修女会是它的武装修会，「见习修女」职业即出自此。',
+    sections: [
+      { h: '是什么', s: 0, p: '帝国国教掌管对帝皇的崇拜；修女会（Adepta Sororitas）是其全女性武装修会——穿动力甲的才是正式修女，尚未获准穿甲的新人便是见习修女（Novitiate）。' },
+      { h: '在暗潮里', s: 0, p: '普莱恩是赎罪圣所的圣梅塞利纳修女；见习修女 2026-12-07 作为第八职业上线，专属「信仰之举」与信仰资源。' }
+    ],
+    updates: ['launch', 'sister-novitiate'],
+    sources: ['Fatshark 官方公告（Sisters Novitiate）', '游戏内设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'astra-militarum',
+    type: 'codex', category: 'term',
+    name: '星界军与政委',
+    en: 'Astra Militarum',
+    aliases: ['Astra Militarum', 'Imperial Guard', '星界军', '帝国卫队', '政委', 'Commissar'],
+    badge: '军',
+    brief: '帝国的常规军：莫比亚第六团叛变、第 53 团仍在效忠，政委杜坎就在舰上。',
+    sections: [
+      { h: '是什么', s: 0, p: '星界军（旧称帝国卫队）是帝国规模最大的常规军；政委（Commissar）负责督战、纪律与士气。' },
+      { h: '在暗潮里', s: 0, p: '莫比亚第六团回防特提恩后叛变；第 53 团（钢头团）仍在效忠，政委杜坎 2024-12 带 Havoc 进驻哀星号；莫罗是哈米吉多顿出身的军士长。' }
+    ],
+    updates: ['launch', 'grim-protocols'],
+    sources: ['游戏内台词与设定', 'Fatshark 官方公告'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'astartes',
+    type: 'codex', category: 'term',
+    name: '阿斯塔特与灰骑士',
+    en: 'Adeptus Astartes',
+    aliases: ['Space Marines', 'Adeptus Astartes', '星际战士', '灰骑士', 'Grey Knights'],
+    badge: '战',
+    brief: '基因改造的超人战士；暗潮里没有他们的正戏，只在玩家闲聊里被提起。',
+    sections: [
+      { h: '是什么', s: 0, p: '阿斯塔特（星际战士）是基因改造的超人战士，帝国最精锐的打击力量；灰骑士是对抗恶魔的审判庭秘密修会。' },
+      { h: '在暗潮里', s: 0, p: '玩家闲聊会拿他们打趣：该让星际战士来干这活、帝皇的天使们有更重要的活、要不找灰骑士——言下之意是这摊烂仗轮不到他们。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内玩家对话（社区手打整理）', '40K 通用设定'],
+    note: '玩家口语转写，措辞以游戏内为准。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'omnissiah',
+    type: 'codex', category: 'term',
+    name: '万机之神与机魂',
+    en: 'Omnissiah / Machine Spirit',
+    aliases: ['Omnissiah', 'Machine Spirit', '机魂', '万机之神', '欧姆尼赛亚'],
+    badge: '械',
+    brief: '机械教的信仰核心：帝皇即万机之神，每一台机器里都有机魂。',
+    sections: [
+      { h: '是什么', s: 0, p: '机械教相信帝皇是万机之神（Omnissiah）的化身；每一台机器里都寄宿着机魂，需要祷文与仪式去安抚。' },
+      { h: '在暗潮里', s: 0, p: '海德昂把装备称作神圣遗物、斥责「渎神」的抱怨；凯克斯用仪式安抚机魂；祝福与专长也在圣所由海德昂处理。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词与设定', '40K 通用设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'lex-imperialis',
+    type: 'codex', category: 'term',
+    name: '帝国法',
+    en: 'Lex Imperialis',
+    aliases: ['Lex Imperialis', '帝国法', 'Lex'],
+    badge: '律',
+    brief: '帝国的根本法典；法务部仲裁官就是拿它砸人的执法者。',
+    sections: [
+      { h: '是什么', s: 0, p: '帝国法（Lex Imperialis）是帝国的根本法典，法务部（Adeptus Arbites）负责执行它——目的不是保护弱小，而是让帝国机器不停转。' },
+      { h: '在暗潮里', s: 0, p: '2025-06 仲裁官职业登舰，随队的是沃滕元帅与驻舰代表佐林；官方开发者日志点明法务部与审判庭之间存在管辖权摩擦。' }
+    ],
+    updates: ['battle-for-tertium'],
+    sources: ['Fatshark 开发者日志（Behind the Arbitrators）', '游戏内设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'blighted-stimm',
+    type: 'codex', category: 'term',
+    name: '污染兴奋剂',
+    en: 'Blighted Stimm',
+    aliases: ['Blighted Stimm', 'Stimm', '兴奋剂'],
+    badge: '剂',
+    brief: '被纳垢腐化的兴奋剂：狂欢区的战争经济，也是「窄巷 6-19」与「黑暗圣餐」的任务核心。',
+    sections: [
+      { h: '是什么', s: 0, p: '官方公告把「黑暗圣餐」的背景写作 Blighted Stimm operation；狂欢区（The Carnival）的兴奋剂产业被异端接手后，被纳垢腐化。' },
+      { h: '在暗潮里', s: 0, p: '窄巷 6-19：搜寻并摧毁生产设施；黑暗圣餐：调查并打断仪式。' }
+    ],
+    updates: ['traitor-curse', 'grim-protocols'],
+    sources: ['Fatshark 官方公告（The Traitor Curse / Grim Protocols）', 'Fandom（Warren 6-19 条目）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'rejects-rumours',
+    type: 'codex', category: 'term',
+    name: '废弃者流言',
+    en: "Rejects' Rumours",
+    aliases: ['Rumours', '流言', '莫罗传闻'],
+    badge: '谣',
+    brief: '玩家角色在任务途中议论莫罗的传闻合集——整座站里背景信息最密集的一块口头材料。',
+    sections: [
+      { h: '是什么', s: 0, p: '玩家角色之间的随机闲聊，主题几乎都是莫罗：他打过第二次哈米吉多顿、在哈迪斯巢都战斗过；参加过萨纳特罗斯肃清（基因窃取者几乎吞掉三个团加一支星际战士连队，他活着走了出来）；在考斯/马库拉格击杀「老独眼」、救过卡尔加领主；在巴达布打过黑心休伦；在莫里格被太空死灵塞了「脑虫」。' },
+      { h: '口径', s: 0, p: '这些是废弃者之间越传越离谱的都市传说，官方从未判定真假；对话本身还借「亚空间时间错位」解释他为何比传闻中的年龄年轻。' }
+    ],
+    updates: ['launch'],
+    sources: ['B 站《人物志：军士长莫罗》（流言与传说段落）', 'Fandom（Sergeant Major Morrow 条目英文原段）'],
+    note: '玩家对话题材，不是 NPC 台词，所以不放进 lines.js。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'chaos-spawn',
+    type: 'codex', category: 'enemy',
+    name: '混沌孽生',
+    en: 'Chaos Spawn',
+    aliases: ['Chaos Spawn', '孽生'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '孽',
+    brief: '第四种巨兽（Monstrosity），2023-05「废弃者联合」加入：狂暴、动作快、会抓取，抓取不被打断还会回血。',
+    sections: [
+      { h: '识别', s: 0, p: '狂暴型巨兽，没有瘟疫欧格林或纳垢巨兽那么肉，但攻击快、行为发疯，带抓取；抓取若不被打断会给自己回血。' },
+      { h: '来历', s: 0, p: '官方公告说它源自续作《末世鼠疫2》的熟悉面孔，但重做了跃击、连招与适配欧格林的抓取动画。' }
+    ],
+    updates: ['rejects-unite'],
+    sources: ['Steam 官方公告（Content Drop - Rejects Unite / Patch #10）'],
     updated: '2026-12-15'
   }
 );

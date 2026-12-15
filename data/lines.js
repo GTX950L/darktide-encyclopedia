@@ -103,4 +103,10 @@ window.LINES = [
   { scene: "hub", who: "kayex", zh: "啊……这些凡物总爱胡思乱想自命不凡。我将以仪式安抚。", text: "Ahhhhh ... Troublesome are these, given to flights of fancy and superiority. Soothe them I shall with proper ritual.", ref: "bili" },
   { scene: "hub", who: "kayex", zh: "插手？（低吼）若无我的学识，哪来进展？她的方法论……嗯……荒诞致命。", text: "Meddling? [Growl] Tis only my knowledge that has made any progress possible. Her methodology is ... hmmmm ... fatally idiosyncratic.", ref: "bili" },
   { scene: "hub", who: "kayex", zh: "就像润滑活塞般无声。我向你保证。", text: "As the softest whisper of a well-oiled piston. My word on this, have you.", ref: "bili" },
+  { scene: "in-mission", who: "rinda-karnak", zh: "肉下锅了。就在他说的位置……", text: "Meat for the cauldron. Right where he said you'd be..." },
+  { scene: "in-mission", who: "rodin-karnak", zh: "看来琳达已经替我把你们捶软了。该我了。", text: "I see Rinda's tenderised you. My turn." },
+  { scene: "in-mission", who: "rodin-karnak", zh: "我就爱毒气！", text: "I love tox gas!" },
+  { scene: "in-mission", who: "rodin-karnak", zh: "你们差不多可以下锅了。就差一点……", text: "You're almost ready for the cauldron. Almost ..." },
+  { scene: "in-mission", who: "rinda-karnak", zh: "弱虫。你在第六团活不过一天！", text: "Weakling. You wouldn't last a day in the 6th!" },
+  { scene: "in-mission", who: "rodin-karnak", zh: "就这点本事！", text: "Is that all you've got!" },
 ];
