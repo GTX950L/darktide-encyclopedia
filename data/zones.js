@@ -89,6 +89,7 @@ window.DB.zones.push(
     key: 'The Torrent · 激流区',
     name: '激流区',
     en: 'The Torrent',
+    aliases: ['狂潮区'],
     badge: '激',
     code: 'Habzone HL-18-66',
     brief: '中下层居住区，水道与筒仓密集，全篇最拥挤的巷战都在这里。',

@@ -121,7 +121,7 @@ window.DB.updates.push(
       { h: '内容', s: 0, p: '物品化（Itemization）大改，重做武器成长、打造与获取路径，是发售以来对装备系统影响最大的一次更新。' }
     ],
     keyFigures: ['melk', 'brunt'],
-    missions: [],
+    missions: ['rolling-steel'],
     related: ['secrets-of-machine-god', 'grim-protocols'],
     sources: ['Fatshark 官方公告（2024-09-25）', '1.5.0 补丁说明'],
     updated: '2026-12-14'
@@ -426,6 +426,206 @@ window.DB.updates.push(
     related: ['into-the-maelstrom', 'traitor-curse'],
     sources: ['官方公告（Patch #13 Class Overhaul）'],
     note: '补丁号未逐位核对，记「—」。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'decollation-crusade',
+    type: 'update',
+    name: '斩首远征',
+    en: "Hestia's Decollation Crusade",
+    date: '2024-05-23',
+    sort: 20240523,
+    mode: 'event',
+    patch: '—',
+    brief: '2024 年 SKULLS 活动：为圣梅塞利纳的「断头日」斩首异端，替灵魂赎罪。',
+    sections: [
+      { h: '文案', s: 0, p: '官方公告：圣梅塞利纳曾斩下一颗布朗克斯卫星上腐化统治者的头颅，纪念日称为 Severance Day；赫斯提亚因此发起「斩首远征」——「像蒙福的梅塞利纳·荣光女王那样，今日我们痛击敌人；斩下他们的头颅，救赎其灵魂，献给伟大的圣徒。」' },
+      { h: '玩法', s: 0, p: '限时一周（5/23–5/30 12:00 UTC）：完成对应条件的任务，靠爆头/斩首得分推进；奖励国库券、塑钢、金刚石。' }
+    ],
+    keyFigures: ['prine'],
+    missions: [],
+    related: ['path-of-redemption'],
+    sources: ['Steam 公告（Hestia\'s Decollation Crusade - Skulls 2024 Live NOW）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'day-of-atonement',
+    type: 'update',
+    name: '赎罪日',
+    en: 'The Day of Atonement',
+    date: '2025-12-04',
+    sort: 20251204,
+    mode: 'event',
+    patch: '—',
+    brief: '被窃口粮污染贫民区，普莱恩号召在圣梅塞利纳的祭坛前祈祷、搜集圣髑。',
+    sections: [
+      { h: '文案', s: 0, p: '随 1.10.0 公告释出的信件（署名赫斯提亚·普莱恩）：「特提恩贫苦居住区传来令人不安的消息。近日发放给这些不幸居民、随后被追回的口粮似乎已受污染……我主国教的大人们发出了赎罪日的号令。向亲爱的圣梅塞利纳·荣光女王祈求宽恕与庇护……唯有虔敬，才能拯救这座城市。」' },
+      { h: '玩法', s: 0, p: '带 Atonement 条件的任务里祈祷圣龛、击败激活后出现的敌人、沿途搜集圣髑；奖励档位从 200 到 4500（国库券/塑钢/金刚石/徽记，最终档 500 Aquilas）；同期 12/4–12/8 Steam 免费周末。' }
+    ],
+    keyFigures: ['prine'],
+    missions: [],
+    related: ['no-mans-land'],
+    sources: ['1.10.0 补丁说明', 'Fatshark 论坛（In-Game Live Event: The Day of Atonement）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'cartels-favour',
+    type: 'update',
+    name: '卡特尔的恩惠',
+    en: "Cartel's Favour",
+    date: '2026-02-05',
+    sort: 20260205,
+    mode: 'event',
+    patch: '—',
+    brief: '卡特尔主题限时活动；官方新闻页有条目。',
+    sections: [
+      { h: '口径', s: 0, p: '官方新闻页列有该 Special Live Event；具体任务条件与完整奖励本轮未逐项核实，不补写。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['no-mans-land'],
+    sources: ['官方新闻页（playdarktide.com/news）'],
+    note: '待核：玩法与剧情细节未取到。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'rumbling-giants',
+    type: 'update',
+    name: '轰鸣巨人',
+    en: 'Rumbling Giants',
+    date: '2026-02-26',
+    sort: 20260226,
+    mode: 'event',
+    patch: '—',
+    brief: '巨人主题限时活动；「纳垢之力」的文案提到了它的余波。',
+    sections: [
+      { h: '线索', s: 0, p: '官方新闻页有「Live Now」条目；下一个活动「纳垢之力」开头写道：「Rumbling Giants 的喧嚣混乱之后，特提恩的街道异常安静。」具体条件未核实，不补写。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['nurgles-might'],
+    sources: ['官方新闻页', '官方公告（Nurgle\'s Might 开头文案）'],
+    note: '待核：玩法细节未取到。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'nurgles-might',
+    type: 'update',
+    name: '纳垢之力',
+    en: "Nurgle's Might",
+    date: '2026-04-23',
+    sort: 20260423,
+    mode: 'event',
+    patch: '—',
+    brief: '精英潮：敌人数大减，几乎全是精英、专家与巨兽，而且异常抗打。',
+    sections: [
+      { h: '文案', s: 0, p: '「Rumbling Giants 的喧嚣混乱之后，特提恩的街道异常安静。别放松警惕：异端人数虽少，苦艾特工却报告敌军展现出异常的抗伤能力……这是纳垢之力的体现。」' },
+      { h: '玩法', s: 0, p: '带 Indomitable Incursion 条件的任务：敌人数大幅减少，但几乎全是精英、专家与巨兽，且抗伤异常；仅在 Heresy、Damnation、Auric 难度开放，至 5/10。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['rumbling-giants'],
+    sources: ['官方公告（Special Live Event: Nurgle\'s Might）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'dark-rites',
+    type: 'update',
+    name: '亵渎圣礼',
+    en: 'Dark Rites',
+    date: '2026-05-20',
+    sort: 20260520,
+    mode: 'event',
+    patch: '—',
+    brief: '纳垢神龛玩法：不拆则敌强，拆了触发代价事件，掉落的伺服颅骨能把「赐福」变成小队增益。',
+    sections: [
+      { h: '玩法', s: 0, p: '任务里刷出纳垢神龛（每区域至多 2 个、全图约 5 个）：不摧毁则持续强化周边敌人；摧毁会触发「代价事件」——尸潮、混沌卵、纳垢兽、瘟疫欧格林，甚至可能是连长；神龛碎后掉落伺服颅骨，回收后全队叠加「颅骨共鸣」增益——收集越多，刷怪越快、强敌越多。' },
+      { h: '口径', s: 0, p: '官方公告页有该活动；具体数值与机制细节来自社区拆解。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['nurgles-might'],
+    sources: ['官方新闻页', '社区拆解（233 乐园等）'],
+    note: '玩法细节为社区拆解，数值以游戏内为准。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'shambling-horrors',
+    type: 'update',
+    name: '蹒跚惊惧',
+    en: 'Shambling Horrors',
+    date: '2026-08-20',
+    sort: 20260820,
+    mode: 'event',
+    patch: '—',
+    brief: '无尽尸潮：带 Endless Hordes 修正的任务，街区被感染者淹没。',
+    sections: [
+      { h: '文案', s: 0, p: '「不管告诫会在搞什么，看起来正在感染人口。尸潮目击在增加，有些街区已经彻底沦陷。这不是单个居住区陷落——是更黑暗的事，也许是更糟未来的先兆。」' },
+      { h: '玩法', s: 0, p: '带 Endless Hordes 修正的任务；奖励国库券、塑钢、金刚石，最终档给纪念徽记；至 9/2。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['arcane-ruin'],
+    sources: ['官方公告（Special Live Event: Shambling Horrors）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'arcane-ruin',
+    type: 'update',
+    name: '奥秘废墟',
+    en: 'Arcane Ruin',
+    date: '2026-10-22',
+    sort: 20261022,
+    mode: 'event',
+    patch: '—',
+    brief: '猎杀恶魔宿主：全服合力击杀终极宿主 Gormaggoth，逐级解锁 Dan Abnett 写的短篇故事。',
+    sections: [
+      { h: '文案', s: 0, p: '告诫会的学者在异端典籍里翻出古老仪式，把强大恶魔封进恶魔宿主的血肉；次级宿主已侵蚀街巷，只有大量肃清，终极宿主 Gormaggoth 才会撕裂现实降临。' },
+      { h: '玩法', s: 0, p: '带 Hunted 词缀的任务里击杀恶魔宿主推进个人进度，换武器挂件等奖励；全服伤害累计池合力击杀 Gormaggoth 可解锁头像框，并逐级解锁由 Dan Abnett 撰写的背景短篇；至 11/5。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['shambling-horrors', 'grandfathers-gifts'],
+    sources: ['官方公告（Special Live Event: Arcane Ruin）', '中文报道（奥术废墟活动上线 / 1.13.4 热修）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'grandfathers-gifts',
+    type: 'update',
+    name: '祖父的礼物',
+    en: "The Grandfather's Gifts",
+    date: '2026-11-12',
+    sort: 20261112,
+    mode: 'event',
+    patch: '—',
+    brief: '被亚空间能量畸变的敌人：带 Mutated Horrors 条件，爆头会爆炸。',
+    sections: [
+      { h: '玩法', s: 0, p: '带 Mutated Horrors 条件的任务：敌人被恶浊亚空间能量注入、长出触手，爆头会爆炸；指挥部额外配发弹药、手雷与燃烧弹；奖励国库券、塑钢、金刚石与纪念徽记；至 11/26。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['arcane-ruin', 'defend-the-faithful'],
+    sources: ['官方公告（The Grandfather\'s Gifts）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'defend-the-faithful',
+    type: 'update',
+    name: '守护信徒',
+    en: 'Defend the Faithful',
+    date: '2026-12-07',
+    sort: 20261207,
+    mode: 'event',
+    patch: '1.14.0',
+    brief: '随见习修女上线的圣龛活动：在任务中祈祷圣龛、完成圣龛挑战，另有全服进度条。',
+    sections: [
+      { h: '文案', s: 0, p: '「随着见习修女的到来，整个特提恩都重燃信仰——至少表面上是这样。蒙福的圣梅塞利纳·荣光女王的神龛遍布街巷。见到就祈祷吧，我们如今比任何时候都更需要她的护佑。但要小心：异端正盯上这些圣地。」' },
+      { h: '玩法', s: 0, p: '带 Defend the Faithful 条件的任务里祈祷并完成圣龛挑战，推进个人与全服进度；奖励国库券、塑钢、金刚石，最终档 500 Aquilas。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['sister-novitiate', 'grandfathers-gifts'],
+    sources: ['1.14.0 补丁说明（Free Update! Patch 1.14.0 out now!）'],
     updated: '2026-12-15'
   }
 );

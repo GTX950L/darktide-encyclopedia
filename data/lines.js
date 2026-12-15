@@ -1,6 +1,6 @@
 /* 台词原文 + 中译：英文原句只从公开转录（Fandom/BreezeWiki Vox Chatter、任务台词页、Fatshark 论坛转录帖）摘取，
  * 保留转录中的拼写/标点；zh 为中文译文：标 ref:"bili" 的取自 B 站《人物志：军士长莫罗》中文整理（个别术语按全站统一名归一），其余为本站译。
- * 单位：{ scene, who, zh, text, ref? }。scene 对应 dialogue.js 的场景 id，who 对应人物 id。 */
+ * 单位：{ scene, who, zh, text, ref? }。scene 对应 dialogue.js 的场景 id，who 对应人物 id；vox 外部广播的 who 为 null。 */
 window.LINES = [
   { scene: "hub", who: "rannick", zh: "舰上来了这么多新面孔。可惜，我一个名字也不会去记。", text: "We have so many new faces aboard. Such a pity I will never learn your names." },
   { scene: "hub", who: "rannick", zh: "记住：英勇，不是履行职责的好向导。", text: "Remember: Heroism is a poor guide to duty." },
@@ -109,4 +109,9 @@ window.LINES = [
   { scene: "in-mission", who: "rodin-karnak", zh: "你们差不多可以下锅了。就差一点……", text: "You're almost ready for the cauldron. Almost ..." },
   { scene: "in-mission", who: "rinda-karnak", zh: "弱虫。你在第六团活不过一天！", text: "Weakling. You wouldn't last a day in the 6th!" },
   { scene: "in-mission", who: "rodin-karnak", zh: "就这点本事！", text: "Is that all you've got!" },
+  { scene: "vox", who: null, zh: "这里是苦艾呼叫哀星号，使用阿尔法六级加密信道……我已抵达亚托玛，潜入主巢都特提恩……告诉主人，他说对了：这里确有异端。", text: "This is Wyrmwood calling Mourningstar. I am using Secure Vox Encrypt Alpha Six. ... I have reached Atoma and am now embedded in the main hive, Tertium Prime. ... Tell the master that he was right. There is heresy here." },
+  { scene: "vox", who: null, zh: "……巢都当局拒绝承认瘟疫爆发……这种疫病对常规疗法毫无反应。我担心，它的成因里恐怕有亚空间的成分……", text: "…hive authorities refuse to confirm a plague outbreak… the plague does not respond to standard curative treatments. I fear, therefore, the malady may have some component of the Warp…" },
+  { scene: "vox", who: null, zh: "……被派来协助应对危机的星界军部队反戈相向……我重复一遍：莫比亚第六团——那个最忠诚、最负盛名的团——叛变了！帝皇在上，救救我们！", text: "…the Astra Militarum assets assigned to assist the crisis situation have turned on us. ... I repeat, the Moebian Sixth, that most loyal and celebrated regiment, has turned! Throne save us!" },
+  { scene: "vox", who: null, zh: "……我仍然确信，是援军把这场异端带进来的。他们就是带菌者……", text: "…I remain convinced that the Guard units have brought this heresy with them. They are the carriers…" },
+  { scene: "vox", who: null, zh: "（截获通讯）卡恩瓦军士，是你吗？——我们不能再往王座区送金级特工了……告诉莫罗他可以动手了。让他把那些废弃者派进去。", text: "Sergeant Canva, is that you? ... We can't keep sending auric-class operatives into Throneside... Tell Morrow that he's clear to proceed. Tell him to send in the rejects." },
 ];

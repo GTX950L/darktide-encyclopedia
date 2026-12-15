@@ -482,6 +482,7 @@ window.DB.codex.push(
     brief: '2026-03「巢都之外」加入的远行玩法：比常规任务更长、更远，带着自己的节奏与奖励。',
     sections: [
       { h: '是什么', s: 0, p: '比常规任务板更长的远行行动（如 Deadside Run），把战线拉出特提恩、扩展到亚托玛主星其他区域；官方定位是「延伸的远征行动」，有自己的节奏与奖励。' },
+      { h: '场景与玩法', s: 0, p: '战场离开特提恩，进入巢都外的荒野 Deadside（开发日志：无情荒野、无尽辐射沙漠）；在网格地图上从起始节点推进，靠收集 Tech-Remnants 开启新节点；2026-04-14 补丁 1.11.4 引入首轮地图轮换——旧节点清空、换上新节点与新修正，Tech-Remnants 与轮换绑定。' },
       { h: '和任务板的区别', s: 0, p: 'Expeditions 是玩法模式，不按 strike / raid 那七类归档，所以版本的 missions 字段留空，单独成条。' }
     ],
     updates: ['beyond-the-hive'],
@@ -681,6 +682,105 @@ window.DB.codex.push(
     ],
     updates: ['rejects-unite'],
     sources: ['Steam 官方公告（Content Drop - Rejects Unite / Patch #10）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'emperor',
+    type: 'codex', category: 'term',
+    name: '帝皇',
+    en: 'The Emperor',
+    aliases: ['The Emperor', 'God-Emperor', '神皇', '人类帝皇', '帝皇'],
+    badge: '帝',
+    brief: '人类帝国的至高统治者与神；黄金王座上坐了一万年，暗潮里每个人的口头禅都绕着他。',
+    sections: [
+      { h: '是什么', s: 0, p: '人类帝国的缔造者与最高统治者，被国教当作神崇拜；身受重伤后坐在黄金王座上，维系帝国对亚空间的存续。' },
+      { h: '在暗潮里', s: 0, p: '「帝皇护佑」「帝皇之光」「帝皇的审判」贯穿全站台词；审判庭自称替帝皇行事；兰尼克的名言是「帝皇也许无暇垂目，但格伦迪尔在看着」；普莱恩的圣龛与圣髑也归于对帝皇及其圣人的崇拜。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内台词与设定', '40K 通用设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'tyranids',
+    type: 'codex', category: 'term',
+    name: '泰伦虫族与基因窃取者',
+    en: 'Tyranids & Genestealers',
+    aliases: ['Tyranids', 'Genestealers', '基因窃取者', '泰伦', '虫族'],
+    badge: '虫',
+    brief: '来自银河外的虫群与它的渗透型教派；只出现在废弃者流言里，却是莫罗传闻的常客。',
+    sections: [
+      { h: '是什么', s: 0, p: '泰伦虫族是来自银河外的群体意识虫群，以吞噬生物质扩张；基因窃取者是它们渗透人类社会的先锋，会催生崇拜「四臂帝皇」的混血教派。' },
+      { h: '在暗潮里', s: 0, p: '流言里的莫罗：萨纳特罗斯肃清中，基因窃取者几乎吃光三个莫迪安团加一支星际战士连队，他活着走了出来；考斯/马库拉格一战，有人用等离子一枪打穿「老独眼」的头骨。这些都只是废弃者之间的传闻，官方未判定真假。' }
+    ],
+    updates: ['launch'],
+    sources: ['B 站《人物志：军士长莫罗》（流言段落）', '40K 通用设定'],
+    note: '传闻内容详见「废弃者流言」词条。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'ogryn',
+    type: 'codex', category: 'term',
+    name: '欧格林与亚人',
+    en: 'Ogryn & Abhumans',
+    aliases: ['Ogryn', 'Abhuman', '亚人', '欧格林'],
+    badge: '格',
+    brief: '帝国认可的亚人种：块头大、心性单纯、极度忠诚——也是游戏里四个可选职业之一。',
+    sections: [
+      { h: '是什么', s: 0, p: '亚人（Abhuman）是基因偏离标准人类、却仍被帝国承认的种群；欧格林（Ogryn）是其中最显眼的一支：身形巨大、心智朴素、对帝皇极度忠诚。' },
+      { h: '在暗潮里', s: 0, p: '欧格林是可玩职业，四个可选性格（含 2025-12 追加的 The Heavy，由 Tim Bentinck 配音）；语音里常见「帝皇保佑狠人」式的朴素信仰，以及对「大老板」的依赖。' }
+    ],
+    updates: ['launch', 'no-mans-land'],
+    sources: ['Fatshark 官方公告（No Man\'s Land / 新性格 The Heavy）', '游戏内台词'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'moebian-21st',
+    type: 'codex', category: 'term',
+    name: '莫比亚第 21 团',
+    en: 'Moebian 21st',
+    aliases: ['Moebian 21st', 'Infected Moebian 21sts', '第21团'],
+    badge: '廿',
+    brief: '被感染的莫比亚第 21 团：Havoc 修正里顶替行尸痘出场的「感染者」。',
+    sections: [
+      { h: '是什么', s: 0, p: '莫比亚第 21 团；另有一套以它命名的外观包（Vanguard Bundle，2023-11 前后上架）。' },
+      { h: '在暗潮里', s: 0, p: '「阴森协议」Havoc 的修正「被感染的莫比亚第 21 团」（Infected Moebian 21sts）会让它们替换行尸痘与新感染者出场——同是莫比亚人，同是「赐福」的产物。' }
+    ],
+    updates: ['grim-protocols'],
+    sources: ['1.6.0 补丁说明（Grim Protocols 的 Havoc 修正）', 'Fandom Version History（Vanguard Bundle）'],
+    note: '外观包上架时间记「2023-11 前后」，未精确到日。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'moebian-steel',
+    type: 'codex', category: 'term',
+    name: '莫比亚钢',
+    en: 'Moebian Steel',
+    aliases: ['Moebian Steel', '莫比亚钢材'],
+    badge: '钢',
+    brief: '莫比亚域出产的特种钢，是哀星号上从海德昂到兰尼克都在催的军需物资。',
+    sections: [
+      { h: '是什么', s: 0, p: '莫比亚域出产的特种钢材，支撑着特提恩的战事与帝国军工。' },
+      { h: '在暗潮里', s: 0, p: '舰上对话反复催「莫比亚钢的产量实在必须加快」（海德昂）、「运输是否按期」（兰尼克）——一头是战线消耗，一头是工造产能，后勤线紧张可见一斑。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内舰上对话（Fandom Sergeant Major Morrow 条目）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'sky-reavers',
+    type: 'codex', category: 'term',
+    name: '掠天者',
+    en: 'Sky Reavers',
+    aliases: ['Sky Reavers'],
+    badge: '掠',
+    brief: '只在舰上对话里被提过的空中掠袭者：马佐齐空投时「被咬了尾巴」。',
+    sections: [
+      { h: '线索', s: 0, p: '马佐齐对佐拉说，上次空投「被一群不速之客盯上了」；佐拉答：「我们的老朋友掠天者？我会禀报兰尼克。」' },
+      { h: '口径', s: 0, p: '官方只有这一处对话，没有展开他们是土匪还是异端；仅作线索收录，待后续剧情。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内舰上对话（Fandom Explicator Zola 条目）'],
+    note: '资料极少，别当成正式势力。',
     updated: '2026-12-15'
   }
 );

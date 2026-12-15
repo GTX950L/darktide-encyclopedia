@@ -374,6 +374,27 @@ window.DB.missions.push(
 
   /* ---- 2026 ---- */
   {
+    id: 'rolling-steel',
+    type: 'mission',
+    name: '钢铁疾驰',
+    en: 'Rolling Steel',
+    update: 'unlocked-and-loaded',
+    zone: 'Chasm Terminus · 隘口枢纽',
+    enemies: ['moebian-6th'],
+    mode: 'event',
+    obj: '—',
+    brief: '在被劫持的高速列车上阻止载着纳垢毒气炸弹的「转运车 RTX-590」撞站。',
+    sections: [
+      { h: '目标', s: 0, p: '任务一开始小队就被投放到高速行驶的列车「转运车 RTX-590」（Transit Mover RTX-590）上，从车尾一节节打到车头，阻止列车撞上中转站、避免毒气释放。属行动任务（Operations）。' },
+      { h: '机制', s: 0, p: '沿途约三次拆弹：用数据询问器把屏幕上的白圈稳在中心（越靠中心越快，碰边则暂停），一次约 30–35 秒；任务强调快速推进、别分散。' },
+      { h: '版本', s: 0, p: '2024-09-26 随「解锁与装填」上线；2025-12「无人之境」把它并入三章战役「通往无人之境之路」第一章（第 53 团在站台一侧抵御异端劫车），战役常驻。' }
+    ],
+    keyFigures: [],
+    sources: ['Fatshark 开发者日志（Introducing Rolling Steel）', '1.10.0 补丁说明（The Road to No Man\'s Land）'],
+    note: '中文名「钢铁疾驰」沿用 B 站译者注明的暂译；与「无人之境行动」同属行动任务，故 obj 记「—」（非待核）。',
+    updated: '2026-12-15'
+  },
+  {
     id: 'no-mans-land',
     type: 'mission',
     name: '无人之境行动',
@@ -390,7 +411,7 @@ window.DB.missions.push(
     ],
     keyFigures: ['dragor'],
     sources: ['Fatshark 官方公告（1.10.0 补丁说明 / Free Update: No Man\'s Land）'],
-    note: 'obj 的「—」是「不属于七类常规目标」而非待核；同线前两章：第一章 Rolling Steel（本站未单独收录）、第二章 Excise Vault Spireside-13。',
+    note: 'obj 的「—」是「不属于七类常规目标」而非待核；同线前两章：第一章 钢铁疾驰（Rolling Steel）、第二章 Excise Vault Spireside-13。',
     updated: '2026-12-15'
   },
   {
