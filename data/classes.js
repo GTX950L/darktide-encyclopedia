@@ -168,7 +168,7 @@ window.DB.classes.push(
     en: 'Sister Novitiate',
     aliases: ['Sister Novitiate', 'Novitiate'],
     badge: '修',
-    role: '信仰 / 近战',
+    role: '信仰 / 支援',
     added: 'sister-novitiate',
     personalities: [
       { en: 'The Saint', zh: '圣徒', brief: '自信、有领袖气质、心志坚定；把不灭的信仰带上战场。' },
@@ -176,13 +176,13 @@ window.DB.classes.push(
       { en: 'The Martyr', zh: '殉道者', brief: '被圣梅塞利纳的幻象与自己的死亡纠缠，毫无畏惧，却小心藏着疑虑。' },
       { en: 'The Survivor', zh: '幸存者', brief: '在黯淡的成长后被修女会收留，不被上级修女喜欢，因此做了比多数人更久的见习修女。' }
     ],
-    brief: '第八职业（2026-12 待上线）：修女会见习者，带「信仰之举」天赋。',
+    brief: '第八职业、第四个职业 DLC（2026-12-07）：修女会见习者，信仰资源 + 六选二「信仰之举」。',
     sections: [
-      { h: '背景', s: 0, p: '来自修女会（Adepta Sororitas）的见习修女，2026 年 11 月公布、计划 12 月上线。' },
-      { h: '机制', s: 0, p: '拥有专属武器与「信仰之举」（Acts of Faith）天赋树；尚未上线，细节以官方发布为准。' }
+      { h: '背景', s: 0, p: '修女会（Adepta Sororitas）的见习修女——尚未获准穿动力甲的新人。2026-11-12 公布、2026-12-07 上线，是第八个职业、第四个职业 DLC。' },
+      { h: '机制', s: 0, p: '与别的职业不同，她不使用闪击/战斗技能，而是从六种「信仰之举」（Acts of Faith）里选两种装备，靠「信仰」（Faith）资源驱动。专属武器包括 Condemnor Stakethrower、Ministorum Hand Flamer、Mace of the Righteous、Penitent Eviscerator、Novitiate Sword and Shield，另与老兵共用热熔枪（Meltagun）。' }
     ],
-    sources: ['Fatshark 官方公告（2026-11）', '职业公布页'],
-    note: '未上线职业，内容按公布信息收录；上线后复核。',
-    updated: '2026-12-14'
+    sources: ['Fatshark 官方公告（2026-11-12 / 2026-12-07）', '免费补丁 1.14.0 说明'],
+    note: '原「2026-12 待上线」占位已按上线事实更新为 2026-12-07；武器中文译名待官方核对，此处保留英文名。',
+    updated: '2026-12-15'
   }
 );
