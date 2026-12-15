@@ -782,5 +782,221 @@ window.DB.codex.push(
     sources: ['游戏内舰上对话（Fandom Explicator Zola 条目）'],
     note: '资料极少，别当成正式势力。',
     updated: '2026-12-15'
+  },
+  {
+    id: 'saint-messelina',
+    type: 'codex', category: 'term',
+    name: '圣梅塞利纳',
+    en: 'Saint Messelina Gloriana',
+    aliases: ['Saint Messelina', 'Messelina Gloriana', '圣梅塞利纳·荣光女王', '梅塞利纳', '断头日'],
+    badge: '圣',
+    brief: '特提恩崇敬的国教圣人；普莱恩的修会、赎罪日与「守护信徒」活动都绕着她转。',
+    sections: [
+      { h: '是谁', s: 0, p: '国教圣人，称号「荣光女王」。官方活动公告提到断头日（Severance Day）：圣梅塞利纳曾斩下一颗布朗克斯卫星上腐化统治者的头颅，信徒在这一天以斩首敌人为纪念。狂欢区分区还有一座以她命名的教堂（Cathedrum of Messelina Vengeant）。' },
+      { h: '在暗潮里', s: 0, p: '普莱恩是赎罪圣所的圣梅塞利纳修女；「赎罪日」要玩家在她的赐福祭坛前祈祷、搜集圣髑；「守护信徒」里她的神龛遍布街巷，而异端正盯上这些圣地。' }
+    ],
+    updates: ['launch', 'decollation-crusade', 'day-of-atonement', 'defend-the-faithful'],
+    sources: ['官方公告（Hestia\'s Decollation Crusade / The Day of Atonement / Defend the Faithful）', '游戏内台词与设定'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'water-cartel',
+    type: 'codex', category: 'term',
+    name: '水帮',
+    en: 'Water Cartel',
+    aliases: ['Water Cartel', '水卡特尔'],
+    badge: '水',
+    brief: '特提恩的犯罪辛迪加之一，起家于管理巢都的水循环与净化设施；现任首领是褴褛王。',
+    sections: [
+      { h: '是什么', s: 0, p: '社区译自官方设定文：水帮原本负责管理特提恩的水循环与净化设施（这些设施大多在激流区 HL-18-66），后来沦为横征暴敛的犯罪辛迪加，在内斗中四分五裂。' },
+      { h: '在暗潮里', s: 0, p: '告诫会早年假扮下巢帮派，向当时号称「破烂王」的水帮头目提供军援，助其扫平对手后翻脸政变、接管水帮，把纳垢「赐福」注进供水系统；2026「受诅咒的深处」里，水帮残部在褴褛王带领下成了审判庭有条件的盟友。巢都渣滓职业也可出身水帮。' }
+    ],
+    updates: ['traitor-curse', 'no-mans-land', 'depths-of-the-damned'],
+    sources: ['B 站（fandom 翻译：特提恩巢都设定·激流区）', '官方公告（Depths of the Damned / Spillway 关卡设计）'],
+    note: '「破烂王」为旧设译名，「褴褛王」为现行社区译名；两处设定存在矛盾，见褴褛王条目。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'campaigns',
+    type: 'codex', category: 'term',
+    name: '战役与特别行动',
+    en: 'Campaigns & Special Assignments',
+    aliases: ['Special Assignments', 'Campaign', '战役', '特别行动'],
+    badge: '役',
+    brief: '把几张任务按章节串成剧情线的玩法；2024-12 起改名为「特别行动」，战役常驻可玩。',
+    sections: [
+      { h: '是什么', s: 0, p: '原本叫「战役播放列表」（Campaign Playlist），2025-12 起改名「特别行动」（Special Assignments），收录两条剧情线：「泰特乌姆之战」（Battle for Tertium）与「通往无人之境之路」（The Road to No Man\'s Land，三章：钢铁疾驰 → Excise Vault Spireside-13 → 无人之境行动）。' },
+      { h: '在暗潮里', s: 0, p: '按章节推进、依次解锁，剧情是新内容的主要载体；战役为常驻内容，不随赛季下线。' }
+    ],
+    updates: ['launch', 'no-mans-land'],
+    sources: ['1.10.0 补丁说明（Free Update: No Man\'s Land - Out Now!）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'poxburster',
+    type: 'codex', category: 'enemy',
+    name: '自爆者',
+    en: 'Poxburster',
+    aliases: ['Poxburster', '自爆兵'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '爆',
+    brief: '纳垢系自爆兵：锁定玩家冲上来引爆，靠近前会发出喘息与铃声预警。',
+    sections: [
+      { h: '识别', s: 0, p: '臃肿腐烂的纳垢躯体，会锁定玩家突进后引爆，造成大范围伤害；听到喘息或铃声、看到它冲来时要立刻拉开距离，或把它推开。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人', 'Fatshark 公告（Pox Burster 修正记录）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'tox-flamer',
+    type: 'codex', category: 'enemy',
+    name: '毒气喷火兵',
+    en: 'Tox Flamer',
+    aliases: ['Tox Flamer', '毒火兵'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '焰',
+    brief: '背负喷罐、喷吐绿色毒焰的纳垢喷火兵，用毒焰封锁区域。',
+    sections: [
+      { h: '识别', s: 0, p: '装备背负式喷罐与喷火器，喷出绿色毒焰；和普通喷火兵的区别主要看火焰颜色与纳垢化外观。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'tox-bomber',
+    type: 'codex', category: 'enemy',
+    name: '毒气投弹兵',
+    en: 'Tox Bomber',
+    aliases: ['Tox Bomber'],
+    camp: 'chaos', faction: 'admonition',
+    badge: '弹',
+    brief: '抛掷毒瓶/毒弹的纳垢远程兵，落地留下绿色毒云封锁区域。',
+    sections: [
+      { h: '识别', s: 0, p: '携带成串毒瓶或毒弹，投掷弧线明显；落地形成绿色毒云或毒液区域。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'sniper',
+    type: 'codex', category: 'enemy',
+    name: '狙击手',
+    en: 'Sniper',
+    aliases: ['Sniper', 'Scab Sniper', 'Dreg Sniper'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '狙',
+    brief: '占据高处或长视线的远程精英，开火前有红色激光瞄准线。',
+    sections: [
+      { h: '识别', s: 0, p: '持长枪，常蹲远处高点；开火前会亮起红色激光瞄准线，看到就先找掩体。有 Scab（第六团军装）与 Dreg（帮派造型）两种阵营变体。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    note: '两阵营都有；阵营字段归入第六团便于归类，并非只属第六团。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'plasma-gunner',
+    type: 'codex', category: 'enemy',
+    name: '等离子枪手',
+    en: 'Scab Plasma Gunner',
+    aliases: ['Plasma Gunner', 'Scab Plasma Gunner'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '离',
+    brief: '2025-09「职责所系」加入的新精英：扛等离子枪，高伤害、瞄准动作与发光枪身是最好的预警。',
+    sections: [
+      { h: '识别', s: 0, p: '第六团制服、携带发光等离子武器；开火前有明显瞄准动作。官方在 1.9.2 热修调整过它的瞄准时间、射击冷却、威力与穿墙等表现。' },
+      { h: '来历', s: 0, p: '官方年度总结称它 "quickly began to terrorize players"；「走私军火」活动里，叛徒第六团洗劫的正是等离子武器库。' }
+    ],
+    updates: ['bound-by-duty'],
+    sources: ['官方公告（Bound by Duty Update）', '官方 2025 Wrap-up'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'captain',
+    type: 'codex', category: 'enemy',
+    name: '连长',
+    en: 'Captain',
+    aliases: ['Captain', 'Scab Captain', 'Dreg Captain'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '座',
+    brief: '带队的阵营精英：比杂兵壮、甲更厚，持近战重武器，常带小队推进。',
+    sections: [
+      { h: '识别', s: 0, p: '体型与护甲都高于普通杂兵，携重近战武器；Scab 连长穿第六团军装，Dreg 连长更像帮派头目。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    note: '两阵营都有；阵营字段归入第六团便于归类。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'mauler',
+    type: 'codex', category: 'enemy',
+    name: '重锤兵（Mauler）',
+    en: 'Mauler',
+    aliases: ['Mauler'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '锤',
+    brief: '重型近战精英：出手慢但一下很重，蓄力与破韧能力都很强。',
+    sections: [
+      { h: '识别', s: 0, p: '持大型动力锤一类重武器，护甲较厚；攻击前蓄力动作明显，硬吃一下代价很大。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    note: '中文名为本站描述性暂译（通行叫法不一）。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'crusher',
+    type: 'codex', category: 'enemy',
+    name: '重甲兵（Crusher）',
+    en: 'Crusher',
+    aliases: ['Crusher'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '甲',
+    brief: '重甲近战精英：一身厚板甲，移动压迫感强，普通火力不易打穿。',
+    sections: [
+      { h: '识别', s: 0, p: '全身厚重甲板，冲锋压迫感强；通常要靠穿甲或爆炸手段处理。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    note: '中文名为本站描述性暂译（通行叫法不一）。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'gunner',
+    type: 'codex', category: 'enemy',
+    name: '枪手（Gunner）',
+    en: 'Gunner',
+    aliases: ['Gunner', 'Scab Gunner', 'Dreg Gunner'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '枪',
+    brief: '阵营化远程火力单位：中远距离持续压制。',
+    sections: [
+      { h: '识别', s: 0, p: '持自动枪或激光枪一类远程武器，在中远距离持续点射压制；Scab 穿第六团制服，Dreg 穿帮派化服装。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    note: '两阵营都有；阵营字段归入第六团便于归类。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'shotgunner',
+    type: 'codex', category: 'enemy',
+    name: '霰弹手（Shotgunner）',
+    en: 'Shotgunner',
+    aliases: ['Shotgunner', 'Scab Shotgunner', 'Dreg Shotgunner'],
+    camp: 'chaos', faction: 'moebian-6th',
+    badge: '霰',
+    brief: '近距离霰弹火力敌：贴近后一枪很疼，开火前有明显抬枪/泵动动作。',
+    sections: [
+      { h: '识别', s: 0, p: '持短管霰弹枪，喜欢贴近或中近距离扇形开火；看到抬枪与泵动就赶紧横向移动。' }
+    ],
+    updates: ['launch'],
+    sources: ['游戏内敌人'],
+    note: '两阵营都有；阵营字段归入第六团便于归类。',
+    updated: '2026-12-15'
   }
 );

@@ -35,9 +35,9 @@ window.DB.classes.push(
     role: '近战 / 爆发',
     added: 'launch',
     personalities: [
-      { en: 'The Agitator', zh: '煽动者' },
-      { en: 'The Fanatic', zh: '狂热者' },
-      { en: 'The Judge', zh: '审判者' }
+      { en: 'The Agitator', zh: '煽动者', brief: '街头传教士式的狂热：满口经文与高哥特语腔，慷慨激昂，常把战况讲成布道。（本站简述）' },
+      { en: 'The Fanatic', zh: '狂热者', brief: '最典型的狂信徒：直白、嗜血、以殉道为荣，张口就是「血祭帝皇、颅献王座」式呐喊。（本站简述）' },
+      { en: 'The Judge', zh: '审判者', brief: '冷峻的教义裁判者：说话像宣判，爱用律法与教义压人，训队友和训异端一样不留情。（本站简述）' }
     ],
     brief: '基础四职业之一：拿信仰当燃料的近战突击手。',
     sections: [
@@ -57,9 +57,9 @@ window.DB.classes.push(
     role: '灵能 / 控场',
     added: 'launch',
     personalities: [
-      { en: 'The Loner', zh: '独狼' },
-      { en: 'The Seer', zh: '先知' },
-      { en: 'The Savant', zh: '学者' }
+      { en: 'The Loner', zh: '独狼', brief: '孤僻戒备：不爱搭理人，对脑子里的低语习以为常，冷淡里带刺。（本站简述）' },
+      { en: 'The Seer', zh: '先知', brief: '神神叨叨的预言家：满口隐喻，常提「吾爱」这句话，对命运与异端自有一套解读。（本站简述）' },
+      { en: 'The Savant', zh: '学者', brief: '书卷气的博学者：冷静、爱解释，话里带着知识分子的矜持与好奇。（本站简述）' }
     ],
     brief: '基础四职业之一：借亚空间之力作战，代价是随时可能反噬。',
     sections: [
@@ -79,9 +79,9 @@ window.DB.classes.push(
     role: '坦克 / 重武器',
     added: 'launch',
     personalities: [
-      { en: 'The Bodyguard', zh: '保镖' },
-      { en: 'The Bully', zh: '恶霸' },
-      { en: 'The Brawler', zh: '打手' },
+      { en: 'The Bodyguard', zh: '保镖', brief: '忠心的保镖：以保护同伴为天职，话不多，句句离不开「护着老大」。（本站简述）' },
+      { en: 'The Bully', zh: '恶霸', brief: '粗暴的恶霸：爱逞强、爱吓唬人，常挂嘴边的是「我最大最强」。（本站简述）' },
+      { en: 'The Brawler', zh: '打手', brief: '好斗的打手：直率、爱热闹，把打架当成最开心的事。（本站简述）' },
       { en: 'The Heavy', zh: '重装兵', brief: '2025-12-02「无人之境」追加：混迹卡特尔，嗓门大、好斗、爱用押韵黑话。' }
     ],
     brief: '基础四职业之一：体型巨大、忠心耿耿的欧格林，负责顶在最前面。',

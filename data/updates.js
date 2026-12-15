@@ -627,5 +627,223 @@ window.DB.updates.push(
     related: ['sister-novitiate', 'grandfathers-gifts'],
     sources: ['1.14.0 补丁说明（Free Update! Patch 1.14.0 out now!）'],
     updated: '2026-12-15'
+  },
+  {
+    id: 'cry-havoc',
+    type: 'update',
+    name: '放马过来！',
+    en: 'Cry Havoc!',
+    date: '2024-12-03',
+    sort: 20241203,
+    mode: 'event',
+    patch: '—',
+    brief: '二周年 / 阴森协议配套活动：杜坎要练新兵——打 Havoc，或带 30 级以下新兵出任务就能推进。',
+    sections: [
+      { h: '文案', s: 0, p: '「杜坎政委要把没上过战场的新兵练成可靠的士兵，再把士兵练成可信赖的老兵。」' },
+      { h: '玩法', s: 0, p: '完成 Havoc 任务，或完成任意至少带一名 30 级以下废弃者的任务来推进；奖励国库券、塑钢、金刚石，最终档给武器挂饰；2024-12-03 至 2025-01-07。' }
+    ],
+    keyFigures: ['dukane'],
+    missions: [],
+    related: ['grim-protocols'],
+    sources: ['官方公告（Grim Protocols Free Update Out Now / 新活动 Cry Havoc!）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'the-waking-giants',
+    type: 'update',
+    name: '苏醒的巨人',
+    en: 'The Waking Giants',
+    date: '2025-01-16',
+    sort: 20250116,
+    mode: 'event',
+    patch: '—',
+    brief: '叛徒第六团大批征召欧格林，队伍膨胀到夸张；活动延长到 2/10。',
+    sections: [
+      { h: '文案', s: 0, p: '「叛徒第六团似乎大批征召了欧格林，人数真的膨胀到了夸张的地步。击败这堵腐肉之墙，把特提恩的街道夺回来。」' },
+      { h: '玩法', s: 0, p: '在普通与 Auric 任务板完成带 Brute Conscripts 条件的任务；奖励国库券、塑钢、金刚石，最终档给「Killiest Frame」相框。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['day-of-atonement'],
+    sources: ['官方公告（Special Live Event: The Waking Giants live through February 10）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'unrelenting-hordes',
+    type: 'update',
+    name: '不退的尸潮',
+    en: 'Unrelenting Hordes',
+    date: '2025-02-20',
+    sort: 20250220,
+    mode: 'event',
+    patch: '—',
+    brief: '回归活动：被污染的第 21 团士兵成群压上，高强度尸潮。',
+    sections: [
+      { h: '口径', s: 0, p: '官方 2025 年度总结列名的回归活动，日期按社区活动列表记 2025-02-20 前后；官方公告正文未逐条核到，玩法细节不补写。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: [],
+    sources: ['官方 2025 Wrap-up（活动名单）', '社区活动列表（IDC Games）'],
+    note: '待核：具体条件与奖励。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'theatre-day',
+    type: 'update',
+    name: '剧场一日',
+    en: 'A Day at the Theatre',
+    date: '2025-03-25',
+    sort: 20250325,
+    mode: 'event',
+    patch: '—',
+    brief: '塞弗妮把小队送进「酷刑剧场」：在死灵试炼里连续推进 4 波计 1 分。',
+    sections: [
+      { h: '文案', s: 0, p: '「塞弗妮的新训练协议把你们送进酷刑剧场——在死灵试炼里尽情杀戮。」' },
+      { h: '玩法', s: 0, p: '在死灵试炼里连续完成 4 波记 1 分，单轮最多记 3 分；活动至 4/14，奖励国库券、塑钢、金刚石与徽记。' }
+    ],
+    keyFigures: ['sefoni'],
+    missions: [],
+    related: ['nightmares-and-visions'],
+    sources: ['官方公告（A Day At The Theatre - Special Live Event）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'communication-breakdown',
+    type: 'update',
+    name: '通讯中断',
+    en: 'Communication Breakdown',
+    date: '2025-04-24',
+    sort: 20250424,
+    mode: 'event',
+    patch: '—',
+    brief: '以通讯中断为背景的限时活动（官方公告 2025-04-24）。',
+    sections: [
+      { h: '口径', s: 0, p: '官方公告与 2025 年度总结确认了名称与发布日期；玩法细节未逐条核到，不补写。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: [],
+    sources: ['官方公告（Special Live Event: Communication Breakdown）', '官方 2025 Wrap-up'],
+    note: '待核：条件与奖励。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'admonition-ascendant',
+    type: 'update',
+    name: '告诫会升格',
+    en: 'Admonition Ascendant',
+    date: '2025-05-22',
+    sort: 20250522,
+    mode: 'event',
+    patch: '—',
+    brief: '以告诫会及其升格仪式为主题的限时活动。',
+    sections: [
+      { h: '口径', s: 0, p: '官方新闻页有专属公告（2025-05-22），年度总结列为 2025 年活动之一；玩法细节未逐条核到，不补写。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: [],
+    sources: ['官方公告（Special Live Event - Admonition Ascendant）', '官方 2025 Wrap-up'],
+    note: '待核：条件与奖励。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'inferno',
+    type: 'update',
+    name: '烈焰',
+    en: 'Inferno',
+    date: '2025-06-22',
+    sort: 20250622,
+    mode: 'event',
+    patch: '—',
+    brief: '火与烈焰主题的限时活动（约与「泰特乌姆之战」同期）。',
+    sections: [
+      { h: '口径', s: 0, p: '官方新闻页有该活动条目，年度总结列名；日期按新闻索引记 2025-06-22，玩法细节未核到，不补写。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['battle-for-tertium'],
+    sources: ['官方新闻索引', '官方 2025 Wrap-up'],
+    note: '待核：条件与奖励。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'rotten-armour',
+    type: 'update',
+    name: '腐烂护甲',
+    en: 'Rotten Armour',
+    date: '2025-07-24',
+    sort: 20250724,
+    mode: 'event',
+    patch: '—',
+    brief: '纳垢的「赐福」再次回归：敌人获得毒性强化。',
+    sections: [
+      { h: '玩法', s: 0, p: '活动主题为纳垢赐福带来的毒性强化；2025-09-23「职责所系」更新把它作为 Havoc 修正再次加入——敌人带高额减伤，受伤后减伤逐步降低（官方对修正的说明）。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['bound-by-duty'],
+    sources: ['官方新闻索引', '官方公告（Bound by Duty Update）'],
+    note: '起始日按新闻索引记 2025-07-24，起止日未逐条核到。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'light-the-fuse',
+    type: 'update',
+    name: '点燃引线',
+    en: 'Light the Fuse!',
+    date: '2025-08-21',
+    sort: 20250821,
+    mode: 'event',
+    patch: '—',
+    brief: '以「点燃引线 / 引爆」为主题的限时活动（2025-08-21）。',
+    sections: [
+      { h: '口径', s: 0, p: '官方新闻索引有该活动条目，年度总结列名；玩法细节不足以可靠还原，不补写。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: [],
+    sources: ['官方新闻索引', '官方 2025 Wrap-up'],
+    note: '待核：条件与奖励。',
+    updated: '2026-12-15'
+  },
+  {
+    id: 'smuggled-munitions',
+    type: 'update',
+    name: '走私军火',
+    en: 'Smuggled Munitions',
+    date: '2025-09-23',
+    sort: 20250923,
+    mode: 'event',
+    patch: '—',
+    brief: '叛徒第六团突袭本地等离子武器库，要在低能见度里清剿这些等离子小队。',
+    sections: [
+      { h: '玩法', s: 0, p: '「叛徒第六团的部队洗劫了本地等离子武器库。玩家得把这些危险小队揪出来解决掉。手电筒会派上用场——活动固定附带低能见度条件（Ventilation Purge、Lights Out 或 Power Supply Interruption）。」' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['bound-by-duty'],
+    sources: ['官方公告（Bound by Duty Update）'],
+    updated: '2026-12-15'
+  },
+  {
+    id: 'stolen-rations',
+    type: 'update',
+    name: '被窃的口粮',
+    en: 'Stolen Rations',
+    date: '2025-10-21',
+    sort: 20251021,
+    mode: 'event',
+    patch: '—',
+    brief: '社区对战活动：搜寻被劫口粮，决定销毁还是回收供养特提恩市民。',
+    sections: [
+      { h: '玩法', s: 0, p: '玩家在任务中搜寻被劫口粮，并在销毁或回收（用于供养特提恩市民）之间选择；社区每日的集体抉择会直接改变战局规则。活动 2025-10-21 至 11-10。' }
+    ],
+    keyFigures: [],
+    missions: [],
+    related: ['day-of-atonement'],
+    sources: ['官方公告（Stolen Rations）', '中文报道（Tide 十周年活动路线图）'],
+    updated: '2026-12-15'
   }
 );
