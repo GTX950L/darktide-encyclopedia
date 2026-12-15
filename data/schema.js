@@ -190,6 +190,7 @@ window.validateDB = function (db) {
   });
   (window.LINES || []).forEach((ln, i) => {
     if (!ln.text) errors.push(`[lines] 第 ${i + 1} 条缺少 text`);
+    if (!ln.zh) errors.push(`[lines] 第 ${i + 1} 条缺少 zh 翻译`);
     if (!sceneIds.has(ln.scene)) errors.push(`[lines] 第 ${i + 1} 条 scene 不存在: ${ln.scene}`);
     if (!ids.character.has(ln.who)) errors.push(`[lines] 第 ${i + 1} 条 who 不存在: ${ln.who}`);
   });
