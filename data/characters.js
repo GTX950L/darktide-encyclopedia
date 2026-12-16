@@ -778,5 +778,116 @@ window.DB.characters.push(
     sources: ['Fatshark 开发者日志（Feature Highlight: Sisters Novitiate Personalities）'],
     note: '姓名官方未公开；公开转录未见逐句台词。',
     updated: '2026-12-15'
+  },
+  {
+    id: 'captain-helmag',
+    type: 'npc',
+    name: '赫尔玛格上尉',
+    en: 'Captain Helmag',
+    aliases: ['Helmag', '赫尔玛格'],
+    camp: 'ordo',
+    faction: 'moebian-loyal',
+    role: '上尉',
+    badge: '赫',
+    status: 'unknown',
+    firstSeen: { update: 'launch', date: '2022-11-30' },
+    tags: ['诺克斯 A', '亚空间回响', '第六团忠诚派'],
+    brief: '第六团的上尉，回响里的她太依赖沃尔弗，又不断对罗丹·卡纳克提出指控；尼希尔山脊中枪后情况不妙。',
+    sections: [
+      { h: '回响里的她', s: 0, p: '「赫尔玛格上尉太依赖沃尔弗了。一个领袖得自己领导，对吧？」「指挥部又在敷衍上尉的补给请求。她得强硬点。」她一再对罗丹·卡纳克提出指控，而回响里有人说沃尔弗会替卡纳克摆平；也有人说沃尔弗脾气越来越糟，她已经遮掩不住。' },
+      { h: '结局', s: 1, p: '「赫尔玛格上尉在尼希尔山脊中了一枪。情况不妙。」此后再无她的回响，结局未明。' }
+    ],
+    relations: [
+      { id: 'wolfer', label: '上司' },
+      { id: 'rodin-karnak', label: '指控对象' }
+    ],
+    missions: [],
+    updates: ['launch'],
+    sources: ['B 站专栏《玉石俱焚——殉道者之颅》（亚空间回响语录整理）', '游戏内亚空间回响（Warp Echoes）'],
+    note: '只见于亚空间回响语录；中文名沿用 B 站译名，无独立台词转录（语录收在「亚空间回响」词条）。',
+    updated: '2026-12-16'
+  },
+  {
+    id: 'colonel-gortun',
+    type: 'npc',
+    name: '戈顿上校',
+    en: 'Colonel Gortun',
+    aliases: ['Gortun', '戈顿'],
+    camp: 'ordo',
+    faction: 'moebian-loyal',
+    role: '上校',
+    badge: '戈',
+    status: 'missing',
+    firstSeen: { update: 'launch', date: '2022-11-30' },
+    tags: ['诺克斯 A', '亚空间回响', '第六团忠诚派'],
+    brief: '回响里「不知道恐惧为何物」的老上校，在尼希尔峡谷无人可挡——却在失踪前行为反常，几周没人见过他。',
+    sections: [
+      { h: '回响里的他', s: 0, p: '「真希望能拥有戈顿之火。那老头根本不知道什么是恐惧。」「你真该看看戈顿上校在尼希尔峡谷的表现。无人能挡。他注定要成就伟业。」士兵们相信他会为任何人去死。' },
+      { h: '失踪与流言', s: 1, p: '「上校行为怪异？那是贵族的常态，不是吗？」「这话别传出去……但老戈顿找了个新牧师。让我浑身发毛。」随后回响变成：「该死的，戈顿上校哪儿去了？已经好几周没人见过他了。」「我听说上校失踪了。愿你这倔老头死得其所。」' }
+    ],
+    relations: [
+      { id: 'wolfer', label: '同僚' }
+    ],
+    missions: [],
+    updates: ['launch'],
+    sources: ['B 站专栏《玉石俱焚——殉道者之颅》（亚空间回响语录整理）', '游戏内亚空间回响（Warp Echoes）'],
+    note: '只见于亚空间回响语录；中文名沿用 B 站译名。',
+    updated: '2026-12-16'
+  },
+  {
+    id: 'commissar-magsen',
+    type: 'npc',
+    name: '马格森政委',
+    en: 'Commissar Magsen',
+    aliases: ['Magsen', '马格森'],
+    camp: 'ordo',
+    faction: 'moebian-loyal',
+    role: '政委',
+    badge: '马',
+    status: 'unknown',
+    firstSeen: { update: 'launch', date: '2022-11-30' },
+    tags: ['诺克斯 A', '亚空间回响', '第六团忠诚派'],
+    brief: '第六团的随军政委——回响里的士兵对他只有怨气：他有呼吸器而大头兵没有，杀自己人比杀敌人还多。',
+    sections: [
+      { h: '回响里的他', s: 0, p: '「等等……为什么那个政委有呼吸器，而我们没有？」「马格森今天杀死的自己人比敌人还多……」「那个政委总在盯着我们。别给他下手的机会。」「那个该死的政委。他就是只食腐的乌鸦。」「马格森政委今天又和沃尔弗上尉顶上了。不会有好结果的，记住我的话。」' },
+      { h: '口径', s: 0, p: '回响只给了片段，没有交代他的结局；他与舰上的杜坎政委不是同一人。' }
+    ],
+    relations: [
+      { id: 'wolfer', label: '顶撞' },
+      { id: 'dukane', label: '同名职务（不同人）' }
+    ],
+    missions: [],
+    updates: ['launch'],
+    sources: ['B 站专栏《玉石俱焚——殉道者之颅》（亚空间回响语录整理）', '游戏内亚空间回响（Warp Echoes）'],
+    note: '只见于亚空间回响语录；中文名沿用 B 站译名。',
+    updated: '2026-12-16'
+  },
+  {
+    id: 'sergeant-geeren',
+    type: 'npc',
+    name: '吉伦中士',
+    en: 'Sergeant Geeren',
+    aliases: ['Geeren', '吉伦'],
+    camp: 'ordo',
+    faction: 'moebian-loyal',
+    role: '中士',
+    badge: '吉',
+    status: 'unknown',
+    firstSeen: { update: 'launch', date: '2022-11-30' },
+    tags: ['诺克斯 A', '亚空间回响', '第六团忠诚派', '约霍姆锚点'],
+    brief: '驻约霍姆锚点的中士，回响的主要讲述者之一——最著名的一段是他在通讯里呼喊「沃尔弗所属正在屠杀所有人！我们需要支援！」',
+    sections: [
+      { h: '回响里的他', s: 0, p: '「长官？我是驻约霍姆锚点的中士吉伦。沃尔弗所属正在屠杀所有人！我们需要支援！」这段求救在回响里不止出现一次，说法略有出入。' },
+      { h: '意义', s: 0, p: '整理者认为，这些回响多从吉伦中士等低阶官兵与新兵的视角讲述——他的求救几乎就是诺克斯 A 上第六团自相残杀的证词。' }
+    ],
+    relations: [
+      { id: 'wolfer', label: '上司 / 反叛者' }
+    ],
+    missions: [],
+    updates: ['launch'],
+    sources: ['B 站专栏《玉石俱焚——殉道者之颅》（亚空间回响语录整理）', '游戏内亚空间回响（Warp Echoes）'],
+    note: '只见于亚空间回响语录；中文名沿用 B 站译名。',
+    updated: '2026-12-16'
   }
+
 );

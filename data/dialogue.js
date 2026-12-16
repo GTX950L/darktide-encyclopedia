@@ -239,3 +239,10 @@ window.CHAR_DIALOGUE_NOTES = {
   'sister-superior': '只在见习修女序章出场；姓名未公开，逐句台词未见公开转录。'
 };
 
+
+Object.assign(window.CHAR_DIALOGUE_NOTES, {
+  'captain-helmag': '只见于亚空间回响语录；已在「亚空间回响」词条摘录其相关语录。',
+  'colonel-gortun': '只见于亚空间回响语录；已在「亚空间回响」词条摘录其相关语录。',
+  'commissar-magsen': '只见于亚空间回响语录；已在「亚空间回响」词条摘录其相关语录。',
+  'sergeant-geeren': '回响的主要讲述者之一；已在「亚空间回响」词条摘录其求救语录。'
+});
