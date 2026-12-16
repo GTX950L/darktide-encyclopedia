@@ -1001,5 +1001,24 @@ window.DB.codex.push(
     sources: ['游戏内敌人'],
     note: '两阵营都有；阵营字段归入第六团便于归类。',
     updated: '2026-12-15'
+  },
+  {
+    id: 'memory-echoes',
+    type: 'codex', category: 'term',
+    name: '记忆回声',
+    en: 'Memory Echoes',
+    aliases: ['Memory Echoes', '回声', '记忆回响'],
+    badge: '回',
+    brief: '死灵试炼通关后，塞弗妮压力过载而泄漏的思绪碎片——关于哀星号同伴与她自己过往的隐秘回响。',
+    sections: [
+      { h: '是什么', s: 0, p: '官方开发者日志：试炼把塞弗妮逼到极限，游离的思绪与记忆会不自觉漏出来；有心人能从碎片里窥见哀星号关键成员不为人知的一面，以及塞弗妮自己的过去——「不只是她的过去」，总之是兰尼克不想让人知道的东西。' },
+      { h: '怎么听', s: 0, p: '通关后把死灵遗物带回「遐思」（Reverie）交给塞弗妮；多打几轮会解锁新的对话。官方另说明：想重听已解锁的回声，到绞肉机里柱子后面去。' },
+      { h: '都关于谁', s: 0, p: '随「噩梦与幻象」首发基础回声；「泰特乌姆之战」追加「舰长的秘密」（The Secrets of the Shipmistress）——她如何继承哀星号、隐瞒了什么、是否真与格伦迪尔同路；「职责所系」再追加数章，涉及莫罗、佐拉，以及首席执法官佐林。' },
+      { h: '本站口径', s: 0, p: '这些回声的逐句英文公开转录尚未成册（Fandom 的 Mortis Trials 页只有空标题），本条目只记结构与人物指向，不编台词；塞弗妮在日常训练里的低语另见「灵能室低语」场景。' }
+    ],
+    updates: ['nightmares-and-visions', 'battle-for-tertium', 'bound-by-duty'],
+    sources: ['Fatshark 开发者日志（Dev Blog: Mortis Trials）', '官方公告（泰特乌姆之战 / 职责所系）'],
+    updated: '2026-12-16'
   }
+
 );

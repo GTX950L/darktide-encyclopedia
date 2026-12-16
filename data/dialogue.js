@@ -99,6 +99,44 @@ window.DB.scenes.push(
 
 /* 人物 → 场景对话要点。由 index.html 在启动时并入 characters[].dialogue，人物源文件不必重复维护。
  * 没列出的人物 = 没有已核实的台词场景，原因见 CHAR_DIALOGUE_NOTES。 */
+
+/* 死灵试炼与灵能室低语（后补） */
+window.DB.scenes.push(
+  {
+    id: 'mortis',
+    type: 'scene',
+    name: '死灵试炼',
+    en: 'Mortis Trials',
+    badge: '试',
+    brief: '塞弗妮主持的波次试炼：开局、波次间与交还遗物时都有她的旁白；试炼压力还会让她漏出关于哀星号同伴的「记忆回声」。',
+    sections: [
+      { h: '是什么', s: 0, p: '在塞弗妮编织的幻境「苦难剧场」里顶住十二波敌潮，第三、六、九波会出现目标任务；通关后把死灵遗物带回「遐思」交还给塞弗妮。属于灵能幻境训练，不是真的巢都任务。' },
+      { h: '谁在说', s: 0, p: '塞弗妮：开场宣告、波次掉落的「放纵」（赦令）、交还遗物时的旁白；压力过载时还会漏出「记忆回声」——涉及布拉姆斯、佐拉、莫罗、佐林等人的心声碎片。' },
+      { h: '本站口径', s: 0, p: '记忆回声的逐句英文公开转录尚未成册，本场景只记说话人指向与结构（见词条「记忆回声」）；塞弗妮在灵能室训练时冒出的低语另见「灵能室低语」场景。' }
+    ],
+    who: ['sefoni', 'brahms', 'zola', 'morrow', 'zorin'],
+    sources: ['Fatshark 开发者日志（Dev Blog: Mortis Trials）', '官方公告（噩梦与幻象 / 泰特乌姆之战 / 职责所系）', 'Fandom（Mortis Trials 页为空壳，仅确认人物列表）'],
+    note: '场景收录口径：结构与人物指向已收，逐句回声台词待公开转录。',
+    updated: '2026-12-16'
+  },
+  {
+    id: 'psykhanium',
+    type: 'scene',
+    name: '灵能室低语',
+    en: "Sefoni's Whispers",
+    badge: '灵',
+    brief: '在灵能室训练时，塞弗妮偶尔对受训者冒出的「传言」：关于舰上同伴、特提恩贵族与异形势力的碎片式低语。',
+    sections: [
+      { h: '是什么', s: 0, p: '玩家在灵能室（塞弗妮的「绞肉机」）训练时，她会偶尔开口——Fandom 归纳为 Sefoni 的 Rumours。内容从对同伴的评价（佐拉、梅尔克、布拉姆斯、布朗特）到贵族阴谋、异形低语与末日预言。' },
+      { h: '和死灵试炼的关系', s: 0, p: '同一套「塞弗妮能看穿人心」的设定：死灵试炼是她在压力下泄漏记忆回声，灵能室低语是她在日常训练里随口泄底。' }
+    ],
+    who: ['sefoni'],
+    sources: ['Fandom（Sefoni 条目：Sefoni 的 Rumours 逐句转录）', 'Fatshark 论坛（Sefoni 的 whispers 讨论帖）'],
+    note: '英文原句取自 Fandom 的 Sefoni 的 Rumours 整理；中文为本站译。B 站旧译把它归入「塞福尼传言」。',
+    updated: '2026-12-16'
+  }
+);
+
 window.CHAR_DIALOGUE = {
   grendyl: [
     { scene: 'trust', note: '信任 1「Circle of Trust I」：以预录全息讯息主持废弃者集体入役，影像在男、女、欧格林之间切换。' }
@@ -175,6 +213,17 @@ window.CHAR_DIALOGUE = {
     { scene: 'in-mission', note: 'Orthus 攻势里的挑衅与战败台词；后续下落官方未交代。' }
   ]
 };
+
+window.CHAR_DIALOGUE.zorin = window.CHAR_DIALOGUE.zorin || [];
+[
+  ['sefoni', { scene: 'mortis', note: '死灵试炼的主持者：开场、波次与交还遗物时的旁白；压力过载时漏出记忆回声（关于布拉姆斯、佐拉、莫罗、佐林）。' }],
+  ['sefoni', { scene: 'psykhanium', note: '灵能室训练时随口冒出的传言：都有逐句英文原句收录在本站「灵能室低语」场景。' }],
+  ['brahms', { scene: 'mortis', note: '记忆回声对象之一：回声中涉及她如何继承哀星号、隐瞒了什么、是否真与格伦迪尔同路。' }],
+  ['zola', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里可听到更多她的内容。' }],
+  ['morrow', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里可听到更多他的内容。' }],
+  ['zorin', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里「说不定能多了解一点佐林」。' }]
+].forEach(([id, item]) => { (window.CHAR_DIALOGUE[id] = window.CHAR_DIALOGUE[id] || []).push(item); });
+
 
 window.CHAR_DIALOGUE_NOTES = {
   wolfer: '没有舰上场景台词，只在过场与战斗中出现。',
