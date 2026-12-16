@@ -1020,5 +1020,61 @@ window.DB.codex.push(
     sources: ['Fatshark 开发者日志（Dev Blog: Mortis Trials）', '官方公告（泰特乌姆之战 / 职责所系）'],
     updated: '2026-12-16'
   }
+,
+  {
+    id: 'warp-echoes',
+    type: 'codex', category: 'term',
+    name: '亚空间回响',
+    en: 'Warp Echoes',
+    aliases: ['Warp Echoes', '殉道者之颅', 'Echoes'],
+    badge: '响',
+    brief: '德雷科居住区拾获的「殉道者之颅」里录着诺克斯 A 战役中莫比亚第六团低阶官兵的残响——一百多条语录，拼出忠诚者如何走向殉道。',
+    sections: [
+      { h: '是什么', s: 0, p: '一具莫比亚第六团激光枪兵的「殉道者之颅」，在德雷科居住区被发现；捡起时会随机播放逾百条对话，合称「亚空间回响」。语录多从吉伦中士（Sergeant Geeren）等低阶军官与新兵的视角讲述。' },
+      { h: '讲的是什么', s: 0, p: '诺克斯 A 战役：新兵在亚托玛被强征入伍、阅兵与对沃尔弗连长的崇拜、抵达诺克斯 A 后与信仰纳垢的居民作战、陷入瘟疫与疯狂、缺援少粮，逐渐觉得自己被帝国高层背叛；最终连队离心、指挥混乱，忠诚者尽成殉道者。' },
+      { h: '收录口径', s: 0, p: '中文取自 B 站专栏《玉石俱焚——殉道者之颅》（其素材为 110+ 条语录中 59 条的视频合集整理）。本站摘录数条，英文原句未逐条核对，故不放进中英对照台词库。' },
+      { h: '语录摘录', s: 0, p: '「敬特提恩！愿她的城墙永不倒塌，愿她的光芒永不消逝！」「我依然记得他们为我们举办的游行。我们是真正的英雄，为边境的黑暗带去光明。」「没人能像沃尔弗连长那样演讲。我愿意跟随他去任何地方。」「沃尔弗严厉，但公正。无论是新兵还是老兵：只要惹到他，你就完了。」「没错，沃尔弗上尉是个混蛋——但他是我们的混蛋。」「别在意沃尔弗的伤疤，新兵。很快你也会有自己的。」' }
+    ],
+    updates: ['launch'],
+    sources: ['B 站专栏《玉石俱焚——殉道者之颅》（opus/1043802513250189334）', 'Fandom（Hab Dreyko 任务页提及的殉道者之颅事件）'],
+    note: '中文语录为 B 站翻译整理；英文原句未逐条对照。',
+    updated: '2026-12-16'
+  },
+  {
+    id: 'loading-quotes',
+    type: 'codex', category: 'term',
+    name: '加载界面箴言',
+    en: 'Loading Screen Quotes',
+    aliases: ['Loading Screen Quotes', '箴言', '加载引言'],
+    badge: '箴',
+    brief: '加载界面轮换的帝国箴言与训诫：从「憎恶异形」到「职责即回报」，三百余条官方文本里的极权美学。',
+    sections: [
+      { h: '是什么', s: 0, p: '任务加载界面随机轮换的帝国训诫与格言，属界面文本而非剧情对白。社区从游戏数据中提取，Gist 记录现行共 308 条不同文本（用 Limn 0.7.1 抽取）。' },
+      { h: '风格', s: 0, p: '帝皇崇拜、仇外、苦修、战争训诫与冷峻的黑色幽默——既是帝国意识形态的浓缩，也是 40K 式讽刺的集中展示。' },
+      { h: '精选（英文 + 本站译）', s: 0, p: 'Abhor the mutant. ——憎恶变种人。 / A suspicious mind is a healthy mind. ——多疑之心才是健康之心。 / A small mind is a tidy mind. ——头脑越小，心里越干净。 / Blessed is the mind too small for doubt. ——怀疑装不下的头脑有福了。 / Burn the heretic! Kill the mutant! Purge the unclean! ——烧死异端！杀死变种人！净化不洁者！ / Duty is its own reward. ——职责本身就是回报。 / Faith needs no excuse. ——信仰无需借口。 / Death brings peace to the unfaithful. ——死亡赐不忠者以安宁。 / Carry your scars with honour. ——带着伤疤，保持荣誉。 / Faith. Honour. Vigilance. ——信仰。荣誉。警觉。 / For Holy Terra Eternal. ——神圣泰拉永存。' }
+    ],
+    updates: ['launch'],
+    sources: ['GitHub Gist（pmarreck：Darktide loading-screen quotes，Limn 0.7.1 从游戏数据抽取）'],
+    note: '英文取自 Gist 整理；中文为本站译。',
+    updated: '2026-12-16'
+  },
+  {
+    id: 'long-dialogues',
+    type: 'codex', category: 'term',
+    name: '加长版对话',
+    en: 'Extended Reject Banter',
+    aliases: ['加长版对话', 'Extended Banter'],
+    badge: '长',
+    brief: '特定人格组合才会触发的整段玩家闲聊：卡迪亚老兵、欧格林与狂信徒之间关于帝皇、灭绝令的长篇对答。',
+    sections: [
+      { h: '是什么', s: 0, p: '游戏里除了短句拌嘴，还有需要特定职业人格组合（如残酷派卡迪亚老兵 × 孤狼/学者灵能者 × 狂信徒）才能触发的加长版对话；持续时间长、极易被战斗或任务对白打断，任何一方倒地也会中断。' },
+      { h: '例子（中文玩家手打转写）', s: 0, p: '「帝皇是人还是神？」「你可以去问问帝国真理，一定会有一场很有趣的对话。」「（警觉）唯一滴神！」「有一个正确答案和一个能让你吃花生米的答案……」 / 「如果星球 boom 了，那到底我们算赢了还是输了？」「俺寻思我们应该是更好的选择而非更廉价的选择。」 / 「很快他们就会用灭绝令来解决问题了。」「一发旋风鱼雷在大气层内爆炸，然后火焰会烧尽一切。」「也有可能是改变一颗小行星的轨道。」' },
+      { h: '口径', s: 0, p: '中文来自贴吧/NGA 玩家手打（NGA tid=34535524 与贴吧《暗潮语音汇总贴，加长版对话篇》）；英文原文未逐条核对，因此只作词条示例，不放进中英对照台词库。' }
+    ],
+    updates: ['launch'],
+    sources: ['NGA 玩家社区（tid=34535524 暗潮对话收集）', '百度贴吧《暗潮语音汇总贴，加长版对话篇》'],
+    note: '发言人格（残酷老兵 / 孤狼 / 学者 / 狂信等）为玩家手打标注，待进一步核对。',
+    updated: '2026-12-16'
+  }
 
 );
