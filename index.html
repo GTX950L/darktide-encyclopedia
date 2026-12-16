@@ -300,7 +300,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.17</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.18</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -340,6 +340,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script src="data/dialogue.js"></script>
 <script src="data/lines.js"></script>
 <script src="data/quotes.js"></script>
+<script src="data/en/codex.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
@@ -381,7 +382,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   const dateCN = d => d ? d.replace(/-/g,'.') : '—';
   const fname = id => fmap[id] ? fmap[id].name : id;
 
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  if(urlLang === 'en' || urlLang === 'zh') localStorage.setItem('dt-lang', urlLang);
   let LANG = localStorage.getItem('dt-lang') || 'zh';
+  const EN = window.EN || {};
+  const LANGS = {codex: DB.codex, characters: DB.characters, missions: DB.missions, zones: DB.zones, factions: DB.factions, updates: DB.updates, classes: DB.classes, origins: DB.origins, scenes: DB.scenes};
+  function applyLang(){
+    const on = LANG === 'en';
+    Object.keys(LANGS).forEach(k => {
+      LANGS[k].forEach(x => {
+        if(!x._zh) x._zh = { name:x.name, en:x.en, brief:x.brief, sections:x.sections, note:x.note };
+        const e = on && EN[k] && EN[k][x.id];
+        if(e){
+          x.name = e.name || x._zh.en || x._zh.name;
+          x.en = x._zh.name;
+          x.brief = e.brief || x._zh.brief;
+          x.sections = (e.sections && e.sections.length === x._zh.sections.length)
+            ? x._zh.sections.map((s, i) => ({ h: e.sections[i][0], p: e.sections[i][1], s: s.s }))
+            : x._zh.sections;
+          x.note = e.note !== undefined ? e.note : x._zh.note;
+        } else {
+          x.name = x._zh.name; x.en = x._zh.en; x.brief = x._zh.brief; x.sections = x._zh.sections; x.note = x._zh.note;
+        }
+      });
+    });
+  }
   const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', about:'About'};
   const VIEWS = [
     {id:'chars', label:'人物', n:DB.characters.length},
@@ -507,14 +532,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   function codexCard(x){
     const enemy = x.category==='enemy';
     const lc = enemy ? 'chaos' : 'brand';
+    const en = LANG === 'en';
     return `<button class="card" style="--lc:var(--${lc})" data-kind="x" data-id="${esc(x.id)}">
       <div class="card-top"><span class="badge">${esc(x.badge||x.name.slice(0,1))}</span>
-        <span class="loyal">${enemy ? '敌人' + (x.faction?' · '+esc(fname(x.faction)):'') : '术语'}</span></div>
+        <span class="loyal">${enemy ? (en ? 'Enemy' : '敌人') + (x.faction?' · '+esc(fname(x.faction)):'') : (en ? 'Term' : '术语')}</span></div>
       <h3>${esc(x.name)}</h3>
       <p class="en">${esc(x.en)}</p>
       <p class="brief">${esc(x.brief)}</p>
       <div class="tags">
-        <span class="tag">${enemy ? '敌人图鉴' : '术语表'}</span>
+        <span class="tag">${enemy ? (en ? 'Codex' : '敌人图鉴') : (en ? 'Glossary' : '术语表')}</span>
         ${(x.updates||[])[0]&&umap[x.updates[0]]?`<span class="tag">${esc(umap[x.updates[0]].name)}</span>`:''}
         ${spoilerMax(x.sections)>=2 ? '<span class="sp-flag">含重度剧透</span>' : ''}
       </div>
@@ -616,14 +642,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       ${list.length?'':`<div class="empty"><b>没有匹配的区域</b>试试「激流」「狂欢」「沙漏」。</div>`}`;
   }
   function viewCodex(){
-    const cats = [{k:'all',label:'全部'},{k:'enemy',label:'敌人'},{k:'term',label:'术语'}];
+    const en = LANG === 'en';
+    const cats = en ? [{k:'all',label:'All'},{k:'enemy',label:'Enemies'},{k:'term',label:'Terms'}]
+                    : [{k:'all',label:'全部'},{k:'enemy',label:'敌人'},{k:'term',label:'术语'}];
     const chips = cats.map(c =>
       `<button class="chip ${state.codexCat===c.k?'on':''}" data-cat="${c.k}">${c.label}</button>`).join('');
     const list = DB.codex.filter(x => match(x) && (state.codexCat==='all' || x.category===state.codexCat));
     return `<div class="filters">${chips}</div>
-      <p class="meta-line">共 ${list.length} 条 · 敌人只写识别特征，不写数值（数值随补丁变动）</p>
+      <p class="meta-line">${en ? `${list.length} entries · Enemies list identification traits only, not numbers (numbers change with patches)` : `共 ${list.length} 条 · 敌人只写识别特征，不写数值（数值随补丁变动）`}</p>
       <div class="grid">${list.map(codexCard).join('')}</div>
-      ${list.length?'':`<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「废弃者」。</div>`}`;
+      ${list.length?'':(en ? `<div class="empty"><b>No matching entries</b>Try "Dreg", "Scab" or "Reject".</div>` : `<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「废弃者」。</div>`)}`;
   }
   function viewClasses(){
     const list = DB.classes.filter(match);
@@ -830,13 +858,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>v1.15</td><td>采集第二批：Fandom 任务转录 35 条（钢铁疾驰 19 / 货运场 16）入台词库；扩写「亚空间回响」语录分 6 组、「加载界面箴言」精选扩至 31 条</td><td>已完成</td></tr>
         <tr><td>v1.16</td><td>采集收尾：黑暗圣餐 / 隘口站 42 条台词（去重后 294 条）；亚空间回响 4 人入档（赫尔玛格、戈顿、马格森、吉伦）+ 新势力「第六团忠诚派」；加载箴言精选 62 条</td><td>已完成</td></tr>
         <tr><td>v1.17</td><td>加载界面箴言全量上线：新增「箴言」栏目，现行 308 条 + 旧版 Gist 独有 17 条，共 325 条英文原句 + 本站中译，支持中英文 / 编号检索；逐条比对与 Gist 原文一致</td><td>已完成</td></tr>
-        <tr><td>v1.18</td><td>可做：视图正文层英文翻译（当前中 / EN 只切界面外壳）</td><td>待做</td></tr>
+        <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en 覆盖机制（缺失自动回退中文）；词条 65/65 全译（brief + 120 段 sections）；英文模式词条页 UI、抽屉标签、导航 / 搜索占位 / 剧透选项已英化；支持 ?lang=en 直达；附 scripts/en_coverage.js</td><td>已完成</td></tr>
+        <tr><td>v1.19</td><td>英文覆盖层 Phase 2：人物 / 任务 / 区域 / 势力 / 版本 / 职业 / 出身 / 场景 的英译 + 其余视图 UI 模板英化 + 关于页英文版</td><td>待做</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
         <tr><td>v1.7</td><td>新增人物：褴褛王、沃滕（沃滕元帅）、玛拉·文奇、罗丁·卡纳克、琳达·卡纳克；卡纳克双胞胎合并条目改写（旧文案称「本体终局被击杀」有误，改为 Orthus 战败 → 罗丁复活为腐朽先知 → 琳达下落未知）；<b>腐朽先知身份</b>记为罗丁·卡纳克（官方开发者日志）；卡纳克双胞胎台词 6 条；新增词条：亚空间、纳垢、大裂隙与不屈纪元、审判庭三大修会、国教与修女会、星界军与政委、阿斯塔特与灰骑士、万机之神与机魂、帝国法、污染兴奋剂、废弃者流言、混沌孽生；版本补 6 条（信号 / 万机之神的祝福 / 战争工具 / 废弃者联合 / 翻涌风暴 / 职业重制）；剧情视图加「剧情弧」6 条</td></tr>
+        <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en/codex.js（词条 65 条：name / brief / 120 段 sections 全译，与中文 sections 条数逐条校验通过，结构错误 0）；index.html 加入 applyLang() 覆盖与回退（EN 模式把 name 换成英文、中文名作副标题，缺失条目自动回退中文）；词条页筛选 / 计数 / 空状态与卡片标签（Enemy / Term / Codex / Glossary）、抽屉静态标签（Faction / Related updates / Sources / Editorial note 等）、sp-flag 已英化；支持 ?lang=en / ?lang=zh 直接切换并记入 localStorage；新增 scripts/en_coverage.js（当前覆盖 65/229 = 28.4%，词条 65/65）</td></tr>
         <tr><td>v1.17</td><td>加载界面箴言全量入库：新增数据 data/quotes.js（325 条：现行 308 + 旧版 Gist 独有 17），新增导航栏目「箴言」（卡片网格、中英 / 编号检索）；英文原句与 Gist 逐条程序比对 0 差异；中文全部本站译；加载界面箴言词条改为指向栏目页，不再只列 62 条精选</td></tr>
         <tr><td>v1.16</td><td>社群采集第三批（Fandom 剩余任务）：Dark Communion 黑暗圣餐（Rannick、Zola、Wolfer 等 18 条）+ Chasm Station 隘口站（Masozi、Morrow、Zola 等 24 条）→ 新增 42 条，去重时发现其中 2 条 Rannick 句已在库中（保留旧条目）→ 台词 296→294；新增势力「莫比亚第六团忠诚派」；新增 4 位回响人物：赫尔玛格上尉、戈顿上校、马格森政委、吉伦中士（均据「亚空间回响」语录）；加载界面箴言精选 31→62 条；The Orthus Offensive 在 Fandom 为空页，未取到转录（沿用任务页既有的 Orthus 内容）</td></tr>
         <tr><td>v1.15</td><td>社群采集第二批（交叉比对后入库）：Fandom 任务页 Mission Transcript 增录 35 条（Rolling Steel 钢铁疾驰 19：Morrow / Kayex / Dukane；Consignment Yard 货运场 16：Hadron / Morrow / Zola / Masozi），台词 219→254；「亚空间回响」语录扩为 6 组（新兵与阅兵 / 沃尔弗 / 军官团 / 诺克斯 A 与战斗 / 瘟疫噩梦叛徒 / 祈祷），新增赫尔玛格上尉、戈顿上校、马格森政委、吉伦中士、丹纳、霍兰等回响中的人名；「加载界面箴言」精选 11→31 条；Fandom 原文明显 OCR 坏字（如 meemgxf、Tain、data-interogators）不选用，保留的原文拼写照原样；去重复查 254 条英文 / 中译双向 0 重复</td></tr>
@@ -861,7 +891,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.17 · 加载界面箴言全量 · 2026-12-16</p>
+      <p class="updated">v1.18 · 英文覆盖层 Phase 1（词条全译）· 2026-12-16</p>
     </div>`;
   }
 
@@ -878,6 +908,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     }
     const lb = $('#langBtn');
     if(lb){ lb.textContent = LANG==='en' ? '中文' : 'EN'; lb.title = LANG==='en' ? 'Switch UI chrome back to Chinese' : '界面外壳语言：中文 / English（条目内容仍为中文）'; }
+    const sub = $('#subLine');
+    if(sub) sub.innerHTML = LANG==='en'
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; Text-only v1.18'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.17';
+    document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
+    if(LANG==='en'){
+      const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
+      document.querySelectorAll('#drawer h4, #app .sec h4').forEach(h => { const t = h.textContent.trim(); if(LBL[t]) h.textContent = LBL[t]; });
+    }
   }
   function searchAll(raw){
     const q = String(raw||'').trim().toLowerCase(); if(!q) return [];
@@ -1082,6 +1121,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     set('meta-desc', desc); set('meta-og-title', title); set('meta-og-desc', desc);
   }
   function render(){
+    applyLang();
     renderNav();
     const box=$('#app');
     if(state.view==='chars') box.innerHTML=viewChars();
