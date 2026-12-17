@@ -76,7 +76,7 @@ window.DB.scenes.push(
     sections: [
       { h: '例子', s: 0, p: '「无人之境」期间的赎罪日事件由 Prine 署名发文（「我主国教的大人们对特提恩的苦难发出了赎罪日的号令……」）；死灵试炼由 Sefoni 主持，并在「舰长的秘密」里放进 Brahms 的记忆回声；此外还有以 Prine 名义的 Hestia\'s Decollation Crusade 等。' }
     ],
-    who: ['prine', 'sefoni', 'brahms'],
+    who: ['prine', 'sefoni', 'brahms', 'morrow', 'rannick'],
     sources: ['Fatshark 公告（1.10.0 赎罪日 / Battle for Tertium 舰长的秘密）', '游戏内限时事件'],
     updated: '2026-12-15'
   },
@@ -224,7 +224,9 @@ window.CHAR_DIALOGUE.zorin = window.CHAR_DIALOGUE.zorin || [];
   ['zorin', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里「说不定能多了解一点佐林」。' }],
   ['brahms', { scene: 'in-mission', note: '任务中插话：与 Kayex 谈「疫病」研究，明确不信 Rannick 会纵容她的好奇心；嘲工程贤者的诗才、抱怨恶臭传不进 vox；并劝小队趁早离开某处。' }],
   ['dukane', { scene: 'in-mission', note: '任务中插话：以「杜坎政委呼叫审判庭打击小队」开场，随后改口称第 53 团欠你们人情、心怀感激；也讥讽「格伦迪尔那支吹上天的战帮，不过如此」。' }],
-  ['wolfer', { scene: 'in-mission', note: '任务中插话（敌方通讯）：声称「他们到不了大教堂」「我的士兵会拦住他们」，喊「我不怕你」，并说已准备了「特别的」东西。' }]
+  ['wolfer', { scene: 'in-mission', note: '任务中插话（敌方通讯）：声称「他们到不了大教堂」「我的士兵会拦住他们」，喊「我不怕你」，并说已准备了「特别的」东西。' }],
+  ['morrow', { scene: 'event', note: '限时活动「不退的尸潮」期间的舰上广播：通报第 21 团感染爆发、大批士兵变成呻吟者，警告「拿不准就先开枪」。' }],
+  ['rannick', { scene: 'event', note: '限时活动「不退的尸潮」期间的舰上广播：多次提醒被疫病感染的莫比亚第 21 团仍在各打击区游荡，要求一律当作目标净化。' }]
 ].forEach(([id, item]) => { (window.CHAR_DIALOGUE[id] = window.CHAR_DIALOGUE[id] || []).push(item); });
 
 

@@ -30,7 +30,7 @@ darktide-encyclopedia/
 │  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
 │  ├─ origins.js         玩家创建：四段背景 + 罪名（25 项，含 4 类判决），阶段定义与备注也在此
 │  ├─ dialogue.js        NPC 场景对话：8 类场景（含死灵试炼、灵能室低语）+ CHAR_DIALOGUE（18 人有要点、14 人写明无台词原因）
-│  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（294 条，按 scene × who 标注，ref 标来源；vox 场景 who 为 null；任务台词取自 Fandom 任务页 Mission Transcript）
+│  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（307 条，按 scene × who 标注，ref 标来源；vox 场景 who 为 null；任务台词取自 Fandom 任务页 Mission Transcript）
 │  ├─ quotes.js          加载界面箴言全量（325 条：现行 308 + 旧版 Gist 独有 17；英文原句 + 本站中译，逐条比对 Gist）
 │  ├─ en/*.js 英文覆盖层（9 个文件：codex / characters / updates / missions / zones / factions / classes / origins / scenes；9 类 229/229 条、370 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
 │  ├─ updates.js         版本 / 剧情线 / 限时活动（按现实上线日期排序）
@@ -192,9 +192,9 @@ darktide-encyclopedia/
 - **v1.16（已完成）** 采集收尾：黑暗圣餐 18 条 + 隘口站 24 条（去重后 294 条）→ 4 位回响人物入档（赫尔玛格 / 戈顿 / 马格森 / 吉伦）+ 势力「第六团忠诚派」；加载箴言 62 条
 - **v1.17（已完成）** 加载界面箴言全量：新增「箴言」栏目，325 条（现行 308 + 旧版独有 17）英文 + 中译，中英 / 编号检索
 - **v1.18（已完成）** 英文覆盖层 Phase 1：`data/en/codex.js` 词条 65/65 全译；`applyLang()` 覆盖 + 回退；词条页 / 抽屉标签英化；`?lang=en` 直达；`scripts/en_coverage.js` 覆盖率 65/229 = 28.4%
-- **v1.19（已完成）** 英文覆盖层 Phase 2：其余 8 类数据全译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；词条 20 条 note 英译；校验器纳入 quotes 与 EN 层、CI 加跑 `en_coverage.js`；口径对齐（正文去现实日期移入 note、台词挂接、注释与 README）；补 LICENSE、关系中心路由、sitemap、noscript 与 pinyin 重跑
+- **v1.19（已完成）** 英文覆盖层 Phase 2：其余 8 类数据全译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；词条 20 条 note 英译；校验器纳入 quotes 与 EN 层、CI 加跑 `en_coverage.js`；口径对齐（正文去现实日期移入 note、台词挂接、注释与 README）；补 LICENSE、关系中心路由、sitemap、noscript 与 pinyin 重跑；活动场景补录 13 条真实台词（剧场一日 6 / 不退的尸潮 7，Fandom 活动页）
 
-当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 台词 294 · 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，370 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 台词 307 · 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，370 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 
