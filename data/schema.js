@@ -1,6 +1,6 @@
 /* ============================================================
  * 暗潮档案 · 数据规范与启动校验
- * 条目分五类：character / faction / update / mission / concept（预留）
+ * 条目分九类：character / faction / zone / codex / class / origin / scene / update / mission
  * ============================================================ */
 
 window.FIELD_DOCS = {
@@ -38,7 +38,7 @@ window.FIELD_DOCS = {
       sort: 'YYYYMMDD 数字，排序键',
       mode: 'launch 本体 | major 大版本 | event 限时活动 | class 新增职业',
       patch: '版本号，如 1.6.0；未知写 "—"',
-      keyFigures: '关键人物 id 数组',
+      keyFigures: '关键人物 id 数组（仅剧情 / 人物相关的版本填，纯活动可留空）',
       missions: '新增任务 id 数组',
       related: '前后版本 id 数组'
     }
@@ -52,7 +52,7 @@ window.FIELD_DOCS = {
       obj: '目标类型：strike 打击 | raid 突袭 | assassination 刺杀 | disruption 破坏 | investigation 调查 | repair 修复 | espionage 谍报 | boss | prologue | — 待核',
       enemies: '敌方势力 id 数组',
       mode: 'standard 常规 | event 事件 | endgame 终局 | boss Boss 战',
-      keyFigures: '出场人物 id 数组'
+      keyFigures: '出场人物 id 数组（仅剧情相关任务填，通用任务可留空）'
     }
   },
   faction: {
@@ -194,9 +194,46 @@ window.validateDB = function (db) {
     if (!sceneIds.has(ln.scene)) errors.push(`[lines] 第 ${i + 1} 条 scene 不存在: ${ln.scene}`);
     if (ln.who && !ids.character.has(ln.who)) errors.push(`[lines] 第 ${i + 1} 条 who 不存在: ${ln.who}`);
     if (!ln.who && ln.scene !== 'vox') errors.push(`[lines] 第 ${i + 1} 条缺少 who（只有 vox 外部广播可以没有具体人物）`);
+    if (ln.who && ln.scene) {
+      if (!(CD[ln.who] || []).some(d => d.scene === ln.scene)) errors.push(`[lines] 第 ${i + 1} 条 ${ln.who}@${ln.scene} 未登记进 CHAR_DIALOGUE`);
+      const sc = (db.scenes || []).find(s => s.id === ln.scene);
+      if (sc && !(sc.who || []).includes(ln.who)) errors.push(`[lines] 第 ${i + 1} 条 ${ln.who}@${ln.scene} 不在场景 who 列表`);
+    }
   });
 
-  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length} / 台词 ${(window.LINES || []).length}`, 'font-weight:600');
+  // 箴言：编号三位且唯一、中英齐全、legacy 布尔
+  const Q = window.QUOTES || [];
+  const qn = new Set();
+  if (!Array.isArray(Q) || !Q.length) errors.push('[quotes] QUOTES 未加载或为空');
+  Q.forEach((q, i) => {
+    const okN = typeof q.legacy === 'boolean' ? (q.legacy ? /^L\d{2}$/ : /^\d{3}$/) : /^(\d{3}|L\d{2})$/;
+    if (!okN.test(q.n || '')) errors.push(`[quotes] 第 ${i + 1} 条编号非法: ${q.n}（现行 3 位数字 / 旧版 L+2 位）`);
+    if (qn.has(q.n)) errors.push(`[quotes] 编号重复: ${q.n}`);
+    qn.add(q.n);
+    if (!q.en || !String(q.en).trim()) errors.push(`[quotes] ${q.n} 缺少英文原句`);
+    if (!q.zh || !String(q.zh).trim()) errors.push(`[quotes] ${q.n} 缺少中译`);
+    if (typeof q.legacy !== 'boolean') errors.push(`[quotes] ${q.n} 的 legacy 不是布尔`);
+  });
+
+  // 英文覆盖层：id 必须存在；sections 条数与中文逐条一致，每段为 [h, p] 非空
+  const EN = window.EN || {};
+  const EM = {codex: db.codex, characters: db.characters, missions: db.missions, zones: db.zones, factions: db.factions, updates: db.updates, classes: db.classes, origins: db.origins, scenes: db.scenes};
+  Object.keys(EN).forEach(k => {
+    if (!EM[k]) { errors.push(`[en] 未知类型: ${k}`); return; }
+    const zhmap = new Map((EM[k] || []).map(x => [x.id, x]));
+    Object.keys(EN[k] || {}).forEach(id => {
+      const z = zhmap.get(id);
+      if (!z) { errors.push(`[en] ${k}.${id} 不存在于中文数据`); return; }
+      const e = EN[k][id];
+      if (!e || !e.name || !e.brief) errors.push(`[en] ${k}.${id} 缺少 name/brief`);
+      if (e.sections) {
+        if (!Array.isArray(e.sections) || e.sections.length !== (z.sections || []).length) errors.push(`[en] ${k}.${id} sections 条数不一致`);
+        else e.sections.forEach((sec, i) => { if (!Array.isArray(sec) || sec.length !== 2 || !sec[0] || !sec[1]) errors.push(`[en] ${k}.${id}#${i} sections 格式错误`); });
+      }
+    });
+  });
+
+  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length} / 台词 ${(window.LINES || []).length} / 箴言 ${Q.length}`, 'font-weight:600');
   errors.forEach(m => console.error(m));
   warns.forEach(m => console.warn(m));
   return { errors, warns };

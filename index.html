@@ -10,7 +10,6 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0b57a4">
 <meta name="description" id="meta-desc" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比亚六团、告诫会、版本更新时间轴与任务。纯文本无图排版，支持中英别名搜索、拼音搜索、剧透分级与中英对照台词。">
-<meta property="og:type" content="website">
 <meta property="og:site_name" content="暗潮档案">
 <meta property="og:title" id="meta-og-title" content="暗潮档案 · 特提恩人物与剧情">
 <meta property="og:description" id="meta-og-desc" content="《战锤 40K：暗潮》人物、剧情、任务、区域、词条、职业、出身与 NPC 场景对话档案。">
@@ -300,7 +299,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.18</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.19</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -321,6 +320,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <nav id="nav"></nav>
 <main id="app"></main>
+<noscript><div class="wrap" style="padding-top:24px"><div class="card"><b>本站正文由 JavaScript 渲染。</b>请启用 JavaScript 后刷新；也可直接查看 GitHub 仓库 <code>data/</code> 目录下的数据文件（<code>https://github.com/GTX950L/darktide-encyclopedia</code>）。</div></div></noscript>
 
 <button class="topbtn" id="topBtn" hidden aria-label="回到顶部" title="回到顶部">↑</button>
 <div class="overlay" id="overlay"></div>
@@ -341,6 +341,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script src="data/lines.js"></script>
 <script src="data/quotes.js"></script>
 <script src="data/en/codex.js"></script>
+<script src="data/en/characters.js"></script>
+<script src="data/en/updates.js"></script>
+<script src="data/en/missions.js"></script>
+<script src="data/en/zones.js"></script>
+<script src="data/en/factions.js"></script>
+<script src="data/en/classes.js"></script>
+<script src="data/en/origins.js"></script>
+<script src="data/en/scenes.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
@@ -385,6 +393,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   const urlLang = new URLSearchParams(location.search).get('lang');
   if(urlLang === 'en' || urlLang === 'zh') localStorage.setItem('dt-lang', urlLang);
   let LANG = localStorage.getItem('dt-lang') || 'zh';
+  const L = (zh, en) => LANG === 'en' ? en : zh;
+  const STAGE_EN = {homeworld:'Homeworld', childhood:'Childhood', 'growing-up':'Growing Up', 'defining-moment':'Defining Moment', sentence:'Sentence'};
+  const stageLabel = st => !st ? '' : (LANG === 'en' ? (STAGE_EN[st.id] || st.en) : st.label);
+  const CAMP_EN = {ordo:'Inquisition / Imperium', chaos:'Chaos / Rebels', civil:'Neutral / Civilians'};
+  const campLabel = k => LANG === 'en' ? (CAMP_EN[k] || 'All') : (k === 'all' ? '全部' : CAMP[k].label);
+  const STATUS_EN = {active:'Active', dead:'Dead', escaped:'At large', missing:'Missing', unknown:'Unknown'};
+  const UPMODE_EN = {launch:'Launch', major:'Major update', event:'Event', class:'New class', content:'Content', patch:'Patch'};
+  const MMODE_EN = {standard:'Standard', event:'Event', endgame:'Endgame', boss:'Boss'};
+  const OBJ_EN = {prologue:'Prologue', strike:'Strike', raid:'Raid', assassination:'Assassination', disruption:'Disruption', investigation:'Investigation', repair:'Repair', espionage:'Espionage', boss:'Boss', '—':'—'};
+  const umodeLabel = k => LANG === 'en' ? (UPMODE_EN[k] || k) : (UPMODE[k] || k);
+  const mmodeLabel = k => LANG === 'en' ? (MMODE_EN[k] || k) : (MMODE[k] || k);
+  const objLabel = k => LANG === 'en' ? (OBJ_EN[k] || k) : (OBJ[k] || k);
   const EN = window.EN || {};
   const LANGS = {codex: DB.codex, characters: DB.characters, missions: DB.missions, zones: DB.zones, factions: DB.factions, updates: DB.updates, classes: DB.classes, origins: DB.origins, scenes: DB.scenes};
   function applyLang(){
@@ -442,6 +462,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     else if(a==='j' && jmap[b]){ state.view='classes'; state.open={kind:'j', id:b}; }
     else if(a==='o' && omap[b]){ state.view='player'; state.open={kind:'o', id:b}; }
     else if(a==='s' && smap[b]){ state.view='dialogue'; state.open={kind:'s', id:b}; }
+    else if(a==='r' && cmap[b]){ state.view='relations'; state.relCenter=b; state.open=null; }
     else if(VIEWS.some(v => v.id===a)){ state.view=a; state.open=null; }
   }
   function setHash(str, push){
@@ -583,6 +604,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
   /* 视图 */
   function viewChars(){
+    if (LANG === 'en') return viewCharsEN();
     const list = DB.characters.filter(c => match(c) && (state.camp==='all' || c.camp===state.camp));
     const chips = ['all','ordo','chaos','civil'].map(k =>
       `<button class="chip ${state.camp===k?'on':''}" data-camp="${k}">${k==='all'?'全部':CAMP[k].label}</button>`).join('');
@@ -592,17 +614,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       ${list.length?'':`<div class="empty"><b>没有匹配的人物</b>换个关键词，或把立场调回「全部」。</div>`}`;
   }
   const ARCS = [
-    { t: '序章 · 坦瑞德堡号', span: '2022-11-30 本体', p: '囚船被莫比亚第六团劫走沃尔弗，玩家救下佐拉、以废弃者身份入役；格伦迪尔只以预录全息现声。',
+    { t: '序章 · 坦瑞德堡号', span: '本体 · 序章', p: '囚船被莫比亚第六团劫走沃尔弗，玩家救下佐拉、以废弃者身份入役；格伦迪尔只以预录全息现声。',
       links: [['u','launch'],['m','tancred-bastion'],['c','grendyl']] },
-    { t: '沃尔弗与叛徒诅咒', span: '2023-11-13 → 2025-12', p: '第六团回防特提恩后叛变；沃尔弗的心腹卡纳克双胞胎在狂欢区登场（叛徒诅咒），之后战线一路外推到无人之境与巢都之外。',
+    { t: '沃尔弗与叛徒诅咒', span: '叛徒诅咒 → 无人之境', p: '第六团回防特提恩后叛变；沃尔弗的心腹卡纳克双胞胎在狂欢区登场（叛徒诅咒），之后战线一路外推到无人之境与巢都之外。',
       links: [['u','traitor-curse'],['c','wolfer'],['u','no-mans-land']] },
-    { t: '卡纳克双胞胎 → 腐朽先知', span: '2023-12-13 → 2026-09-29', p: 'Orthus 攻势击杀罗丁与琳达；2024-12 黑暗圣餐的仪式让罗丁复活（仪式被半途打断）；2026-09 受诅咒的深处里，罗丁以「腐朽先知」成为泄洪道终点 Boss。',
+    { t: '卡纳克双胞胎 → 腐朽先知', span: 'Orthus 攻势 → 受诅咒的深处', p: 'Orthus 攻势击杀罗丁与琳达；黑暗圣餐的仪式让罗丁复活（仪式被半途打断）；受诅咒的深处里，罗丁以「腐朽先知」成为泄洪道终点 Boss。',
       links: [['u','orthus-offensive'],['m','dark-communion'],['m','spillway'],['c','rodin-karnak']] },
     { t: '舰上内鬼', span: '信任等级 14 → 30', p: '兰尼克查出舰上有人向地面泄密；30 级过场揭穿小卖部店主玛拉·文奇并当众处决，她随后以赎罪机仆回到柜台。',
       links: [['c','rannick'],['c','mara-vinci'],['s','trust']] },
-    { t: '受诅咒的深处 · 激流区与褴褛王', span: '2026-09-29', p: '水帮成员在古坝下的下水道失踪，小队下到激流区协助褴褛王；终点是借仪式复活的罗丁——腐朽先知。',
+    { t: '受诅咒的深处 · 激流区与褴褛王', span: '受诅咒的深处', p: '水帮成员在古坝下的下水道失踪，小队下到激流区协助褴褛王；终点是借仪式复活的罗丁——腐朽先知。',
       links: [['c','ragged-king'],['u','depths-of-the-damned'],['m','spillway']] },
-    { t: '外援与势力扩军', span: '2024-12 → 2025-12', p: '杜坎政委带第 53 团与 Havoc 登舰；法务部仲裁官以第五职业介入（沃滕元帅、佐林）；巢都渣滓代表犯罪集团「康克莱夫」加盟。',
+    { t: '外援与势力扩军', span: '阴森协议 → 无人之境', p: '杜坎政委带第 53 团与 Havoc 登舰；法务部仲裁官以第五职业介入（沃滕元帅、佐林）；巢都渣滓代表犯罪集团「康克莱夫」加盟。',
       links: [['c','dukane'],['u','battle-for-tertium'],['j','arbites'],['j','hive-scum']] }
   ];
   function arcLinks(links){
@@ -614,6 +636,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     }).join('');
   }
   function viewStory(){
+    if (LANG === 'en') return viewStoryEN();
     let html = `<div class="about" style="max-width:960px"><h2>剧情弧</h2>
       <p>时间轴是按现实上线日期排的更新清单；下面这六条才是把事件串起来的因果线。</p></div>
       <div class="arcs">${ARCS.map(a=>`<div class="arc"><h4>${esc(a.t)}</h4><div class="span">${esc(a.span)}</div>
@@ -629,12 +652,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     return `${html}</div>${list.length?'':`<div class="empty"><b>没有匹配的版本</b>试试「Carnival」「Havoc」「铸造」。</div>`}`;
   }
   function viewMissions(){
+    if (LANG === 'en') return viewMissionsEN();
     const list = DB.missions.filter(match);
     return `<p class="meta-line">共 ${list.length} 个任务 · 按区域 / 目标类型 / 敌方势力交叉查找</p>
       <div class="grid">${list.map(missionCard).join('')}</div>
       ${list.length?'':`<div class="empty"><b>没有匹配的任务</b>试试「商业区」「圣餐」「泄洪道」。</div>`}`;
   }
   function viewZones(){
+    if (LANG === 'en') return viewZonesEN();
     const list = DB.zones.filter(match);
     const total = DB.missions.length;
     return `<p class="meta-line">${list.length} 个区域 · ${total} 个任务按区域归档 · 点开看该区任务与说明</p>
@@ -654,12 +679,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       ${list.length?'':(en ? `<div class="empty"><b>No matching entries</b>Try "Dreg", "Scab" or "Reject".</div>` : `<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「废弃者」。</div>`)}`;
   }
   function viewClasses(){
+    if (LANG === 'en') return viewClassesEN();
     const list = DB.classes.filter(match);
     return `<p class="meta-line">共 ${list.length} 个职业 · 基础四职业（本体）+ 四个后续职业 · 只写背景与定位，不写天赋数值</p>
       <div class="grid">${list.map(classCard).join('')}</div>
       ${list.length?'':`<div class="empty"><b>没有匹配的职业</b>试试「灵能」「机械」「修女」。</div>`}`;
   }
   function viewPlayer(){
+    if (LANG === 'en') return viewPlayerEN();
     const stages = window.ORIGIN_STAGES || [];
     let html = `<div class="about" style="max-width:960px">
       <h2>玩家角色是怎么做出来的</h2>
@@ -698,6 +725,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
 
   function viewDialogue(){
+    if (LANG === 'en') return viewDialogueEN();
     const list = DB.scenes.filter(match);
     let html = `<div class="about" style="max-width:960px">
       <h2>NPC 场景对话怎么收</h2>
@@ -727,7 +755,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   function relSvg(id, nb){
     const cx=340, cy=280, R=210, W=124, H=34;
     const c = cmap[id];
-    let out = `<svg viewBox="0 0 680 560" class="relsvg" role="img" aria-label="${esc(c.name)}一度关系图"><text x="340" y="26" text-anchor="middle" font-size="12" fill="#8296b0">点任意节点，以他为中心重排</text>`;
+    let out = `<svg viewBox="0 0 680 560" class="relsvg" role="img" aria-label="${esc(c.name)}${LANG==='en'?' one-hop relations':'一度关系图'}"><text x="340" y="26" text-anchor="middle" font-size="12" fill="#8296b0">${L('点任意节点，以他为中心重排','Click any node to re-centre')}</text>`;
     const pos = nb.map((n,i) => { const a = -Math.PI/2 + i*2*Math.PI/nb.length; return {x: cx + R*Math.cos(a), y: cy + R*Math.sin(a), n}; });
     pos.forEach(p => { out += `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#c9d8ea" stroke-width="1.5"/>`; });
     out += `<rect x="${cx-70}" y="${cy-22}" width="140" height="44" rx="10" fill="#eef6ff" stroke="#9cc5ec"/>
@@ -737,7 +765,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     pos.forEach(p => {
       const t = cmap[p.n.id];
       out += `<g style="cursor:pointer" data-rel="${esc(t.id)}">
-        <title>${esc(t.name)} · ${esc(t.role)}</title>
+        <title>${esc(t.name)}${LANG==='en'?'':' · '+esc(t.role)}</title>
         <rect x="${(p.x-W/2).toFixed(1)}" y="${(p.y-H/2).toFixed(1)}" width="${W}" height="${H}" rx="8" fill="#ffffff" stroke="#dbe6f2"/>
         <circle cx="${(p.x-46).toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="${CAMP_COLOR[CAMP[t.camp].cls]}"/>
         <text x="${(p.x-46).toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#ffffff">${esc(t.badge||'人')}</text>
@@ -747,6 +775,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     return out + '</svg>';
   }
   function viewRelations(){
+    if (LANG === 'en') return viewRelationsEN();
     if(!cmap[state.relCenter]) state.relCenter = DB.characters[0].id;
     const me = cmap[state.relCenter];
     const nb = relLinks(state.relCenter);
@@ -767,6 +796,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       </div>` : `<div class="empty"><b>「${esc(me.name)}」还没有关系记录</b>在 characters.js 里给他补 relations 字段就会出现。</div>`}`;
   }
   function viewFactions(){
+    if (LANG === 'en') return viewFactionsEN();
     return ['ordo','chaos','civil'].map(camp => {
       const fs = DB.factions.filter(f => f.camp===camp);
       if(!fs.length) return '';
@@ -783,6 +813,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     }).join('');
   }
   function viewQuotes(){
+    if (LANG === 'en') return viewQuotesEN();
     const Q = window.QUOTES || [];
     const q = state.q.trim().toLowerCase();
     const hit = x => !q || ((x.en||'') + ' ' + (x.zh||'') + ' ' + (x.n||'')).toLowerCase().includes(q);
@@ -798,6 +829,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       ${(cur.length+leg.length)?'':`<div class="empty"><b>没有匹配的箴言</b>换个中文或英文关键词试试。</div>`}`;
   }
   function viewAbout(){
+    if (LANG === 'en') return viewAboutEN();
     return `<div class="about">
       <h2>这是什么</h2>
       <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的人物与剧情索引，范围限定在<b>亚托玛主星的莫比亚域</b>：哀星号上的审判庭战帮、莫比亚第六团与告诫会。不做整个 40K 宇宙的通用百科。</p>
@@ -830,8 +862,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length}。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1）。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴与首见版本等元数据里。不猜测、不填补。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 英文覆盖 229/229（9 类全译 + 视图 UI 模板 + 关于页英文版）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
       <table>
@@ -859,13 +891,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>v1.16</td><td>采集收尾：黑暗圣餐 / 隘口站 42 条台词（去重后 294 条）；亚空间回响 4 人入档（赫尔玛格、戈顿、马格森、吉伦）+ 新势力「第六团忠诚派」；加载箴言精选 62 条</td><td>已完成</td></tr>
         <tr><td>v1.17</td><td>加载界面箴言全量上线：新增「箴言」栏目，现行 308 条 + 旧版 Gist 独有 17 条，共 325 条英文原句 + 本站中译，支持中英文 / 编号检索；逐条比对与 Gist 原文一致</td><td>已完成</td></tr>
         <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en 覆盖机制（缺失自动回退中文）；词条 65/65 全译（brief + 120 段 sections）；英文模式词条页 UI、抽屉标签、导航 / 搜索占位 / 剧透选项已英化；支持 ?lang=en 直达；附 scripts/en_coverage.js</td><td>已完成</td></tr>
-        <tr><td>v1.19</td><td>英文覆盖层 Phase 2：人物 / 任务 / 区域 / 势力 / 版本 / 职业 / 出身 / 场景 的英译 + 其余视图 UI 模板英化 + 关于页英文版</td><td>待做</td></tr>
+        <tr><td>v1.19</td><td>英文覆盖层 Phase 2：其余 8 类数据英译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；20 条词条 note 英译；校验纳入 quotes / EN 层并在 CI 跑 en_coverage.js；口径对齐、LICENSE 与 SEO / 路由收尾</td><td>已完成</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
-        <tr><td>v1.7</td><td>新增人物：褴褛王、沃滕（沃滕元帅）、玛拉·文奇、罗丁·卡纳克、琳达·卡纳克；卡纳克双胞胎合并条目改写（旧文案称「本体终局被击杀」有误，改为 Orthus 战败 → 罗丁复活为腐朽先知 → 琳达下落未知）；<b>腐朽先知身份</b>记为罗丁·卡纳克（官方开发者日志）；卡纳克双胞胎台词 6 条；新增词条：亚空间、纳垢、大裂隙与不屈纪元、审判庭三大修会、国教与修女会、星界军与政委、阿斯塔特与灰骑士、万机之神与机魂、帝国法、污染兴奋剂、废弃者流言、混沌孽生；版本补 6 条（信号 / 万机之神的祝福 / 战争工具 / 废弃者联合 / 翻涌风暴 / 职业重制）；剧情视图加「剧情弧」6 条</td></tr>
+        <tr><td>v1.19</td><td>英文覆盖层 Phase 2 与全量收口：新增 8 个英文数据文件（characters / updates / missions / zones / factions / classes / origins / scenes），英文覆盖 229/229、370 段 sections，词条 20 条 note 英译；全部视图 UI 模板（人物 / 剧情 / 任务 / 区域 / 势力 / 职业 / 玩家 / 对话 / 关系 / 箴言 / 关于）与卡片、抽屉、搜索命中、meta 标题英化；关于页英文版；校验器加入 quotes 与 EN 层并校验每条台词 (who, scene) 挂接，workflow 加跑 en_coverage.js；正文去现实日期并移入口径备注（updates 等 26+ 处），台词补挂 3 人（brahms / dukane / wolfer）并补全 in-mission who；README / 注释 / 顶栏版本号口径对齐；补 LICENSE、关系中心 #/r/&lt;id&gt; 路由、sitemap、og:type 去重、noscript、势力 updated、关于页数据与变更记录、pinyin 重跑；删除失效 zorin 备注</td></tr>
         <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en/codex.js（词条 65 条：name / brief / 120 段 sections 全译，与中文 sections 条数逐条校验通过，结构错误 0）；index.html 加入 applyLang() 覆盖与回退（EN 模式把 name 换成英文、中文名作副标题，缺失条目自动回退中文）；词条页筛选 / 计数 / 空状态与卡片标签（Enemy / Term / Codex / Glossary）、抽屉静态标签（Faction / Related updates / Sources / Editorial note 等）、sp-flag 已英化；支持 ?lang=en / ?lang=zh 直接切换并记入 localStorage；新增 scripts/en_coverage.js（当前覆盖 65/229 = 28.4%，词条 65/65）</td></tr>
         <tr><td>v1.17</td><td>加载界面箴言全量入库：新增数据 data/quotes.js（325 条：现行 308 + 旧版 Gist 独有 17），新增导航栏目「箴言」（卡片网格、中英 / 编号检索）；英文原句与 Gist 逐条程序比对 0 差异；中文全部本站译；加载界面箴言词条改为指向栏目页，不再只列 62 条精选</td></tr>
         <tr><td>v1.16</td><td>社群采集第三批（Fandom 剩余任务）：Dark Communion 黑暗圣餐（Rannick、Zola、Wolfer 等 18 条）+ Chasm Station 隘口站（Masozi、Morrow、Zola 等 24 条）→ 新增 42 条，去重时发现其中 2 条 Rannick 句已在库中（保留旧条目）→ 台词 296→294；新增势力「莫比亚第六团忠诚派」；新增 4 位回响人物：赫尔玛格上尉、戈顿上校、马格森政委、吉伦中士（均据「亚空间回响」语录）；加载界面箴言精选 31→62 条；The Orthus Offensive 在 Fandom 为空页，未取到转录（沿用任务页既有的 Orthus 内容）</td></tr>
@@ -877,21 +909,332 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>v1.10</td><td>9 条活动/版本待核清零：卡特尔强化兴奋剂、轰鸣巨人（Rumbling Giants 条件）、不退的尸潮、通讯中断（骇入被污染设备）、告诫会升格（社区攻略）、烈焰（Inferno 条件）、腐烂护甲（Crusher/Mauler/Scab Rager 的侵蚀甲）、点燃引线（Explosive Uprising）；救赎之路补丁号改 1.3.0；新增人物「上级修女」（无姓名，Marta Svetek 配音）；新增势力：水帮 / 国教修女会 / 掠天者；新增区域「死境荒野（Deadside）」；新增四条出身：不服从 / 信仰错置 / 煽动 / 拾潮人；新增 15 条台词（哈洛薇特 8 / 杜坎 4 / 凯克斯 1 / 塞弗妮 2 / 莫罗简报 1）；废弃者流言补赫凯特军士；渣滓与血痂词条补「变体」；加 sitemap.xml、canonical、og:url，robots 指 sitemap；推送上线</td></tr>
         <tr><td>v1.9</td><td>限时活动补齐 2025 年（唤醒的巨人、不退的尸潮、剧场一日、通讯中断、告诫会升格、烈焰、腐烂护甲、点燃引线、走私军火、被窃的口粮）与 2024 年 Cry Havoc!；新增敌人图鉴 10 条（自爆者、毒气喷火兵、毒气投弹兵、狙击手、等离子枪手、连长、重锤兵、重甲兵、枪手、霰弹手）；新增词条：圣梅塞利纳、水帮、战役与特别行动；补 9 个职业性格的简述（标「本站简述」）；搜索加台词命中；右上角加中 / EN 界面外壳切换；加 GitHub Actions 校验</td></tr>
         <tr><td>v1.8</td><td>限时活动 10 条进时间轴（斩首远征 / 赎罪日 / 卡特尔的恩惠 / 轰鸣巨人 / 纳垢之力 / 亵渎圣礼 / 蹒跚惊惧 / 奥秘废墟 / 祖父的礼物 / 守护信徒）；新增词条：帝皇、泰伦虫族与基因窃取者、欧格林与亚人、莫比亚第 21 团、莫比亚钢、掠天者，远征词条补 Deadside 与 Tech-Remnants；新增任务「钢铁疾驰」（Rolling Steel，归入解锁与装填，并入无人之境战役第一章）；外部广播场景补 Wyrmwood 传输与 Tertium Vox 截获通讯 5 条；激流区补别名「狂潮区」</td></tr>
+        <tr><td>v1.7</td><td>新增人物：褴褛王、沃滕（沃滕元帅）、玛拉·文奇、罗丁·卡纳克、琳达·卡纳克；卡纳克双胞胎合并条目改写（旧文案称「本体终局被击杀」有误，改为 Orthus 战败 → 罗丁复活为腐朽先知 → 琳达下落未知）；<b>腐朽先知身份</b>记为罗丁·卡纳克（官方开发者日志）；卡纳克双胞胎台词 6 条；新增词条：亚空间、纳垢、大裂隙与不屈纪元、审判庭三大修会、国教与修女会、星界军与政委、阿斯塔特与灰骑士、万机之神与机魂、帝国法、污染兴奋剂、废弃者流言、混沌孽生；版本补 6 条（信号 / 万机之神的祝福 / 战争工具 / 废弃者联合 / 翻涌风暴 / 职业重制）；剧情视图加「剧情弧」6 条</td></tr>
         <tr><td>v1.6</td><td>新增人物：艾丽斯·哈洛薇特、达琳达·杜坎、凯克斯、佐林、德拉戈；新增势力：莫比亚第 53 团、法务部仲裁官、卡特尔与康克莱夫；新增任务「无人之境行动」与区域「康索拉之愚」；新增词条：信任等级、难度等级、祝福与专长、死灵试炼、远征；<b>勘误</b>：Atelium Foundryplex Omega V 与 Clandestium Gloriana 实为同一任务，已合并（原误作两条）；任务目标类型补齐（谍报 / 破坏 / 调查 / 修复 / boss）；卡迪亚紫瞳改记已核实；新增 <code>scripts/validate.js</code>、深色主题、移动端优化、favicon / sitemap / 分享元信息</td></tr>
         <tr><td>v1.5</td><td>专名切换官方中译：哀星号、特提恩、亚托玛、哈米吉多顿、废弃者、海德昂、哈洛薇特、马佐齐、莫比亚、沙漏区；Wyrmwood→苦艾（苦艾特工），Explicator→刑讯者；32 条台词中译改用 B 站《人物志：军士长莫罗》整理</td></tr>
         <tr><td>v1.3–1.4</td><td>NPC 台词：81 条公开转录英文原句 + 中文译文；先为本站译，后按来源逐条标记</td></tr>
         <tr><td>v1.2</td><td>NPC 场景对话 6 类：舰上待机、任务简报、任务中插话、信任里程碑、限时活动、外部广播</td></tr>
+        <tr><td>v1.1</td><td>玩家角色线：四段背景与罪名 21 项 + 八职业 27 个性格档案 + 性格 / 队内对话 / 任务修正 3 条词条</td></tr>
+        <tr><td>v1.0</td><td>八职业背景线 + 以人为中心的关系图（SVG，无图片）+ 拼音搜索（全拼 / 首字母）</td></tr>
       </table>
 
       <h2>工程与访问</h2>
       <table>
         <tr><th style="width:110px">项</th><th>说明</th></tr>
-        <tr><td>校验</td><td>data 改动后跑 <code>node scripts/validate.js</code>；校验器会比对区域 key 与任务 zone、场景 who 与人物对话要点、台词 scene/who 引用</td></tr>
+        <tr><td>校验</td><td>data 改动后跑 <code>node scripts/validate.js</code>（CI 另跑 <code>node scripts/en_coverage.js</code>）；校验器会比对区域 key 与任务 zone、场景 who 与人物对话要点、台词 scene/who 引用与 (who, scene) 挂接、325 条箴言、英文覆盖层结构</td></tr>
         <tr><td>搜索</td><td>中文 / 英文 / 别名 / 拼音（<code>zuola</code>、<code>agstzl</code>）；旧译名已留作别名；搜索时另列台词命中（按中译或英文原句匹配，最多 30 条）</td></tr>
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.18 · 英文覆盖层 Phase 1（词条全译）· 2026-12-16</p>
+      <p class="updated">v1.19 · 英文覆盖层 Phase 2（9 类 229 条 + UI + 关于页）· 2026-12-17</p>
+    </div>`;
+  }
+
+  /* ===== English UI (LANG === 'en')：卡片、视图与关于页 ===== */
+  const STAGE_NOTES_EN = {
+    childhood: 'Official full pool unpublished. Community lists add militia levies (any planet), apprentice clerks, temple scrubbing, farmers, kelp farmers, tanner apprentices, hive waifs, sewage cleaners, common labourers, sump lichen gatherers, Imperial Navy conscripts and more; English names and available planets pending verification and not added.',
+    'growing-up': 'Only a few official archive examples (Strong Arm, Outcast, Lowly Scribe, Comfort through Discipline); the full pool is unpublished.',
+    'defining-moment': 'Only a few official archive examples (Mining Accident, Declared a Witch, A Strange Artifact, Elite Formation); the full pool is unpublished.',
+    sentence: 'The official full list of charges is unpublished; four are verified (Dereliction of Duty, Insubordination, Misplaced Faith, Sedition).'
+  };
+  const ARCS_EN = [
+    { t: 'Prologue · The Tancred Bastion', span: 'Launch · Prologue', p: 'The 6th seize the prison ship and free Wolfer; the player rescues Zola and enlists as a Reject; Grendyl appears only as a pre-recorded hologram.',
+      links: [['u','launch'],['m','tancred-bastion'],['c','grendyl']] },
+    { t: 'Wolfer and The Traitor Curse', span: 'The Traitor Curse → No Man\'s Land', p: 'The 6th turn traitor after returning to Tertium; Wolfer\'s confidants the Karnak twins appear in the Carnival (The Traitor Curse), and the front then pushes out to No Man\'s Land and beyond the hive.',
+      links: [['u','traitor-curse'],['c','wolfer'],['u','no-mans-land']] },
+    { t: 'The Karnak Twins → Prophet of Decay', span: 'The Orthus Offensive → Depths of the Damned', p: 'The Orthus Offensive kills Rodin and Rinda; the Dark Communion rite revives Rodin (interrupted partway); in Depths of the Damned Rodin becomes the final boss of the Spillway as the Prophet of Decay.',
+      links: [['u','orthus-offensive'],['m','dark-communion'],['m','spillway'],['c','rodin-karnak']] },
+    { t: 'The Shipboard Mole', span: 'Trust 14 → 30', p: 'Rannick uncovers someone aboard leaking to the surface; the level-30 cinematic exposes and publicly executes shopkeeper Mara Vinci, who then returns to the counter as a penance servitor.',
+      links: [['c','rannick'],['c','mara-vinci'],['s','trust']] },
+    { t: 'Depths of the Damned · The Torrent and the Ragged King', span: 'Depths of the Damned', p: 'Water Cartel members vanish in the sewers under the old dam, and the squad goes down into The Torrent to aid the Ragged King; the endpoint is Rodin, revived by the rite: the Prophet of Decay.',
+      links: [['c','ragged-king'],['u','depths-of-the-damned'],['m','spillway']] },
+    { t: 'Outside help and growing factions', span: 'Grim Protocols → No Man\'s Land', p: 'Commissar Dukane brings the 53rd and Havoc aboard; the Adeptus Arbites enter as the fifth class (Marshal Vortern, Zorin); the Hive Scum represent the criminal Conclave.',
+      links: [['c','dukane'],['u','battle-for-tertium'],['j','arbites'],['j','hive-scum']] }
+  ];
+  const zoneName = m => { const z = DB.zones.find(g => g.key === m.zone); return z ? z.name : m.zone; };
+  function charCardEN(c){
+    return `<button class="card" style="--lc:var(--${CAMP[c.camp].cls})" data-kind="c" data-id="${esc(c.id)}">
+      <div class="card-top"><span class="badge">${esc(c.badge||c.name.slice(0,1))}</span>
+        <span class="loyal">${esc(fname(c.faction))}</span></div>
+      <h3>${esc(c.name)}</h3>
+      <p class="en">${esc(c.en)}</p>
+      <p class="brief">${esc(c.brief)}</p>
+      <div class="tags">${spoilerMax(c.sections)>=2 ? '<span class="sp-flag">Heavy spoilers</span>' : ''}</div>
+    </button>`;
+  }
+  function updateCardEN(u){
+    return `<button class="card" style="--lc:var(--brand)" data-kind="u" data-id="${esc(u.id)}">
+      <div class="card-top"><span class="badge">${esc(u.patch)}</span>
+        <span class="tl-time">${esc(dateCN(u.date))}</span></div>
+      <h3>${esc(u.name)}</h3>
+      <p class="en">${esc(u.en)}</p>
+      <p class="brief">${esc(u.brief)}</p>
+      <div class="tags"><span class="tag">${esc(umodeLabel(u.mode))}</span>
+        ${spoilerMax(u.sections)>=2 ? '<span class="sp-flag">Heavy spoilers</span>' : ''}</div>
+    </button>`;
+  }
+  function missionCardEN(m){
+    const un = umap[m.update] ? umap[m.update].name : m.update;
+    return `<button class="card" style="--lc:var(--brand)" data-kind="m" data-id="${esc(m.id)}">
+      <div class="card-top"><span class="badge">${esc(objLabel(m.obj)||'—')}</span>
+        <span class="loyal">${esc(zoneName(m))}</span></div>
+      <h3>${esc(m.name)}</h3>
+      <p class="en">${esc(m.en)}</p>
+      <p class="brief">${esc(m.brief)}</p>
+      <div class="tags">
+        <span class="tag">${esc(un)}</span>
+        ${(m.enemies||[]).map(id=>`<span class="tag">${esc(fname(id))}</span>`).join('')}
+        <span class="tag">${esc(mmodeLabel(m.mode))}</span>
+      </div>
+    </button>`;
+  }
+  function zoneCardEN(z){
+    const n = DB.missions.filter(m => m.zone===z.key).length;
+    return `<button class="card" style="--lc:var(--brand)" data-kind="z" data-id="${esc(z.id)}">
+      <div class="card-top"><span class="badge">${esc(z.badge||'Z')}</span>
+        <span class="loyal">${esc(z.code||'')}</span></div>
+      <h3>${esc(z.name)}</h3>
+      <p class="en">${esc(z.en)}</p>
+      <p class="brief">${esc(z.brief)}</p>
+      <div class="tags"><span class="tag">${n} mission${n===1?'':'s'}</span>
+        ${spoilerMax(z.sections)>=2 ? '<span class="sp-flag">Heavy spoilers</span>' : ''}</div>
+    </button>`;
+  }
+  function classCardEN(k){
+    const u = umap[k.added];
+    return `<button class="card" style="--lc:var(--brand)" data-kind="j" data-id="${esc(k.id)}">
+      <div class="card-top"><span class="badge">${esc(k.badge||'C')}</span>
+        <span class="loyal">${esc(k.en)}</span></div>
+      <h3>${esc(k.name)}</h3>
+      <p class="en">${esc(k.en)}</p>
+      <p class="brief">${esc(k.brief)}</p>
+      <div class="tags"><span class="tag">${esc(u?u.name:k.added)}</span>
+        ${(k.personalities||[]).length?`<span class="tag">${k.personalities.length} personalities</span>`:''}</div>
+    </button>`;
+  }
+  function originCardEN(o){
+    const st = STAGE[o.stage];
+    return `<button class="card ocard" style="--lc:var(--brand)" data-kind="o" data-id="${esc(o.id)}">
+      <div class="card-top"><span class="badge">${esc(st && st.en ? st.en.slice(0,1) : 'O')}</span>
+        <span class="loyal">${esc(o.applies || stageLabel(st))}</span></div>
+      <h3>${esc(o.name)}</h3>
+      <p class="en">${esc(o.en)}</p>
+      <p class="brief">${esc(o.brief)}</p>
+    </button>`;
+  }
+  function sceneCardEN(s){
+    const n = DB.characters.filter(c => (c.dialogue||[]).some(d => d.scene===s.id)).length;
+    const nl = LINES.filter(l => l.scene===s.id).length;
+    return `<button class="card" style="--lc:var(--brand)" data-kind="s" data-id="${esc(s.id)}">
+      <div class="card-top"><span class="badge">${esc(s.badge||'S')}</span>
+        <span class="loyal">${n} speaker${n===1?'':'s'}</span></div>
+      <h3>${esc(s.name)}</h3>
+      <p class="en">${esc(s.en)}</p>
+      <p class="brief">${esc(s.brief)}</p>
+      <div class="tags"><span class="tag">${(s.sections||[]).length} sections</span>${nl?`<span class="tag">${nl} line${nl===1?'':'s'}</span>`:''}</div>
+    </button>`;
+  }
+  function viewCharsEN(){
+    const list = DB.characters.filter(c => match(c) && (state.camp==='all' || c.camp===state.camp));
+    const chips = ['all','ordo','chaos','civil'].map(k =>
+      `<button class="chip ${state.camp===k?'on':''}" data-camp="${k}">${k==='all'?'All':campLabel(k)}</button>`).join('');
+    return `<div class="filters">${chips}</div>
+      <p class="meta-line">${list.length} character${list.length===1?'':'s'}${state.q?` · keyword "${esc(state.q)}"`:''}</p>
+      <div class="grid">${list.map(charCardEN).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>No matching characters</b>Try another keyword, or set the camp filter back to All.</div>`}`;
+  }
+  function arcLinksEN(links){
+    const maps = {u:umap, m:mmap, c:cmap, j:jmap, s:smap, x:xmap, o:omap, z:zmap};
+    return links.map(([k,id]) => {
+      const x = (maps[k]||{})[id]; if(!x) return '';
+      return `<a href="#/${k}/${esc(id)}" data-kind="${k}" data-id="${esc(id)}">${esc(x.name)}</a>`;
+    }).join('');
+  }
+  function viewStoryEN(){
+    let html = `<div class="about" style="max-width:960px"><h2>Story arcs</h2>
+      <p>The timeline lists updates by real release date; these six arcs are the causal threads that tie the events together.</p></div>
+      <div class="arcs">${ARCS_EN.map(a=>`<div class="arc"><h4>${esc(a.t)}</h4><div class="span">${esc(a.span)}</div>
+        <p>${esc(a.p)}</p><div class="rel">${arcLinksEN(a.links)}</div></div>`).join('')}</div>`;
+    const list = DB.updates.filter(match).sort((a,b)=>a.sort-b.sort);
+    let lastYear = null;
+    html += `<div class="era">All updates (chronological)</div><p class="meta-line">${list.length} updates · Darktide is a live-service game, so the story advances with updates</p><div class="tl">`;
+    list.forEach(u => {
+      const y = String(u.date).slice(0,4);
+      if(y!==lastYear){ html += `<div class="era">${y}</div>`; lastYear=y; }
+      html += `<div class="tl-item">${updateCardEN(u)}</div>`;
+    });
+    return `${html}</div>${list.length?'':`<div class="empty"><b>No matching updates</b>Try "Carnival", "Havoc" or "foundry".</div>`}`;
+  }
+  function viewMissionsEN(){
+    const list = DB.missions.filter(match);
+    return `<p class="meta-line">${list.length} mission${list.length===1?'':'s'} · cross-reference by zone / objective type / enemy faction</p>
+      <div class="grid">${list.map(missionCardEN).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>No matching missions</b>Try "Mercantile", "Communion" or "Spillway".</div>`}`;
+  }
+  function viewZonesEN(){
+    const list = DB.zones.filter(match);
+    return `<p class="meta-line">${list.length} zone${list.length===1?'':'s'} · ${DB.missions.length} missions filed by zone · open one for its missions and notes</p>
+      <div class="grid">${list.map(zoneCardEN).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>No matching zones</b>Try "Torrent", "Carnival" or "Hourglass".</div>`}`;
+  }
+  function viewClassesEN(){
+    const list = DB.classes.filter(match);
+    return `<p class="meta-line">${list.length} class${list.length===1?'':'es'} · four base classes (launch) + four later classes · background and role only, no talent numbers</p>
+      <div class="grid">${list.map(classCardEN).join('')}</div>
+      ${list.length?'':`<div class="empty"><b>No matching classes</b>Try "Psyker", "Mechanicus" or "Novitiate".</div>`}`;
+  }
+  function viewFactionsEN(){
+    return ['ordo','chaos','civil'].map(camp => {
+      const fs = DB.factions.filter(f => f.camp===camp);
+      if(!fs.length) return '';
+      return `<div class="era">${campLabel(camp)}</div><div class="grid">${fs.map(f => {
+        const n = DB.characters.filter(c => c.faction===f.id).length;
+        const mn = DB.missions.filter(m => (m.enemies||[]).includes(f.id)).length;
+        return `<button class="card" style="--lc:var(--${CAMP[camp].cls})" data-faction="${esc(f.id)}">
+          <div class="card-top"><span class="badge">${esc(f.badge||f.name.slice(0,1))}</span>
+            <span class="loyal">${n} ${n===1?'person':'people'}${mn?` · ${mn} mission${mn===1?'':'s'}`:''}</span></div>
+          <h3>${esc(f.name)}</h3><p class="en">${esc(f.en)}</p>
+          <p class="brief">${esc(f.brief)}</p>
+        </button>`;
+      }).join('')}</div>`;
+    }).join('');
+  }
+  function viewPlayerEN(){
+    const stages = window.ORIGIN_STAGES || [];
+    let html = `<div class="about" style="max-width:960px">
+      <h2>How the player character is built</h2>
+      <p>Darktide has no fixed protagonist. You create a Reject of the Inquisition (Arbites excepted: they are not prisoners). The order is roughly: <b>class → background (Homeworld / Childhood / Growing Up / Defining Moment) → sentence and verdict → appearance → personality (voice profile)</b>.</p>
+      <p>The four background stages <b>change no stats</b>; they shape the character and add a little vocal colour. What really decides voice and interactions is class + personality. The official full pool of background options has never been published: only verifiable entries are collected below, and unverified candidates are noted at the end of each stage without being added.</p>
+    </div>`;
+    stages.forEach((st, idx) => {
+      const opts = DB.origins.filter(o => o.stage === st.id);
+      html += `<div class="era">${idx + 1}. ${esc(stageLabel(st))} <span style="font-weight:400;color:#93a5bd;letter-spacing:0">${esc(st.en||'')}</span> · ${opts.length} option${opts.length===1?'':'s'}</div>`;
+      html += `<div class="grid">${opts.map(originCardEN).join('')}</div>`;
+      if(STAGE_NOTES_EN[st.id]) html += `<p class="meta-line" style="margin-top:8px">Pending verification: ${esc(STAGE_NOTES_EN[st.id])}</p>`;
+    });
+    html += `<div class="era">Personality (voice profile) · 3–4 per class</div>
+      <p class="meta-line">English names follow the community wikis; where no official description exists only the name is listed. Click a class card for its entry.</p>`;
+    html += DB.classes.map(k => {
+      const u = umap[k.added];
+      const ps = (k.personalities||[]).map(p => `<li><b class="pen">${esc(p.en)}</b></li>`).join('');
+      return `<div class="pblock"><div class="phead"><span class="badge" style="--lc:var(--brand)">${esc(k.badge)}</span>
+        <b>${esc(k.name)}</b><span class="psub">${esc(k.en)} · ${u?esc(u.name):esc(k.added)} · ${(k.personalities||[]).length} personalities</span></div>
+        <ul class="plist">${ps||'<li class="muted">Not collected yet</li>'}</ul></div>`;
+    }).join('');
+    html += `<div class="about" style="max-width:960px;margin-top:24px">
+      <h2>Why dialogue differs</h2>
+      <table>
+        <tr><th style="width:160px">Variable</th><th>Effect</th><th style="width:100px">Strength</th></tr>
+        <tr><td>Class</td><td>Voice pool and forms of address; who gets on with whom</td><td>Decisive</td></tr>
+        <tr><td>Personality (voice profile)</td><td>Speech style, values, attitude to squadmates and NPCs</td><td>Decisive</td></tr>
+        <tr><td>Four background stages</td><td>Character profile and a little tone / easter eggs; no stat changes</td><td>Light</td></tr>
+        <tr><td>Mission modifiers</td><td>Change combat conditions; whether they trigger dedicated lines is not itemised officially</td><td>Pending</td></tr>
+        <tr><td>Behaviour</td><td>Stealing ammo, friendly fire, ignoring downed allies, perils of the warp all draw squadmate lines</td><td>Direct</td></tr>
+      </table>
+      <p class="meta-line">Related entries: <a href="#/x/personality" data-kind="x" data-id="personality">Personality</a> · <a href="#/x/banter" data-kind="x" data-id="banter">Banter</a> · <a href="#/x/modifier" data-kind="x" data-id="modifier">Mission Modifiers</a></p>
+    </div>`;
+    return html;
+  }
+  function viewDialogueEN(){
+    const list = DB.scenes.filter(match);
+    let html = `<div class="about" style="max-width:960px">
+      <h2>How NPC dialogue is collected</h2>
+      <p>This is not a line-by-line copy of the full dialogue database. English lines are taken from public transcripts (Fandom / BreezeWiki Vox Chatter sections, mission transcript pages, Fatshark forum transcript threads) and given a Chinese translation on this site; the English keeps the transcript's spelling and punctuation unchanged. Dialogue is grouped by <b>trigger scene</b> into eight types: hub chatter, mission briefing, in-mission vox, trust milestones, limited-time events and special modes, external broadcasts, Mortis Trials, and the Psykhanium whispers.</p>
+      <p class="meta-line">Note: idle chat between player characters is called banter and has its own entry; this section covers NPCs speaking to the player or to each other.</p>
+    </div>`;
+    html += `<div class="grid">${list.map(sceneCardEN).join('')}</div>`;
+    if(!list.length) html += `<div class="empty"><b>No matching scenes</b>Try "hub", "briefing" or "trust".</div>`;
+    return html;
+  }
+  function viewRelationsEN(){
+    if(!cmap[state.relCenter]) state.relCenter = DB.characters[0].id;
+    const me = cmap[state.relCenter];
+    const nb = relLinks(state.relCenter);
+    const chips = DB.characters.map(c =>
+      `<button class="chip ${c.id===state.relCenter?'on':''}" data-rel="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+    const total = DB.characters.reduce((s,c) => s + (c.relations||[]).filter(r => cmap[r.id]).length, 0);
+    const outs = nb.filter(n => n.out.length);
+    const ins = nb.filter(n => n.in.length);
+    const li = (n, dir) => dir==='out'
+      ? `<li><b>${esc(me.name)}</b> → ${esc(cmap[n.id].name)}<span class="relnote">${esc(n.out.join(' / '))}</span></li>`
+      : `<li>${esc(cmap[n.id].name)} → <b>${esc(me.name)}</b><span class="relnote">${esc(n.in.join(' / '))}</span></li>`;
+    return `<p class="meta-line">${total} character relations site-wide · current centre: ${esc(me.name)} · pick a name above or a node in the graph to re-centre</p>
+      <div class="filters">${chips}</div>
+      ${nb.length ? `<div class="relwrap">${relSvg(state.relCenter, nb)}</div>
+      <div class="relcols">
+        <div><h4>From the centre (${outs.length})</h4><ul class="rellist">${outs.map(n=>li(n,'out')).join('')||'<li class="muted">None</li>'}</ul></div>
+        <div><h4>Pointing to the centre (${ins.length})</h4><ul class="rellist">${ins.map(n=>li(n,'in')).join('')||'<li class="muted">None</li>'}</ul></div>
+      </div>` : `<div class="empty"><b>"${esc(me.name)}" has no relations recorded yet</b>Add a relations field in characters.js and it will appear here.</div>`}`;
+  }
+  function viewQuotesEN(){
+    const Q = window.QUOTES || [];
+    const q = state.q.trim().toLowerCase();
+    const hit = x => !q || ((x.en||'') + ' ' + (x.zh||'') + ' ' + (x.n||'')).toLowerCase().includes(q);
+    const cur = Q.filter(x => !x.legacy && hit(x));
+    const leg = Q.filter(x => x.legacy && hit(x));
+    const totalCur = Q.filter(x => !x.legacy).length;
+    const row = x => `<div class="qitem"><span class="qn">${esc(x.n)}</span><div class="qb"><p class="qentxt">${esc(x.en)}</p></div></div>`;
+    return `<div class="about" style="max-width:960px"><h2>Loading-screen quotes</h2>
+      <p>The Imperial maxims and aphorisms that cycle on loading screens: ${totalCur} current + ${Q.filter(x=>x.legacy).length} legacy Gist-only entries, English original plus a Chinese translation on this site. The English lines come from the GitHub Gist by pmarreck (extracted from game data with Limn 0.7.1) and were checked entry by entry; search by English, Chinese or number.</p></div>
+      <p class="meta-line">Current ${cur.length} / ${totalCur}${leg.length?` · legacy only ${leg.length}`:''}</p>
+      <div class="qgrid">${cur.map(row).join('')}</div>
+      ${leg.length?`<div class="era">Legacy Gist only (not in current game data)</div><div class="qgrid">${leg.map(row).join('')}</div>`:''}
+      ${(cur.length+leg.length)?'':`<div class="empty"><b>No matching quotes</b>Try another English or Chinese keyword.</div>`}`;
+  }
+  function viewAboutEN(){
+    const rels = DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0);
+    return `<div class="about">
+      <h2>What this is</h2>
+      <p>An unofficial archive of characters, story, missions, zones, codex entries, classes, backgrounds and NPC dialogue for <b>Warhammer 40,000: Darktide</b>, scoped to the <b>Moebian Domain of Atoma Prime</b>: the Inquisition warband aboard the Mourningstar, the traitor Moebian 6th and the Admonition. Not a general encyclopedia of the 40K universe.</p>
+      <p>Everything is text-only, no images. Recognition relies on <b>Chinese-character badges</b>, camp colour bars and information hierarchy. An English overlay (data/en/) covers all 229 entries; missing translations fall back to Chinese.</p>
+
+      <h2>Two timelines, never mixed</h2>
+      <table>
+        <tr><th style="width:150px">Timeline</th><th>Use</th></tr>
+        <tr><td>Real-world timeline</td><td>Updates are ordered by release date (2022-11-30 launch → 2026-12-07 Sister Novitiate); the story page and timeline use this.</td></tr>
+        <tr><td>In-universe time</td><td>The lore gives no usable exact years; this site does not fill them in or infer them, and writes update names rather than years.</td></tr>
+      </table>
+
+      <h2>Sourcing</h2>
+      <table>
+        <tr><th style="width:90px">Priority</th><th>Source</th><th style="width:190px">Use</th></tr>
+        <tr><td>1</td><td>Fatshark official announcements, patch notes, in-game dialogue and briefings</td><td>Baseline fact</td></tr>
+        <tr><td>2</td><td>Official art / level design logs, developer streams</td><td>Supporting detail</td></tr>
+        <tr><td>3</td><td>Wikis (Lexicanum / Fandom)</td><td>Leads only; must fall back to 1 to be final</td></tr>
+        <tr><td>—</td><td>Video commentary, forum retellings</td><td>Not used as a source</td></tr>
+      </table>
+      <p>Unconfirmed rumours go in <code>note</code>, not the main text; one concept gets one name site-wide. Official Chinese names come first; where absent a common rendering is used and noted. Dates in prose follow the in-universe rule: release dates live only in metadata, the version timeline, first-seen fields and editorial notes.</p>
+
+      <h2>Spoiler levels</h2>
+      <table>
+        <tr><th style="width:70px">Level</th><th>Content</th><th style="width:180px">Default</th></tr>
+        <tr><td>0</td><td>Identity, allegiance, debut update, system basics</td><td>Always shown</td></tr>
+        <tr><td>1</td><td>Main-story turns: Wolfer's fate, the twins, the shipboard mole</td><td>Shown in standard mode</td></tr>
+        <tr><td>2</td><td>Update story detail, boss fights and endings</td><td>Hidden, click to reveal</td></tr>
+      </table>
+      <p>The level is stored as <code>s</code> on each section; entry level is derived from its sections, never set by hand.</p>
+
+      <h2>Current data</h2>
+      <p>Characters ${DB.characters.length} · Updates ${DB.updates.length} · Missions ${DB.missions.length} · Zones ${DB.zones.length} · Factions ${DB.factions.length} · Codex ${DB.codex.length} · Classes ${DB.classes.length} · Origins ${DB.origins.length} · Scenes ${DB.scenes.length} · Dialogue lines ${LINES.length} · Quotes ${(window.QUOTES||[]).length} · Relations ${rels}. Validation prints in the browser console (F12) and lists any offending entry ids.</p>
+      <p>Search covers Chinese, English, aliases and pinyin (full pinyin such as <code>zuola</code>, initials such as <code>agstzl</code>). The pinyin dictionary <code>data/pinyin.js</code> is generated by <code>scripts/gen_pinyin.py</code> (rerun after adding entries). Validate with <code>node scripts/validate.js</code> and check English coverage with <code>node scripts/en_coverage.js</code>; CI runs both. Enemy entries give identification and role only, no numbers; NPC dialogue collects talking points plus public English transcripts and Chinese translations. Operations missions have no regular objective type and carry <code>obj: '—'</code> with a note.</p>
+
+      <h2>Roadmap</h2>
+      <table>
+        <tr><th style="width:100px">Version</th><th>Scope</th><th style="width:110px">Status</th></tr>
+        <tr><td>v1.0 – v1.17</td><td>Framework, missions, codex, classes, player creation, dialogue lines, quotes, relations, validation, UI polish</td><td>Done</td></tr>
+        <tr><td>v1.18</td><td>English overlay Phase 1: codex 65/65 translated; overlay and fallback mechanism</td><td>Done</td></tr>
+        <tr><td>v1.19</td><td>English overlay Phase 2: all nine entry types (229/229, 370 sections), all view UI templates and the About page in English; quotes and EN overlay added to validation and CI; date-wording, schema and SEO cleanup</td><td>Done</td></tr>
+      </table>
+
+      <h2>Engineering &amp; access</h2>
+      <table>
+        <tr><th style="width:140px">Item</th><th>Notes</th></tr>
+        <tr><td>Validation</td><td><code>node scripts/validate.js</code> checks fields and id references, zone key vs mission zone, scene who vs character dialogue, line scene/who pairs, all 325 quotes, and the EN overlay structure; <code>node scripts/en_coverage.js</code> reports coverage.</td></tr>
+        <tr><td>Search</td><td>Chinese / English / aliases / pinyin; old renderings remain as aliases; search also lists dialogue-line hits (matched on Chinese or English, up to 30).</td></tr>
+        <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
+        <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
+      </table>
+      <p class="updated">v1.19 · English overlay Phase 2 (all entries + UI + About) · 2026-12-17</p>
     </div>`;
   }
 
@@ -908,10 +1251,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     }
     const lb = $('#langBtn');
     if(lb){ lb.textContent = LANG==='en' ? '中文' : 'EN'; lb.title = LANG==='en' ? 'Switch UI chrome back to Chinese' : '界面外壳语言：中文 / English（条目内容仍为中文）'; }
+    document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; Text-only v1.18'
-      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.17';
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; Text-only v1.19'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.19';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -940,9 +1284,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(raw.length < 1) return '';
     const hits = searchAll(raw);
     if(!hits.length) return '';
-    const K = {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'};
+    const K = LANG==='en' ? {c:'Characters', u:'Updates', m:'Missions', z:'Zones', x:'Codex', j:'Classes', o:'Origins', s:'Scenes'} : {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'};
     const shown = hits.slice(0, 14);
-    return `<div class="sechits"><h4>全部栏目命中（${hits.length}${hits.length>14?'，示前 14 条':''}）· 点开直接看条目</h4><div class="hitlist">${shown.map(it=>
+    return `<div class="sechits"><h4>${LANG==='en'?`All-section hits (${hits.length}${hits.length>14?' · first 14 shown':''}) · open an entry directly`:`全部栏目命中（${hits.length}${hits.length>14?'，示前 14 条':''}）· 点开直接看条目`}</h4><div class="hitlist">${shown.map(it=>
       `<button data-kind="${it.k}" data-id="${esc(it.x.id)}"><span class="hk">${K[it.k]}</span>${esc(it.x.name)}</button>`).join('')}</div></div>`;
   }
   function renderNav(){
@@ -956,9 +1300,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(qq.length < 2) return '';
     const hits = LINES.filter(l => ((l.zh||'') + ' ' + (l.text||'')).toLowerCase().includes(qq)).slice(0, 30);
     if(!hits.length) return '';
-    return `<div class="sec hitbox"><h4>台词命中（${hits.length}${hits.length===30?'，仅示前 30':''}）</h4><ul class="plist">${hits.map(l=>{
+    return `<div class="sec hitbox"><h4>${LANG==='en'?`Line hits (${hits.length}${hits.length===30?' · first 30 shown':''})`:`台词命中（${hits.length}${hits.length===30?'，仅示前 30':''}）`}</h4><ul class="plist">${hits.map(l=>{
       const c = l.who ? cmap[l.who] : null;
-      return `<li><a class="dchip" href="#/s/${esc(l.scene)}" data-kind="s" data-id="${esc(l.scene)}">${esc(c?c.name:'无名发送者')}</a><span class="qzh">“${esc(l.zh||'')}”</span><span class="qen">${esc(l.text)}</span></li>`;
+      return `<li><a class="dchip" href="#/s/${esc(l.scene)}" data-kind="s" data-id="${esc(l.scene)}">${esc(c?c.name:L('无名发送者','Unknown sender'))}</a><span class="qzh">“${esc(l.zh||'')}”</span><span class="qen">${esc(l.text)}</span></li>`;
     }).join('')}</ul></div>`;
   }
   function sectionHTML(sec, i){
@@ -966,7 +1310,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     return `<div class="sec"><h4>${esc(sec.h)}</h4>
       <div class="sp-wrap ${locked?'':'open'}">
         <div class="sp-text"><p>${esc(sec.p)}</p></div>
-        ${locked?`<button class="sp-btn" data-reveal>此段为剧透（等级 ${sec.s}）· 点击展开</button>`:''}
+        ${locked?`<button class="sp-btn" data-reveal>${LANG==='en'?`Spoiler (level ${sec.s}) · click to reveal`:`此段为剧透（等级 ${sec.s}）· 点击展开`}</button>`:''}
       </div></div>`;
   }
 
@@ -980,30 +1324,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' && x.category==='enemy' ? 'chaos' : 'brand');
     let meta = '';
     if(kind==='c'){
-      meta = `<span>${esc(x.role)}</span><span>${esc(fname(x.faction))}</span><span>${STATUS[x.status]||esc(x.status)}</span>
-        ${x.firstSeen&&umap[x.firstSeen.update]?`<span>首见：${esc(umap[x.firstSeen.update].name)}</span>`:''}`;
+      meta = `<span>${LANG==='en'?'':esc(x.role)}</span><span>${esc(fname(x.faction))}</span><span>${(LANG==='en'?STATUS_EN:STATUS)[x.status]||esc(x.status)}</span>
+        ${x.firstSeen&&umap[x.firstSeen.update]?`<span>${L('首见：','First seen: ')}${esc(umap[x.firstSeen.update].name)}</span>`:''}`;
     } else if(kind==='u'){
-      meta = `<span>${UPMODE[x.mode]||esc(x.mode)}</span><span>v${esc(x.patch)}</span><span>${esc(dateCN(x.date))}</span>`;
+      meta = `<span>${esc(umodeLabel(x.mode))}</span><span>v${esc(x.patch)}</span><span>${esc(dateCN(x.date))}</span>`;
     } else if(kind==='m'){
-      meta = `<span>${MMODE[x.mode]||esc(x.mode)}</span><span>${esc(x.zone)}</span>
+      meta = `<span>${esc(mmodeLabel(x.mode))}</span><span>${esc(zoneName(x))}</span>
         <span>${esc(umap[x.update]?umap[x.update].name:x.update)}</span>
         ${(x.enemies||[]).map(id=>`<span>${esc(fname(id))}</span>`).join('')}`;
     } else if(kind==='z'){
-      meta = `<span>${esc(x.code||'')}</span><span>${DB.missions.filter(m=>m.zone===x.key).length} 个任务</span>`;
+      meta = `<span>${esc(x.code||'')}</span><span>${DB.missions.filter(m=>m.zone===x.key).length} ${L('个任务','missions')}</span>`;
     } else if(kind==='x'){
-      meta = `<span>${x.category==='enemy'?'敌人图鉴':'术语表'}</span>${x.faction?`<span>${esc(fname(x.faction))}</span>`:''}`;
+      meta = `<span>${x.category==='enemy'?L('敌人图鉴','Enemy codex'):L('术语表','Glossary')}</span>${x.faction?`<span>${esc(fname(x.faction))}</span>`:''}`;
     } else if(kind==='o'){
-      meta = `<span>阶段：${esc(STAGE[x.stage]?STAGE[x.stage].label:x.stage)}</span>${x.applies?`<span>适用：${esc(x.applies)}</span>`:''}`;
+      meta = `<span>${L('阶段：','Stage: ')}${esc(stageLabel(STAGE[x.stage])||x.stage)}</span>${x.applies?`<span>${L('适用：','Applies to: ')}${esc(x.applies)}</span>`:''}`;
     } else if(kind==='s'){
-      meta = `<span>${DB.characters.filter(c=>(c.dialogue||[]).some(d=>d.scene===x.id)).length} 人在说</span><span>触发场景</span>`;
+      meta = `<span>${DB.characters.filter(c=>(c.dialogue||[]).some(d=>d.scene===x.id)).length} ${L('人在说','speakers')}</span><span>${L('触发场景','Trigger scene')}</span>`;
     } else {
-      meta = `<span>${esc(x.role)}</span><span>加入：${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
+      meta = `<span>${LANG==='en'?'':esc(x.role)}</span><span>${L('加入：','Added in: ')}${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
     }
-    const fallback = {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'}[kind] || '人';
+    const fallback = (LANG === 'en' ? {u:'U', m:'M', z:'Z', x:'X', j:'J', o:'O', s:'S'} : {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'})[kind] || (LANG === 'en' ? 'C' : '人');
     head.innerHTML = `<div class="d-title">
         <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
-        <button class="d-link" data-copy title="复制此条目的链接">复制链接</button>
+        <button class="d-link" data-copy title="${L('复制此条目的链接','Copy link to this entry')}">${L('复制链接','Copy link')}</button>
       </div>
       <div class="d-meta">${meta}</div>`;
 
@@ -1012,109 +1356,112 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
     if(kind==='c'){
       if((x.relations||[]).length){
-        html += `<div class="sec"><h4>关联人物</h4><div class="rel">${x.relations.map(r=>{
+        html += `<div class="sec"><h4>${L('关联人物','Relations')}</h4><div class="rel">${x.relations.map(r=>{
           const t=cmap[r.id];
           return t?`<a href="#/c/${esc(r.id)}" data-kind="c" data-id="${esc(r.id)}">${esc(t.name)} · ${esc(r.label)}</a>`
-                  :`<span class="tag">${esc(r.id)}（待收录）</span>`;
+                  :`<span class="tag">${esc(r.id)}${L('（待收录）',' (not collected)')}</span>`;
         }).join('')}</div></div>`;
       }
       if((x.missions||[]).length){
-        html += `<div class="sec"><h4>相关任务</h4><div class="rel">${x.missions.map(id=>{
+        html += `<div class="sec"><h4>${L('相关任务','Missions')}</h4><div class="rel">${x.missions.map(id=>{
           const m=mmap[id]; return m?`<a href="#/m/${esc(id)}" data-kind="m" data-id="${esc(id)}">${esc(m.name)}</a>`:'';
         }).join('')}</div></div>`;
       }
       if((x.updates||[]).length){
-        html += `<div class="sec"><h4>相关版本</h4><div class="rel">${x.updates.map(id=>{
+        html += `<div class="sec"><h4>${L('相关版本','Related updates')}</h4><div class="rel">${x.updates.map(id=>{
           const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
         }).join('')}</div></div>`;
       }
       if((x.dialogue||[]).length){
-        html += `<div class="sec"><h4>场景对话（${x.dialogue.length}）</h4><ul class="plist">${x.dialogue.map(d=>{
+        html += `<div class="sec"><h4>${LANG==='en'?`Dialogue (${x.dialogue.length})`:`场景对话（${x.dialogue.length}）`}</h4><ul class="plist">${x.dialogue.map(d=>{
           const s = smap[d.scene];
           const qs = LINES.filter(l => l.who===x.id && l.scene===d.scene);
-          const qhtml = qs.length ? `<div class="qlines">${qs.map(l=>`<div class="qline"><span class="qzh">“${esc(l.zh||'')}”</span>${l.ref?'<span class="qref">中译：B站整理</span>':''}<span class="qen">${esc(l.text)}</span></div>`).join('')}</div>` : '';
+          const qhtml = qs.length ? `<div class="qlines">${qs.map(l=>`<div class="qline"><span class="qzh">“${esc(l.zh||'')}”</span>${l.ref?'<span class="qref">' + L('中译：B站整理','Translation: Bilibili compilation') + '</span>':''}<span class="qen">${esc(l.text)}</span></div>`).join('')}</div>` : '';
           return `<li><a class="dchip" href="#/s/${esc(d.scene)}" data-kind="s" data-id="${esc(d.scene)}">${esc(s?s.name:d.scene)}</a>${esc(d.note)}${qhtml}</li>`;
         }).join('')}</ul></div>`;
       } else if(SCN_NOTES[x.id]){
-        html += `<div class="sec"><h4>场景对话</h4><p style="color:var(--sub)">${esc(SCN_NOTES[x.id])}</p></div>`;
+        html += `<div class="sec"><h4>${L('场景对话','Dialogue')}</h4><p style="color:var(--sub)">${esc(SCN_NOTES[x.id])}</p></div>`;
       }
     }
     if(kind==='u'){
       const figs=(x.keyFigures||[]).map(id=>cmap[id]).filter(Boolean);
-      if(figs.length) html += `<div class="sec"><h4>关键人物</h4><div class="rel">${figs.map(c=>
+      if(figs.length) html += `<div class="sec"><h4>${L('关键人物','Key figures')}</h4><div class="rel">${figs.map(c=>
         `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
-      if((x.missions||[]).length) html += `<div class="sec"><h4>新增 / 相关任务</h4><div class="rel">${x.missions.map(id=>{
+      if((x.missions||[]).length) html += `<div class="sec"><h4>${L('新增 / 相关任务','New / related missions')}</h4><div class="rel">${x.missions.map(id=>{
         const m=mmap[id]; return m?`<a href="#/m/${esc(id)}" data-kind="m" data-id="${esc(id)}">${esc(m.name)}</a>`:'';
       }).join('')}</div></div>`;
-      if((x.related||[]).length) html += `<div class="sec"><h4>前后版本</h4><div class="rel">${x.related.map(id=>{
+      if((x.related||[]).length) html += `<div class="sec"><h4>${L('前后版本','Adjacent updates')}</h4><div class="rel">${x.related.map(id=>{
         const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
       }).join('')}</div></div>`;
     }
     if(kind==='m'){
       const figs=(x.keyFigures||[]).map(id=>cmap[id]).filter(Boolean);
-      if(figs.length) html += `<div class="sec"><h4>出场人物</h4><div class="rel">${figs.map(c=>
+      if(figs.length) html += `<div class="sec"><h4>${L('出场人物','Key figures')}</h4><div class="rel">${figs.map(c=>
         `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
-      html += `<div class="sec"><h4>所属版本</h4><div class="rel"><a href="#/u/${esc(x.update)}" data-kind="u" data-id="${esc(x.update)}">${esc(umap[x.update]?umap[x.update].name:x.update)}</a></div></div>`;
+      html += `<div class="sec"><h4>${L('所属版本','Update')}</h4><div class="rel"><a href="#/u/${esc(x.update)}" data-kind="u" data-id="${esc(x.update)}">${esc(umap[x.update]?umap[x.update].name:x.update)}</a></div></div>`;
       const z = DB.zones.find(g => g.key===x.zone);
-      if(z) html += `<div class="sec"><h4>所在区域</h4><div class="rel"><a href="#/z/${esc(z.id)}" data-kind="z" data-id="${esc(z.id)}">${esc(z.name)}</a></div></div>`;
+      if(z) html += `<div class="sec"><h4>${L('所在区域','Zone')}</h4><div class="rel"><a href="#/z/${esc(z.id)}" data-kind="z" data-id="${esc(z.id)}">${esc(z.name)}</a></div></div>`;
     }
     if(kind==='z'){
       const list = DB.missions.filter(m => m.zone===x.key);
-      if(list.length) html += `<div class="sec"><h4>本区任务（${list.length}）</h4><div class="rel">${list.map(m=>
+      if(list.length) html += `<div class="sec"><h4>${LANG==='en'?`Missions in this zone (${list.length})`:`本区任务（${list.length}）`}</h4><div class="rel">${list.map(m=>
         `<a href="#/m/${esc(m.id)}" data-kind="m" data-id="${esc(m.id)}">${esc(m.name)}</a>`).join('')}</div></div>`;
       const us = [...new Set(list.map(m => m.update))];
-      if(us.length) html += `<div class="sec"><h4>涉及版本</h4><div class="rel">${us.map(id=>{
+      if(us.length) html += `<div class="sec"><h4>${L('涉及版本','Updates')}</h4><div class="rel">${us.map(id=>{
         const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
       }).join('')}</div></div>`;
     }
     if(kind==='s'){
       const who = DB.characters.filter(c => (c.dialogue||[]).some(d => d.scene===x.id));
-      if(who.length) html += `<div class="sec"><h4>谁在这个场景里说话（${who.length}）</h4><div class="rel">${who.map(c=>
+      if(who.length) html += `<div class="sec"><h4>${LANG==='en'?`Speakers in this scene (${who.length})`:`谁在这个场景里说话（${who.length}）`}</h4><div class="rel">${who.map(c=>
         `<a href="#/c/${esc(c.id)}" data-kind="c" data-id="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></div>`;
       const lns = LINES.filter(l => l.scene===x.id);
-      if(lns.length) html += `<div class="sec"><h4>台词原文（${lns.length} 条 · 中译 + 英文）</h4><ul class="plist">${lns.map(l=>{
+      if(lns.length) html += `<div class="sec"><h4>${LANG==='en'?`Original lines (${lns.length} · EN + zh)`:`台词原文（${lns.length} 条 · 中译 + 英文）`}</h4><ul class="plist">${lns.map(l=>{
         const c = cmap[l.who];
-        return `<li><span class="qwho">${esc(c?c.name:'无名发送者')}</span><span class="qzh">“${esc(l.zh||'')}”</span>${l.ref?'<span class="qref">中译：B站整理</span>':''}<span class="qen">${esc(l.text)}</span></li>`;
-      }).join('')}</ul><p class="meta-line">标「中译：B站整理」的取自 B 站《人物志：军士长莫罗》中文整理，个别术语按全站统一名归一；其余为本站译。</p></div>`;
+        return `<li><span class="qwho">${esc(c?c.name:L('无名发送者','Unknown sender'))}</span><span class="qzh">“${esc(l.zh||'')}”</span>${l.ref?'<span class="qref">' + L('中译：B站整理','Translation: Bilibili compilation') + '</span>':''}<span class="qen">${esc(l.text)}</span></li>`;
+      }).join('')}</ul><p class="meta-line">${L('标「中译：B站整理」的取自 B 站《人物志：军士长莫罗》中文整理，个别术语按全站统一名归一；其余为本站译。','Lines marked "Translation: Bilibili compilation" come from the Bilibili Chinese compilation of Characters: Sergeant Major Morrow, with a few terms normalised to the site glossary; the rest are translated by this site.')}</p></div>`;
     }
     if(kind==='x'){
       if(x.faction){
         const f=fmap[x.faction];
-        html += `<div class="sec"><h4>所属势力</h4><div class="rel"><button class="tag" data-faction="${esc(x.faction)}">${esc(f?f.name:x.faction)} · 看该势力人物</button></div></div>`;
+        html += `<div class="sec"><h4>${L('所属势力','Faction')}</h4><div class="rel"><button class="tag" data-faction="${esc(x.faction)}">${esc(f?f.name:x.faction)} · ${L('看该势力人物','view faction characters')}</button></div></div>`;
       }
       if((x.updates||[]).length){
-        html += `<div class="sec"><h4>相关版本</h4><div class="rel">${x.updates.map(id=>{
+        html += `<div class="sec"><h4>${L('相关版本','Related updates')}</h4><div class="rel">${x.updates.map(id=>{
           const u=umap[id]; return u?`<a href="#/u/${esc(id)}" data-kind="u" data-id="${esc(id)}">${esc(u.name)}</a>`:'';
         }).join('')}</div></div>`;
       }
     }
     if(kind==='j'){
       const u = umap[x.added];
-      if(u) html += `<div class="sec"><h4>加入版本</h4><div class="rel"><a href="#/u/${esc(u.id)}" data-kind="u" data-id="${esc(u.id)}">${esc(u.name)}（${esc(dateCN(u.date))}）</a></div></div>`;
+      if(u) html += `<div class="sec"><h4>${L('加入版本','Added in')}</h4><div class="rel"><a href="#/u/${esc(u.id)}" data-kind="u" data-id="${esc(u.id)}">${esc(u.name)}（${esc(dateCN(u.date))}）</a></div></div>`;
       if((x.personalities||[]).length){
-        html += `<div class="sec"><h4>可选性格（${x.personalities.length}）</h4><ul class="plist">${x.personalities.map(p=>
-          `<li><b class="pen">${esc(p.en)}</b>${p.zh?`<span class="pzh">${esc(p.zh)}</span>`:''}${p.brief?`<span class="pdesc">${esc(p.brief)}</span>`:''}</li>`).join('')}</ul></div>`;
+        html += `<div class="sec"><h4>${LANG==='en'?`Personalities (${x.personalities.length})`:`可选性格（${x.personalities.length}）`}</h4><ul class="plist">${x.personalities.map(p=>
+          `<li><b class="pen">${esc(p.en)}</b>${LANG==='en'?'':(p.zh?`<span class="pzh">${esc(p.zh)}</span>`:'')}${LANG==='en'?'':(p.brief?`<span class="pdesc">${esc(p.brief)}</span>`:'')}</li>`).join('')}</ul></div>`;
       }
-      html += `<div class="sec"><h4>相关</h4><div class="rel"><a href="#/player" data-view="player">玩家创建：背景与对话</a></div></div>`;
+      html += `<div class="sec"><h4>${L('相关','Related')}</h4><div class="rel"><a href="#/player" data-view="player">${L('玩家创建：背景与对话','Player creation: backgrounds and dialogue')}</a></div></div>`;
     }
     if((x.sources||[]).length){
-      html += `<div class="sec"><h4>信源</h4><ul class="srcs">${x.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`;
+      html += `<div class="sec"><h4>${L('信源','Sources')}</h4><ul class="srcs">${x.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`;
     }
-    if(x.note) html += `<div class="note">口径备注：${esc(x.note)}</div>`;
-    html += `<p class="updated">最后核对：${esc(x.updated||'—')}</p>`;
+    if(x.note) html += `<div class="note">${L('口径备注：','Editorial note: ')}${esc(x.note)}</div>`;
+    html += `<p class="updated">${L('最后核对：','Last checked: ')}${esc(x.updated||'—')}</p>`;
     body.innerHTML = html; body.scrollTop = 0;
     d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
   }
 
   const BASE_DESC = (document.getElementById('meta-desc') && document.getElementById('meta-desc').getAttribute('content')) || '';
-  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', player:'玩家', dialogue:'对话', relations:'关系', about:'关于'};
+  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', about:'关于'};
+  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', about:'About'};
+  const EN_DESC = 'Warhammer 40,000: Darktide character and lore archive: Inquisition warband, Moebian 6th, Admonition, update timeline and missions. Text-only, searchable in Chinese and English.';
   function updateMeta(){
-    const v = VIEW_TITLE[state.view] || '档案';
-    let title = `${v} · 暗潮档案`;
-    let desc = BASE_DESC;
+    const v = (LANG === 'en' ? VIEW_TITLE_EN : VIEW_TITLE)[state.view] || (LANG === 'en' ? 'Archive' : '档案');
+    const site = LANG === 'en' ? 'Darktide Archive' : '暗潮档案';
+    let title = `${v} · ${site}`;
+    let desc = LANG === 'en' ? EN_DESC : BASE_DESC;
     if(state.open){
       const x = ({c:cmap,u:umap,m:mmap,z:zmap,x:xmap,j:jmap,o:omap,s:smap}[state.open.kind]||{})[state.open.id];
-      if(x){ title = `${x.name} · ${v} · 暗潮档案`; if(x.brief) desc = x.brief; }
+      if(x){ title = `${x.name} · ${v} · ${site}`; if(x.brief) desc = x.brief; }
     }
     document.title = title;
     const set = (id, val) => { const el = document.getElementById(id); if(el) el.setAttribute('content', val); };
@@ -1152,7 +1499,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     ta.remove();
   }
   function copyLink(btn){
-    const done = () => { btn.textContent='已复制 ✓'; clearTimeout(copyLink._t); copyLink._t=setTimeout(()=>{ if(btn.isConnected) btn.textContent='复制链接'; }, 1500); };
+    const done = () => { btn.textContent=L('已复制 ✓','Copied ✓'); clearTimeout(copyLink._t); copyLink._t=setTimeout(()=>{ if(btn.isConnected) btn.textContent=L('复制链接','Copy link'); }, 1500); };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(location.href).then(done).catch(()=>fallbackCopy(location.href, done));
     } else fallbackCopy(location.href, done);
@@ -1170,7 +1517,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(!t) return;
     if(t.dataset.copy!==undefined){ copyLink(t); return; }
     if(t.dataset.view){ state.view=t.dataset.view; state.open=null; setHash(state.view,true); render(); window.scrollTo({top:0}); return; }
-    if(t.dataset.rel){ state.relCenter=t.dataset.rel; state.view='relations'; state.open=null; setHash('relations',true); render(); window.scrollTo({top:0}); return; }
+    if(t.dataset.rel){ state.relCenter=t.dataset.rel; state.view='relations'; state.open=null; setHash('r/'+t.dataset.rel,true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.camp){ state.camp=t.dataset.camp; render(); return; }
     if(t.dataset.cat){ state.codexCat=t.dataset.cat; render(); return; }
     if(t.dataset.reveal){ t.closest('.sp-wrap').classList.add('open'); return; }
@@ -1181,11 +1528,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       renderNav();
       const list=DB.characters.filter(c=>c.faction===id || (fmap[c.faction]&&fmap[c.faction].parent===id));
       const mlist=DB.missions.filter(m=>(m.enemies||[]).includes(id));
-      $('#app').innerHTML=`<div class="filters"><button class="chip" data-view="factions">← 返回势力</button></div>
-        <p class="meta-line">${esc(f.name)} · ${esc(f.en)} · ${list.length} 位人物${mlist.length?` · ${mlist.length} 个任务`:''}</p>
-        <div class="grid">${list.map(charCard).join('')}</div>
-        ${list.length?'':`<div class="empty"><b>这个势力还没有人物条目</b>框架阶段只放了样例。</div>`}
-        ${mlist.length?`<div class="era">相关任务</div><div class="grid">${mlist.map(missionCard).join('')}</div>`:''}`;
+      const en = LANG === 'en';
+      $('#app').innerHTML=`<div class="filters"><button class="chip" data-view="factions">← ${en?'Back to factions':'返回势力'}</button></div>
+        <p class="meta-line">${esc(f.name)} · ${esc(f.en)} · ${list.length} ${en?('person'+(list.length===1?'':'s')):'位人物'}${mlist.length?` · ${mlist.length} ${en?'mission'+(mlist.length===1?'':'s'):'个任务'}`:''}</p>
+        <div class="grid">${list.map(en?charCardEN:charCard).join('')}</div>
+        ${list.length?'':`<div class="empty"><b>${en?'This faction has no character entries yet':'这个势力还没有人物条目'}</b>${en?'':'框架阶段只放了样例。'}</div>`}
+        ${mlist.length?`<div class="era">${en?'Related missions':'相关任务'}</div><div class="grid">${mlist.map(en?missionCardEN:missionCard).join('')}</div>`:''}`;
     }
   });
 

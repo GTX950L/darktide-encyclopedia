@@ -46,7 +46,7 @@ window.DB.scenes.push(
       { h: '谁在说', s: 0, p: 'Morrow、Zola、Rannick 常驻；Hadron、Prine、Masozi、Melk（与 Hallowette 搭档）也会客串任务控制。例如黑暗圣餐里 Hadron 操作解码器、Zola 遇伏求援被 Rannick 压回去；Orthus 里 Zola 与 Rannick 在频道里一来一回地争。' },
       { h: '特殊形式', s: 0, p: 'Sefoni 在部分任务里以直接「脑内低语」出现（非 vox），内容多为不祥预兆；这类台词没有固定逐句表。' }
     ],
-    who: ['morrow', 'zola', 'rannick', 'hadron', 'prine', 'masozi', 'melk', 'sefoni', 'kayex', 'rodin-karnak', 'rinda-karnak'],
+    who: ['morrow', 'zola', 'rannick', 'hadron', 'prine', 'masozi', 'melk', 'sefoni', 'kayex', 'rodin-karnak', 'rinda-karnak', 'brahms', 'dukane', 'wolfer'],
     sources: ['游戏内任务中语音', '社区台词整理（Orthus Offensive / Dark Communion 条目）'],
     updated: '2026-12-15'
   },
@@ -207,7 +207,7 @@ window.CHAR_DIALOGUE = {
     { scene: 'in-mission', note: '窄巷 6-19 里与海德昂同为任务控制之一。' }
   ],
   'rodin-karnak': [
-    { scene: 'in-mission', note: 'Orthus 攻势里与琳达先后迎战的 Boss 台词：毒气、下锅、猎杀；2026 年以「腐朽先知」回归泄洪道。' }
+    { scene: 'in-mission', note: 'Orthus 攻势里与琳达先后迎战的 Boss 台词：毒气、下锅、猎杀；后在「受诅咒的深处」以「腐朽先知」回归泄洪道。' }
   ],
   'rinda-karnak': [
     { scene: 'in-mission', note: 'Orthus 攻势里的挑衅与战败台词；后续下落官方未交代。' }
@@ -221,7 +221,10 @@ window.CHAR_DIALOGUE.zorin = window.CHAR_DIALOGUE.zorin || [];
   ['brahms', { scene: 'mortis', note: '记忆回声对象之一：回声中涉及她如何继承哀星号、隐瞒了什么、是否真与格伦迪尔同路。' }],
   ['zola', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里可听到更多她的内容。' }],
   ['morrow', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里可听到更多他的内容。' }],
-  ['zorin', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里「说不定能多了解一点佐林」。' }]
+  ['zorin', { scene: 'mortis', note: '记忆回声对象之一：「职责所系」追加的回声里「说不定能多了解一点佐林」。' }],
+  ['brahms', { scene: 'in-mission', note: '任务中插话：与 Kayex 谈「疫病」研究，明确不信 Rannick 会纵容她的好奇心；嘲工程贤者的诗才、抱怨恶臭传不进 vox；并劝小队趁早离开某处。' }],
+  ['dukane', { scene: 'in-mission', note: '任务中插话：以「杜坎政委呼叫审判庭打击小队」开场，随后改口称第 53 团欠你们人情、心怀感激；也讥讽「格伦迪尔那支吹上天的战帮，不过如此」。' }],
+  ['wolfer', { scene: 'in-mission', note: '任务中插话（敌方通讯）：声称「他们到不了大教堂」「我的士兵会拦住他们」，喊「我不怕你」，并说已准备了「特别的」东西。' }]
 ].forEach(([id, item]) => { (window.CHAR_DIALOGUE[id] = window.CHAR_DIALOGUE[id] || []).push(item); });
 
 
@@ -231,7 +234,6 @@ window.CHAR_DIALOGUE_NOTES = {
   kharib: '未见公开台词记录，场景对话待核。',
   borovitch: '公开台词记录极少，场景对话待核。',
   inigo: '公开台词记录极少，场景对话待核。',
-  zorin: '公开转录未见逐句台词；官方开发者日志只介绍他是沃滕元帅的驻舰代表。',
   dragor: '在无人之境行动里随队作战；公开转录未见其台词。',
   vortern: '未在舰上出场；只见于开发者日志与事件文本，公开台词未收录。',
   'ragged-king': '在泄洪道任务内以通讯与过场出现；公开转录未见逐句台词。',

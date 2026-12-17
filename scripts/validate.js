@@ -9,7 +9,7 @@ const vm = require('vm');
 const root = path.resolve(__dirname, '..');
 const files = [
   'schema.js', 'pinyin.js', 'factions.js', 'zones.js', 'codex.js', 'classes.js',
-  'origins.js', 'dialogue.js', 'lines.js', 'missions.js', 'updates.js', 'characters.js'
+  'origins.js', 'dialogue.js', 'lines.js', 'quotes.js', 'en/codex.js', 'missions.js', 'updates.js', 'characters.js'
 ];
 
 const sandbox = { window: {}, console: { log() {}, error() {}, warn() {} } };

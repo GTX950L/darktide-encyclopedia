@@ -2,7 +2,7 @@
 window.DB = window.DB || { factions: [], characters: [], updates: [], missions: [] };
 
 window.DB.missions.push(
-  /* ---- 本体（2022-11-30）：15 个任务 ---- */
+  /* ---- 本体（2022-11-30）：14 个任务 ---- */
   {
     id: 'tancred-bastion',
     type: 'mission',

@@ -32,7 +32,7 @@ darktide-encyclopedia/
 │  ├─ dialogue.js        NPC 场景对话：8 类场景（含死灵试炼、灵能室低语）+ CHAR_DIALOGUE（18 人有要点、14 人写明无台词原因）
 │  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（294 条，按 scene × who 标注，ref 标来源；vox 场景 who 为 null；任务台词取自 Fandom 任务页 Mission Transcript）
 │  ├─ quotes.js          加载界面箴言全量（325 条：现行 308 + 旧版 Gist 独有 17；英文原句 + 本站中译，逐条比对 Gist）
-│  └─ en/codex.js        英文覆盖层（词条 65/65；结构与 sections 条数镜像中文，缺失自动回退中文；脚本 scripts/en_coverage.js 统计覆盖率）
+│  ├─ en/*.js 英文覆盖层（9 个文件：codex / characters / updates / missions / zones / factions / classes / origins / scenes；9 类 229/229 条、370 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
 │  ├─ updates.js         版本 / 剧情线 / 限时活动（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
 │  └─ characters.js      人物（32 条）
@@ -47,20 +47,21 @@ darktide-encyclopedia/
 
 新增内容只加数据，不动渲染层。
 
-## 十一个视图
+## 十二个视图
 
 | 视图 | 作用 | 路由 |
 |---|---|---|
 | 人物 | 卡片网格，按立场筛选（审判庭 / 混沌 / 中立） | `#/chars` |
 | 剧情 | 纵向时间轴，按上线年份分组，按 `sort` 排序 | `#/story` |
 | 任务 | 任务卡，带区域、敌方势力、所属版本 | `#/missions` |
-| 区域 | 10 个区域，卡上显示任务数，点进去看本区任务与涉及版本 | `#/zones` |
+| 区域 | 11 个区域，卡上显示任务数，点进去看本区任务与涉及版本 | `#/zones` |
 | 势力 | 按立场分组，点进去看该势力人物与相关任务 | `#/factions` |
 | 词条 | 敌人图鉴 + 术语表，可按「敌人 / 术语」筛选 | `#/codex` |
 | 职业 | 8 个可玩职业，含各自的可选性格档案 | `#/classes` |
 | 玩家 | 角色创建五段（家园世界 / 童年 / 成长 / 决定性时刻 / 罪名）+ 八职业性格总表 + 对话变量表 | `#/player` |
-| 对话 | NPC 场景对话 6 类：舰上待机 / 任务简报 / 任务中插话 / 信任里程碑 / 限时活动 / 外部广播 | `#/dialogue` |
-| 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心 | `#/relations` |
+| 对话 | NPC 场景对话 8 类：舰上待机 / 任务简报 / 任务中插话 / 信任里程碑 / 限时活动与特殊模式 / 外部广播 / 死灵试炼 / 灵能室低语 | `#/dialogue` |
+| 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心（中心写入地址，可分享） | `#/relations`、`#/r/<id>` |
+| 箴言 | 加载界面箴言全量，可中英 / 编号检索 | `#/quotes` |
 | 关于 | 收录口径、剧透分级、数据规范、路线 | `#/about` |
 | 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>`、`#/o/<id>`、`#/s/<id>` |
 
@@ -68,9 +69,9 @@ darktide-encyclopedia/
 
 ## 数据规范
 
-完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果；命令行跑 `node scripts/validate.js`（有错退出码 1）。九类条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`。
+完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果；命令行跑 `node scripts/validate.js`（有错退出码 1），英文覆盖再跑 `node scripts/en_coverage.js`（CI 两步都跑）。九类条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`。
 
-校验器除了字段与 id 引用，还会比对：区域 `key` 与任务 `zone` 逐字一致、场景 `who` 与人物 `CHAR_DIALOGUE` 双向一致、每条台词必须有 `zh` 且 `scene` / `who` 存在。
+校验器除了字段与 id 引用，还会比对：区域 `key` 与任务 `zone` 逐字一致、场景 `who` 与人物 `CHAR_DIALOGUE` 双向一致、每条台词必须有 `zh` 且 `scene` / `who` 存在、每条 `(who, scene)` 必须在 `CHAR_DIALOGUE` 有同场景条目且人物在场景 `who` 列表；并校验 325 条箴言的编号（现行 3 位数字 / 旧版 `L` + 2 位）、中英文齐全与 `legacy` 布尔，以及英文覆盖层的 id、`name/brief`、`sections` 条数与段落格式。
 
 **人物**
 
@@ -116,7 +117,7 @@ darktide-encyclopedia/
 - 四段背景不改变数值——这是口径底线。真正决定语音与互动的是「职业 + 性格」；「出身决定台词」属二手说法，只能进 `note`。
 - 中文性格名是通行译法，官方中文未统一；护教军四性格英文名来自社区维基，已在 `note` 标注。
 
-**NPC 场景对话（scene）** — `id / name / en / badge / brief / sections / who / sources`，六类场景：`hub` 舰上待机、`briefing` 任务简报、`in-mission` 任务中插话、`trust` 信任里程碑、`event` 限时活动与特殊模式、`vox` 外部广播（Wyrmwood 传输 / Tertium Vox，不算舰上 NPC 台词）。
+**NPC 场景对话（scene）** — `id / name / en / badge / brief / sections / who / sources`，八类场景：`hub` 舰上待机、`briefing` 任务简报、`in-mission` 任务中插话、`trust` 信任里程碑、`event` 限时活动与特殊模式、`vox` 外部广播（Wyrmwood 传输 / Tertium Vox，不算舰上 NPC 台词）、`mortis` 死灵试炼、`psykhanium` 灵能室低语。
 
 - 人物侧的对话要点不写在 `characters.js`，而是集中在 `dialogue.js` 的 `CHAR_DIALOGUE`（`{ 人物id: [{ scene, note }] }`），启动时并入 `characters[].dialogue`；没有已核实台词的人物写进 `CHAR_DIALOGUE_NOTES` 说明原因（沃尔弗、双胞胎、卡里布、博罗维奇、伊尼戈）。
 - **不逐字抄台词库**：只写「场景 → 要点」，原文最多短引一句并注明来源；台词随版本增补（Patch 14 一次加了 40+ 条 Hub Announcements），全集看来源链接。
@@ -190,17 +191,22 @@ darktide-encyclopedia/
 - **v1.15（已完成）** 社群采集第二批：Fandom 任务转录 35 条（钢铁疾驰 19 / 货运场 16）→ 台词 254；亚空间回响语录扩为 6 组；加载箴言精选 31 条
 - **v1.16（已完成）** 采集收尾：黑暗圣餐 18 条 + 隘口站 24 条（去重后 294 条）→ 4 位回响人物入档（赫尔玛格 / 戈顿 / 马格森 / 吉伦）+ 势力「第六团忠诚派」；加载箴言 62 条
 - **v1.17（已完成）** 加载界面箴言全量：新增「箴言」栏目，325 条（现行 308 + 旧版独有 17）英文 + 中译，中英 / 编号检索
-- **v1.18（当前）** 英文覆盖层 Phase 1：`data/en/codex.js` 词条 65/65 全译；`applyLang()` 覆盖 + 回退；词条页 / 抽屉标签英化；`?lang=en` 直达；`scripts/en_coverage.js` 覆盖率 65/229 = 28.4%
-- **v1.19** 英文覆盖层 Phase 2：其余 8 类数据英译 + 全部视图 UI 模板英化 + 关于页英文版
+- **v1.18（已完成）** 英文覆盖层 Phase 1：`data/en/codex.js` 词条 65/65 全译；`applyLang()` 覆盖 + 回退；词条页 / 抽屉标签英化；`?lang=en` 直达；`scripts/en_coverage.js` 覆盖率 65/229 = 28.4%
+- **v1.19（已完成）** 英文覆盖层 Phase 2：其余 8 类数据全译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；词条 20 条 note 英译；校验器纳入 quotes 与 EN 层、CI 加跑 `en_coverage.js`；口径对齐（正文去现实日期移入 note、台词挂接、注释与 README）；补 LICENSE、关系中心路由、sitemap、noscript 与 pinyin 重跑
 
-当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 台词 294 · 箴言 325 · 关系 70 条 · 英文覆盖 65/229（词条 100%）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 台词 294 · 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，370 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 
 仓库 Settings → Pages → `Deploy from a branch` → `main` / `/ (root)`，无需 Actions。
 
+## 授权与致谢
+
+- **授权**：本站原创文字与代码采用 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享）授权，详见 [LICENSE](LICENSE)。《战锤 40K：暗潮》及相关名称、角色、台词归 Games Workshop 与 Fatshark 所有；本站为非官方粉丝资料站，与二者无关联。
+- **致谢**：Fatshark 官方公告 / 补丁说明 / 开发者日志；Fandom / BreezeWiki 社区台词整理；GitHub Gist（pmarreck）的加载界面箴言提取；B 站《人物志：军士长莫罗》的中文整理（逐条标注）。
+- **反馈**：发现错漏或口径分歧，欢迎在 GitHub 仓库提交 Issue。
+
 ## 待定
 
-- 是否需要英文层（当前只做中文）
 - 是否把 `characters.js` 按立场拆文件（人物过 60 条再拆）
 - 生成物约定：`pinyin.js` 由脚本生成、不要手改；以后再加生成物也照此办理
