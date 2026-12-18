@@ -395,26 +395,28 @@ window.DB.characters.push(
     type: 'npc',
     name: '赫斯提亚·普莱恩',
     en: 'Sister Hestia Prine',
-    aliases: ['普莱恩', 'Prine', '修女'],
+    aliases: ['普莱恩', 'Prine', '修女', '赫斯提亚'],
     camp: 'ordo',
     faction: 'inquisition',
     role: '修女',
     badge: '审',
     status: 'active',
     firstSeen: { update: 'launch', date: '2022-11-30' },
-    tags: ['修女', '国教', '随从'],
-    brief: '随从名单中的修女，代表国教在审判庭行动里的存在。',
+    tags: ['修女', '国教', '随从', '赎罪圣所'],
+    brief: '哀星号赎罪圣所的圣梅塞利纳修女：记录废弃者的苦修（Penance）与成就，也在任务中为他们布道。',
     sections: [
-      { h: '身份', s: 0, p: '列于格伦迪尔随从名单的修女（Sister），头衔指向国教/修女会背景。具体职能与所属修会未在官方资料中展开。' }
+      { h: '身份', s: 0, p: '赫斯提亚·普莱恩（Hestia Prine），来自圣克鲁西斯（Holy Crucis）圣梅塞利纳圣殿（Templum of Saint Messelina）的国教修女，随行带来四名圣殿侍从（Templum Officiates）；列于格伦迪尔随从名单，是审判庭战帮里的国教代表。' },
+      { h: '赎罪圣所', s: 0, p: '在哀星号主持赎罪圣所（Shrine Penitentax）：记录废弃者的苦修（Penance，成就式挑战）与功业，发放苦修奖励与「赫斯提亚的祝福」（Hestia\'s Blessings）；「救赎之路」版本把苦修系统扩写为叙事与奖励双轨。' },
+      { h: '在任务中', s: 0, p: '不是一线战士，而是战帮的信仰引导者：以 vox 为打击小队布道、激励士气；赎罪日（The Day of Atonement）等活动由她署名发文。' }
     ],
     relations: [
       { id: 'grendyl', label: '随从' }
     ],
     missions: [],
     updates: ['launch'],
-    sources: ['Lexicanum（随从名单）'],
-    note: '职能细节待核：公示资料只有头衔，不推断其修会归属。',
-    updated: '2026-12-14'
+    sources: ['游戏内赎罪圣所与信任 1 对白', 'Fandom Darktide Wiki（Hestia Prine）', 'Lexicanum（随从名单）'],
+    note: '她负责的是哀星号赎罪圣所的苦修（Penance）系统，与可玩职业「见习修女」（Sister Novitiate）不是同一概念。',
+    updated: '2026-12-18'
   },
   {
     id: 'borovitch',
