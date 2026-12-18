@@ -15,6 +15,9 @@
    仅作资料索引与评论说明之用；如权利人提出异议，将按通知删除相应内容。
 
 3. 第三方来源
+   - data/corpus/ 全量台词语料的英文原文：Warhammer 40K Darktide Wiki（Fandom，warhammer-40k-darktide.fandom.com）
+     各任务页 Mission Transcript、人物页 Vox Chatter、活动页 Quotes / Mission Dialogue；
+     按 Fandom 的 CC BY-SA 3.0 继续提供（逐条附来源页链接），不并入本站 CC BY-NC-SA；详见 LICENSE-TRANSCRIPTS.md
    - 加载界面箴言英文原句：GitHub Gist（pmarreck，Limn 0.7.1 抽取自游戏数据）
    - 部分台词中译：B 站《人物志：军士长莫罗》中文整理（在条目内逐条标注「中译：B站整理」）
    - 其余线索来源：Fatshark 官方公告 / 补丁说明 / 开发者日志、Fandom / BreezeWiki、Lexicanum

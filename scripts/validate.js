@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 一键校验：node scripts/validate.js
- * 依次加载 data/*.js，调用 schema.js 的 validateDB()；有 errors 退出码 1，可接 CI。
+ * 依次加载 data/*.js 与 data/corpus/*.js，调用 schema.js 的 validateDB() 与 validateCorpus()；有 errors 退出码 1，可接 CI。
  */
 const fs = require('fs');
 const path = require('path');
@@ -9,7 +9,8 @@ const vm = require('vm');
 const root = path.resolve(__dirname, '..');
 const files = [
   'schema.js', 'pinyin.js', 'factions.js', 'zones.js', 'codex.js', 'classes.js',
-  'origins.js', 'dialogue.js', 'lines.js', 'quotes.js', 'en/codex.js', 'missions.js', 'updates.js', 'characters.js'
+  'origins.js', 'dialogue.js', 'lines.js', 'quotes.js', 'en/codex.js', 'missions.js', 'updates.js', 'characters.js',
+  'corpus/missions.js', 'corpus/hub.js', 'corpus/events.js'
 ];
 
 const sandbox = { window: {}, console: { log() {}, error() {}, warn() {} } };
@@ -26,6 +27,7 @@ for (const f of files) {
 
 const DB = sandbox.window.DB || {};
 const res = sandbox.window.validateDB(DB);
+const cres = typeof sandbox.window.validateCorpus === 'function' ? sandbox.window.validateCorpus(DB) : { errors: ['validateCorpus 缺失'], warns: [], stats: null };
 const sum = {
   '人物': DB.characters ? DB.characters.length : 0,
   '版本': DB.updates ? DB.updates.length : 0,
@@ -42,4 +44,9 @@ console.log((res.errors.length ? '❌' : '✅') + ' 校验结果：' + Object.en
 console.log(`errors ${res.errors.length} / warns ${res.warns.length}`);
 res.errors.forEach(e => console.log('  E ' + e));
 res.warns.forEach(w => console.log('  W ' + w));
-process.exit(res.errors.length ? 1 : 0);
+const st = cres.stats;
+if (st) console.log(`语料：任务 ${st.missions}（${st.missionPages} 页）+ 舰上 ${st.hub} + 活动 ${st.events} = ${st.missions + st.hub + st.events} 条；已有中译 ${st.zh} 条；errors ${cres.errors.length} / warns ${cres.warns.length}`);
+cres.errors.forEach(e => console.log('  E ' + e));
+cres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
+if (cres.warns.length > 10) console.log(`  W … 其余 ${cres.warns.length - 10} 条告警省略`);
+process.exit((res.errors.length + cres.errors.length) ? 1 : 0);

@@ -30,13 +30,15 @@ darktide-encyclopedia/
 │  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
 │  ├─ origins.js         玩家创建：四段背景 + 罪名（25 项，含 4 类判决），阶段定义与备注也在此
 │  ├─ dialogue.js        NPC 场景对话：8 类场景（含死灵试炼、灵能室低语）+ CHAR_DIALOGUE（18 人有要点、14 人写明无台词原因）
-│  ├─ lines.js           台词原文 + 中译：公开转录英文原句与中文译文（307 条，按 scene × who 标注，ref 标来源；vox 场景 who 为 null；任务台词取自 Fandom 任务页 Mission Transcript）
+│  ├─ lines.js           精编台词（307 条，按 scene × who 标注，ref 标来源；中译齐全，进场景与人物抽屉）
+│  ├─ corpus/            全量公开台词语料（3666 条：任务 3151 / 舰上 438 / 活动 77；逐条带 Fandom 来源页 url；中译 258 条，缺省标「中译待补」；由 scripts/collect_transcripts.js 生成，见 LICENSE-TRANSCRIPTS.md）
 │  ├─ quotes.js          加载界面箴言全量（325 条：现行 308 + 旧版 Gist 独有 17；英文原句 + 本站中译，逐条比对 Gist）
 │  ├─ en/*.js 英文覆盖层（9 个文件：codex / characters / updates / missions / zones / factions / classes / origins / scenes；9 类 229/229 条、370 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
 │  ├─ updates.js         版本 / 剧情线 / 限时活动（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
 │  └─ characters.js      人物（32 条）
 ├─ scripts/
+│  ├─ collect_transcripts.js  抓取 Fandom 公开转录并生成 data/corpus/*.js（全量 NPC 台词）
 │  ├─ gen_pinyin.py      重生成 pinyin.js（pip install pypinyin 后运行）
 │  └─ validate.js        一键校验（node scripts/validate.js，有错退出码 1）
 ├─ .github/workflows/validate.yml   推送时自动跑校验
@@ -47,7 +49,7 @@ darktide-encyclopedia/
 
 新增内容只加数据，不动渲染层。
 
-## 十二个视图
+## 十三个视图
 
 | 视图 | 作用 | 路由 |
 |---|---|---|
@@ -61,6 +63,7 @@ darktide-encyclopedia/
 | 玩家 | 角色创建五段（家园世界 / 童年 / 成长 / 决定性时刻 / 罪名）+ 八职业性格总表 + 对话变量表 | `#/player` |
 | 对话 | NPC 场景对话 8 类：舰上待机 / 任务简报 / 任务中插话 / 信任里程碑 / 限时活动与特殊模式 / 外部广播 / 死灵试炼 / 灵能室低语 | `#/dialogue` |
 | 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心（中心写入地址，可分享） | `#/relations`、`#/r/<id>` |
+| 台词库 | 全量公开台词语料（任务转录 / 舰上闲聊 / 活动），按任务、说话人、关键词筛选与分页；逐条附来源页，缺中译标「中译待补」 | `#/corpus` |
 | 箴言 | 加载界面箴言全量，可中英 / 编号检索 | `#/quotes` |
 | 关于 | 收录口径、剧透分级、数据规范、路线 | `#/about` |
 | 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>`、`#/o/<id>`、`#/s/<id>` |
@@ -193,8 +196,9 @@ darktide-encyclopedia/
 - **v1.17（已完成）** 加载界面箴言全量：新增「箴言」栏目，325 条（现行 308 + 旧版独有 17）英文 + 中译，中英 / 编号检索
 - **v1.18（已完成）** 英文覆盖层 Phase 1：`data/en/codex.js` 词条 65/65 全译；`applyLang()` 覆盖 + 回退；词条页 / 抽屉标签英化；`?lang=en` 直达；`scripts/en_coverage.js` 覆盖率 65/229 = 28.4%
 - **v1.19（已完成）** 英文覆盖层 Phase 2：其余 8 类数据全译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；词条 20 条 note 英译；校验器纳入 quotes 与 EN 层、CI 加跑 `en_coverage.js`；口径对齐（正文去现实日期移入 note、台词挂接、注释与 README）；补 LICENSE、关系中心路由、sitemap、noscript 与 pinyin 重跑；活动场景补录 13 条真实台词（剧场一日 6 / 不退的尸潮 7，Fandom 活动页）
+- **v1.20（当前）** 台词库 Phase 1：新增 `scripts/collect_transcripts.js` 从 Fandom 公开转录采集全量 NPC 台词进 `data/corpus/`（3666 条：23 个任务页 3151 / 人物页 Vox Chatter 438 / 活动页 77，含 Herald of Admonition 64 条）；新增「台词库」视图（`#/corpus`，懒加载、任务/说话人/关键词筛选、50 条分页、逐条来源页链接）；语料校验接入 `validate.js`；新增 `LICENSE-TRANSCRIPTS.md`（英文原文 CC BY-SA 3.0、中译 CC BY-NC-SA 4.0）；已有中译 258 条，其余标注「中译待补」
 
-当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 台词 307 · 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，370 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 258）· 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，370 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 
@@ -202,7 +206,7 @@ darktide-encyclopedia/
 
 ## 授权与致谢
 
-- **授权**：本站原创文字与代码采用 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享）授权，详见 [LICENSE](LICENSE)。《战锤 40K：暗潮》及相关名称、角色、台词归 Games Workshop 与 Fatshark 所有；本站为非官方粉丝资料站，与二者无关联。
+- **授权**：本站原创文字与代码采用 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享）授权，详见 [LICENSE](LICENSE)。`data/corpus/` 里的英文台词原文来自 Fandom Darktide Wiki（CC BY-SA 3.0），逐条附来源链接，按相同方式共享继续以 CC BY-SA 提供，详见 [LICENSE-TRANSCRIPTS.md](LICENSE-TRANSCRIPTS.md)；其中中文翻译按 CC BY-NC-SA 4.0。《战锤 40K：暗潮》及相关名称、角色、台词归 Games Workshop 与 Fatshark 所有；本站为非官方粉丝资料站，与二者无关联。
 - **致谢**：Fatshark 官方公告 / 补丁说明 / 开发者日志；Fandom / BreezeWiki 社区台词整理；GitHub Gist（pmarreck）的加载界面箴言提取；B 站《人物志：军士长莫罗》的中文整理（逐条标注）。
 - **反馈**：发现错漏或口径分歧，欢迎在 GitHub 仓库提交 Issue。
 

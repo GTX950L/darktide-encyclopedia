@@ -289,6 +289,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .d-link{margin-left:0}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* 台词库 */
+.corpus-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 8px}
+.csel{font:13px/1.5 inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:280px}
+.cline{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+.cline .ct{font-size:14px;line-height:1.65;color:var(--ink)}
+.cline .cwho{color:#0b57a4;margin-right:8px;font-weight:600}
+.cline .cz{font-size:13px;line-height:1.65;color:#35506e;margin-top:3px}
+.cline .cz.pending{color:#93a5bd;font-size:12px}
+.cline .cs{font-size:11.5px;color:#8296b0;margin-top:4px}
+.cline .cs a{color:#3c6fa8}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:14px 0 4px}
+.pager button[disabled]{opacity:.4;cursor:default}
+[data-theme="dark"] .csel{background:#17283b;border-color:#2a3f57;color:#e6eef8}
+[data-theme="dark"] .cline{background:#17283b;border-color:#2a3f57}
+[data-theme="dark"] .cline .ct{color:#e6eef8}
+[data-theme="dark"] .cline .cwho{color:#7db7ee}
+[data-theme="dark"] .cline .cz{color:#b9c9dc}
 </style>
 </head>
 <body>
@@ -299,7 +316,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.19</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.20</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -427,7 +444,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       });
     });
   }
-  const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', about:'About'};
+  const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
   const VIEWS = [
     {id:'chars', label:'人物', n:DB.characters.length},
     {id:'story', label:'剧情', n:DB.updates.length},
@@ -440,11 +457,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     {id:'dialogue', label:'对话', n:DB.scenes.length},
     {id:'relations', label:'关系'},
     {id:'quotes', label:'箴言', n:(window.QUOTES||[]).length},
+    {id:'corpus', label:'台词库'},
     {id:'about', label:'关于'}
   ];
 
   const state = {
     view:'chars', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
+    corpusCat:'missions', corpusMission:'all', corpusWho:'all', corpusPage:0,
     spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
     open:null
   };
@@ -862,7 +881,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 英文覆盖 229/229（9 类全译 + 视图 UI 模板 + 关于页英文版）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 英文覆盖 229/229（9 类全译 + 视图 UI 模板 + 关于页英文版）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 258，其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
       <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
@@ -892,11 +911,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>v1.17</td><td>加载界面箴言全量上线：新增「箴言」栏目，现行 308 条 + 旧版 Gist 独有 17 条，共 325 条英文原句 + 本站中译，支持中英文 / 编号检索；逐条比对与 Gist 原文一致</td><td>已完成</td></tr>
         <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en 覆盖机制（缺失自动回退中文）；词条 65/65 全译（brief + 120 段 sections）；英文模式词条页 UI、抽屉标签、导航 / 搜索占位 / 剧透选项已英化；支持 ?lang=en 直达；附 scripts/en_coverage.js</td><td>已完成</td></tr>
         <tr><td>v1.19</td><td>英文覆盖层 Phase 2：其余 8 类数据英译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；20 条词条 note 英译；校验纳入 quotes / EN 层并在 CI 跑 en_coverage.js；口径对齐、LICENSE 与 SEO / 路由收尾</td><td>已完成</td></tr>
+        <tr><td>v1.20</td><td>台词库 Phase 1：从 Fandom 公开转录采集全量 NPC 台词进 data/corpus（3666 条：任务 3151 / 舰上 438 / 活动 77），新增台词库视图（#/corpus，懒加载 + 筛选 + 50 条分页 + 逐条来源链接）与语料校验；新增 LICENSE-TRANSCRIPTS.md（英文 CC BY-SA 3.0、中译 CC BY-NC-SA 4.0）；中译 258 条，其余标「中译待补」</td><td>已完成</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.20</td><td>台词库 Phase 1：新增 scripts/collect_transcripts.js（抓取 Fandom 任务页 Mission Transcript、人物页 Vox Chatter、活动页台词 → data/corpus/{missions,hub,events}.js，展开表格 rowspan/colspan、拆分变体、清理 wiki 标记、剔除玩家行、对齐已有中译）；语料 3666 条（23 个任务页 3151 / 舰上 438 / 活动 77；Herald of Admonition 64 条）；新增导航视图「台词库」#/corpus（懒加载、任务/说话人/关键词筛选、50 条分页、逐条来源页链接、中译待补标注，中英 UI）；validate.js 加入 validateCorpus（id / who / 来源 url / eventId / 重复台词）；新增 LICENSE-TRANSCRIPTS.md 并在 README / LICENSE / 关于页说明混合授权；中译 258 条，其余待补</td></tr>
         <tr><td>v1.19</td><td>英文覆盖层 Phase 2 与全量收口：新增 8 个英文数据文件（characters / updates / missions / zones / factions / classes / origins / scenes），英文覆盖 229/229、370 段 sections，词条 20 条 note 英译；全部视图 UI 模板（人物 / 剧情 / 任务 / 区域 / 势力 / 职业 / 玩家 / 对话 / 关系 / 箴言 / 关于）与卡片、抽屉、搜索命中、meta 标题英化；关于页英文版；校验器加入 quotes 与 EN 层并校验每条台词 (who, scene) 挂接，workflow 加跑 en_coverage.js；正文去现实日期并移入口径备注（updates 等 26+ 处），台词补挂 3 人（brahms / dukane / wolfer）并补全 in-mission who；README / 注释 / 顶栏版本号口径对齐；补 LICENSE、关系中心 #/r/&lt;id&gt; 路由、sitemap、og:type 去重、noscript、势力 updated、关于页数据与变更记录、pinyin 重跑；删除失效 zorin 备注；活动场景补录 13 条真实台词（剧场一日 6 / 不退的尸潮 7，Fandom 活动页）</td></tr>
         <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en/codex.js（词条 65 条：name / brief / 120 段 sections 全译，与中文 sections 条数逐条校验通过，结构错误 0）；index.html 加入 applyLang() 覆盖与回退（EN 模式把 name 换成英文、中文名作副标题，缺失条目自动回退中文）；词条页筛选 / 计数 / 空状态与卡片标签（Enemy / Term / Codex / Glossary）、抽屉静态标签（Faction / Related updates / Sources / Editorial note 等）、sp-flag 已英化；支持 ?lang=en / ?lang=zh 直接切换并记入 localStorage；新增 scripts/en_coverage.js（当前覆盖 65/229 = 28.4%，词条 65/65）</td></tr>
         <tr><td>v1.17</td><td>加载界面箴言全量入库：新增数据 data/quotes.js（325 条：现行 308 + 旧版 Gist 独有 17），新增导航栏目「箴言」（卡片网格、中英 / 编号检索）；英文原句与 Gist 逐条程序比对 0 差异；中文全部本站译；加载界面箴言词条改为指向栏目页，不再只列 62 条精选</td></tr>
@@ -926,7 +947,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.19 · 英文覆盖层 Phase 2（9 类 229 条 + UI + 关于页）· 2026-12-17</p>
+      <p class="updated">v1.20 · 台词库 Phase 1（全量公开台词语料 3666 条 + 台词库视图）· 2026-12-18</p>
     </div>`;
   }
 
@@ -1187,6 +1208,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <h2>What this is</h2>
       <p>An unofficial archive of characters, story, missions, zones, codex entries, classes, backgrounds and NPC dialogue for <b>Warhammer 40,000: Darktide</b>, scoped to the <b>Moebian Domain of Atoma Prime</b>: the Inquisition warband aboard the Mourningstar, the traitor Moebian 6th and the Admonition. Not a general encyclopedia of the 40K universe.</p>
       <p>Everything is text-only, no images. Recognition relies on <b>Chinese-character badges</b>, camp colour bars and information hierarchy. An English overlay (data/en/) covers all 229 entries; missing translations fall back to Chinese.</p>
+      <p>The <b>Dialogue Corpus</b> view (#/corpus) holds 3,666 public-transcript NPC lines (missions 3,151 / hub 438 / events 77) with a source link on every line. English transcripts come from the Fandom Darktide Wiki under CC BY-SA 3.0; Chinese translations by this site are CC BY-NC-SA 4.0 (258 done, the rest marked pending). See LICENSE-TRANSCRIPTS.md.</p>
 
       <h2>Two timelines, never mixed</h2>
       <table>
@@ -1224,6 +1246,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>v1.0 – v1.17</td><td>Framework, missions, codex, classes, player creation, dialogue lines, quotes, relations, validation, UI polish</td><td>Done</td></tr>
         <tr><td>v1.18</td><td>English overlay Phase 1: codex 65/65 translated; overlay and fallback mechanism</td><td>Done</td></tr>
         <tr><td>v1.19</td><td>English overlay Phase 2: all nine entry types (229/229, 370 sections), all view UI templates and the About page in English; quotes and EN overlay added to validation and CI; date-wording, schema and SEO cleanup</td><td>Done</td></tr>
+        <tr><td>v1.20</td><td>Dialogue corpus Phase 1: 3,666 public-transcript NPC lines from the Fandom wiki in data/corpus (missions 3,151 / hub 438 / events 77), a lazy-loaded Dialogue Corpus view (#/corpus) with filters, 50-per-page paging and per-line source links; corpus validation in CI; mixed licensing (EN transcripts CC BY-SA 3.0, translations CC BY-NC-SA 4.0); 258 lines translated, the rest marked pending</td><td>Done</td></tr>
       </table>
 
       <h2>Engineering &amp; access</h2>
@@ -1234,8 +1257,98 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
         <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
       </table>
-      <p class="updated">v1.19 · English overlay Phase 2 (all entries + UI + About) · 2026-12-17</p>
+      <p class="updated">v1.20 · Dialogue corpus Phase 1 (3,666 public-transcript lines + corpus view) · 2026-12-18</p>
     </div>`;
+  }
+
+  /* ===== 台词库（data/corpus/*.js 懒加载） ===== */
+  const CORPUS_FILES = ['data/corpus/missions.js', 'data/corpus/hub.js', 'data/corpus/events.js'];
+  let CORPUS_STATE = (window.CORPUS ? 'ready' : 'idle');
+  const CORPUS_PAGE = 50;
+  function ensureCorpus(){
+    if(CORPUS_STATE==='ready' || CORPUS_STATE==='loading') return;
+    CORPUS_STATE = 'loading';
+    let left = CORPUS_FILES.length;
+    CORPUS_FILES.forEach(src => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.onload = () => { if(--left === 0){ CORPUS_STATE = 'ready'; if(state.view==='corpus') render(); } };
+      el.onerror = () => { CORPUS_STATE = 'error'; if(state.view==='corpus') render(); };
+      document.body.appendChild(el);
+    });
+  }
+  function corpusTotal(){
+    const C = window.CORPUS; if(!C) return 0;
+    return (C.missions||[]).reduce((s,m)=>s+(m.lines||[]).length,0) + (C.hub||[]).length + (C.events||[]).reduce((s,e)=>s+(e.lines||[]).length,0);
+  }
+  function corpusItems(){
+    const C = window.CORPUS || {}; const cat = state.corpusCat; const out = [];
+    if(cat==='missions'){
+      (C.missions||[]).forEach(m => {
+        if(state.corpusMission!=='all' && m.id!==state.corpusMission) return;
+        (m.lines||[]).forEach(l => out.push({who:l.who, text:l.text, zh:l.zh, area:l.area, src:m.name, url:m.url, kind:'mission'}));
+      });
+    } else if(cat==='hub'){
+      (C.hub||[]).forEach(l => out.push({who:l.who, text:l.text, zh:l.zh, area:'', src:l.src, url:l.url, kind:'hub'}));
+    } else {
+      (C.events||[]).forEach(e => {
+        (e.lines||[]).forEach(l => out.push({who:l.who, speaker:l.speaker, text:l.text, zh:l.zh, area:l.area, src:e.name, url:e.url, kind:'event'}));
+      });
+    }
+    return out;
+  }
+  function cSpeaker(l){
+    if(l.who && cmap[l.who]) return cmap[l.who].name;
+    if(l.who) return l.who;
+    return l.speaker || '—';
+  }
+  function viewCorpus(){
+    const en = LANG === 'en';
+    if(CORPUS_STATE==='error' || !window.CORPUS){
+      if(CORPUS_STATE==='idle') ensureCorpus();
+      if(CORPUS_STATE==='error') return `<div class="empty"><b>${en?'Failed to load the dialogue corpus':'台词库加载失败'}</b>${en?'Check data/corpus/*.js.':'请检查 data/corpus/*.js 是否存在。'}</div>`;
+      return `<div class="empty"><b>${en?'Loading dialogue corpus…':'正在载入台词库…'}</b></div>`;
+    }
+    const C = window.CORPUS;
+    const base = corpusItems();
+    const spkSet = new Map();
+    base.forEach(l => { if(l.who) spkSet.set(l.who, cmap[l.who] ? cmap[l.who].name : l.who); else if(l.speaker) spkSet.set('spk:'+l.speaker, l.speaker); });
+    let items = base;
+    const q = state.q.trim().toLowerCase();
+    if(q) items = items.filter(l => ((l.text||'') + ' ' + (l.zh||'') + ' ' + cSpeaker(l)).toLowerCase().includes(q));
+    if(state.corpusWho !== 'all') items = items.filter(l => l.who === state.corpusWho || (l.speaker || '') === state.corpusWho);
+    const total = items.length;
+    const pages = Math.max(1, Math.ceil(total / CORPUS_PAGE));
+    if(state.corpusPage >= pages) state.corpusPage = pages - 1;
+    if(state.corpusPage < 0) state.corpusPage = 0;
+    const slice = items.slice(state.corpusPage * CORPUS_PAGE, (state.corpusPage + 1) * CORPUS_PAGE);
+    const catLabel = {missions:['任务转录','Missions'], hub:['舰上闲聊','Hub chatter'], events:['活动','Events']};
+    const cats = ['missions','hub','events'].map(k =>
+      `<button class="chip ${state.corpusCat===k?'on':''}" data-ccat="${k}">${en?catLabel[k][1]:catLabel[k][0]}</button>`).join('');
+    let selM = '';
+    if(state.corpusCat === 'missions'){
+      selM = `<select id="cmSel" class="csel"><option value="all">${en?'All missions':'全部任务'}</option>` +
+        (C.missions||[]).map(m => `<option value="${esc(m.id)}" ${state.corpusMission===m.id?'selected':''}>${esc(m.name)} (${(m.lines||[]).length})</option>`).join('') + `</select>`;
+    }
+    const selW = `<select id="cwSel" class="csel"><option value="all">${en?'All speakers':'全部说话人'}</option>` +
+      [...spkSet.entries()].sort((a,b) => String(a[1]).localeCompare(String(b[1]), 'zh')).map(([k,v]) => {
+        const val = k.startsWith('spk:') ? k.slice(4) : k;
+        return `<option value="${esc(val)}" ${state.corpusWho===val?'selected':''}>${esc(v)}</option>`;
+      }).join('') + `</select>`;
+    const rows = slice.map(l => {
+      const zhtml = l.zh ? `<div class="cz">${esc(l.zh)}</div>` : (en ? '' : `<div class="cz pending">中译待补</div>`);
+      const meta = l.area ? `${esc(l.area)} · ` : '';
+      return `<div class="cline"><div class="ct"><b class="cwho">${esc(cSpeaker(l))}</b>${esc(l.text)}</div>${zhtml}<div class="cs"><span>${meta}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.src)}</a></span></div></div>`;
+    }).join('');
+    const pager = pages > 1 ? `<div class="pager"><button class="chip" data-cpage="prev" ${state.corpusPage<=0?'disabled':''}>← ${en?'Prev':'上一页'}</button><span class="meta-line">${state.corpusPage+1} / ${pages}</span><button class="chip" data-cpage="next" ${state.corpusPage>=pages-1?'disabled':''}>${en?'Next':'下一页'} →</button></div>` : '';
+    const stateLine = en
+      ? `${total} lines · page ${state.corpusPage+1}/${pages} · corpus total ${corpusTotal()}`
+      : `${total} 条 · 第 ${state.corpusPage+1}/${pages} 页 · 语料合计 ${corpusTotal()} 条`;
+    return `<div class="filters">${cats}</div>
+      <div class="corpus-bar">${selM}${selW}<span class="meta-line">${stateLine}${q?` · ${en?'keyword':'关键词'}「${esc(state.q)}」`:''}</span></div>
+      <p class="meta-line">${en?'English transcripts from the Fandom Darktide Wiki (CC BY-SA 3.0), with the source page linked on every line. Chinese translations by this site (CC BY-NC-SA 4.0); untranslated lines are marked. Player-character dialogue and non-public audio are not included.':'英文台词原文取自 Fandom Darktide Wiki（CC BY-SA 3.0），每条附来源页链接；中译由本站提供（CC BY-NC-SA 4.0），未译条目标注「中译待补」。不含玩家角色台词与未公开音频。'}</p>
+      ${rows || `<div class="empty"><b>${en?'No matching lines':'没有匹配的台词'}</b></div>`}
+      ${pager}`;
   }
 
   /* 渲染 */
@@ -1254,8 +1367,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; Text-only v1.19'
-      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.19';
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; Text-only v1.20'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.20';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -1291,7 +1404,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
   function renderNav(){
     $('#nav').innerHTML = VIEWS.map(v =>
-      `<button class="${state.view===v.id?'on':''}" data-view="${v.id}">${esc(navLabel(v))}${v.n?`<span class="cnt">${v.n}</span>`:''}</button>`).join('');
+      `<button class="${state.view===v.id?'on':''}" data-view="${v.id}">${esc(navLabel(v))}${(v.id==='corpus'? (window.CORPUS && corpusTotal()) : v.n)?`<span class="cnt">${v.id==='corpus'?corpusTotal():v.n}</span>`:''}</button>`).join('');
     const onb = $('#nav button.on');
     if(onb && onb.scrollIntoView) onb.scrollIntoView({block:'nearest', inline:'center'});
   }
@@ -1451,8 +1564,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
 
   const BASE_DESC = (document.getElementById('meta-desc') && document.getElementById('meta-desc').getAttribute('content')) || '';
-  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', about:'关于'};
-  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', about:'About'};
+  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', corpus:'台词库', about:'关于'};
+  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
   const EN_DESC = 'Warhammer 40,000: Darktide character and lore archive: Inquisition warband, Moebian 6th, Admonition, update timeline and missions. Text-only, searchable in Chinese and English.';
   function updateMeta(){
     const v = (LANG === 'en' ? VIEW_TITLE_EN : VIEW_TITLE)[state.view] || (LANG === 'en' ? 'Archive' : '档案');
@@ -1482,6 +1595,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     else if(state.view==='dialogue') box.innerHTML=viewDialogue();
     else if(state.view==='relations') box.innerHTML=viewRelations();
     else if(state.view==='quotes') box.innerHTML=viewQuotes();
+    else if(state.view==='corpus') box.innerHTML=viewCorpus();
     else box.innerHTML=viewAbout();
     const ghit = globalHits();
     if(ghit) box.insertAdjacentHTML('afterbegin', ghit);
@@ -1513,9 +1627,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage]');
     if(!t) return;
     if(t.dataset.copy!==undefined){ copyLink(t); return; }
+    if(t.dataset.ccat){ state.corpusCat=t.dataset.ccat; state.corpusMission='all'; state.corpusWho='all'; state.corpusPage=0; render(); return; }
+    if(t.dataset.cpage){ if(t.disabled) return; state.corpusPage += t.dataset.cpage==='next'?1:-1; render(); window.scrollTo({top:0, behavior:'smooth'}); return; }
     if(t.dataset.view){ state.view=t.dataset.view; state.open=null; setHash(state.view,true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.rel){ state.relCenter=t.dataset.rel; state.view='relations'; state.open=null; setHash('r/'+t.dataset.rel,true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.camp){ state.camp=t.dataset.camp; render(); return; }
@@ -1539,6 +1655,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
   $('#q').addEventListener('input', e => { state.q=e.target.value; $('#qclear').hidden = !e.target.value; render(); });
   $('#qclear').addEventListener('click', () => { state.q=''; $('#q').value=''; $('#qclear').hidden=true; render(); $('#q').focus(); });
+  document.addEventListener('change', ev => {
+    if(ev.target && ev.target.id==='cmSel'){ state.corpusMission=ev.target.value; state.corpusPage=0; render(); }
+    if(ev.target && ev.target.id==='cwSel'){ state.corpusWho=ev.target.value; state.corpusPage=0; render(); }
+  });
   const topBtn = $('#topBtn');
   window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 520; }, {passive:true});
   topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));

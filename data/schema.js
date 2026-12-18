@@ -238,3 +238,53 @@ window.validateDB = function (db) {
   warns.forEach(m => console.warn(m));
   return { errors, warns };
 };
+
+/* 全量公开台词语料（data/corpus/*.js，由 scripts/collect_transcripts.js 生成）校验
+ * 不要求每条都有中译：zh 缺失表示「中译待补」，英文原文必须非空。 */
+window.validateCorpus = function (db) {
+  const errors = [], warns = [];
+  const C = window.CORPUS || null;
+  if (!C) return { errors: ['[corpus] CORPUS 未加载'], warns: [], stats: null };
+  const cids = new Set((db.characters || []).map(c => c.id));
+  const mids = new Set((db.missions || []).map(m => m.id));
+  const uids = new Set((db.updates || []).map(u => u.id));
+  const site = 'https://warhammer-40k-darktide.fandom.com/wiki/';
+  const checkLine = (ctx, l) => {
+    if (!l || typeof l.text !== 'string' || !l.text.trim()) errors.push(`[corpus] ${ctx} 缺少英文原文`);
+    if (l && l.who != null && !cids.has(l.who)) errors.push(`[corpus] ${ctx} who 不存在: ${l.who}`);
+    if (l && l.zh != null && typeof l.zh !== 'string') errors.push(`[corpus] ${ctx} zh 类型错误`);
+  };
+  const stats = { missions: 0, hub: 0, events: 0, zh: 0, missionPages: 0 };
+  const seenMid = new Set();
+  (C.missions || []).forEach(m => {
+    if (!m.id || !m.name || !m.url || !m.url.startsWith(site)) errors.push(`[corpus] mission 条目缺少 id/name/url 或来源不是 Fandom: ${m.id}`);
+    if (seenMid.has(m.id)) errors.push(`[corpus] mission id 重复: ${m.id}`);
+    seenMid.add(m.id);
+    if (!mids.has(m.id)) errors.push(`[corpus] mission id 不在 missions.js 中: ${m.id}`);
+    if (!Array.isArray(m.lines) || !m.lines.length) errors.push(`[corpus] mission ${m.id} 没有台词`);
+    stats.missionPages++;
+    (m.lines || []).forEach((l, i) => { checkLine(`mission ${m.id}#${i + 1}`, l); stats.missions++; if (l.zh) stats.zh++; });
+  });
+  (C.hub || []).forEach((l, i) => {
+    if (!l.src || !l.url || !l.url.startsWith(site)) errors.push(`[corpus] hub#${i + 1} 缺少来源页 url`);
+    if (!l.who) errors.push(`[corpus] hub#${i + 1} 缺少 who`);
+    checkLine(`hub#${i + 1}`, l); stats.hub++; if (l && l.zh) stats.zh++;
+  });
+  const seenE = new Set();
+  (C.events || []).forEach(e => {
+    if (!e.id || !e.name || !e.url || !e.url.startsWith(site)) errors.push(`[corpus] event 条目缺少 id/name/url: ${e.id}`);
+    if (seenE.has(e.id)) errors.push(`[corpus] event id 重复: ${e.id}`);
+    seenE.add(e.id);
+    if (e.eventId && !uids.has(e.eventId)) errors.push(`[corpus] event ${e.id} 的 eventId 不存在于 updates: ${e.eventId}`);
+    (e.lines || []).forEach((l, i) => {
+      checkLine(`event ${e.id}#${i + 1}`, l);
+      if (l && l.who == null && !l.speaker) errors.push(`[corpus] event ${e.id}#${i + 1} who 为空时必须写 speaker`);
+      stats.events++; if (l && l.zh) stats.zh++;
+    });
+  });
+  const dup = new Map();
+  const addDup = (k, ctx) => { if (dup.has(k)) warns.push(`[corpus] 重复台词: ${ctx} 与 ${dup.get(k)}`); else dup.set(k, ctx); };
+  (C.missions || []).forEach(m => (m.lines || []).forEach((l, i) => addDup(l.text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), `mission ${m.id}#${i + 1}`)));
+  (C.hub || []).forEach((l, i) => addDup(l.text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), `hub#${i + 1}`));
+  return { errors, warns, stats };
+};
