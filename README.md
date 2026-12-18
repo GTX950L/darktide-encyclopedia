@@ -31,7 +31,7 @@ darktide-encyclopedia/
 │  ├─ origins.js         玩家创建：四段背景 + 罪名（25 项，含 4 类判决），阶段定义与备注也在此
 │  ├─ dialogue.js        NPC 场景对话：8 类场景（含死灵试炼、灵能室低语）+ CHAR_DIALOGUE（18 人有要点、14 人写明无台词原因）
 │  ├─ lines.js           精编台词（307 条，按 scene × who 标注，ref 标来源；中译齐全，进场景与人物抽屉）
-│  ├─ corpus/            全量公开台词语料（3666 条：任务 3151 / 舰上 438 / 活动 77；逐条带 Fandom 来源页 url；中译 258 条，缺省标「中译待补」；由 scripts/collect_transcripts.js 生成，见 LICENSE-TRANSCRIPTS.md）
+│  ├─ corpus/            全量公开台词语料（3666 条：任务 3151 / 舰上 438 / 活动 77；逐条带 Fandom 来源页 url；中译 330 条，其中标 `zhRef: 'bili'` 的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏，缺省标「中译待补」；由 scripts/collect_transcripts.js 生成，见 LICENSE-TRANSCRIPTS.md）
 │  ├─ quotes.js          加载界面箴言全量（325 条：现行 308 + 旧版 Gist 独有 17；英文原句 + 本站中译，逐条比对 Gist）
 │  ├─ en/*.js 英文覆盖层（9 个文件：codex / characters / updates / missions / zones / factions / classes / origins / scenes；9 类 229/229 条、370 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
 │  ├─ updates.js         版本 / 剧情线 / 限时活动（按现实上线日期排序）
@@ -123,8 +123,8 @@ darktide-encyclopedia/
 **NPC 场景对话（scene）** — `id / name / en / badge / brief / sections / who / sources`，八类场景：`hub` 舰上待机、`briefing` 任务简报、`in-mission` 任务中插话、`trust` 信任里程碑、`event` 限时活动与特殊模式、`vox` 外部广播（Wyrmwood 传输 / Tertium Vox，不算舰上 NPC 台词）、`mortis` 死灵试炼、`psykhanium` 灵能室低语。
 
 - 人物侧的对话要点不写在 `characters.js`，而是集中在 `dialogue.js` 的 `CHAR_DIALOGUE`（`{ 人物id: [{ scene, note }] }`），启动时并入 `characters[].dialogue`；没有已核实台词的人物写进 `CHAR_DIALOGUE_NOTES` 说明原因（沃尔弗、双胞胎、卡里布、博罗维奇、伊尼戈）。
-- **不逐字抄台词库**：只写「场景 → 要点」，原文最多短引一句并注明来源；台词随版本增补（Patch 14 一次加了 40+ 条 Hub Announcements），全集看来源链接。
-- **台词原文（lines.js）**：`window.LINES = [{ scene, who, zh, text, ref? }]`，英文原句只从公开转录（Fandom/BreezeWiki 的 Vox Chatter 段、任务台词页、Fatshark 论坛转录帖）摘取，保留转录中的拼写与标点（含 `[Sotto]`、`...`），不改写；`zh` 为中文译文——标 `ref: 'bili'` 的取自 B 站《人物志：军士长莫罗》中文整理（视作游戏内中文字幕的公开整理，个别术语按全站统一名归一，如 Krall→克拉尔、流放者→废弃者），其余为本站译；`ref` 缺省即本站译。不补残句、不改原意。界面以中译为主、英文原句作小字对照。不做全量台词库，也不解包游戏文件。
+- **台词库口径（两种形态）**：`data/lines.js`（307 条）是精编台词，只写「场景 → 要点」+ 短引，进场景与人物抽屉；`data/corpus/`（3666 条）是公开转录全量语料，逐条附 Fandom 来源页链接，进「台词库」视图。只收公开转录的 NPC 台词，**不含玩家角色台词，不解包游戏文件**；任务页的玩家性格台词表不收取。
+- **台词原文（lines.js）**：`window.LINES = [{ scene, who, zh, text, ref? }]`，英文原句只从公开转录（Fandom/BreezeWiki 的 Vox Chatter 段、任务台词页、Fatshark 论坛转录帖）摘取，保留转录中的拼写与标点（含 `[Sotto]`、`...`），不改写；`zh` 为中文译文——标 `ref: 'bili'` 的取自 B 站 UP 主 Raidenxe（Raidenxex1）《人物志：军士长莫罗》专栏（视作游戏内中文字幕的公开整理，个别术语按全站统一名归一，如 Krall→克拉尔、流放者→废弃者），其余为本站译；`ref` 缺省即本站译。全量语料里对应字段叫 `zhRef`（同为 `'bili'`）。不补残句、不改原意。界面以中译为主、英文原句作小字对照。
 - **专名口径**：全站专名以官方中译为准——哀星号（Mourningstar）、特提恩（Tertium）、亚托玛（Atoma）、哈米吉多顿（Armageddon）、废弃者（Rejects）、海德昂（Hadron）、哈洛薇特（Hallowette）、马佐齐（Masozi）、莫比亚（Moebian）、沙漏区（Hourglass）、苦艾（Wyrmwood，成员称苦艾特工）；Explicator 作「刑讯者」（Interrogator 仍作「拷问官」）；旧称（悲悼星号、特提乌姆、阿托玛、阿玛吉顿、弃儿、哈德隆、马索齐、莫比安、沙漏港、怀姆伍德、阐释官）保留在相关条目的 `aliases` 里供搜索命中。
 
 **关系视图**不单独存数据，直接从 `characters.js` 的 `relations` 双向推导：中心人物指向别人用他的 `relations`，指向中心的人由全库反查得到。所以补一条 `relations` 两端的关系图同时生效，不用双写。
@@ -197,8 +197,9 @@ darktide-encyclopedia/
 - **v1.18（已完成）** 英文覆盖层 Phase 1：`data/en/codex.js` 词条 65/65 全译；`applyLang()` 覆盖 + 回退；词条页 / 抽屉标签英化；`?lang=en` 直达；`scripts/en_coverage.js` 覆盖率 65/229 = 28.4%
 - **v1.19（已完成）** 英文覆盖层 Phase 2：其余 8 类数据全译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；词条 20 条 note 英译；校验器纳入 quotes 与 EN 层、CI 加跑 `en_coverage.js`；口径对齐（正文去现实日期移入 note、台词挂接、注释与 README）；补 LICENSE、关系中心路由、sitemap、noscript 与 pinyin 重跑；活动场景补录 13 条真实台词（剧场一日 6 / 不退的尸潮 7，Fandom 活动页）
 - **v1.20（当前）** 台词库 Phase 1：新增 `scripts/collect_transcripts.js` 从 Fandom 公开转录采集全量 NPC 台词进 `data/corpus/`（3666 条：23 个任务页 3151 / 人物页 Vox Chatter 438 / 活动页 77，含 Herald of Admonition 64 条）；新增「台词库」视图（`#/corpus`，懒加载、任务/说话人/关键词筛选、50 条分页、逐条来源页链接）；语料校验接入 `validate.js`；新增 `LICENSE-TRANSCRIPTS.md`（英文原文 CC BY-SA 3.0、中译 CC BY-NC-SA 4.0）；已有中译 258 条，其余标注「中译待补」
+- **v1.20 补录（已完成）** 台词库中译对齐 B 站现成译文：抓取 B 站 UP 主 Raidenxe（Raidenxex1，mid 7993761）《人物志：军士长莫罗》专栏（cv41581266），与 Fandom "Sergeant Major Morrow" 页 Vox Chatter 分节逐条对齐（杜坎 14 / 海德昂 10 / 哈洛薇特 35 / 马佐齐 10 / 梅尔克 12 / 凯克斯 8 / 兰尼克 32 / 塞福尼 2，共 123 条）；新增中译 72 条（另 51 条原有），hub 中译 111→183，全量 258→330；语料新增 `zhRef` 字段，台词库逐条标「中译：B站整理」；`collect_transcripts.js` 重跑保留语料既有中译与 `zhRef`；Zola 小节 13 条专栏未译、杜坎余 17 条与兰尼克余 3 条专栏略过，仍待译
 
-当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 258）· 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，370 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 330，其中 B 站整理 133）· 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，370 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 
@@ -207,7 +208,7 @@ darktide-encyclopedia/
 ## 授权与致谢
 
 - **授权**：本站原创文字与代码采用 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享）授权，详见 [LICENSE](LICENSE)。`data/corpus/` 里的英文台词原文来自 Fandom Darktide Wiki（CC BY-SA 3.0），逐条附来源链接，按相同方式共享继续以 CC BY-SA 提供，详见 [LICENSE-TRANSCRIPTS.md](LICENSE-TRANSCRIPTS.md)；其中中文翻译按 CC BY-NC-SA 4.0。《战锤 40K：暗潮》及相关名称、角色、台词归 Games Workshop 与 Fatshark 所有；本站为非官方粉丝资料站，与二者无关联。
-- **致谢**：Fatshark 官方公告 / 补丁说明 / 开发者日志；Fandom / BreezeWiki 社区台词整理；GitHub Gist（pmarreck）的加载界面箴言提取；B 站《人物志：军士长莫罗》的中文整理（逐条标注）。
+- **致谢**：Fatshark 官方公告 / 补丁说明 / 开发者日志；Fandom / BreezeWiki 社区台词整理；GitHub Gist（pmarreck）的加载界面箴言提取；B 站 UP 主 Raidenxe（Raidenxex1）的 Fandom 专栏翻译（《人物志：军士长莫罗》等；全量语料中标 `zhRef: 'bili'` 的 133 条译文取自该专栏并逐条对齐英文原文）。
 - **反馈**：发现错漏或口径分歧，欢迎在 GitHub 仓库提交 Issue。
 
 ## 待定

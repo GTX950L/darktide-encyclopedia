@@ -93,7 +93,21 @@ function loadExistingZh() {
     try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'), ctx); } catch (e) {}
   }
   const map = new Map();
-  (ctx.window.LINES || []).forEach(l => { if (l.zh) map.set(norm(l.text), l.zh); });
+  // 1) 精编库 lines.js：zh + ref（'bili'）
+  (ctx.window.LINES || []).forEach(l => { if (l.zh) map.set(norm(l.text), { zh: l.zh, ref: l.ref || '' }); });
+  // 2) 既有语料（含 B 站对齐译文与 zhRef）；重跑时保留，不被覆盖
+  for (const f of ['missions.js', 'hub.js', 'events.js']) {
+    try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'data', 'corpus', f), 'utf8'), ctx); } catch (e) {}
+  }
+  const C = ctx.window.CORPUS || {};
+  const addLine = l => {
+    const k = norm(l.text); if (!k || !l.zh) return;
+    const prev = map.get(k);
+    map.set(k, { zh: l.zh, ref: l.zhRef || (prev && prev.ref) || '' });
+  };
+  (C.hub || []).forEach(addLine);
+  (C.missions || []).forEach(m => (m.lines || []).forEach(addLine));
+  (C.events || []).forEach(e => (e.lines || []).forEach(addLine));
   return map;
 }
 
@@ -300,7 +314,10 @@ function parseEventPage(pageId, w, zhMap) {
   const out = []; const seen = new Set();
   for (const x of raw) {
     const k = norm(x.text); if (!k || seen.has(k)) continue; seen.add(k);
-    out.push({ who: x.who, speaker: x.speaker || undefined, area: x.area || undefined, text: x.text, zh: zhMap.get(k) || '' });
+    const ex = zhMap.get(k);
+    const o = { who: x.who, speaker: x.speaker || undefined, area: x.area || undefined, text: x.text, zh: (ex && ex.zh) || '' };
+    if (ex && ex.zh && ex.ref) o.zhRef = ex.ref;
+    out.push(o);
   }
   return out;
 }
@@ -323,7 +340,7 @@ function parseEventPage(pageId, w, zhMap) {
       const k = norm(x.text); if (!k || seen.has(k)) continue; seen.add(k);
       const item = { who: x.who, text: x.text };
       if (x.area) item.area = x.area;
-      const zh = zhMap.get(k); if (zh) item.zh = zh;
+      const ex = zhMap.get(k); if (ex && ex.zh) { item.zh = ex.zh; if (ex.ref) item.zhRef = ex.ref; }
       lines.push(item);
     }
     missions.push({ id, name, page, url: wikiUrl(page), lines });
@@ -338,7 +355,7 @@ function parseEventPage(pageId, w, zhMap) {
       if (!x.who) continue;
       const k = norm(x.text); if (!k || hubSeen.has(k)) continue; hubSeen.add(k);
       const item = { who: x.who, text: x.text };
-      const zh = zhMap.get(k); if (zh) item.zh = zh;
+      const ex = zhMap.get(k); if (ex && ex.zh) { item.zh = ex.zh; if (ex.ref) item.zhRef = ex.ref; }
       item.src = page;
       item.url = wikiUrl(page);
       hub.push(item);
