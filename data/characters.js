@@ -55,7 +55,8 @@ window.DB.characters.push(
     relations: [
       { id: 'grendyl', label: '上级' },
       { id: 'zola', label: '同僚' },
-      { id: 'morrow', label: '同僚' }
+      { id: 'morrow', label: '同僚' },
+      { id: 'prine', label: '门生' }
     ],
     missions: [],
     updates: ['launch', 'path-of-redemption'],
@@ -83,7 +84,8 @@ window.DB.characters.push(
     relations: [
       { id: 'grendyl', label: '上级' },
       { id: 'rannick', label: '同僚' },
-      { id: 'brahms', label: '同舰' }
+      { id: 'brahms', label: '同舰' },
+      { id: 'prine', label: '旧识' }
     ],
     missions: [],
     updates: ['launch', 'path-of-redemption'],
@@ -107,12 +109,14 @@ window.DB.characters.push(
     brief: '哀星号的船主，把船借给审判庭，也随时准备在还清人情后离开。',
     sections: [
       { h: '身份', s: 0, p: '私掠船（Rogue Trader）船长，哀星号的主人。船是一艘改造过的火焰风暴级护卫舰，作为格伦迪尔战帮的移动总部停留在这颗行星轨道上。' },
-      { h: '立场', s: 1, p: '与格伦迪尔关系近乎朋友，但对审判庭的算计保持警惕。她愿意留到特提恩的腐化被清除为止，同时也清楚自己并不真正属于这个机构。' }
+      { h: '立场', s: 1, p: '与格伦迪尔关系近乎朋友，但对审判庭的算计保持警惕。她愿意留到特提恩的腐化被清除为止，同时也清楚自己并不真正属于这个机构。' },
+      { h: '受诅咒的深处', s: 1, p: '「受诅咒的深处」战役第二关 Lords and Lies 里，曼格林·马格莱夫爵士登舰，在旁「喝茶旁观」普莱恩的巡逻；他喝下布拉姆斯递来的茶后当场毒发身亡——下毒者是她，哈洛薇特把命案压成「失踪」，普莱恩因此脱身，也被她攥住了把柄。（社区整理，原句待核）' }
     ],
     relations: [
       { id: 'grendyl', label: '盟友' },
       { id: 'masozi', label: '舰上飞行官' },
-      { id: 'morrow', label: '同舰' }
+      { id: 'morrow', label: '同舰' },
+      { id: 'prine', label: '毒茶事件后庇护' }
     ],
     missions: [],
     updates: ['launch', 'no-mans-land'],
@@ -193,7 +197,8 @@ window.DB.characters.push(
     ],
     relations: [
       { id: 'brunt', label: '同僚' },
-      { id: 'morrow', label: '同舰' }
+      { id: 'morrow', label: '同舰' },
+      { id: 'prine', label: '舰上同僚' }
     ],
     missions: [],
     updates: ['launch', 'unlocked-and-loaded'],
@@ -215,11 +220,13 @@ window.DB.characters.push(
     tags: ['军械库', '补给', '商店'],
     brief: '舰上的军需官，军械库的柜台后面永远是他。',
     sections: [
-      { h: '职责', s: 0, p: '军需官，负责舰上军械库的武器与饰品供应，是玩家装备循环的日常接口。' }
+      { h: '职责', s: 0, p: '军需官，负责舰上军械库的武器与饰品供应，是玩家装备循环的日常接口。' },
+      { h: '泄洪道', s: 1, p: '「受诅咒的深处」终章 Honour among Thieves：褴褛王想拿普莱恩的秘密要挟，普莱恩叫他去「请」人——他潜进褴褛王的藏身处，把这名水帮首领制住，逼其配合审判庭。（社区整理，原句待核）' }
     ],
     relations: [
       { id: 'melk', label: '同僚' },
-      { id: 'morrow', label: '同舰' }
+      { id: 'morrow', label: '同舰' },
+      { id: 'prine', label: '泄洪道差遣' }
     ],
     missions: [],
     updates: ['launch', 'unlocked-and-loaded'],
@@ -405,17 +412,28 @@ window.DB.characters.push(
     tags: ['修女', '国教', '随从', '赎罪圣所'],
     brief: '哀星号赎罪圣所的圣梅塞利纳修女：记录废弃者的苦修（Penance）与成就，也在任务中为他们布道。',
     sections: [
-      { h: '身份', s: 0, p: '赫斯提亚·普莱恩（Hestia Prine），来自圣克鲁西斯（Holy Crucis）圣梅塞利纳圣殿（Templum of Saint Messelina）的国教修女，随行带来四名圣殿侍从（Templum Officiates）；列于格伦迪尔随从名单，是审判庭战帮里的国教代表。' },
+      { h: '身份', s: 0, p: '赫斯提亚·普莱恩（Hestia Prine），来自圣克鲁西斯（Holy Crucis）圣梅塞利纳圣殿（Templum of Saint Messelina）的国教修女，随行带来四名圣殿侍从（Templum Officiates）；列于格伦迪尔随从名单，是审判庭战帮里的国教代表。官方短篇《Into the Shadows》写她经十六周航程抵舰，在圣梅塞利纳圣殿的回廊受训为演说者、诵读者与礼拜领祷人，不持武器，来此只为见证苦修、以言辞鼓舞士气。' },
       { h: '赎罪圣所', s: 0, p: '在哀星号主持赎罪圣所（Shrine Penitentax）：记录废弃者的苦修（Penance，成就式挑战）与功业，发放苦修奖励与「赫斯提亚的祝福」（Hestia\'s Blessings）；「救赎之路」版本把苦修系统扩写为叙事与奖励双轨。' },
-      { h: '在任务中', s: 0, p: '不是一线战士，而是战帮的信仰引导者：以 vox 为打击小队布道、激励士气；赎罪日（The Day of Atonement）等活动由她署名发文。' }
+      { h: '在任务中', s: 0, p: '不是一线战士，而是战帮的信仰引导者：以 vox 为打击小队布道、激励士气。Hab Dreyko 任务里她为被遗弃的居民请命、指挥投放「净洗药膏」；Enclavum Baross 一路为小队指路，并公开贬斥背叛康索拉将军的恩尼克·巴洛斯。' },
+      { h: '斩首远征与赎罪日', s: 0, p: 'SKULLS 2024 的「Hestia\'s Decollation Crusade 斩首远征」由她发起：以圣梅塞利纳斩下布朗克斯卫星腐化统治者头颅的「断头日」（Severance Day）为名，动员玩家靠爆头 / 斩首得分；这是游戏第一个限时活动（pilot），原定一周，后延长并追加两档奖励。「赎罪日」（The Day of Atonement）时她署名发信：贫民区被追回的口粮疑似污染，号召在圣梅塞利纳祭坛前祈祷、搜集圣髑。' },
+      { h: '受诅咒的深处', s: 1, p: '「受诅咒的深处」的迷你战役（Terrors of the Deep）三关是她的主线：Noble Prerogative 由梅尔克打头，查巴奎特家族的货场列车，据社区整理此后小队改向她汇报；Lords and Lies 她带队巡逻巴洛斯飞地，曼格林·马格莱夫爵士当面指控她经手的行动屡坏其好事、并威胁揭穿她的真实出身，随即喝下舰长布拉姆斯递来的茶毒发身亡——下毒的是布拉姆斯，哈洛薇特把命案压成「失踪」，普莱恩脱身；Honour among Thieves 里褴褛王想拿她的秘密要挟，被她叫军需官布鲁特制服，她随后摊牌：自己生来就是马格莱夫家族的人，「赫斯提亚·普莱恩」是入修会时取的名字。' },
+      { h: '身份与动机', s: 1, p: '马格莱夫家族（House Margrave）自 M36 起世袭莫比亚域的领主之位（Lord Moebian），现任家主是 Lord Constance Margrave。官方短篇《Into the Shadows》里，她直言「马格莱夫领主不比任何被他踩在脚下的贵族更好……特提姆必须被清洗」；她对玩家的问候语也警告「马格莱夫领主不是你的朋友」。她与现任家主不同路：回特提姆是为了铲除自家眼皮底下的腐败（清腐派：借控制水帮换取家族的效忠、逼水帮放缓对下巢的压榨），还是盯上了家主之位（夺位派），现有整理互相矛盾，官方未明说，两种都只作待核解读。' }
     ],
     relations: [
-      { id: 'grendyl', label: '随从' }
+      { id: 'grendyl', label: '随从' },
+      { id: 'rannick', label: '导师' },
+      { id: 'melk', label: '舰上同僚' },
+      { id: 'zola', label: '旧识' },
+      { id: 'brahms', label: '庇护 / 把柄' },
+      { id: 'hallowette', label: '命案善后' },
+      { id: 'brunt', label: '泄洪道差遣' },
+      { id: 'ragged-king', label: '泄洪道内共同支援' },
+      { id: 'sister-superior', label: '同属修会' }
     ],
-    missions: [],
-    updates: ['launch'],
-    sources: ['游戏内赎罪圣所与信任 1 对白', 'Fandom Darktide Wiki（Hestia Prine）', 'Lexicanum（随从名单）'],
-    note: '她负责的是哀星号赎罪圣所的苦修（Penance）系统，与可玩职业「见习修女」（Sister Novitiate）不是同一概念。',
+    missions: ['hab-dreyko', 'enclavum-baross', 'lords-and-lies', 'honour-among-thieves'],
+    updates: ['launch', 'path-of-redemption', 'decollation-crusade', 'day-of-atonement', 'depths-of-the-damned', 'sister-novitiate'],
+    sources: ['游戏内赎罪圣所与信任 1 对白', 'Fandom Darktide Wiki（Hestia Prine / Terror in the Depths）', '官方短篇《Into the Shadows》；Fatshark 公告；社区战役整理（1d6chan、Steam、JoPlaysGames）'],
+    note: '她负责的是哀星号赎罪圣所的苦修（Penance）系统，与可玩职业「见习修女」（Sister Novitiate）不是同一概念。「受诅咒的深处」三关的细节（指控、毒茶、身份独白）主要来自社区整理（1d6chan、Steam 讨论、JoPlaysGames 视频转述），原句待游戏内文本复核；毒死曼格林的是舰长布拉姆斯，不是普莱恩。',
     updated: '2026-12-18'
   },
   {
@@ -487,12 +505,14 @@ window.DB.characters.push(
     brief: '哀星号的准将、舰上高级货与「特殊订单」的实际经手人；和莫罗互相使绊。',
     sections: [
       { h: '身份', s: 0, p: '被称为「准将」（Commodore）与「艾丽斯夫人」；掌管舰上的高级货轮换（Commodore\'s Vestures），也替人倒腾「特殊订单」。' },
-      { h: '舰上关系', s: 1, p: '与莫罗长期互相嘲讽：她嫌莫罗的人挡了生意、乱扣她的货，莫罗嫌她抬价、倒卖军需；布拉姆斯会敲打她别忘了管事职责。对佐拉则是生意伙伴：给废弃者做额外训练，条件是「只要 Aquila 还在流动」。' }
+      { h: '舰上关系', s: 1, p: '与莫罗长期互相嘲讽：她嫌莫罗的人挡了生意、乱扣她的货，莫罗嫌她抬价、倒卖军需；布拉姆斯会敲打她别忘了管事职责。对佐拉则是生意伙伴：给废弃者做额外训练，条件是「只要 Aquila 还在流动」。' },
+      { h: '受诅咒的深处', s: 1, p: '据社区整理，曼格林·马格莱夫爵士在舰上中毒身亡后，是她把命案压成「失踪」，替布拉姆斯与普莱恩善后。' }
     ],
     relations: [
       { id: 'brahms', label: '上级' },
       { id: 'morrow', label: '冲突' },
-      { id: 'zola', label: '生意伙伴' }
+      { id: 'zola', label: '生意伙伴' },
+      { id: 'prine', label: '命案善后' }
     ],
     missions: [],
     updates: ['launch'],

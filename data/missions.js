@@ -426,9 +426,69 @@ window.DB.missions.push(
     obj: 'boss',
     brief: '战线下沉到巢都底层的泄洪道，直面「腐朽先知」。',
     sections: [{ h: '背景', s: 1, p: '随「受诅咒的深处」上线的新关卡，配套 Prophet of Decay Boss 与限时活动。官方关卡设计日志专门讲过 Spillway 的环境与视觉。' }],
-    keyFigures: [],
+    keyFigures: ['prine', 'ragged-king', 'rodin-karnak'],
     sources: ['Fatshark 官方公告（2026-09-29）', 'Spillway 关卡设计日志'],
-    note: 'obj 记 boss：终点是专属首领 Prophet of Decay（腐朽先知）；游戏正式七类目标里没有 boss 类，这里按「带首领终点的任务」记。',
-    updated: '2026-12-14'
+    note: 'obj 记 boss：终点是专属首领 Prophet of Decay（腐朽先知）；游戏正式七类目标里没有 boss 类，这里按「带首领终点的任务」记。本关另为「受诅咒的深处」迷你战役终章「Honour among Thieves（盗亦有道）」，由普莱恩带队（战役版另见同名条目）。',
+    updated: '2026-12-18'
+  },
+  {
+    id: 'noble-prerogative',
+    type: 'mission',
+    name: '贵族特权',
+    en: 'Noble Prerogative',
+    update: 'depths-of-the-damned',
+    zone: 'Metalfab 36 · 金属厂 36',
+    enemies: ['moebian-6th', 'admonition'],
+    mode: 'standard',
+    obj: 'assassination',
+    brief: '「受诅咒的深处」战役首关：随梅尔克查一列被指夹带违禁品的货场列车，牵出巴奎特家族的旧账。',
+    sections: [
+      { h: '背景', s: 1, p: '「Terrors of the Deep」迷你战役第一关，地图复用货运场 HL-17-36。多雷莉亚·巴奎特（Durellia Barquette）指认一列货场列车装违禁品；梅尔克查账后发现列车本就属于巴奎特家族，她承认一位亲戚曾与莫比安第六团有往来、后来被「处理」。兰尼克拿到把柄，暂留她一命。' },
+      { h: '口径', s: 0, p: '类型按 Fandom 记作 Assassination。Fandom 的战役页把多雷莉亚误写成 Durellia Margrave，其家族页与社区整理均作 Barquette。据社区整理，此役后小队改向普莱恩汇报。' }
+    ],
+    keyFigures: ['melk'],
+    sources: ['Fatshark 官方公告（2026-09-29）', 'Fandom Darktide Wiki（Terror in the Depths）', '社区整理（1d6chan、Steam 讨论）'],
+    note: '无官方中文译名：「Noble Prerogative」暂译「贵族特权」，待官方中文核对。关卡复用货运场，剧情为新版战役内容。',
+    updated: '2026-12-18'
+  },
+  {
+    id: 'lords-and-lies',
+    type: 'mission',
+    name: '领主与谎言',
+    en: 'Lords and Lies',
+    update: 'depths-of-the-damned',
+    zone: 'Throneside · 王座区',
+    enemies: ['moebian-6th', 'admonition'],
+    mode: 'standard',
+    obj: 'strike',
+    brief: '「受诅咒的深处」战役第二关：普莱恩带你巡逻巴洛斯飞地；舰上，曼格林·马格莱夫爵士的指控与一杯毒茶在等她。',
+    sections: [
+      { h: '背景', s: 1, p: 'Strike 小队与普莱恩进入巴洛斯飞地做战斗巡逻，舰长布拉姆斯与曼格林·马格莱夫爵士在旁喝茶。曼格林当面指控她经手的行动屡坏其好事（端了他的私人数据库、让尖塔 13 区的储备消失），威胁揭穿她的真实出身；随即喝下布拉姆斯递来的茶毒发身亡。下毒的是布拉姆斯，哈洛薇特把命案压成「失踪」，普莱恩脱身。' },
+      { h: '口径', s: 0, p: '类型按 Fandom 记作 Strike。曼格林是 House Margrave 的高阶代表、并非家主（家主为 Lord Constance Margrave）。关键人物布拉姆斯、曼格林尚无独立条目。战役细节主要来自社区整理，原句待游戏内文本复核。' }
+    ],
+    keyFigures: ['prine', 'brahms'],
+    sources: ['Fatshark 官方公告（2026-09-29）', 'Fandom Darktide Wiki（Terror in the Depths）', '社区整理（1d6chan、Steam 讨论、JoPlaysGames 视频）'],
+    note: '无官方中文译名：「Lords and Lies」暂译「领主与谎言」，待官方中文核对。关卡复用巴洛斯飞地；data/corpus 所收该页台词属于原版任务，不是本战役版。',
+    updated: '2026-12-18'
+  },
+  {
+    id: 'honour-among-thieves',
+    type: 'mission',
+    name: '盗亦有道',
+    en: 'Honour among Thieves',
+    update: 'depths-of-the-damned',
+    zone: 'Spillway',
+    enemies: ['moebian-6th', 'admonition'],
+    mode: 'boss',
+    obj: 'boss',
+    brief: '「受诅咒的深处」战役终章：随普莱恩下泄洪道，替褴褛王查水帮失踪案，并直面复活的「腐朽先知」。',
+    sections: [
+      { h: '战役', s: 1, p: '水帮在激流区深层接连失踪，褴褛王向兰尼克讨人情，普莱恩带队下泄洪道。褴褛王想拿她的秘密要挟，被她叫军需官布鲁特制服；她随后摊牌：自己生来就是马格莱夫家族的人，「赫斯提亚·普莱恩」是入修会时取的名字。终点竞技场里「腐朽先知」现身——正是借新躯壳复活的罗丁·卡纳克。战后兰尼克提到「枯萎兄弟会」正在扩散，打算请「专家」；随后登舰的 Steel Crucible 见习修女与此呼应。' },
+      { h: '口径', s: 0, p: '战役终章复用 Spillway 地图，普通任务板版本另见 spillway 条目。Fandom 把战役版类型记作 Assassination；终局是专属首领战，与 spillway 条目一致记 boss。剧情细节据社区整理，原句待复核。' }
+    ],
+    keyFigures: ['prine', 'ragged-king', 'brunt'],
+    sources: ['Fatshark 官方公告（2026-09-29）', 'Fandom Darktide Wiki（Terror in the Depths）', '社区整理（1d6chan、Steam 讨论、JoPlaysGames 视频）'],
+    note: '无官方中文译名：「Honour among Thieves」暂译「盗亦有道」，社区转述亦作「贼中荣誉」，待官方中文核对。',
+    updated: '2026-12-18'
   }
 );

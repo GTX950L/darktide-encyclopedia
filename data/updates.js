@@ -77,10 +77,10 @@ window.DB.updates.push(
     patch: '1.3.0',
     brief: '补完「废弃者」的身份叙事，扩展惩戒（Penance）系统。',
     sections: [
-      { h: '内容', s: 0, p: '以「赎罪」为主题的大版本，扩充惩戒进度与相关奖励，强化玩家角色从囚犯到审判庭成员的叙事线。' },
+      { h: '内容', s: 0, p: '以「赎罪」为主题的大版本，扩充惩戒进度与相关奖励，强化玩家角色从囚犯到审判庭成员的叙事线；新增赎罪圣所与苦修主管赫斯提亚·普莱恩（Hestia Prine），苦修奖励与「赫斯提亚的祝福」由她发放。' },
       { h: '备注', s: 0, p: '版本号未在公告中给出唯一值，标注为 1.2.x；补丁编号需按官方 patch notes 复核。' }
     ],
-    keyFigures: ['rannick', 'zola'],
+    keyFigures: ['rannick', 'zola', 'prine'],
     missions: [],
     related: ['orthus-offensive', 'secrets-of-machine-god'],
     sources: ['Fatshark 官方公告（2024-04）', 'Path of Redemption 补丁说明'],
@@ -253,17 +253,19 @@ window.DB.updates.push(
     date: '2026-09-29',
     sort: 20260929,
     mode: 'major',
-    patch: '1.12.x',
-    brief: 'Spillway 关卡与「腐朽先知」Boss 登场，战线下沉到巢都底层。',
+    patch: '1.13.0',
+    brief: '「Terrors of the Deep」迷你战役、Spillway 关卡与「腐朽先知」Boss 登场，战线下沉到巢都底层。',
     sections: [
-      { h: '内容', s: 1, p: '免费更新，新增 Spillway 关卡与 Prophet of Decay（腐朽先知）Boss，配套新武器与限时活动。' },
-      { h: '备注', s: 0, p: '职业条目单独收录：护教军、见习修女。' }
+      { h: '内容', s: 1, p: '免费更新，新增三关迷你战役「Terrors of the Deep」（Noble Prerogative / Lords and Lies / Honour among Thieves；前两关复用货运场与巴洛斯飞地，终章为新关卡 Spillway），以及 Spillway 关卡、Prophet of Decay（腐朽先知）Boss、新武器与限时活动。' },
+      { h: '战役', s: 1, p: '巴奎特家族与叛军的旧账（首关）与普莱恩的马格莱夫身份线（次关与终章）并行：曼格林·马格莱夫爵士在舰上指控普莱恩，喝下布拉姆斯递来的毒茶身亡、由哈洛薇特压成失踪；褴褛王被普莱恩叫布鲁特制服后配合调查；终章揭示「腐朽先知」是借新躯壳复活的罗丁·卡纳克，兰尼克随后提到「枯萎兄弟会」并准备请「专家」，与下一版本登舰的见习修女呼应。' },
+      { h: '备注', s: 0, p: '职业条目单独收录：护教军、见习修女。官方对战役名写法不一：1.13.0 补丁说明作 Terrors of the Deep，活动公告作 Terror in the Depths，官网文章作 Terrors in the Depths；三关与顺序一致。' }
     ],
-    keyFigures: ['grendyl'],
-    missions: ['spillway'],
-    related: ['beyond-the-hive', 'skitarii'],
-    sources: ['Fatshark 官方公告（2026-09-29）', 'Depths of the Damned 补丁说明'],
-    updated: '2026-12-14'
+    keyFigures: ['grendyl', 'prine', 'melk', 'ragged-king'],
+    missions: ['noble-prerogative', 'lords-and-lies', 'honour-among-thieves', 'spillway'],
+    related: ['beyond-the-hive', 'skitarii', 'sister-novitiate'],
+    sources: ['Fatshark 官方公告（2026-09-29）', 'Patch 1.13.0 补丁说明', 'Fandom Darktide Wiki（Terror in the Depths）'],
+    note: '补丁号按官方 Patch 1.13.0（旧记 1.12.x 有误）。战役三关的剧情细节与人物独白主要来自社区整理（1d6chan、Steam 讨论、JoPlaysGames 视频转述），原句待游戏内文本复核。',
+    updated: '2026-12-18'
   },
   {
     id: 'skitarii',

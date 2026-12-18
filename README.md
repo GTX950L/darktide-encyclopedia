@@ -33,7 +33,7 @@ darktide-encyclopedia/
 │  ├─ lines.js           精编台词（307 条，按 scene × who 标注，ref 标来源；中译齐全，进场景与人物抽屉）
 │  ├─ corpus/            全量公开台词语料（3666 条：任务 3151 / 舰上 438 / 活动 77；逐条带 Fandom 来源页 url；中译 330 条，其中标 `zhRef: 'bili'` 的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏，缺省标「中译待补」；由 scripts/collect_transcripts.js 生成，见 LICENSE-TRANSCRIPTS.md）
 │  ├─ quotes.js          加载界面箴言全量（325 条：现行 308 + 旧版 Gist 独有 17；英文原句 + 本站中译，逐条比对 Gist）
-│  ├─ en/*.js 英文覆盖层（9 个文件：codex / characters / updates / missions / zones / factions / classes / origins / scenes；9 类 229/229 条、372 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
+│  ├─ en/*.js 英文覆盖层（9 个文件：codex / characters / updates / missions / zones / factions / classes / origins / scenes；9 类 232/232 条、385 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
 │  ├─ updates.js         版本 / 剧情线 / 限时活动（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
 │  └─ characters.js      人物（32 条）
@@ -199,8 +199,9 @@ darktide-encyclopedia/
 - **v1.20（当前）** 台词库 Phase 1：新增 `scripts/collect_transcripts.js` 从 Fandom 公开转录采集全量 NPC 台词进 `data/corpus/`（3666 条：23 个任务页 3151 / 人物页 Vox Chatter 438 / 活动页 77，含 Herald of Admonition 64 条）；新增「台词库」视图（`#/corpus`，懒加载、任务/说话人/关键词筛选、50 条分页、逐条来源页链接）；语料校验接入 `validate.js`；新增 `LICENSE-TRANSCRIPTS.md`（英文原文 CC BY-SA 3.0、中译 CC BY-NC-SA 4.0）；已有中译 258 条，其余标注「中译待补」
 - **v1.20 补录（已完成）** 台词库中译对齐 B 站现成译文：抓取 B 站 UP 主 Raidenxe（Raidenxex1，mid 7993761）《人物志：军士长莫罗》专栏（cv41581266），与 Fandom "Sergeant Major Morrow" 页 Vox Chatter 分节逐条对齐（杜坎 14 / 海德昂 10 / 哈洛薇特 35 / 马佐齐 10 / 梅尔克 12 / 凯克斯 8 / 兰尼克 32 / 塞福尼 2，共 123 条）；新增中译 72 条（另 51 条原有），hub 中译 111→183，全量 258→330；语料新增 `zhRef` 字段，台词库逐条标「中译：B站整理」；`collect_transcripts.js` 重跑保留语料既有中译与 `zhRef`；Zola 小节 13 条专栏未译、杜坎余 17 条与兰尼克余 3 条专栏略过，仍待译
 - **v1.20 勘误（已完成）** 赫斯提亚·普莱恩（Prine）条目职能补正：她是哀星号赎罪圣所（Shrine Penitentax）的圣梅塞利纳修女，负责记录废弃者的苦修（Penance）与成就、发放苦修奖励与「赫斯提亚的祝福」；改为「身份 / 赎罪圣所 / 在任务中」3 段并同步英文覆盖（sections 370→372），删除旧注「职能细节待核」
+- **v1.20 人物补录（已完成）** 普莱恩（Prine）事迹补全：`data/characters.js` 由 3 段扩为 6 段（身份补官方短篇《Into the Shadows》来途；在任务中补 Hab Dreyko、Enclavum Baross 表现；新增「斩首远征与赎罪日」「受诅咒的深处」「身份与动机」），关系 1→9 条（兰尼克 / 梅尔克 / 佐拉 / 布拉姆斯 / 哈洛薇特 / 布鲁特 / 褴褛王 / 上级修女，关联人物同步反向关系），相关任务 0→4、相关版本 1→6；布拉姆斯、哈洛薇特、布鲁特各补「受诅咒的深处」段；新增三关战役任务条目 Noble Prerogative（贵族特权）/ Lords and Lies（领主与谎言）/ Honour among Thieves（盗亦有道），`depths-of-the-damned` 补战役段与关联任务、补丁号勘误 1.12.x→1.13.0、关键人物补普莱恩 / 梅尔克 / 褴褛王；英文层同步（232/232、385 段 sections）；战役细节按社区整理标注待核，毒茶口径为「布拉姆斯下毒、哈洛薇特掩盖、普莱恩受益」
 
-当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 25 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 330，其中 B 站整理 133）· 箴言 325 · 关系 70 条 · 英文覆盖 229/229（9 类 100%，372 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 28 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 330，其中 B 站整理 133）· 箴言 325 · 关系 84 条 · 英文覆盖 232/232（9 类 100%，385 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 
