@@ -480,6 +480,82 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
 [data-theme="dark"] .wpool li b{color:#e2ecf7}
 [data-theme="dark"] .wpool .wen{color:#8194ab}
 @media (max-width:720px){.dmg-table td:first-child,.dmg-table th:first-child{position:static}}
+/* ===== v1.25 交互与视觉打磨（浅色为主，深色同步覆盖） ===== */
+body{background:linear-gradient(180deg,#e9f2fc 0,#f3f8fd 260px,var(--bg) 600px) no-repeat,var(--bg)}
+[data-theme="dark"] body{background:var(--bg)}
+.mark{box-shadow:0 6px 16px rgba(11,87,164,.24),inset 0 1px 0 rgba(255,255,255,.35)}
+h1{letter-spacing:.6px}
+/* 导航：当前页软性渐变底 + 悬停底 */
+nav button{border-radius:8px 8px 0 0}
+nav button:hover{color:var(--ink);background:rgba(30,136,229,.055)}
+nav button.on{background:linear-gradient(180deg,rgba(30,136,229,.12),rgba(30,136,229,0))}
+[data-theme="dark"] nav button:hover{background:rgba(99,169,239,.09)}
+[data-theme="dark"] nav button.on{background:linear-gradient(180deg,rgba(99,169,239,.18),transparent)}
+/* 卡片：悬停 / 按下 */
+.card{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover{border-color:#bdd5ef;box-shadow:0 10px 24px rgba(16,40,74,.10)}
+.card:active{transform:translateY(0);box-shadow:var(--sh)}
+[data-theme="dark"] .card:hover{border-color:#3a5678;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+/* 构筑卡：近战 / 远程武器一行 */
+.wline{margin:0 0 2px;font-size:12px;color:#5b7090;line-height:1.6;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}
+.wline .ws{font-size:10.5px;color:#7b90aa;background:#f3f7fc;border:1px solid #e6eef8;border-radius:3px;padding:0 4px;line-height:1.5}
+[data-theme="dark"] .wline{color:#a9bccf}
+[data-theme="dark"] .wline .ws{color:#8194ab;background:#1a2534;border-color:#2a3748}
+/* 筛选 chip：计数角标 / 重置 / 小号 */
+.chip{transition:background .15s,border-color .15s,color .15s}
+.chip .cn{font-size:11px;color:#93a5bd;margin-left:4px;font-variant-numeric:tabular-nums}
+.chip.on .cn{color:#5b8cc4}
+.chip.reset{color:var(--brand);border-style:dashed;background:#fff}
+.chip.reset:hover{background:#f2f8ff;border-color:#a9cdf0}
+.chip.sm{font-size:12px;padding:3px 9px}
+[data-theme="dark"] .chip .cn{color:#8194ab}
+[data-theme="dark"] .chip.on .cn{color:#8ec5ff}
+[data-theme="dark"] .chip.reset{background:#141e2b;border-color:#2f6696}
+/* 小节标题：品牌色竖标 */
+.bsec h4,.sec h4{position:relative;padding-left:9px}
+.bsec h4::before,.sec h4::before{content:"";position:absolute;left:0;top:.4em;width:3px;height:.95em;border-radius:2px;background:linear-gradient(180deg,var(--brand2),var(--brand))}
+/* 表格斑马纹 */
+table.mech tbody tr:nth-child(even) td{background:#f8fbff}
+.about table tr:nth-child(even) td{background:rgba(30,136,229,.035)}
+[data-theme="dark"] table.mech tbody tr:nth-child(even) td{background:#182331}
+[data-theme="dark"] .about table tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+/* 抽屉：顶部品牌条 / 细滚动条 / 可聚焦 */
+.drawer{outline:none}
+.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--brand),var(--brand2) 55%,#63b3f0)}
+.d-head{padding-top:21px}
+.d-body{scrollbar-width:thin;scrollbar-color:#c9d9ec transparent}
+.d-body::-webkit-scrollbar{width:9px}
+.d-body::-webkit-scrollbar-track{background:transparent}
+.d-body::-webkit-scrollbar-thumb{background:#cfdcec;border-radius:9px;border:2px solid #fff}
+.d-body::-webkit-scrollbar-thumb:hover{background:#b7cae3}
+[data-theme="dark"] .d-body{scrollbar-color:#2f4057 transparent}
+[data-theme="dark"] .d-body::-webkit-scrollbar-thumb{background:#2c3e55;border-color:#121a25}
+/* 观感小件 */
+.empty{padding:44px 20px;border:1px dashed var(--line);border-radius:12px;background:#fbfdff}
+[data-theme="dark"] .empty{background:#121b27;border-color:#26303f}
+.topbtn{transition:transform .16s,border-color .16s,box-shadow .16s}
+.topbtn:hover{transform:translateY(-1px);border-color:#b9cfe8;box-shadow:0 8px 18px rgba(16,40,74,.18)}
+/* 关于页：页内目录 */
+.about h2{scroll-margin-top:112px}
+.toc{margin:0 0 20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh)}
+.toc b{display:block;font-size:11.5px;color:#8296b0;font-weight:500;letter-spacing:.4px;margin:0 0 7px}
+.toc .toclist{display:flex;flex-wrap:wrap;gap:6px}
+.toc button{font-size:12.5px;border:1px solid #dbe7f4;border-radius:6px;padding:3px 9px;background:#fafdff;color:#25537f;transition:.15s}
+.toc button:hover{background:#eef6fe;border-color:#a9cdf0}
+[data-theme="dark"] .toc button{background:#17283b;border-color:#2a3f57;color:#9cc9f5}
+[data-theme="dark"] .toc button:hover{background:#1d334b;border-color:#3d6b98}
+[data-theme="dark"] .toc b{color:#8194ab}
+/* 搜索：全站无命中提示 */
+.nohit{margin:0 0 12px;padding:9px 12px;border:1px dashed #d6e2f1;border-radius:8px;background:#fbfdff;color:#5c6d86;font-size:12.5px;line-height:1.65}
+.nohit b{color:var(--brand);font-weight:500}
+[data-theme="dark"] .nohit{background:#121b27;border-color:#26303f;color:#a9bccf}
+/* 移动端：加大可点区域 */
+@media (max-width:720px){
+  .chip{padding:7px 13px}
+  nav button{padding:11px 13px}
+  .toc button{padding:6px 11px}
+  .hitlist button{padding:5px 10px}
+}
 </style>
 </head>
 <body>
@@ -490,11 +566,11 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.24</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.25</p>
     </div>
     <div class="head-tools">
-      <div class="search">
-        <input id="q" type="search" placeholder="搜人物 / 英文 / 拼音 / 版本 / 任务" autocomplete="off">
+      <div class="search" role="search">
+        <input id="q" type="search" aria-label="搜索全站" placeholder="搜人物 / 英文 / 拼音 / 版本 / 任务" autocomplete="off">
         <kbd>/</kbd>
         <button class="qclear" id="qclear" hidden aria-label="清空搜索" title="清空搜索">×</button>
       </div>
@@ -509,13 +585,13 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   </div>
 </header>
 
-<nav id="nav"></nav>
+<nav id="nav" aria-label="栏目导航"></nav>
 <main id="app"></main>
 <noscript><div class="wrap" style="padding-top:24px"><div class="card"><b>本站正文由 JavaScript 渲染。</b>请启用 JavaScript 后刷新；也可直接查看 GitHub 仓库 <code>data/</code> 目录下的数据文件（<code>https://github.com/GTX950L/darktide-encyclopedia</code>）。</div></div></noscript>
 
 <button class="topbtn" id="topBtn" hidden aria-label="回到顶部" title="回到顶部">↑</button>
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="条目详情">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="条目详情" tabindex="-1">
   <button class="d-close" id="dclose" aria-label="关闭">×</button>
   <div class="d-head" id="dhead"></div>
   <div class="d-body" id="dbody"></div>
@@ -856,27 +932,40 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     const stale = bStale(b);
     const envs = (b.env||[]).map(e => `<span class="tag">${esc(envZh(e))}</span>`).join('');
     const rankTag = b.rank ? `<span class="tag h40">${esc(b.rank)}</span>` : '';
+    const wline = ['melee','ranged'].map(sl => {
+      const c = b.kit && b.kit[sl];
+      const wid = c ? c.mark : (((wmap[b.weapons && b.weapons[sl]] || {}).marks) || [])[0];
+      if(!wid) return '';
+      const lab = LANG === 'en' ? (sl === 'melee' ? 'Melee' : 'Ranged') : (sl === 'melee' ? '近' : '远');
+      return `<span class="ws">${lab}</span><span>${esc(wname(wid))}</span>`;
+    }).join('');
     return `<button class="card" style="--lc:var(--brand)" data-kind="b" data-id="${esc(b.id)}">
       <div class="card-top"><span class="badge">${esc(b.badge||'构')}</span>
         <span class="loyal">${esc(b.role)}</span></div>
       <h3>${esc(b.name)}</h3>
       <p class="en">${esc(b.en)}</p>
       <p class="brief">${esc(b.brief)}</p>
+      ${wline ? `<p class="wline">${wline}</p>` : ''}
       <div class="tags">${rankTag}${envs}<span class="tag">v${esc(b.patch)}</span>${stale ? '<span class="stale-flag">待复核</span>' : ''}</div>
     </button>`;
   }
   function viewBuilds(){
     const en = LANG === 'en';
-    const list = DB.builds.filter(b => match(b)
-      && (state.buildClass === 'all' || b.class === state.buildClass)
+    const pool = DB.builds.filter(match);
+    const nAll = pool.length;
+    const nOf = fn => pool.filter(fn).length;
+    const list = pool.filter(b =>
+      (state.buildClass === 'all' || b.class === state.buildClass)
       && (state.buildEnv === 'all' || (b.env||[]).includes(state.buildEnv))
       && (state.buildRole === 'all' || b.role === state.buildRole));
-    const clsChips = [`<button class="chip ${state.buildClass==='all'?'on':''}" data-bclass="all">${en?'All':'全部'}</button>`]
-      .concat(DB.classes.map(k => `<button class="chip ${state.buildClass===k.id?'on':''}" data-bclass="${esc(k.id)}">${esc(k.name)}</button>`)).join('');
-    const envChips = [`<button class="chip ${state.buildEnv==='all'?'on':''}" data-benv="all">${en?'All':'全部'}</button>`]
-      .concat(ENV_ORDER.map(id => `<button class="chip ${state.buildEnv===id?'on':''}" data-benv="${esc(id)}">${esc(envZh(id))}</button>`)).join('');
-    const roleChips = [`<button class="chip ${state.buildRole==='all'?'on':''}" data-brole="all">${en?'All':'全部'}</button>`]
-      .concat(ROLES.map(r => `<button class="chip ${state.buildRole===r?'on':''}" data-brole="${esc(r)}">${esc(r)}</button>`)).join('');
+    const dirty = state.buildClass !== 'all' || state.buildEnv !== 'all' || state.buildRole !== 'all';
+    const resetBtn = dirty ? `<button class="chip reset" data-bfreset="1">${en?'Reset filters':'重置筛选'}</button>` : '';
+    const clsChips = [`<button class="chip ${state.buildClass==='all'?'on':''}" data-bclass="all">${en?'All':'全部'}<span class="cn">${nAll}</span></button>`]
+      .concat(DB.classes.map(k => `<button class="chip ${state.buildClass===k.id?'on':''}" data-bclass="${esc(k.id)}">${esc(k.name)}<span class="cn">${nOf(b => b.class === k.id)}</span></button>`)).join('');
+    const envChips = [`<button class="chip ${state.buildEnv==='all'?'on':''}" data-benv="all">${en?'All':'全部'}<span class="cn">${nAll}</span></button>`]
+      .concat(ENV_ORDER.map(id => `<button class="chip ${state.buildEnv===id?'on':''}" data-benv="${esc(id)}">${esc(envZh(id))}<span class="cn">${nOf(b => (b.env||[]).includes(id))}</span></button>`)).join('');
+    const roleChips = [`<button class="chip ${state.buildRole==='all'?'on':''}" data-brole="all">${en?'All':'全部'}<span class="cn">${nAll}</span></button>`]
+      .concat(ROLES.map(r => `<button class="chip ${state.buildRole===r?'on':''}" data-brole="${esc(r)}">${esc(r)}<span class="cn">${nOf(b => b.role === r)}</span></button>`)).join('') + resetBtn;
     const intro = en
       ? `<div class="patchnote"><b>Builds</b> · Community-informed recommendations frozen to a patch snapshot. Currently Chinese-only; values are tied to the card's patch and may be marked “pending review” after a new patch.</div>`
       : `<div class="patchnote"><b>构筑 = 建议层 · 补丁快照</b>：每张卡标明适用补丁与核对日期；数值只收进「数值速查」并逐条带来源；补丁前进即整卡标 <span class="stale-flag">待复核</span>。点开卡片进<b>1.14 完整树加点模拟器</b>（全 8 职业，共 27 张卡：每职业 3–4 套，含 <b>Havoc 40 专项</b>，全 8 职业各 1 套）：点节点加点 / 取消，按真实树规则校验（须与已选相连、前置齐全、互斥组限选、30 点上限）；悬停看节点机制详解；卡内「加点理由」逐条解释为什么这么点。</div>`;
@@ -1227,15 +1316,20 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   }
   function viewWeapons(){
     const en = LANG === 'en';
-    const list = WLIB.weapons.filter(w => match(w)
-      && (state.wClass === 'all' || (w.classes||[]).includes(state.wClass))
+    const pool = WLIB.weapons.filter(match);
+    const nAll = pool.length;
+    const nOf = fn => pool.filter(fn).length;
+    const list = pool.filter(w =>
+      (state.wClass === 'all' || (w.classes||[]).includes(state.wClass))
       && (state.wSlot === 'all' || w.slot === state.wSlot)
       && (state.wFamily === 'all' || w.family === state.wFamily));
-    const clsChips = [`<button class="chip ${state.wClass==='all'?'on':''}" data-wclass="all">${en?'All':'全部'}</button>`]
-      .concat(DB.classes.map(k => `<button class="chip ${state.wClass===k.id?'on':''}" data-wclass="${esc(k.id)}">${esc(k.name)}</button>`)).join('');
-    const slotChips = [`<button class="chip ${state.wSlot==='all'?'on':''}" data-wslot="all">${en?'All':'全部'}</button>`,
-      `<button class="chip ${state.wSlot==='melee'?'on':''}" data-wslot="melee">${en?'Melee':'近战'}</button>`,
-      `<button class="chip ${state.wSlot==='ranged'?'on':''}" data-wslot="ranged">${en?'Ranged':'远程'}</button>`].join('');
+    const dirty = state.wClass !== 'all' || state.wSlot !== 'all' || state.wFamily !== 'all';
+    const resetBtn = dirty ? `<button class="chip reset sm" data-wfreset="1">${en?'Reset filters':'重置筛选'}</button>` : '';
+    const clsChips = [`<button class="chip ${state.wClass==='all'?'on':''}" data-wclass="all">${en?'All':'全部'}<span class="cn">${nAll}</span></button>`]
+      .concat(DB.classes.map(k => `<button class="chip ${state.wClass===k.id?'on':''}" data-wclass="${esc(k.id)}">${esc(k.name)}<span class="cn">${nOf(w => (w.classes||[]).includes(k.id))}</span></button>`)).join('');
+    const slotChips = [`<button class="chip ${state.wSlot==='all'?'on':''}" data-wslot="all">${en?'All':'全部'}<span class="cn">${nAll}</span></button>`,
+      `<button class="chip ${state.wSlot==='melee'?'on':''}" data-wslot="melee">${en?'Melee':'近战'}<span class="cn">${nOf(w => w.slot === 'melee')}</span></button>`,
+      `<button class="chip ${state.wSlot==='ranged'?'on':''}" data-wslot="ranged">${en?'Ranged':'远程'}<span class="cn">${nOf(w => w.slot === 'ranged')}</span></button>`].join('');
     const famOpts = [`<option value="all">${en?'All families':'全部武器族'}</option>`]
       .concat(WLIB.families.map(f => `<option value="${esc(f.id)}" ${state.wFamily===f.id?'selected':''}>${esc(en ? f.en : f.zh)} (${(f.weapons||[]).length})</option>`)).join('');
     const meta = WLIB.meta || {};
@@ -1245,7 +1339,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     return `${intro}
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Class':'职业'}</span>${clsChips}</div>
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Slot':'槽位'}</span>${slotChips}</div>
-      <div class="corpus-bar"><select id="wfSel" class="csel">${famOpts}</select><span class="meta-line">${en ? `${list.length} weapons` : `共 ${list.length} 把武器`}${state.q ? ` · ${en?'query':'关键词'}「${esc(state.q)}」` : ''}</span></div>
+      <div class="corpus-bar"><select id="wfSel" class="csel">${famOpts}</select><span class="meta-line">${en ? `${list.length} weapons` : `共 ${list.length} 把武器`}${state.q ? ` · ${en?'query':'关键词'}「${esc(state.q)}」` : ''}</span>${resetBtn}</div>
       <div class="grid">${list.map(weaponCard).join('')}</div>
       ${list.length ? '' : `<div class="empty"><b>${en?'No matching weapons':'没有匹配的武器'}</b>${en?'Try another class / slot / family, or clear the keyword.':'换个职业、槽位或武器族，或清空关键词。'}</div>`}`;
   }
@@ -1335,8 +1429,9 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   function viewChars(){
     if (LANG === 'en') return viewCharsEN();
     const list = DB.characters.filter(c => match(c) && (state.camp==='all' || c.camp===state.camp));
+    const cpool = DB.characters.filter(match);
     const chips = ['all','ordo','chaos','civil'].map(k =>
-      `<button class="chip ${state.camp===k?'on':''}" data-camp="${k}">${k==='all'?'全部':CAMP[k].label}</button>`).join('');
+      `<button class="chip ${state.camp===k?'on':''}" data-camp="${k}">${k==='all'?'全部':CAMP[k].label}<span class="cn">${k==='all'?cpool.length:cpool.filter(c=>c.camp===k).length}</span></button>`).join('');
     return `<div class="filters">${chips}</div>
       <p class="meta-line">共 ${list.length} 位人物${state.q?` · 关键词「${esc(state.q)}」`:''}</p>
       <div class="grid">${list.map(charCard).join('')}</div>
@@ -1399,9 +1494,13 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     const en = LANG === 'en';
     const cats = en ? [{k:'all',label:'All'},{k:'enemy',label:'Enemies'},{k:'term',label:'Terms'}]
                     : [{k:'all',label:'全部'},{k:'enemy',label:'敌人'},{k:'term',label:'术语'}];
-    const chips = cats.map(c =>
+    let chips = cats.map(c =>
       `<button class="chip ${state.codexCat===c.k?'on':''}" data-cat="${c.k}">${c.label}</button>`).join('');
     const list = DB.codex.filter(x => match(x) && (state.codexCat==='all' || x.category===state.codexCat));
+    // 计数角标：区分「全部」勾选态的基数
+    const xpool = DB.codex.filter(match);
+    const xcount = k => k === 'all' ? xpool.length : xpool.filter(x => x.category === k).length;
+    chips = cats.map(c => `<button class="chip ${state.codexCat===c.k?'on':''}" data-cat="${c.k}">${c.label}<span class="cn">${xcount(c.k)}</span></button>`).join('');
     return `<div class="filters">${chips}</div>
       <p class="meta-line">${en ? `${list.length} entries · Enemies list identification traits only, not numbers (numbers change with patches)` : `共 ${list.length} 条 · 敌人只写识别特征，不写数值（数值随补丁变动）`}</p>
       <div class="grid">${list.map(codexCard).join('')}</div>
@@ -1560,18 +1659,29 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   function viewAbout(){
     if (LANG === 'en') return viewAboutEN();
     return `<div class="about">
-      <h2>这是什么</h2>
+      <div class="toc"><b>本页目录</b><div class="toclist">
+        <button data-toc="sec-about">这是什么</button>
+        <button data-toc="sec-timeline">两条时间线</button>
+        <button data-toc="sec-scope">收录口径</button>
+        <button data-toc="sec-builds">构筑栏目</button>
+        <button data-toc="sec-spoiler">剧透分级</button>
+        <button data-toc="sec-data">当前数据</button>
+        <button data-toc="sec-roadmap">版本路线</button>
+        <button data-toc="sec-changelog">变更记录</button>
+        <button data-toc="sec-eng">工程与访问</button>
+      </div></div>
+      <h2 id="sec-about">这是什么</h2>
       <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的人物与剧情索引，范围限定在<b>亚托玛主星的莫比亚域</b>：哀星号上的审判庭战帮、莫比亚第六团与告诫会。不做整个 40K 宇宙的通用百科。</p>
       <p>条目以文字排版为主、不使用位图。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。<b>构筑栏的天赋树是唯一图形</b>：全 8 职业 1.14 完整树，由 <code>data/trees.js</code> 的坐标 / 连线 / 机制摘要现场生成内联 SVG（不截游戏界面、不用社区图片、无外链位图），已选路径高亮；<b>点节点可加点 / 取消</b>并按真实树规则（相邻、前置、互斥组、30 点）校验，<b>悬停或键盘聚焦节点弹出机制详解</b>（点节点也可在下方固定面板看）。节点中文名为暂译、坐标与连线取自社区 1.14 树数据，待对照游戏内校核。</p>
 
-      <h2>两条时间线，不要混用</h2>
+      <h2 id="sec-timeline">两条时间线，不要混用</h2>
       <table>
         <tr><th style="width:130px">时间线</th><th>用法</th></tr>
         <tr><td>现实时间线</td><td>版本更新按上线日期排序（2022-11-30 本体 → 2026-12-07 见习修女职业），剧情页与时间轴用这条</td></tr>
         <tr><td>游戏内时间</td><td>官方未给出可用的精确年份，本站不填写、不推断；涉及年份一律写「版本」而不是「某年」</td></tr>
       </table>
 
-      <h2>收录口径</h2>
+      <h2 id="sec-scope">收录口径</h2>
       <table>
         <tr><th style="width:110px">优先级</th><th>信源</th><th style="width:150px">用法</th></tr>
         <tr><td>1</td><td>Fatshark 官方公告、补丁说明、游戏内台词与简报</td><td>基准事实</td></tr>
@@ -1582,7 +1692,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       <p>未确认的传闻写进 <code>note</code>，不进正文；同一概念全站只用一个叫法。译名优先官方中文，缺失时用通行译名并标注。</p>
       <p>构筑栏另用一层<b>建议口径</b>：玩家社区（GamesLantern / Fextralife / r/DarkTide / Fatshark 官方论坛 / B站专栏 / 补丁追踪站）用于学习机制、归纳流派与术语对照，链接只进 <code>refs</code>（只作线索，不计入信源权威性，不摘抄正文）；写进卡片的数值必须回落到游戏内描述或官方补丁说明。</p>
 
-      <h2>构筑栏目（建议层 · 补丁快照）</h2>
+      <h2 id="sec-builds">构筑栏目（建议层 · 补丁快照）</h2>
       <table>
         <tr><th style="width:150px">项</th><th>口径</th></tr>
         <tr><td>数值规则</td><td>构筑 = 带补丁版本的推荐，不是跨版本事实：每张卡标明适用补丁 <code>patch</code> 与核对日期 <code>checked</code>；机制数值只进「数值速查」<code>mechanics</code> 并逐条带来源（游戏内描述 / 官方补丁优先），正文不复述数字。补丁前进即整卡标「待复核」（琥珀提示条，旧值不自动删）。</td></tr>
@@ -1595,7 +1705,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>不做</td><td>不写无来源的数值、不跨补丁混用数值、不截游戏界面、不做强度榜；本站不自行解包游戏文件——武器库取自社区已公开的解包归档（1.14.2 解锁表 / 1.14.3 特性计算值），来源与版本列在 <code>meta.sources</code>。</td></tr>
       </table>
 
-      <h2>剧透分级</h2>
+      <h2 id="sec-spoiler">剧透分级</h2>
       <table>
         <tr><th style="width:70px">等级</th><th>内容</th><th style="width:170px">默认</th></tr>
         <tr><td>0</td><td>身份、所属、登场版本、系统设定</td><td>始终显示</td></tr>
@@ -1604,11 +1714,11 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       </table>
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
-      <h2>当前数据</h2>
+      <h2 id="sec-data">当前数据</h2>
       <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length}（均带结构化配装 <code>kit</code>：${DB.builds.filter(b=>b.kit).length} 卡 / ${DB.builds.filter(b=>b.kit).length*2} 槽，每槽 2 祝福 + 2 专长，名称取自武器库池并逐条校验）· 武器库 ${WLIB.weapons.length} 把（${WLIB.families.length} 家族；含 1.14 见习修女 8 把新武器，1.14 快照待实测校核；伤害表 ${WLIB.weapons.filter(w=>w.dmg).length} 把 = 6 类甲 × 4 命中类型，明细首次打开武器时懒加载）· 天赋树 ${Object.keys(TREES).length}（全 8 职业 1.14 完整树 · 节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)} / 连线 ${Object.values(TREES).reduce((n,t)=>n+(t.edges||[]).length,0)}）· 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
       <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
 
-      <h2>版本路线</h2>
+      <h2 id="sec-roadmap">版本路线</h2>
       <table>
         <tr><th style="width:88px">版本</th><th>范围</th><th style="width:70px">状态</th></tr>
         <tr><td>v0.1</td><td>框架 + 启动校验 + 五视图</td><td>已完成</td></tr>
@@ -1643,12 +1753,14 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵 / 狂信徒 / 巢都渣滓 3 张 H40 卡，原有 5 张 Havoc 卡补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场）→ 8 职业各 1 套；卡片 / 抽屉显示 H40 标签，搜索支持 H40 / 浩劫</td><td>已完成</td></tr>
         <tr><td>v1.23</td><td><b>全量武器库</b>：新增「武器」视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>，视图 14→15）；140 把型号 / 75 武器族，职业解锁等级、闪避上限、特殊攻击、伤害速查（132 把 × 6 类甲 × 4 命中类型）、祝福池 724 条（T4）、通用专长池 36 条；明细懒加载</td><td>已完成</td></tr>
         <tr><td>v1.24</td><td><b>构筑 × 武器库打通</b>：27 张构筑卡补结构化配装 <code>kit</code>（每卡 2 槽 × 型号 / 2 祝福 / 2 专长，名称取自武器库池并逐条校验）；词表收 22 把（只留被构筑引用的武器，<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐）；抽屉新增「配装推荐」区块（型号可点进武器抽屉），武器抽屉新增「用于构筑」回链；补满 2 张低点卡至 30 点、5 套换装对齐、修 1 处祝福名矛盾与 3 处陈旧词条名</td><td>已完成</td></tr>
-        <tr><td>v1.25</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.25</td><td><b>交互与视觉打磨</b>：浅色背景渐变与导航悬停 / 选中态、卡片悬停与按压反馈、小节竖标、表格斑马纹、抽屉顶部品牌条与细滚动条、回到顶部悬停；构筑卡卡片补近战 / 远程型号行；筛选 chip 计数角标与「重置筛选」（构筑 / 武器），人物立场与词条分类也带计数；关于页中英页内目录（平滑滚动定位）；全站搜索无命中提示；抽屉打开后聚焦与 ARIA 补齐；移动端 chip / 导航 / 目录按钮可点区域加大</td><td>已完成</td></tr>
+        <tr><td>v1.26</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
-      <h2>变更记录</h2>
+      <h2 id="sec-changelog">变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.25</td><td>交互与视觉打磨（不改数据口径，只改 <code>index.html</code> 样式 / 交互与 <code>README.md</code>）：<code>index.html</code> 新增 v1.25 样式块（浅色为主、深色同步覆盖）——<code>body</code> 顶部浅蓝渐变、导航按钮圆角与 hover / 选中底、<code>.card</code> 悬停描边与上浮（按压回落）、<code>.bsec h4</code> / <code>.sec h4</code> 左侧品牌色竖标、机制表与关于页表格斑马纹、抽屉顶部 3px 品牌渐变条与细滚动条、<code>.empty</code> 空状态虚线卡片、<code>.topbtn</code> 悬停、移动端 chip / 导航 / 目录按钮加大内边距；构筑卡卡片在摘要与标签之间新增 <code>.wline</code> 武器行（从 <code>kit.mark</code> 取型号名，回退构筑词表）；构筑筛选三行 chip 加计数角标 <code>.cn</code>（按当前关键词过滤后的池计数）、任一筛选非「全部」时出现「重置筛选」<code>.chip.reset</code>（<code>data-bfreset</code>，不动模拟器的 <code>data-breset</code> / <code>data-bclear</code>）；武器视图职业 / 槽位 chip 加计数并有「重置筛选」（<code>data-wfreset</code>，同时清空武器族下拉）；人物立场 / 词条分类 chip 加计数；关于页中文 9 节、英文 7 节加 <code>id</code> 与顶部 <code>.toc</code> 页内目录（<code>data-toc</code> 平滑滚动、<code>scroll-margin-top</code> 避开吸顶导航）；搜索无命中时顶部显示 <code>.nohit</code> 提示（试拼音 / 英文 / Esc 清空，台词库视图除外）；抽屉 <code>role="dialog" aria-modal="true" tabindex="-1"</code>，打开后 <code>focus({preventScroll:true})</code>、关闭仍归还焦点；搜索框 <code>role="search"</code> 与 <code>aria-label</code>；中英副标题、关于页版本路线 / 变更记录 / <code>.updated</code> 与 README 同步到 v1.25</td></tr>
         <tr><td>v1.24</td><td>构筑与武器库打通（按全项目审计报告 P0 / P1 / P2 全部修复）：27 张构筑卡补结构化配装 <code>kit</code>（每卡 <code>melee</code> / <code>ranged</code> 各 <code>{ mark, bless[2], perk[2] }</code>，<code>mark</code> 取武器库型号 id，祝福 / 专长名取该型号祝福池与槽位专长池的 <code>k</code>）；<code>data/weapons.js</code> 词表由 16 条重写为 22 条（只留被构筑引用的武器，<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐）；<code>schema.js</code> 加词表校验与 <code>validateBuildKits</code>（配装逐条对武器库 / 明细细表校验），<code>scripts/validate.js</code> 输出「27 卡 / 54 槽 / 祝福 108 / 专长 108；errors 0 / warns 0」；构筑抽屉新增「配装推荐（型号 / 祝福 / 专长）」区块，型号可点进 <code>#/w/&lt;mark&gt;</code> 武器抽屉；武器抽屉底部新增「用于构筑」回链（<code>#/b/&lt;id&gt;</code>，标槽位）；搜索纳入 <code>kit</code> 型号名 / 祝福 / 专长；<code>wname</code> 兼容武器库型号名；审计修复：老兵动力剑卡补满 30 点（职责与荣耀 / 神射手 / 近距击杀区 / 掷弹兵）、狂信徒开膛剑卡补满 30 点（灾祸 / 坚忍信仰 / 恢复信仰 / 狂徒 / 我不倒下）、狂信徒「动力剑 · 炽热暴击」改名「圣物剑 · 金级漩涡 炽热暴击」并重写与殉道矛盾的文案与 why（含所选全部节点）、护教军红线电容卡改电流步枪并修错述、欧格林弹幕卡改动力锤、仲裁官孤狼卡改处决者霰弹枪并澄清机械獒系 3 点、巢都渣滓秃鹫卡改毒针手枪、见习修女信标卡改手持喷火器、3 处陈旧祝福 / 专长名改池内规范、渣滓肾上腺素卡分线名去多余空格；每卡 <code>revs</code> 追加 v1.24 条目；README / 关于页 / 副标题同步（副标题 v1.24）</td></tr>
         <tr><td>v1.23</td><td>全量武器库：新增「武器」视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>，视图 14→15）——<code>data/weapon-library.js</code> 收全 140 把型号 / 75 武器族（含 1.14 见习修女 8 把新武器；可用职业与解锁等级、闪避上限、特殊攻击、数据模板），<code>data/weapon-details.js</code> 懒加载（132 把伤害速查：6 类甲 × 4 命中类型，命中类型 tab 切换；祝福池 724 条 T4；通用专长池 36 条 = 远程 17 / 近战 19；修女新武器无伤害表时显示占位、不编造）；卡片按职业 / 近战远程 / 武器族筛选，抽屉 6 个版块（基础信息 / 特殊攻击 / 伤害速查 / 祝福池 / 通用专长池 / 来源与口径）；全站搜索纳入武器（中英文名 / 武器族 / 职业 / 特殊攻击 / 别名），拼音字典重跑；<code>schema.js</code> 加 <code>validateWeaponLibrary</code>（<code>[wl]</code>：id / 字段 / dmg 行结构 / traits / perks）并在 <code>scripts/validate.js</code> 输出统计（140 / 75 / 132 / 724 / 36，errors 0 / warns 0）；来源为社区公开数据（1.14.2 解锁表、1.14.3 特性计算值、1.13.4 伤害表、bloxodes 武器页、Enhanced Descriptions 模组中文名参考），<code>basis: 'theory'</code> 全部待实测校核；README / 关于页 / 副标题同步</td></tr>
         <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵（动力剑 & 等离子枪 · 战吼标记）、狂信徒（战斗匕首 · 咏唱殉道）、巢都渣滓（破片自动手枪 · 兴奋剂支援）3 张 H40 卡，按树规则生成并校验 picked（30 点），带武器搭配 / 数值速查 / 加点理由 why；原有 5 张 Havoc 卡（灵能者 / 欧格林 / 仲裁官 / 护教军 / 见习修女）补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场），构筑卡 24 → 27，8 职业各 1 套 H40；index.html 卡片与抽屉显示 H40 标签，搜索纳入 rank 与 why，别名加浩劫 / 浩劫40；README / 关于页同步</td></tr>
@@ -1679,7 +1791,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.0</td><td>八职业背景线 + 以人为中心的关系图（SVG，无图片）+ 拼音搜索（全拼 / 首字母）</td></tr>
       </table>
 
-      <h2>工程与访问</h2>
+      <h2 id="sec-eng">工程与访问</h2>
       <table>
         <tr><th style="width:110px">项</th><th>说明</th></tr>
         <tr><td>校验</td><td>data 改动后跑 <code>node scripts/validate.js</code>（CI 另跑 <code>node scripts/en_coverage.js</code>）；校验器会比对区域 key 与任务 zone、场景 who 与人物对话要点、台词 scene/who 引用与 (who, scene) 挂接、325 条箴言、英文覆盖层结构</td></tr>
@@ -1687,7 +1799,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.24 · 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把（伤害速查 / 祝福池 / 专长池）+ 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
+      <p class="updated">v1.25 · 交互与视觉打磨（浅色为主：导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
     </div>`;
   }
 
@@ -1797,8 +1909,9 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   }
   function viewCharsEN(){
     const list = DB.characters.filter(c => match(c) && (state.camp==='all' || c.camp===state.camp));
+    const cpool = DB.characters.filter(match);
     const chips = ['all','ordo','chaos','civil'].map(k =>
-      `<button class="chip ${state.camp===k?'on':''}" data-camp="${k}">${k==='all'?'All':campLabel(k)}</button>`).join('');
+      `<button class="chip ${state.camp===k?'on':''}" data-camp="${k}">${k==='all'?'All':campLabel(k)}<span class="cn">${k==='all'?cpool.length:cpool.filter(c=>c.camp===k).length}</span></button>`).join('');
     return `<div class="filters">${chips}</div>
       <p class="meta-line">${list.length} character${list.length===1?'':'s'}${state.q?` · keyword "${esc(state.q)}"`:''}</p>
       <div class="grid">${list.map(charCardEN).join('')}</div>
@@ -1945,19 +2058,28 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   function viewAboutEN(){
     const rels = DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0);
     return `<div class="about">
-      <h2>What this is</h2>
+      <div class="toc"><b>On this page</b><div class="toclist">
+        <button data-toc="sec-about">What this is</button>
+        <button data-toc="sec-timeline">Timelines</button>
+        <button data-toc="sec-scope">Sourcing</button>
+        <button data-toc="sec-spoiler">Spoilers</button>
+        <button data-toc="sec-data">Current data</button>
+        <button data-toc="sec-roadmap">Roadmap</button>
+        <button data-toc="sec-eng">Engineering</button>
+      </div></div>
+      <h2 id="sec-about">What this is</h2>
       <p>An unofficial archive of characters, story, missions, zones, codex entries, classes, backgrounds and NPC dialogue for <b>Warhammer 40,000: Darktide</b>, scoped to the <b>Moebian Domain of Atoma Prime</b>: the Inquisition warband aboard the Mourningstar, the traitor Moebian 6th and the Admonition. Not a general encyclopedia of the 40K universe.</p>
       <p>Everything is text-only, no images. Recognition relies on <b>Chinese-character badges</b>, camp colour bars and information hierarchy. An English overlay (data/en/) covers all 229 entries; missing translations fall back to Chinese.</p>
       <p>The <b>Dialogue Corpus</b> view (#/corpus) holds 3,666 public-transcript NPC lines (missions 3,151 / hub 438 / events 77) with a source link on every line. English transcripts come from the Fandom Darktide Wiki under CC BY-SA 3.0; Chinese translations by this site and, for 133 lines marked "Translation: Bilibili compilation", from Raidenxe's Bilibili column "人物志：军士长莫罗" (Matched line-by-line to the Fandom English text), all under CC BY-NC-SA 4.0 (330 done, the rest marked pending). See LICENSE-TRANSCRIPTS.md.</p>
 
-      <h2>Two timelines, never mixed</h2>
+      <h2 id="sec-timeline">Two timelines, never mixed</h2>
       <table>
         <tr><th style="width:150px">Timeline</th><th>Use</th></tr>
         <tr><td>Real-world timeline</td><td>Updates are ordered by release date (2022-11-30 launch → 2026-12-07 Sister Novitiate); the story page and timeline use this.</td></tr>
         <tr><td>In-universe time</td><td>The lore gives no usable exact years; this site does not fill them in or infer them, and writes update names rather than years.</td></tr>
       </table>
 
-      <h2>Sourcing</h2>
+      <h2 id="sec-scope">Sourcing</h2>
       <table>
         <tr><th style="width:90px">Priority</th><th>Source</th><th style="width:190px">Use</th></tr>
         <tr><td>1</td><td>Fatshark official announcements, patch notes, in-game dialogue and briefings</td><td>Baseline fact</td></tr>
@@ -1967,7 +2089,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       </table>
       <p>Unconfirmed rumours go in <code>note</code>, not the main text; one concept gets one name site-wide. Official Chinese names come first; where absent a common rendering is used and noted. Dates in prose follow the in-universe rule: release dates live only in metadata, the version timeline, first-seen fields and editorial notes.</p>
 
-      <h2>Spoiler levels</h2>
+      <h2 id="sec-spoiler">Spoiler levels</h2>
       <table>
         <tr><th style="width:70px">Level</th><th>Content</th><th style="width:180px">Default</th></tr>
         <tr><td>0</td><td>Identity, allegiance, debut update, system basics</td><td>Always shown</td></tr>
@@ -1976,12 +2098,12 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       </table>
       <p>The level is stored as <code>s</code> on each section; entry level is derived from its sections, never set by hand.</p>
 
-      <h2>Current data</h2>
+      <h2 id="sec-data">Current data</h2>
       <p>Characters ${DB.characters.length} · Updates ${DB.updates.length} · Missions ${DB.missions.length} · Zones ${DB.zones.length} · Factions ${DB.factions.length} · Codex ${DB.codex.length} · Classes ${DB.classes.length} · Origins ${DB.origins.length} · Scenes ${DB.scenes.length} · Dialogue lines ${LINES.length} · Quotes ${(window.QUOTES||[]).length} · Relations ${rels}. Validation prints in the browser console (F12) and lists any offending entry ids.</p>
       <p>Weapon library: ${WLIB.weapons.length} weapons across ${WLIB.families.length} families (including 8 new Sister Novitiate weapons from 1.14) with class unlock levels, dodge limit and special attack; 132 damage tables (6 armour types × 4 hit types), 724 blessings (T4) and 36 perks (ranged 17 / melee 19) loaded on demand. A 1.14 snapshot from community-compiled public data, <code>basis: 'theory'</code>, all pending in-game verification; the 8 new weapons have no damage table yet. Build cards carry a structured loadout <code>kit</code> (<code>{ melee, ranged }</code> → mark / 2 blessings / 2 perks, names taken from the weapon-library blessing and perk pools and validated per card) with two-way links: build drawer → weapon drawer (<code>#/w/&lt;mark&gt;</code>), weapon drawer → "Used in builds" (<code>#/b/&lt;id&gt;</code>). Build text stays Chinese-first.</p>
       <p>Search covers Chinese, English, aliases and pinyin (full pinyin such as <code>zuola</code>, initials such as <code>agstzl</code>). The pinyin dictionary <code>data/pinyin.js</code> is generated by <code>scripts/gen_pinyin.py</code> (rerun after adding entries). Validate with <code>node scripts/validate.js</code> and check English coverage with <code>node scripts/en_coverage.js</code>; CI runs both. Enemy entries give identification and role only, no numbers; NPC dialogue collects talking points plus public English transcripts and Chinese translations. Operations missions have no regular objective type and carry <code>obj: '—'</code> with a note.</p>
 
-      <h2>Roadmap</h2>
+      <h2 id="sec-roadmap">Roadmap</h2>
       <table>
         <tr><th style="width:100px">Version</th><th>Scope</th><th style="width:110px">Status</th></tr>
         <tr><td>v1.0 – v1.17</td><td>Framework, missions, codex, classes, player creation, dialogue lines, quotes, relations, validation, UI polish</td><td>Done</td></tr>
@@ -1991,9 +2113,10 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.21 – v1.22</td><td>Builds view (#/builds, #/b/&lt;id&gt;): 27 build cards (3–4 per class, incl. Havoc 40 for all 8 classes with <code>rank: "H40"</code>), full 1.14 talent trees for all 8 classes (696 nodes / 1223 edges) as a self-drawn SVG point simulator with adjacency / prerequisite / exclusive-group / 30-point rules, hover details, and "why these points" notes</td><td>Done</td></tr>
         <tr><td>v1.23</td><td>Weapon library view (#/weapons, #/w/&lt;id&gt;): 140 weapons / 75 families (incl. 8 new Sister Novitiate weapons), class unlock levels, dodge limit, special attack, damage table (132 weapons × 6 armour types × 4 hit types), 724 blessings (T4), 36 perks; class / melee-ranged / family filters; lazy-loaded details; snapshot basis 'theory', pending in-game verification</td><td>Done</td></tr>
         <tr><td>v1.24</td><td>Builds × weapon library linked: all 27 build cards gain a structured <code>kit</code> (2 slots × mark / 2 blessings / 2 perks per card; mark is a weapon-library id, blessing and perk names come from that mark's pools and are validated by <code>validateBuildKits</code>); the build weapon wordlist is rewritten to 22 entries aligned with the library; build drawer gains a "Recommended loadout" block (mark links to <code>#/w/&lt;mark&gt;</code>), weapon drawer gains a "Used in builds" back-link (<code>#/b/&lt;id&gt;</code>); search covers kit marks / blessings / perks; audit fixes: two under-spent cards filled to 30 points, five loadout swaps, one contradictory blessing name and three stale pool names corrected</td><td>Done</td></tr>
+        <tr><td>v1.25</td><td>Interaction and visual polish (no data changes): light-first styling with dark overrides — header gradient, nav / card hover and press states, section heading accent bars, zebra tables, drawer top brand bar and thin scrollbar, top-button hover; build cards show a melee / ranged weapon line; filter chips carry result counts and a "Reset filters" chip on the Builds and Weapons views (character camp and codex category chips carry counts too); in-page table of contents on the Chinese and English About pages (smooth scroll with sticky-header offset); site-wide "no matches" notice for searches; drawer opens focused with dialog ARIA; larger tap targets on mobile</td><td>Done</td></tr>
       </table>
 
-      <h2>Engineering &amp; access</h2>
+      <h2 id="sec-eng">Engineering &amp; access</h2>
       <table>
         <tr><th style="width:140px">Item</th><th>Notes</th></tr>
         <tr><td>Validation</td><td><code>node scripts/validate.js</code> checks fields and id references, zone key vs mission zone, scene who vs character dialogue, line scene/who pairs, all 325 quotes, and the EN overlay structure; <code>node scripts/en_coverage.js</code> reports coverage.</td></tr>
@@ -2001,7 +2124,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
         <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
       </table>
-      <p class="updated">v1.24 · Builds × weapon library linked (structured kits, two-way links) · 2026-12-22</p>
+      <p class="updated">v1.25 · Interaction and visual polish (light-first hover / focus states, filter counts and reset, About-page contents, no-match notice) · 2026-12-22</p>
     </div>`;
   }
 
@@ -2112,8 +2235,8 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.24'
-      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.24';
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.25'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.25';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -2148,6 +2271,17 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     return `<div class="sechits"><h4>${LANG==='en'?`All-section hits (${hits.length}${hits.length>14?' · first 14 shown':''}) · open an entry directly`:`全部栏目命中（${hits.length}${hits.length>14?'，示前 14 条':''}）· 点开直接看条目`}</h4><div class="hitlist">${shown.map(it=>
       `<button data-kind="${it.k}" data-id="${esc(it.x.id)}"><span class="hk">${K[it.k]}</span>${esc(it.x.name)}</button>`).join('')}</div></div>`;
   }
+  function noHitHTML(){
+    const raw = String(state.q||'').trim();
+    if(!raw || state.view === 'corpus') return '';
+    if(searchAll(raw).length) return '';
+    if(raw.length >= 2){
+      const q = raw.toLowerCase();
+      if(LINES.some(l => ((l.zh||'') + ' ' + (l.text||'')).toLowerCase().includes(q))) return '';
+    }
+    const en = LANG === 'en';
+    return `<div class="nohit"><b>${en ? `No entries match “${esc(raw)}”` : `没有匹配「${esc(raw)}」的条目`}</b> ${en ? '· try a shorter keyword, pinyin (e.g. zuola) or the English name; Esc clears the search.' : '· 可试试更短的关键词、拼音（如 zuola）或英文名；按 Esc 清空搜索。'}</div>`;
+  }
   function renderNav(){
     $('#nav').innerHTML = VIEWS.map(v =>
       `<button class="${state.view===v.id?'on':''}" data-view="${v.id}">${esc(navLabel(v))}${(v.id==='corpus'? (window.CORPUS && corpusTotal()) : v.n)?`<span class="cnt">${v.id==='corpus'?corpusTotal():v.n}</span>`:''}</button>`).join('');
@@ -2176,6 +2310,11 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   function renderDrawer(){
     const d=$('#drawer'), ov=$('#overlay'), head=$('#dhead'), body=$('#dbody');
     if(!state.open){ d.classList.remove('on'); ov.classList.remove('on'); document.body.style.overflow=''; return; }
+    const wasOpen = d.classList.contains('on');
+    const show = () => {
+      d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
+      if(!wasOpen || !d.contains(document.activeElement)){ try{ d.focus({preventScroll:true}); }catch(e){} }
+    };
     const kind = state.open.kind;
     const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap, s:smap, b:bmap, w:WLMAP}[kind];
     const x = map[state.open.id];
@@ -2219,7 +2358,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       body.innerHTML = buildDetailHTML(x); body.scrollTop = 0;
       const tsc = body.querySelector('.treescroll');
       if(tsc) tsc.scrollLeft = Math.max(0, Math.round((tsc.scrollWidth - tsc.clientWidth) / 2));
-      d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
+      show();
       return;
     }
     if(kind==='w'){
@@ -2231,7 +2370,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         body.innerHTML = weaponDetailHTML(x);
       }
       body.dataset.wid = x.id; body.scrollTop = same ? sc : 0;
-      d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
+      show();
       return;
     }
 
@@ -2332,7 +2471,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     if(x.note) html += `<div class="note">${L('口径备注：','Editorial note: ')}${esc(x.note)}</div>`;
     html += `<p class="updated">${L('最后核对：','Last checked: ')}${esc(x.updated||'—')}</p>`;
     body.innerHTML = html; body.scrollTop = 0;
-    d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
+    show();
   }
 
   const BASE_DESC = (document.getElementById('meta-desc') && document.getElementById('meta-desc').getAttribute('content')) || '';
@@ -2375,6 +2514,8 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     if(ghit) box.insertAdjacentHTML('afterbegin', ghit);
     const hit = lineHits();
     if(hit) box.insertAdjacentHTML('afterbegin', hit);
+    const nh = noHitHTML();
+    if(nh) box.insertAdjacentHTML('afterbegin', nh);
     renderDrawer();
     updateMeta();
     applyChrome();
@@ -2395,15 +2536,27 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; if(kind==='b'){ state.buildNode=null; state.sim=null; } if(kind==='w'){ state.wHit='Body'; } hideNodeTip(); setHash(kind+'/'+id, push!==false); render(); }
   function close(){
     const ret = state._ret; state._ret = null;
+    const last = state.open;
     hideNodeTip(); state.buildNode=null; state.sim=null;
     state.open=null; setHash(state.view,false); render();
-    if(ret && ret.isConnected && ret.focus){ ret.focus({preventScroll:true}); }
+    if(ret && ret.isConnected && ret.focus){ ret.focus({preventScroll:true}); return; }
+    // 打开抽屉时焦点所在的卡片已被重绘替换：按 kind + id 在列表里找回同一张卡片
+    if(last && last.kind && last.id){
+      const sel = `#app [data-kind="${last.kind}"][data-id="${String(last.id).replace(/["\\]/g, '\\$&')}"]`;
+      const twin = document.querySelector(sel);
+      if(twin && twin.focus){ twin.focus({preventScroll:true}); return; }
+    }
+    const onb = document.querySelector('#nav button.on');
+    if(onb && onb.focus) onb.focus({preventScroll:true});
   }
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-node],[data-wclass],[data-wslot],[data-whit]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-bfreset],[data-wfreset],[data-toc],[data-node],[data-wclass],[data-wslot],[data-whit]');
     if(!t) return;
+    if(t.dataset.toc){ const el = document.getElementById(t.dataset.toc); if(el) el.scrollIntoView({behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth', block:'start'}); return; }
+    if(t.dataset.bfreset){ state.buildClass='all'; state.buildEnv='all'; state.buildRole='all'; hideNodeTip(); render(); return; }
+    if(t.dataset.wfreset){ state.wClass='all'; state.wSlot='all'; state.wFamily='all'; render(); return; }
     if(t.dataset.copy!==undefined){ copyLink(t); return; }
     if(t.dataset.ccat){ state.corpusCat=t.dataset.ccat; state.corpusMission='all'; state.corpusWho='all'; state.corpusPage=0; render(); return; }
     if(t.dataset.cpage){ if(t.disabled) return; state.corpusPage += t.dataset.cpage==='next'?1:-1; render(); window.scrollTo({top:0, behavior:'smooth'}); return; }
