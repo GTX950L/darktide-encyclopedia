@@ -29,11 +29,11 @@ darktide-encyclopedia/
 │  ├─ codex.js           词条（敌人图鉴 24 + 术语 41）
 │  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
 │  ├─ origins.js         玩家创建：四段背景 + 罪名（25 项，含 4 类判决），阶段定义与备注也在此
-│  ├─ weapons.js         武器词表（16 把，构筑栏引用；构筑卡武器名的命名来源）
+│  ├─ weapons.js         武器词表（22 把，只收被构筑卡引用的武器；family / marks / classes 取自武器库，构筑栏命名单一来源）
 │  ├─ weapon-library.js  武器库（140 把全量型号 / 75 武器族，含 1.14 见习修女 8 把新武器；职业解锁等级、闪避上限、特殊攻击、数据模板；1.14 快照）
 │  ├─ weapon-details.js  武器库明细（懒加载）：伤害速查（132 把 × 6 类甲 × 4 命中类型）、祝福池 724 条（T4）、通用专长池 36 条（远程 17 / 近战 19）
 │  ├─ trees.js           天赋树（全 8 职业 1.14 完整树，696 节点 / 1223 条连线；连续坐标 x,y + 机制摘要 desc + 互斥组 eg + 前置 req；本站自绘 SVG 与加点模拟器数据源）
-│  ├─ builds.js          构筑卡（27 张 = 每职业 3–4 套：金级通用 / 特化 / H40 专项；Havoc 40 全 8 职业各 1 套、带 rank；补丁快照 + 点数分配 + picked + 机制数值表 mechanics + 加点理由 why + 社区参考 refs + revs）
+│  ├─ builds.js          构筑卡（27 张 = 每职业 3–4 套：金级通用 / 特化 / H40 专项；Havoc 40 全 8 职业各 1 套、带 rank；补丁快照 + 点数分配 + picked + 结构化配装 kit + 机制数值表 mechanics + 加点理由 why + 社区参考 refs + revs）
 │  ├─ dialogue.js        NPC 场景对话：8 类场景（含死灵试炼、灵能室低语）+ CHAR_DIALOGUE（18 人有要点、14 人写明无台词原因）
 │  ├─ lines.js           精编台词（307 条，按 scene × who 标注，ref 标来源；中译齐全，进场景与人物抽屉）
 │  ├─ corpus/            全量公开台词语料（3666 条：任务 3151 / 舰上 438 / 活动 77；逐条带 Fandom 来源页 url；中译 330 条，其中标 `zhRef: 'bili'` 的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏，缺省标「中译待补」；由 scripts/collect_transcripts.js 生成，见 LICENSE-TRANSCRIPTS.md）
@@ -66,8 +66,8 @@ darktide-encyclopedia/
 | 势力 | 按立场分组，点进去看该势力人物与相关任务 | `#/factions` |
 | 词条 | 敌人图鉴 + 术语表，可按「敌人 / 术语」筛选 | `#/codex` |
 | 职业 | 8 个可玩职业，含各自的可选性格档案 | `#/classes` |
-| 构筑 | 27 张构筑卡（每职业 3–4 套：金级通用 + 金级漩涡 / Havoc / 试炼 / 远征特化；含 **Havoc 40 专项 8 张、8 职业各 1 套**），含点数分配、**加点理由 why（为什么这么点）**、机制数值表、**全 8 职业 1.14 完整树加点模拟器**（连续 / 前置 / 互斥组 / 30 点校验、取消防断链、悬停看节点详解、还原 / 清空）、社区参考 | `#/builds` |
-| 武器 | 武器库：全 140 把型号（含 1.14 见习修女 8 把新武器），按职业 / 近战远程 / 武器族筛选；卡片与抽屉显示可用职业与解锁等级、特殊攻击、闪避上限、伤害速查（6 类甲 × 4 命中类型）与祝福 / 专长池 | `#/weapons` |
+| 构筑 | 27 张构筑卡（每职业 3–4 套：金级通用 + 金级漩涡 / Havoc / 试炼 / 远征特化；含 **Havoc 40 专项 8 张、8 职业各 1 套**），含点数分配、**加点理由 why（为什么这么点）**、机制数值表、**全 8 职业 1.14 完整树加点模拟器**（连续 / 前置 / 互斥组 / 30 点校验、取消防断链、悬停看节点详解、还原 / 清空）、社区参考、结构化配装 `kit`（型号 / 祝福 / 专长，型号可点进武器抽屉） | `#/builds` |
+| 武器 | 武器库：全 140 把型号（含 1.14 见习修女 8 把新武器），按职业 / 近战远程 / 武器族筛选；卡片与抽屉显示可用职业与解锁等级、特殊攻击、闪避上限、伤害速查（6 类甲 × 4 命中类型）与祝福 / 专长池，「用于构筑」回链列出装备该型号的构筑卡 | `#/weapons` |
 | 玩家 | 角色创建五段（家园世界 / 童年 / 成长 / 决定性时刻 / 罪名）+ 八职业性格总表 + 对话变量表 | `#/player` |
 | 对话 | NPC 场景对话 8 类：舰上待机 / 任务简报 / 任务中插话 / 信任里程碑 / 限时活动与特殊模式 / 外部广播 / 死灵试炼 / 灵能室低语 | `#/dialogue` |
 | 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心（中心写入地址，可分享） | `#/relations`、`#/r/<id>` |
@@ -122,7 +122,7 @@ darktide-encyclopedia/
 
 **职业（class）** — `id / name / en / badge / role / added / brief / sections / sources`，以及 `personalities: [{ en, zh, brief? }]`。`added` 必须是 `updates.js` 里的版本 id；**职业条目只写背景与定位，不写天赋节点与数值**——天赋节点、机制、数值与树图全部放构筑栏，经 `builds.class` 反向互链。性格是可选语音档案，无官方描述的性格只写 `en` 与 `zh`。
 
-**构筑（build）** — 建议层，补丁快照。`id / type:'build' / class / name / en / badge / role / env / cond? / rank? / mode / patch / checked / basis / weapons{melee,ranged} / setup{keystone,ability,blitz,aura} / picked / points{total,spent[]} / brief / sections(5–6 段) / mechanics[] / why[] / refs[] / revs[] / sources / note / updated`（完整字段见 `data/schema.js`）。**共 27 张 = 每职业 3–4 套**（1 套金级通用 + 2 套特化 + 其中 H40 专项共 8 张、8 职业各 1 套；H40 卡带 `rank: "H40"`；老兵 / 狂信徒 / 巢都渣滓 H40 为新增，其余 5 职业由已有 Havoc 卡补标；老兵 26 / 狂信徒 25 / 其余 30 点，H40 卡均为 30 点）。
+**构筑（build）** — 建议层，补丁快照。`id / type:'build' / class / name / en / badge / role / env / cond? / rank? / mode / patch / checked / basis / weapons{melee,ranged} / kit{melee,ranged} / setup{keystone,ability,blitz,aura} / picked / points{total,spent[]} / brief / sections(5–6 段) / mechanics[] / why[] / refs[] / revs[] / sources / note / updated`（完整字段见 `data/schema.js`）。**共 27 张 = 每职业 3–4 套**（1 套金级通用 + 2 套特化 + 其中 H40 专项共 8 张、8 职业各 1 套；H40 卡带 `rank: "H40"`；老兵 / 狂信徒 / 巢都渣滓 H40 为新增，其余 5 职业由已有 Havoc 卡补标；27 张卡均为 30 / 30 点）。`kit` 为结构化配装（见下文「结构化配装」一节）。
 
 - **新硬规则（2026-12 修订）**：原「数值不写（写进来必然过期）」改为「**数值可以写，但必须绑定补丁 + 逐条来源 + 过期降级**」。没有补丁号的数值不许进站；每个数值必须能找到来源。
 - `patch` 与 `checked` 构成卡级补丁快照；取 `updates.js` 里 sort 最大且 patch ≠「—」的版本号为当前补丁，`patch !== 当前` 即整卡标「待复核」（琥珀提示条，数值表与树图仍可读，旧值不自动删）。`node scripts/build_freshness.js` 打出待复核清单（只作 warn）。
@@ -135,9 +135,11 @@ darktide-encyclopedia/
 - `revs`：`[{ patch, date, note }]` 追加不改写历史；改数值 = 升 patch + 追加 revs。
 - 书写流程（第 0 步）：每职业读 ≥3 条社区构筑（跨 ≥2 站、≥1 中文，GamesLantern / Fextralife / r/DarkTide / Fatshark 论坛 / B站 / 补丁追踪），归纳流派原型 → 回游戏内描述与官方补丁复核数值 → 成文。社区 tier 榜不收录。
 
-**武器（weapon）** — `id / name / en / slot: melee|ranged / family / marks[] / classes[] / badge / brief`。构筑卡引用到的 16 把武器的命名来源（单一命名来源，避免构筑卡里三种叫法）。
+**武器（weapon）** — `id / name / en / slot: melee|ranged / family / marks[] / classes[] / badge / brief`。构筑栏命名的单一来源，**只收被构筑卡引用的武器**（当前 22 把）：`family` 为武器库家族 id、`marks[]` 为该武器在武器库里的型号 id、`classes[]` 为各型号可用职业并集，三者与武器库一一校验。构筑卡的 `weapons` 写武器词表 id；`kit.*.mark` 写 `marks[]` 里的具体型号 id。
 
-**武器库（weapon-library / weapon-details）** — 全量型号的补丁快照，**不写进构筑卡**，单独成视图。`window.WEAPON_LIBRARY = { meta, families[], weapons[] }`、`window.WEAPON_DETAILS = { meta, dmg{}, traits{}, perks{melee,ranged} }`（完整结构见 `data/schema.js` 的 `validateWeaponLibrary`）。
+**武器库（weapon-library / weapon-details）** — 全量型号的补丁快照，单独成视图；**构筑卡不复制武器库数值**，只通过 `kit.mark` 引用型号 id 作为配装指针（伤害表 / 祝福池数值仍只在武器库）。`window.WEAPON_LIBRARY = { meta, families[], weapons[] }`、`window.WEAPON_DETAILS = { meta, dmg{}, traits{}, perks{melee,ranged} }`（完整结构见 `data/schema.js` 的 `validateWeaponLibrary`）。
+
+- **结构化配装 `kit`**（v1.24）：`kit: { melee, ranged }`，每槽 `{ mark, bless[2], perk[2] }`——`mark` ∈ 武器库 `weapons[].id` 且 ∈ 对应武器词条的 `marks[]`、槽位与职业相符；`bless` 取该型号所在祝福池 `WEAPON_DETAILS.traits[traitsKey||root]` 的 `k`，`perk` 取 `WEAPON_DETAILS.perks[slot]` 的 `k`，各 2 条不重复。`validateBuildKits`（`schema.js`，由 `scripts/validate.js` 在加载 `weapon-details.js` 后调用）逐条校验并输出「27 张卡 / 54 槽 / 祝福 108 条 / 专长 108 条；errors 0 / warns 0」。抽屉「配装推荐」区块渲染型号（链到 `#/w/<mark>`）与祝福 / 专长；武器抽屉「用于构筑」按 `kit.*.mark` 反查并回链 `#/b/<id>`（标槽位）。
 
 - `weapons`：140 把全量型号（含 1.14 见习修女 8 把新武器）→ `{ id, name, en, slot: melee|ranged, family, familyZh, familyEn, tpl, root, classes[], unlocks{class: level}, dodge, special, brief, dmg, traitsKey }`；`families` 75 个武器族（`{ id, en, zh, slot, weapons[] }`）。`id` 为 kebab-case 型号 slug（如 `m35-magnacore-mk-ii-plasma-gun`）。
 - `dmg`：伤害速查，132 把 × 6 类甲（无甲 / 感染 / 防弹甲 / 狂人 / 硬壳甲 / 不屈）× 4 命中类型（躯干 / 弱点 / 暴击 / 暴击弱点），每个数值区间 `v` 48 个数（`(命中*6+护甲)*2` 为低值、`+1` 为高值）；见习修女 8 把新武器暂无伤害表，界面显示占位说明，不编造。
@@ -152,7 +154,7 @@ darktide-encyclopedia/
 - 无位图、无 base64、无外链图片；`<details>` 提供文字版已选清单。
 - 树也随补丁冻结（`patch` + `checked`）；节点名或结构变更时改树、升 patch、追加构筑卡 `revs`。
 - `verified:false` 只画「待核」占位、不显示名称，且不得被 `picked` 引用；补丁删改节点时校验器用 `picked ⊆ 树节点` 即刻报错，不会静默画错。
-- 构筑卡 `picked` 必须满足与模拟器相同的合法性（与 root 连通、`req` 齐全、互斥组不超限、数量等于 `points.spent` 合计），校验器逐张复核；8 张种子卡的 `picked` / `setup` 已按 1.14 真实树重排（老兵 26 / 狂信徒 25 / 其余 30 点）。
+- 构筑卡 `picked` 必须满足与模拟器相同的合法性（与 root 连通、`req` 齐全、互斥组不超限、数量等于 `points.spent` 合计），校验器逐张复核；27 张卡现均按 1.14 真实树 30 / 30 点（老兵 / 狂信徒两张种子卡于 v1.24 补满，`picked` 与 `points.spent` 同步）。
 - 已知待核（写在树 `note`）：狂信徒源数据中环绕「至死不渝」的三个同名 keystone_mod（本站标「至死不渝·改甲 / 改乙」）；护教军 `Auto-Repair Doctrines` 与狂信徒「近战伤害强化」在源数据里各有重复条目，均保留；欧格林卡面旧称「Big Box of Hurt」对应树内闪击 `Bombs Away!`。
 
 **玩家背景（origin）** — `id / stage / name / en / brief / sections / sources`，可选 `applies`（与家园世界联动的阶段才填）。`stage` 取 `homeworld / childhood / growing-up / defining-moment / sentence`，阶段中文名、顺序与**待核备注**放在 `origins.js` 的 `ORIGIN_STAGES` 与 `ORIGIN_STAGE_NOTES`。
@@ -246,7 +248,8 @@ darktide-encyclopedia/
 - **v1.20 人物补录（已完成）** 普莱恩（Prine）事迹补全：`data/characters.js` 由 3 段扩为 6 段（身份补官方短篇《Into the Shadows》来途；在任务中补 Hab Dreyko、Enclavum Baross 表现；新增「斩首远征与赎罪日」「受诅咒的深处」「身份与动机」），关系 1→9 条（兰尼克 / 梅尔克 / 佐拉 / 布拉姆斯 / 哈洛薇特 / 布鲁特 / 褴褛王 / 上级修女，关联人物同步反向关系），相关任务 0→4、相关版本 1→6；布拉姆斯、哈洛薇特、布鲁特各补「受诅咒的深处」段；新增三关战役任务条目 Noble Prerogative（贵族特权）/ Lords and Lies（领主与谎言）/ Honour among Thieves（盗亦有道），`depths-of-the-damned` 补战役段与关联任务、补丁号勘误 1.12.x→1.13.0、关键人物补普莱恩 / 梅尔克 / 褴褛王；英文层同步（232/232、385 段 sections）；战役细节按社区整理标注待核，毒茶口径为「布拉姆斯下毒、哈洛薇特掩盖、普莱恩受益」
 - **v1.22 H40 专项（已完成，同日）** Havoc 40 全职业推荐：新增 3 张 H40 卡——老兵（动力剑 & 等离子枪 · 战吼标记：战吼 + 职责与荣耀 + 焦点目标三件套 + 克拉克回雷 / 手雷改装 / 战地改装 + 灵活交战）、狂信徒（战斗匕首 · 咏唱殉道：开祷 + 教宗召唤 + 死亡祈召 / 灾祸 + 殉道三强化）、巢都渣滓（破片自动手枪 · 兴奋剂支援：兴奋剂补给 + 熟练部署 / 诡雷 + 化学依赖四件套 + 涂层武器 / 剧毒菌株 / 定向毒素 / 毒素新生 + 化学手雷）；均 30 点、picked 按树规则生成并校验，含武器搭配、数值速查（每条带来源）与 why 加点理由；原有 5 张 Havoc 卡（灵能者 / 欧格林 / 仲裁官 / 护教军 / 见习修女）补 `rank: "H40"`（灵能者卡名统一为 Havoc 40 控场）→ 构筑卡 24 → 27、8 职业各 1 套 H40；index.html 卡片 / 抽屉加 H40 标签，搜索纳入 `rank` 与 `why`，别名加 浩劫 / 浩劫40；README / 关于页同步
 - **v1.22 扩卡（已完成，同日）** 每职业 3 套天赋推荐（构筑卡 8 → 24）：每职业保留 1 套金级通用，新增 2 套特化（老兵：等离子渗透狙杀 / 电击锤处刑者清潮；狂信徒：动力剑炽热暴击 / 战斗匕首遮蔽之域；灵能者：念力护盾 Havoc 控场 / 战斗匕首凝视近战；欧格林：不知疼痛嘲讽守护 / 轰鸣者抵近弹幕；仲裁官：处决令标记 / 伏特地雷孤狼突进；巢都渣滓：肾上腺素暴怒狂战 / 化学手雷毒伤游击；护教军：能量过载 Havoc / 红线电容弦爪近战；见习修女：圣髑盾祷守护 / 神皇信标鞭笞）；新增 `why[]`「加点理由」（≥3 条，逐条讲为什么点 / 为什么不选替代，抽屉渲染）；`picked` 按树规则（相邻 / 前置 / 互斥组 / 30 点）逐卡重生成并用校验器复核；原有 8 张卡的 `picked` 一并按文案重排（修正此前随机填充导致「文案提到但未点选」的偏差），旧卡补 `why`、灵能者 / 狂信徒等速查与正文同步；补 `孤狼` 归入 dog_1（与释放凶性 / 上啊！互斥，待游戏内核），`至死不渝` 确认为树中层独立节点（不加互斥组）；schema 校验 `why`（≥3 条、每条 ≤110 字、合计 ≤520 字）
-- **v1.23（当前）** 全量武器库：新增「武器」视图（`#/weapons`、`#/w/<id>`，视图 14→15）；`data/weapon-library.js`（140 把全量型号 / 75 家族 / 职业解锁等级 / 闪避上限 / 特殊攻击）与 `data/weapon-details.js`（懒加载：132 把伤害表 × 6 类甲 × 4 命中类型、祝福池 724 条 T4、通用专长池 36 条）；筛选（职业 / 近战远程 / 武器族）、抽屉 6 个版块（基础信息 / 特殊攻击 / 伤害速查 / 祝福池 / 通用专长池 / 来源与口径）、全站搜索纳入武器、拼音字典重跑；`schema.js` + `validate.js` 增加武器库校验（`[wl]`）；README / 关于页同步。原计划「节点中文名与机制对照游戏内逐条校核」顺延为 v1.24
+- **v1.24（当前）** 构筑 × 武器库打通（按全项目审计报告 P0 / P1 / P2 全部修复）：27 张构筑卡补结构化配装 `kit`（每卡 `melee` / `ranged` 各 `{ mark, bless[2], perk[2] }`，`mark` 为武器库型号 id，祝福 / 专长名取该型号祝福池与槽位专长池的 `k`）；`data/weapons.js` 词表 16 → 22 条（只留被构筑引用的武器，`family` / `marks` / `classes` 与武器库对齐，无死条目）；`schema.js` 加词表校验与 `validateBuildKits`（`scripts/validate.js` 输出「27 张卡 / 54 槽 / 祝福 108 条 / 专长 108 条；errors 0 / warns 0」）；构筑抽屉新增「配装推荐（型号 / 祝福 / 专长）」区块（型号链到 `#/w/<mark>`），武器抽屉底部新增「用于构筑」回链（`#/b/<id>`，标槽位），`wname` 兼容武器库型号名，搜索纳入 `kit` 型号 / 祝福 / 专长；审计修复：两张低点卡补满 30 点（老兵动力剑卡：职责与荣耀 / 神射手 / 近距击杀区 / 掷弹兵；狂信徒开膛剑卡：灾祸 / 坚忍信仰 / 恢复信仰 / 狂徒 / 我不倒下）、狂信徒「动力剑 · 炽热暴击」更名「圣物剑 · 金级漩涡 炽热暴击」并重写与殉道矛盾的文案与 why、护教军红线电容卡改电流步枪并修错述、欧格林弹幕卡改动力锤、仲裁官孤狼卡改处决者霰弹枪并澄清机械獒系 3 点、巢都渣滓秃鹫卡改毒针手枪、见习修女信标卡改手持喷火器、3 处陈旧祝福 / 专长名改池内规范、渣滓肾上腺素卡分线名去空格；每卡 `revs` 追加 v1.24 条目；`scripts/build_freshness.js` 陈旧文案清理；README / 关于页（中英）/ 副标题同步
+- **v1.23（已完成）** 全量武器库：新增「武器」视图（`#/weapons`、`#/w/<id>`，视图 14→15）；`data/weapon-library.js`（140 把全量型号 / 75 家族 / 职业解锁等级 / 闪避上限 / 特殊攻击）与 `data/weapon-details.js`（懒加载：132 把伤害表 × 6 类甲 × 4 命中类型、祝福池 724 条 T4、通用专长池 36 条）；筛选（职业 / 近战远程 / 武器族）、抽屉 6 个版块（基础信息 / 特殊攻击 / 伤害速查 / 祝福池 / 通用专长池 / 来源与口径）、全站搜索纳入武器、拼音字典重跑；`schema.js` + `validate.js` 增加武器库校验（`[wl]`）；README / 关于页同步。原计划「节点中文名与机制对照游戏内逐条校核」顺延为 v1.24
 - **v1.22（已完成）** 全 8 职业 1.14 完整天赋树 + 规则模拟器：`data/trees.js` 由示意栅格改为**全 8 职业 1.14 完整树**（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点使用源坐标 `x,y`、新增 `eg`（互斥组）/`req`（全部前置）/`groups`/`maxPoints`，每节点中文名（暂译）与机制摘要 `desc`（编译自社区 1.14 树数据，树级 `descSrc` 记来源；待游戏内校核）；`treeSvg` 改为连续坐标排版（宽约 1000–1600px、1:1 文本、容器横向滚动）；模拟器升级为真实规则：**加点须与已点亮节点相邻、`req` 前置齐全、互斥组不超限（能力/闪击/光环/基石各 1，修女信仰之举 2）、≤30 点；取消时若下游仍依赖（断链或缺前置）拦截并列出节点；root 起点默认激活不占点**；悬停 / 聚焦浮层新增互斥组与前置说明；`schema.js` 校验新树结构（root 唯一、坐标重叠、连通性、desc、eg/groups、req）与 8 张卡 picked 合法性（连通 / 前置 / 互斥 / 点数）；8 张卡 `setup` 与 `picked` 按 1.14 真实树重排（老兵 26 / 狂信徒 25 / 其余 30 点；欧格林「Big Box of Hurt」对应 `Bombs Away!`、仲裁官 / 渣滓 / 修女补齐真实节点 id）；README / 关于页同步
 - **v1.22 校对（已完成，同日）** 逐条对照源 1.14 描述校对 696 节点摘要：补全/修正 22 条机制数值（审视凝视、亚空间虹吸、扰乱天命、强化灵能、传令天鹰、终点执行令、化学手雷、强化亡命徒、暴怒、兴奋剂补给、秃鹫印记、肾上腺素狂热、伏特发射器、能量过载、动力驱动、医疗 / 净化伺服颅骨、高级战斗教义、剥离协议、自动广播器 / 圣化手雷、神皇信标等）；术语统一（Stagger→踉跄、Stun→眩晕、Peril 过载→危力过载、Backstab→背击、Unkillable→不死）；消除跨职业同名冲突（完美主义→至臻完美、Strike True→出手精准、Bloodlust→渴血、Ammunition Deposit→弹药补给、修女荡涤不洁去后缀）；8 张卡数值速查修正 20 处（生存主义者 1%→0.5%、Until Death 5 秒→8 秒、战吼 / 开祷 / 慰藉尖啸的击退 / 眩晕改踉跄、Heavy Hitter / No Hurting Friends / Bombs Away! / Castigator's Stance / Rampage! / Voltaic Emitter / Sainted Reliquae / Shield of Aversion 等）并同步正文「无敌」→「不死」；复核脚本结果：中英数值词差异 46 项均为口语「1 层」/小数写法 / 源描述省略等非实质差异，标点括号无异常，跨职业同名冲突 0
 - **v1.21 增量（已完成）** 构筑加点模拟器：仓库升级为可交互加点——点节点加点 / 取消，实时已选 / 30 点 / 剩余与「较推荐 +a −r」，本次新增描绿边加绿色 +，能力 / 闪击 / 光环 / 基石各限 1（自动替换并提示），点数用满拦截提示，新增「还原推荐」「清空」；悬停（触屏走点击）/ 键盘聚焦弹出浮层详解（类型、中英文名、层数、状态、`desc` 机制摘要 + 匹配 `mechanics`），触屏与点击走下方固定面板；`data/trees.js` 给 73 个节点补 `desc`（编译自社区 1.14 树数据，树级 `descSrc` 记来源，旧版节点名 3 个只标待核），`validateDB` 校验 `desc` 必填与 ≤180 字

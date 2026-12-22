@@ -121,6 +121,7 @@ window.FIELD_DOCS = {
       checked: '最后核对日期 YYYY-MM-DD',
       basis: 'tested 实测 | theory 理论',
       weapons: '{ melee, ranged } 引用 weapons.js 的 id，槽位与可用职业要对',
+      kit: '结构化配装（推荐）{ melee, ranged }：每槽 { mark, bless[2], perk[2] }；mark 为 weapon-library.js 型号 id（槽位 / 职业 / 词表 marks 须对得上），bless 两条取自该型号祝福池（traits[traitsKey||root] 的 k），perk 两条取自 perks[slot] 的 k',
       setup: '配置单四格 { keystone, ability, blitz, aura }：树内节点 id，须在 picked 内或为 root；类型 keystone→keystone、ability→ability|act、blitz→blitz|act、aura→aura|act|root',
       picked: '选中的节点 id 数组（有树职业必填）：⊆ 树节点且必须 verified；picked.length 必须等于 points.spent 合计（每节点 1 点）',
       points: '{ total, spent:[{k,n}] }：sum(n) ≤ total；有树时 = picked.length',
@@ -138,9 +139,9 @@ window.FIELD_DOCS = {
     说明: {
       id: 'kebab-case，构筑卡 weapons.* 引用',
       slot: 'melee | ranged',
-      family: '武器族（剑 / 链锯 / 力场剑 / 盾锤 / 法杖 …）',
-      marks: '已核型号数组，可留空',
-      classes: '可用职业 id 数组（只列本站已核职业；留空表示待核）'
+      family: '武器库家族 id（data/weapon-library.js 的 families[].id）',
+      marks: '该家族在武器库中的型号 id 数组（必填，至少 1 个；每个型号须存在、槽位与 family 相符）',
+      classes: '可用职业 id 数组（必须等于 marks 里各型号 classes 的并集，schema 校验）'
     }
   },
   tree: {
@@ -297,12 +298,27 @@ window.validateDB = function (db) {
   const REF_HOST = /(^|\.)(gameslantern\.com|wiki\.fextralife\.com|reddit\.com|forums\.fatsharkgames\.com|bilibili\.com|steamcommunity\.com|playdarktide\.com|ali213\.net|dontlag\.com)$/i;
   const TYPES = ['root', 'minor', 'notable', 'ability', 'blitz', 'aura', 'keystone', 'act'];
 
+  const WLIB = window.WEAPON_LIBRARY;
+  const WLW = new Map(((WLIB && WLIB.weapons) || []).map(x => [x.id, x]));
   (db.weapons || []).forEach(w => {
     if (!w.id || !w.name) errors.push('[weapon] 缺少 id/name');
     if (wmap.has(w.id)) errors.push(`[weapon] id 重复: ${w.id}`);
     wmap.set(w.id, w);
     if (!['melee', 'ranged'].includes(w.slot)) errors.push(`[weapon] ${w.id} 的 slot 非法: ${w.slot}`);
     (w.classes || []).forEach(cid => { if (!ids.class.has(cid)) errors.push(`[weapon] ${w.id} 的可用职业不存在: ${cid}`); });
+    if (WLIB && Array.isArray(WLIB.weapons)) {
+      if (!Array.isArray(w.marks) || !w.marks.length) errors.push(`[weapon] ${w.id} 缺少 marks（须列武器库型号 id）`);
+      const union = new Set();
+      (w.marks || []).forEach(mid => {
+        const x = WLW.get(mid);
+        if (!x) { errors.push(`[weapon] ${w.id} 的型号不存在于武器库: ${mid}`); return; }
+        if (x.slot !== w.slot) errors.push(`[weapon] ${w.id} 的型号 ${mid} 槽位不符: ${x.slot} ≠ ${w.slot}`);
+        if (x.family !== w.family) errors.push(`[weapon] ${w.id} 的型号 ${mid} 家族不符: ${x.family} ≠ ${w.family}`);
+        (x.classes || []).forEach(c => union.add(c));
+      });
+      const ua = [...union].sort().join(','), ca = (w.classes || []).slice().sort().join(',');
+      if (ua !== ca) errors.push(`[weapon] ${w.id} 的 classes 与型号可用职业并集不一致: ${ca || '空'} ≠ ${ua || '空'}`);
+    }
   });
 
   Object.keys(TREES).forEach(cls => {
@@ -380,6 +396,28 @@ window.validateDB = function (db) {
       if (!w) { errors.push(`[build] ${b.id} 的${lab}武器不存在: ${wm[slot]}`); return; }
       if (w.slot !== slot) errors.push(`[build] ${b.id} 的${lab}武器槽位不符: ${wm[slot]} 是 ${w.slot}`);
       if ((w.classes || []).length && ids.class.has(b.class) && !w.classes.includes(b.class)) errors.push(`[build] ${b.id} 的职业 ${b.class} 不在武器 ${wm[slot]} 的可用列表`);
+    });
+    // 结构化配装 kit：型号 / 祝福×2 / 专长×2（池成员校验见 validateBuildKits，需 WEAPON_DETAILS）
+    if (!b.kit || typeof b.kit !== 'object') errors.push(`[build] ${b.id} 缺少 kit（结构化配装：型号 / 祝福 / 专长）`);
+    else [['melee', '近战'], ['ranged', '远程']].forEach(([slot, lab]) => {
+      const k = b.kit[slot], wv = wmap.get(wm[slot]);
+      if (!k || typeof k !== 'object') { errors.push(`[build] ${b.id} 的 kit.${lab} 缺失`); return; }
+      if (!k.mark) errors.push(`[build] ${b.id} 的 kit.${slot} 缺少 mark`);
+      else {
+        const m = WLW.get(k.mark);
+        if (WLIB && Array.isArray(WLIB.weapons) && !m) errors.push(`[build] ${b.id} 的 kit.${slot}.mark 不在武器库: ${k.mark}`);
+        if (m) {
+          if (m.slot !== slot) errors.push(`[build] ${b.id} 的 kit.${slot}.mark 槽位不符: ${k.mark} 是 ${m.slot}`);
+          if (!(m.classes || []).includes(b.class)) errors.push(`[build] ${b.id} 的 kit.${slot}.mark 职业 ${b.class} 不可用: ${k.mark}`);
+        }
+        if (wv && !(wv.marks || []).includes(k.mark)) errors.push(`[build] ${b.id} 的 kit.${slot}.mark 不在词表 ${wm[slot]} 的 marks 内: ${k.mark}`);
+      }
+      [['bless', '祝福'], ['perk', '专长']].forEach(([kk, klab]) => {
+        const arr = k[kk];
+        if (!Array.isArray(arr) || arr.length !== 2) { errors.push(`[build] ${b.id} 的 kit.${slot}.${klab} 须为 2 条`); return; }
+        if (arr.some(x => typeof x !== 'string' || !x)) errors.push(`[build] ${b.id} 的 kit.${slot}.${klab} 含空值`);
+        if (new Set(arr).size !== arr.length) errors.push(`[build] ${b.id} 的 kit.${slot}.${klab} 有重复条目`);
+      });
     });
     const pts = b.points || {};
     const spent = Array.isArray(pts.spent) ? pts.spent : [];
@@ -637,5 +675,39 @@ window.validateWeaponLibrary = function (lib, details) {
   });
   stats.families = (lib.families || []).length;
   stats.perksTotal = stats.perks; // alias
+  return { errors, warns, stats };
+};
+
+/* 构筑卡结构化配装（kit）池成员校验：需要 weapon-details.js（WEAPON_DETAILS）。
+ * 每槽 bless 两条须为 kit[slot].mark 所在祝福池（traits[traitsKey||root] 的 k）里的名字，
+ * perk 两条须为 perks[slot] 的 k。型号存在性 / 槽位 / 职业 / 词表 marks 由 validateDB 校验。 */
+window.validateBuildKits = function (db, lib, details) {
+  const errors = [], warns = [];
+  const stats = { builds: 0, slots: 0, bless: 0, perk: 0 };
+  if (!db || !Array.isArray(db.builds)) return { errors: ['[kit] DB.builds 缺失'], warns, stats };
+  if (!lib || !Array.isArray(lib.weapons)) return { errors: ['[kit] WEAPON_LIBRARY 未加载'], warns, stats };
+  if (!details || !details.traits || !details.perks) return { errors: ['[kit] WEAPON_DETAILS 未加载'], warns, stats };
+  const wlw = new Map(lib.weapons.map(w => [w.id, w]));
+  (db.builds || []).forEach(b => {
+    stats.builds++;
+    ['melee', 'ranged'].forEach(slot => {
+      const k = b.kit && b.kit[slot];
+      if (!k || !k.mark) return;
+      stats.slots++;
+      const w = wlw.get(k.mark);
+      if (!w) return;
+      const key = w.traitsKey || w.root;
+      const names = (details.traits[key] || []).map(t => t.k);
+      (k.bless || []).forEach(n => {
+        stats.bless++;
+        if (!names.includes(n)) errors.push(`[kit] ${b.id}.${slot} 祝福「${n}」不在 ${k.mark} 的祝福池（${key}）`);
+      });
+      const perkNames = (details.perks[slot] || []).map(p => p.k);
+      (k.perk || []).forEach(n => {
+        stats.perk++;
+        if (!perkNames.includes(n)) errors.push(`[kit] ${b.id}.${slot} 专长「${n}」不在 ${slot} 专长池`);
+      });
+    });
+  });
   return { errors, warns, stats };
 };

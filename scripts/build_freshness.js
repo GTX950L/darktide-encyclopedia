@@ -59,7 +59,7 @@ else staleTrees.forEach(k => {
   console.log(`  ${padw(k, 18)} 树补丁 ${padw(t.patch, 10)} 核对 ${padw(t.checked, 12)} 节点 ${n}`);
 });
 const missingTrees = (DB.classes || []).filter(k => !TREES[k.id]).map(k => k.id);
-if (missingTrees.length) console.log(`  （尚未绘制的树：${missingTrees.join('、')} —— M1 允许，v1.22 补齐）`);
+if (missingTrees.length) console.log(`  （尚未绘制的树：${missingTrees.join('、')} —— 当前 8 职业应已全覆盖，出现即为数据缺口）`);
 
 console.log('\n三、可能过旧的社区参考（refs.updated 早于当前补丁上线日）');
 if (!curDate) console.log('  （当前补丁无上线日期，跳过）');

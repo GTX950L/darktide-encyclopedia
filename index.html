@@ -445,6 +445,23 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
 .wcfg{grid-template-columns:repeat(3,1fr)}
 .wtabs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .wtabs .chip{font-size:11.5px;padding:2px 8px}
+/* 构筑抽屉：结构化配装（型号 / 祝福 / 专长）与武器库互链 */
+.kit{display:flex;flex-direction:column;gap:6px}
+.kitrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f8fbff;border:1px solid #e1ecf8;border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.55}
+.kitslot{font-size:11px;color:#fff;background:var(--brand);border-radius:4px;padding:1px 6px;flex:none}
+.kitmark{font-weight:500;color:#1a4f9c;border-bottom:1px dashed #a9cdf0;margin-right:4px}
+.kitmark:hover{color:#0d3f86;border-bottom-style:solid}
+.kitgrp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+.kitlab{font-size:11px;color:#8296b0;margin-right:1px}
+.tag.kitb{color:#1d6b3a;background:#f0fbf4;border-color:#bfe3cd}
+.tag.kitp{color:#39527a;background:#eef4fc;border-color:#dbe8f6}
+.rel .wlab{font-size:12px;color:var(--sub);align-self:center}
+.rel .relpair{display:inline-flex;align-items:center;gap:5px}
+[data-theme="dark"] .kitrow{background:#141e2b;border-color:#26303f}
+[data-theme="dark"] .kitmark{color:#8ec5ff;border-bottom-color:#3d6b98}
+[data-theme="dark"] .kitlab{color:#8194ab}
+[data-theme="dark"] .tag.kitb{color:#8fd9ae;background:#142b20;border-color:#27553d}
+[data-theme="dark"] .tag.kitp{color:#9cc9f5;background:#1a2534;border-color:#2a3748}
 .dmg-table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.45;margin-top:4px}
 .dmg-table th,.dmg-table td{border:1px solid #e1ecf8;padding:3px 5px;text-align:center;white-space:nowrap;background:#fff;color:#2c3f57}
 .dmg-table th{background:#f3f8fe;color:#2c5172;font-weight:500}
@@ -473,7 +490,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.23</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.24</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -563,6 +580,11 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   const bmap={}, wmap={};
   DB.weapons.forEach(w => wmap[w.id]=w);
   DB.builds.forEach(b => bmap[b.id]=b);
+  /* 武器库目录（构筑卡的 kit.mark 指向这里，必须在 wname 之前就绪） */
+  const WLIB = window.WEAPON_LIBRARY || { meta:{}, families:[], weapons:[] };
+  const WLMAP = {}, WFAMILY = {};
+  WLIB.weapons.forEach(w => { WLMAP[w.id] = w; });
+  WLIB.families.forEach(f => { WFAMILY[f.id] = f; });
   const TREES = window.TREES || {};
   const ENV_ZH = {}; (window.BUILD_ENVS || []).forEach(e => ENV_ZH[e.id]=e.zh);
   const ENV_ORDER = (window.BUILD_ENVS || []).map(e => e.id);
@@ -570,7 +592,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   const MECH_TAGS = window.MECH_TAGS || [];
   const BUILD_ALIASES = window.BUILD_ALIASES || {};
   const envZh = id => ENV_ZH[id] || id;
-  const wname = id => wmap[id] ? wmap[id].name : id;
+  const wname = id => wmap[id] ? wmap[id].name : (WLMAP[id] ? (LANG === 'en' ? (WLMAP[id].en || WLMAP[id].name) : WLMAP[id].name) : id);
   const SCN = window.CHAR_DIALOGUE || {};
   const SCN_NOTES = window.CHAR_DIALOGUE_NOTES || {};
   DB.characters.forEach(c => { c.dialogue = SCN[c.id] || []; });
@@ -695,6 +717,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       s += ' ' + (x.rank||'') + ' ' + (x.why||[]).map(w => w.k+' '+w.v).join(' ');
       s += ' ' + (x.mechanics||[]).map(m => m.tag+' '+m.k+' '+m.v+' '+m.src).join(' ');
       s += ' ' + wname(x.weapons && x.weapons.melee) + ' ' + wname(x.weapons && x.weapons.ranged);
+      if(x.kit) s += ' ' + ['melee','ranged'].map(k => { const c = x.kit[k]; return c ? [wname(c.mark), (c.bless||[]).join(' '), (c.perk||[]).join(' ')].join(' ') : ''; }).join(' ');
       s += ' ' + Object.keys(x.setup||{}).map(k => x.setup[k]).join(' ');
       Object.keys(BUILD_ALIASES).forEach(k => { if(s.includes(BUILD_ALIASES[k])) s += ' ' + k; });
     }
@@ -1132,7 +1155,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     const used = (pts.spent||[]).reduce((n, s) => n + (s.n || 0), 0);
     const pickedN = (b.picked||[]).length || used;
     html += `<div class="ptline"><span class="tag">${esc(L('总点数','Total'))} ${esc(pts.total)}</span>${(pts.spent||[]).map(s => `<span class="tag">${esc(s.k)} ${esc(s.n)}</span>`).join('')}<span class="tag">${esc(L('推荐分配','Recommended'))} ${esc(pickedN)} · ${esc(L('余','left'))} ${esc(Math.max(0, (pts.total||0) - used))}</span></div>`;
-    html += `<div class="bsec"><h4>${esc(L('天赋树（1.14 完整树 · 加点模拟器）','Talent tree (1.14 full tree · simulator)'))}</h4>${t ? buildTreeHTML(b, t) : `<div class="placeholder">${esc(L('树图 v1.22 补齐：该职业的天赋树尚未绘制，当前以配置单与数值速查为准。','Tree pending (v1.22): this class tree is not drawn yet.'))}</div>`}</div>`;
+    html += `<div class="bsec"><h4>${esc(L('天赋树（1.14 完整树 · 加点模拟器）','Talent tree (1.14 full tree · simulator)'))}</h4>${t ? buildTreeHTML(b, t) : `<div class="placeholder">${esc(L('该职业的天赋树尚未绘制，当前以配置单与数值速查为准。','This class tree is not drawn yet; use the loadout and values below for now.'))}</div>`}</div>`;
     const tags = MECH_TAGS.length ? MECH_TAGS : ['天赋','技能','武器','祝福','专长','其他'];
     if((b.why||[]).length){
       html += `<div class="bsec"><h4>${esc(L('加点理由（为什么这么点）','Why these talents'))}</h4><ul class="why">${b.why.map(w => `<li><b>${esc(w.k)}</b>：${esc(w.v)}</li>`).join('')}</ul></div>`;
@@ -1140,7 +1163,25 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     html += `<div class="bsec"><h4>${esc(L('数值速查（补丁快照，逐条带来源）','Values (patch snapshot, each with source)'))}</h4><table class="mech"><thead><tr><th>${esc(L('类别','Tag'))}</th><th>${esc(L('名称','Name'))}</th><th>${esc(L('机制与数值','Mechanic / value'))}</th><th>${esc(L('来源','Source'))}</th></tr></thead><tbody>${(b.mechanics||[]).map(m => `<tr><td><span class="mtag">${esc(m.tag)}</span></td><td class="k">${esc(m.k)}</td><td class="v">${esc(m.v)}</td><td class="s">${esc(m.src)}</td></tr>`).join('')}</tbody></table></div>`;
     html += (b.sections||[]).map(sectionHTML).join('');
     html += `<div class="patchbar ${stale ? 'bad' : 'ok'}">${stale ? '⚠' : '✓'} ${esc(L('补丁校验','Patch check'))}：${esc(L('适用','applies to'))} ${esc(b.patch)} · ${esc(L('当前最新','latest'))} ${esc(LATEST_PATCH)} ${stale ? esc(L('（待复核）',' (pending review)')) : '=' + esc(L('在期','in date'))} · ${esc(L('依据','basis'))}：${esc((window.BUILD_BASIS||{})[b.basis] || b.basis)} · ${esc(L('核对','checked'))} ${esc(b.checked)}</div>`;
-    html += `<div class="bsec"><h4>${esc(L('武器与职业','Weapons & class'))}</h4><div class="rel"><a href="#/j/${esc(b.class)}" data-kind="j" data-id="${esc(b.class)}">${esc((jmap[b.class]||{}).name || b.class)}</a><span class="tag">${esc(L('近战','Melee'))}：${esc(wname(b.weapons && b.weapons.melee))}</span><span class="tag">${esc(L('远程','Ranged'))}：${esc(wname(b.weapons && b.weapons.ranged))}</span></div></div>`;
+    /* 结构化配装：kit.{melee,ranged} = { mark, bless[2], perk[2] }；mark 指向武器库型号（#/w/<mark>） */
+    if(b.kit){
+      const kitRow = slot => {
+        const c = b.kit[slot];
+        if(!c) return '';
+        const w = WLMAP[c.mark] || {};
+        const mk = LANG === 'en' ? (w.en || c.mark) : (w.name || c.mark);
+        return `<div class="kitrow"><span class="kitslot">${esc(slot === 'melee' ? L('近战','Melee') : L('远程','Ranged'))}</span><a class="kitmark" href="#/w/${esc(c.mark)}" data-kind="w" data-id="${esc(c.mark)}">${esc(mk)}</a><span class="kitgrp"><span class="kitlab">${esc(L('祝福','Blessings'))}</span>${(c.bless||[]).map(t => `<span class="tag kitb">${esc(t)}</span>`).join('')}</span><span class="kitgrp"><span class="kitlab">${esc(L('专长','Perks'))}</span>${(c.perk||[]).map(t => `<span class="tag kitp">${esc(t)}</span>`).join('')}</span></div>`;
+      };
+      const kitHTML = ['melee','ranged'].map(kitRow).join('');
+      if(kitHTML) html += `<div class="bsec"><h4>${esc(L('配装推荐（型号 / 祝福 / 专长）','Recommended loadout (mark / blessings / perks)'))}</h4><div class="kit">${kitHTML}</div></div>`;
+    }
+    const wlink = slot => {
+      const c = b.kit && b.kit[slot];
+      const mark = c ? c.mark : ((wmap[b.weapons && b.weapons[slot]] || {}).marks || [])[0];
+      if(mark && WLMAP[mark]) return `<a href="#/w/${esc(mark)}" data-kind="w" data-id="${esc(mark)}">${esc(wname(mark))}</a>`;
+      return `<span class="tag">${esc(wname(b.weapons && b.weapons[slot]))}</span>`;
+    };
+    html += `<div class="bsec"><h4>${esc(L('武器与职业','Weapons & class'))}</h4><div class="rel"><a href="#/j/${esc(b.class)}" data-kind="j" data-id="${esc(b.class)}">${esc((jmap[b.class]||{}).name || b.class)}</a><span class="wlab">${esc(L('近战','Melee'))}</span>${wlink('melee')}<span class="wlab">${esc(L('远程','Ranged'))}</span>${wlink('ranged')}</div></div>`;
     if((b.refs||[]).length){
       html += `<div class="bsec"><h4>${esc(L('社区参考（只作线索，不计入信源权威性）','Community references (leads only)'))}</h4><ul class="refs">${b.refs.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.site)} · ${esc(r.author)}</a> <span style="color:#93a5bd">· ${esc(L('核对','checked'))} ${esc(r.updated)}</span></li>`).join('')}</ul></div>`;
     }
@@ -1154,10 +1195,6 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   }
 
   /* ===== 武器库（data/weapon-library.js 全量型号目录；data/weapon-details.js 明细懒加载） ===== */
-  const WLIB = window.WEAPON_LIBRARY || { meta:{}, families:[], weapons:[] };
-  const WLMAP = {}, WFAMILY = {};
-  WLIB.weapons.forEach(w => { WLMAP[w.id] = w; });
-  WLIB.families.forEach(f => { WFAMILY[f.id] = f; });
   let WD_STATE = (window.WEAPON_DETAILS ? 'ready' : 'idle');
   function ensureWeaponDetails(){
     if(WD_STATE === 'ready' || WD_STATE === 'loading') return;
@@ -1260,7 +1297,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     if(!pool.length){
       html += `<div class="placeholder">${en ? 'Loading…' : '正在载入…'}</div>`;
     } else {
-      html += `<details class="wpool"><summary>${esc(en ? `${pool.length} blessings · T4 values extracted from source calc (conditions pending in-game check)` : `展开 ${pool.length} 个祝福（数值为 T4，来自解包计算值；条件与叠层待游戏内校核）`)}</summary><ul>${pool.map(t => `<li><b>${esc(t.k)}</b> <span class="wen">${esc(t.en)}</span>${t.v ? ` — ${esc(t.v)}` : ''}</li>`).join('')}</ul></details>`;
+      html += `<details class="wpool"><summary>${esc(en ? `${pool.length} blessings · T4 values from the public community datamine archive (1.14.3 calc; conditions pending in-game check)` : `展开 ${pool.length} 个祝福（数值为 T4，取自社区公开解包归档 1.14.3 计算值；条件与叠层待游戏内校核）`)}</summary><ul>${pool.map(t => `<li><b>${esc(t.k)}</b> <span class="wen">${esc(t.en)}</span>${t.v ? ` — ${esc(t.v)}` : ''}</li>`).join('')}</ul></details>`;
     }
     html += `</div>`;
     // 专长池
@@ -1270,6 +1307,23 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       html += `<div class="placeholder">${en ? 'Loading…' : '正在载入…'}</div>`;
     } else {
       html += `<details class="wpool"><summary>${esc(en ? `${perms.length} perks for ${w.slot} weapons (T4 values)` : `展开 ${perms.length} 个${SLOT_ZH[w.slot]}专长（T4 数值）`)}</summary><ul>${perms.map(t => `<li><b>${esc(t.k)}</b> <span class="wen">${esc(t.en)}</span>${t.v ? ` — ${esc(t.v)}` : ''}</li>`).join('')}</ul></details>`;
+    }
+    html += `</div>`;
+    // 用于构筑：哪些构筑卡的 kit 把这把型号列为配装（无 kit 时回退到构筑词表的 marks）
+    const usedIn = DB.builds.map(b => {
+      const slots = [];
+      ['melee','ranged'].forEach(sl => {
+        const mk = b.kit && b.kit[sl] ? b.kit[sl].mark : null;
+        if(mk === w.id) slots.push(sl);
+        else if(!mk){ const tw = wmap[b.weapons && b.weapons[sl]]; if(tw && (tw.marks || []).includes(w.id)) slots.push(sl); }
+      });
+      return slots.length ? { b, slots } : null;
+    }).filter(Boolean);
+    html += `<div class="bsec"><h4>${esc(en ? 'Used in builds' : '用于构筑')}${usedIn.length ? `（${usedIn.length}）` : ''}</h4>`;
+    if(usedIn.length){
+      html += `<div class="rel">${usedIn.map(x => `<span class="relpair"><a href="#/b/${esc(x.b.id)}" data-kind="b" data-id="${esc(x.b.id)}">${esc(en ? (x.b.en || x.b.name) : x.b.name)}</a><span class="tag">${esc(x.slots.map(sl => sl === 'melee' ? (en ? 'Melee' : '近战') : (en ? 'Ranged' : '远程')).join(' / '))}</span></span>`).join('')}</div>`;
+    } else {
+      html += `<p class="meta-line" style="margin:0">${esc(en ? 'No recommended build currently equips this mark.' : '当前没有构筑卡把这把型号列为配装。')}</p>`;
     }
     html += `</div>`;
     const m = WLIB.meta || {};
@@ -1535,8 +1589,9 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>过期检查</td><td>取版本表里最新补丁号做相等比对，不一致即待复核；<code>node scripts/build_freshness.js</code> 打出待复核清单（只作提醒，不阻断校验）。</td></tr>
         <tr><td>天赋树</td><td><b>全 8 职业 1.14 完整树</b>存 <code>data/trees.js</code>（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点用源坐标 <code>x, y</code>（连续值），带 <code>eg</code>（互斥组）/ <code>req</code>（全部前置）/ <code>desc</code>（机制摘要）；由 <code>treeSvg</code> 现场画内联 SVG，并作为<b>加点模拟器</b>：<b>加点须与已点亮节点相邻（沿连线）、满足 <code>req</code> 全部前置、互斥组不超上限（能力 / 闪击 / 光环 / 基石各 1，修女信仰之举 2）、≤ 30 点；取消时若下游仍依赖（断开连通或缺前置）则拦截并列出节点</b>；<code>root</code> 起点默认激活、不占点。实时显示已选 / 总点数 / 剩余与「较推荐 +a −r」，本次新增描绿边加绿色 +，可「还原推荐」或「清空」。悬停（触屏走点击）/ 键盘聚焦弹出详解：类型、中英文名、层数、状态、机制摘要、互斥组 / 前置规则与匹配的 <code>mechanics</code> 条目；改动只作试算，不写回推荐。<code>picked</code> 须与模拟器同规则合法且数量等于点数合计；节点中文名（暂译）与摘要编译自社区 1.14 树数据（树级 <code>descSrc</code> 记来源，待游戏内校核）。</td></tr>
         <tr><td>加点理由</td><td>每张构筑卡含 <code>why</code>（≥3 条、每条 ≤110 字、合计 ≤520 字），在抽屉「加点理由（为什么这么点）」区块按「为什么点 / 为什么不选替代」逐条解释；每职业 3–4 套推荐（金级通用 + 2 套特化 + H40 专项），共 27 张卡（其中 <b>Havoc 40 专项 8 张、8 职业各 1 套</b>，带 <code>rank: "H40"</code> 与武器搭配），<code>picked</code> 均由模拟器同规则生成并校验。</td></tr>
+        <tr><td>配装（kit）</td><td>每张构筑卡带结构化配装 <code>kit: { melee, ranged }</code>：每槽 <code>{ mark, bless[2], perk[2] }</code>。<code>mark</code> 取武器库型号 id（须在 <code>data/weapons.js</code> 词表 marks 内、槽位与职业相符），祝福名取该型号所在祝福池（<code>WEAPON_DETAILS.traits[traitsKey||root]</code>）的 <code>k</code>，专长名取对应槽位专长池（<code>perks[slot]</code>）的 <code>k</code>，各 2 条不重复；由 <code>validateBuildKits</code> 对照武器库与武器明细细表逐条校验。正文只写方向，数值仍进 <code>mechanics</code>。构筑抽屉「配装推荐」区块按槽位列型号（可点进 <code>#/w/&lt;mark&gt;</code> 武器抽屉）与祝福 / 专长；武器抽屉「用于构筑」回链列出装备该型号的构筑卡。词表 <code>data/weapons.js</code> 是构筑栏的单一命名来源，只收被构筑卡引用的武器（当前 22 把），<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐。</td></tr>
         <tr><td>社区参考</td><td>每卡至少 1 条 <code>refs</code>（站点 / 链接 / 作者 / 核对日期，域名白名单）；社区 tier 榜不收录。</td></tr>
-        <tr><td>武器库</td><td><b>全量武器库</b>单独成视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>）：<code>data/weapon-library.js</code> 收 140 把型号 / 75 武器族（含 1.14 见习修女 8 把新武器：可用职业与解锁等级、闪避上限、特殊攻击、数据模板），<code>data/weapon-details.js</code> 首次打开抽屉时懒加载（132 把伤害速查：6 类甲 × 4 命中类型；祝福池 724 条 T4；通用专长池 36 条）。<code>meta</code> 标 <code>patch</code> / <code>checked</code> / <code>basis: 'theory'</code> / <code>sources</code> / <code>note</code>，来源为社区公开整理（1.14.2/1.14.3 解锁表与特性计算值、1.13.4 伤害表、社区武器页、Enhanced Descriptions 模组中文名参考），<b>全部待实测校核</b>；见习修女 8 把新武器暂无伤害表，界面如实说明、不编造。两个文件是生成物，不要手改。</td></tr>
+        <tr><td>武器库</td><td><b>全量武器库</b>单独成视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>）：<code>data/weapon-library.js</code> 收 140 把型号 / 75 武器族（含 1.14 见习修女 8 把新武器：可用职业与解锁等级、闪避上限、特殊攻击、数据模板），<code>data/weapon-details.js</code> 首次打开抽屉时懒加载（132 把伤害速查：6 类甲 × 4 命中类型；祝福池 724 条 T4；通用专长池 36 条）。<code>meta</code> 标 <code>patch</code> / <code>checked</code> / <code>basis: 'theory'</code> / <code>sources</code> / <code>note</code>，来源为社区公开整理（1.14.2/1.14.3 解锁表与特性计算值、1.13.4 伤害表、社区武器页、Enhanced Descriptions 模组中文名参考），<b>全部待实测校核</b>；见习修女 8 把新武器暂无伤害表，界面如实说明、不编造。两个文件是生成物，不要手改。构筑卡 <code>kit</code> 的型号直接链到武器抽屉，武器抽屉底部「用于构筑」回链列出装备该型号的构筑卡。</td></tr>
         <tr><td>不做</td><td>不写无来源的数值、不跨补丁混用数值、不截游戏界面、不做强度榜；本站不自行解包游戏文件——武器库取自社区已公开的解包归档（1.14.2 解锁表 / 1.14.3 特性计算值），来源与版本列在 <code>meta.sources</code>。</td></tr>
       </table>
 
@@ -1550,7 +1605,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length} · 武器库 ${WLIB.weapons.length} 把（${WLIB.families.length} 家族；含 1.14 见习修女 8 把新武器，1.14 快照待实测校核；伤害表 ${WLIB.weapons.filter(w=>w.dmg).length} 把 = 6 类甲 × 4 命中类型，明细首次打开武器时懒加载）· 天赋树 ${Object.keys(TREES).length}（全 8 职业 1.14 完整树 · 节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)} / 连线 ${Object.values(TREES).reduce((n,t)=>n+(t.edges||[]).length,0)}）· 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length}（均带结构化配装 <code>kit</code>：${DB.builds.filter(b=>b.kit).length} 卡 / ${DB.builds.filter(b=>b.kit).length*2} 槽，每槽 2 祝福 + 2 专长，名称取自武器库池并逐条校验）· 武器库 ${WLIB.weapons.length} 把（${WLIB.families.length} 家族；含 1.14 见习修女 8 把新武器，1.14 快照待实测校核；伤害表 ${WLIB.weapons.filter(w=>w.dmg).length} 把 = 6 类甲 × 4 命中类型，明细首次打开武器时懒加载）· 天赋树 ${Object.keys(TREES).length}（全 8 职业 1.14 完整树 · 节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)} / 连线 ${Object.values(TREES).reduce((n,t)=>n+(t.edges||[]).length,0)}）· 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
       <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
@@ -1587,12 +1642,14 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.22 扩卡</td><td>每职业 3 套天赋推荐（24 张卡，含 8 张旧卡重排 picked）+「加点理由」why 区块</td><td>已完成</td></tr>
         <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵 / 狂信徒 / 巢都渣滓 3 张 H40 卡，原有 5 张 Havoc 卡补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场）→ 8 职业各 1 套；卡片 / 抽屉显示 H40 标签，搜索支持 H40 / 浩劫</td><td>已完成</td></tr>
         <tr><td>v1.23</td><td><b>全量武器库</b>：新增「武器」视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>，视图 14→15）；140 把型号 / 75 武器族，职业解锁等级、闪避上限、特殊攻击、伤害速查（132 把 × 6 类甲 × 4 命中类型）、祝福池 724 条（T4）、通用专长池 36 条；明细懒加载</td><td>已完成</td></tr>
-        <tr><td>v1.24</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.24</td><td><b>构筑 × 武器库打通</b>：27 张构筑卡补结构化配装 <code>kit</code>（每卡 2 槽 × 型号 / 2 祝福 / 2 专长，名称取自武器库池并逐条校验）；词表收 22 把（只留被构筑引用的武器，<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐）；抽屉新增「配装推荐」区块（型号可点进武器抽屉），武器抽屉新增「用于构筑」回链；补满 2 张低点卡至 30 点、5 套换装对齐、修 1 处祝福名矛盾与 3 处陈旧词条名</td><td>已完成</td></tr>
+        <tr><td>v1.25</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.24</td><td>构筑与武器库打通（按全项目审计报告 P0 / P1 / P2 全部修复）：27 张构筑卡补结构化配装 <code>kit</code>（每卡 <code>melee</code> / <code>ranged</code> 各 <code>{ mark, bless[2], perk[2] }</code>，<code>mark</code> 取武器库型号 id，祝福 / 专长名取该型号祝福池与槽位专长池的 <code>k</code>）；<code>data/weapons.js</code> 词表由 16 条重写为 22 条（只留被构筑引用的武器，<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐）；<code>schema.js</code> 加词表校验与 <code>validateBuildKits</code>（配装逐条对武器库 / 明细细表校验），<code>scripts/validate.js</code> 输出「27 卡 / 54 槽 / 祝福 108 / 专长 108；errors 0 / warns 0」；构筑抽屉新增「配装推荐（型号 / 祝福 / 专长）」区块，型号可点进 <code>#/w/&lt;mark&gt;</code> 武器抽屉；武器抽屉底部新增「用于构筑」回链（<code>#/b/&lt;id&gt;</code>，标槽位）；搜索纳入 <code>kit</code> 型号名 / 祝福 / 专长；<code>wname</code> 兼容武器库型号名；审计修复：老兵动力剑卡补满 30 点（职责与荣耀 / 神射手 / 近距击杀区 / 掷弹兵）、狂信徒开膛剑卡补满 30 点（灾祸 / 坚忍信仰 / 恢复信仰 / 狂徒 / 我不倒下）、狂信徒「动力剑 · 炽热暴击」改名「圣物剑 · 金级漩涡 炽热暴击」并重写与殉道矛盾的文案与 why（含所选全部节点）、护教军红线电容卡改电流步枪并修错述、欧格林弹幕卡改动力锤、仲裁官孤狼卡改处决者霰弹枪并澄清机械獒系 3 点、巢都渣滓秃鹫卡改毒针手枪、见习修女信标卡改手持喷火器、3 处陈旧祝福 / 专长名改池内规范、渣滓肾上腺素卡分线名去多余空格；每卡 <code>revs</code> 追加 v1.24 条目；README / 关于页 / 副标题同步（副标题 v1.24）</td></tr>
         <tr><td>v1.23</td><td>全量武器库：新增「武器」视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>，视图 14→15）——<code>data/weapon-library.js</code> 收全 140 把型号 / 75 武器族（含 1.14 见习修女 8 把新武器；可用职业与解锁等级、闪避上限、特殊攻击、数据模板），<code>data/weapon-details.js</code> 懒加载（132 把伤害速查：6 类甲 × 4 命中类型，命中类型 tab 切换；祝福池 724 条 T4；通用专长池 36 条 = 远程 17 / 近战 19；修女新武器无伤害表时显示占位、不编造）；卡片按职业 / 近战远程 / 武器族筛选，抽屉 6 个版块（基础信息 / 特殊攻击 / 伤害速查 / 祝福池 / 通用专长池 / 来源与口径）；全站搜索纳入武器（中英文名 / 武器族 / 职业 / 特殊攻击 / 别名），拼音字典重跑；<code>schema.js</code> 加 <code>validateWeaponLibrary</code>（<code>[wl]</code>：id / 字段 / dmg 行结构 / traits / perks）并在 <code>scripts/validate.js</code> 输出统计（140 / 75 / 132 / 724 / 36，errors 0 / warns 0）；来源为社区公开数据（1.14.2 解锁表、1.14.3 特性计算值、1.13.4 伤害表、bloxodes 武器页、Enhanced Descriptions 模组中文名参考），<code>basis: 'theory'</code> 全部待实测校核；README / 关于页 / 副标题同步</td></tr>
         <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵（动力剑 & 等离子枪 · 战吼标记）、狂信徒（战斗匕首 · 咏唱殉道）、巢都渣滓（破片自动手枪 · 兴奋剂支援）3 张 H40 卡，按树规则生成并校验 picked（30 点），带武器搭配 / 数值速查 / 加点理由 why；原有 5 张 Havoc 卡（灵能者 / 欧格林 / 仲裁官 / 护教军 / 见习修女）补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场），构筑卡 24 → 27，8 职业各 1 套 H40；index.html 卡片与抽屉显示 H40 标签，搜索纳入 rank 与 why，别名加浩劫 / 浩劫40；README / 关于页同步</td></tr>
         <tr><td>v1.22 扩卡</td><td>每职业 3 套天赋推荐（构筑卡 8 → 24）：新增 16 张特化卡（金级漩涡 / Havoc / 死灵试炼 / 远征），按树规则生成并校验 picked；新增 why[][] 加点理由（≥3 条 / 每条 ≤110 字 / 合计 ≤520 字）并在抽屉渲染「加点理由（为什么这么点）」；原有 8 张卡 picked 按文案重排并补 why，同步正文 / 速查（狂信徒去掉 1.14 树中不存在的神圣亡魂、修女去掉第三件信仰之举、护教军删 Chordclaw 冲突名）；schema 校验 why；「孤狼」归入 dog_1（与释放凶性 / 上啊！互斥，待游戏内核），至死不渝确认中层独立节点；README / 关于页 / 副标题同步</td></tr>
@@ -1630,7 +1687,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.23 · 全量武器库 140 把（伤害速查 / 祝福池 / 专长池）+ 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
+      <p class="updated">v1.24 · 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把（伤害速查 / 祝福池 / 专长池）+ 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
     </div>`;
   }
 
@@ -1921,7 +1978,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
 
       <h2>Current data</h2>
       <p>Characters ${DB.characters.length} · Updates ${DB.updates.length} · Missions ${DB.missions.length} · Zones ${DB.zones.length} · Factions ${DB.factions.length} · Codex ${DB.codex.length} · Classes ${DB.classes.length} · Origins ${DB.origins.length} · Scenes ${DB.scenes.length} · Dialogue lines ${LINES.length} · Quotes ${(window.QUOTES||[]).length} · Relations ${rels}. Validation prints in the browser console (F12) and lists any offending entry ids.</p>
-      <p>Weapon library: ${WLIB.weapons.length} weapons across ${WLIB.families.length} families (including 8 new Sister Novitiate weapons from 1.14) with class unlock levels, dodge limit and special attack; 132 damage tables (6 armour types × 4 hit types), 724 blessings (T4) and 36 perks (ranged 17 / melee 19) loaded on demand. A 1.14 snapshot from community-compiled public data, <code>basis: 'theory'</code>, all pending in-game verification; the 8 new weapons have no damage table yet.</p>
+      <p>Weapon library: ${WLIB.weapons.length} weapons across ${WLIB.families.length} families (including 8 new Sister Novitiate weapons from 1.14) with class unlock levels, dodge limit and special attack; 132 damage tables (6 armour types × 4 hit types), 724 blessings (T4) and 36 perks (ranged 17 / melee 19) loaded on demand. A 1.14 snapshot from community-compiled public data, <code>basis: 'theory'</code>, all pending in-game verification; the 8 new weapons have no damage table yet. Build cards carry a structured loadout <code>kit</code> (<code>{ melee, ranged }</code> → mark / 2 blessings / 2 perks, names taken from the weapon-library blessing and perk pools and validated per card) with two-way links: build drawer → weapon drawer (<code>#/w/&lt;mark&gt;</code>), weapon drawer → "Used in builds" (<code>#/b/&lt;id&gt;</code>). Build text stays Chinese-first.</p>
       <p>Search covers Chinese, English, aliases and pinyin (full pinyin such as <code>zuola</code>, initials such as <code>agstzl</code>). The pinyin dictionary <code>data/pinyin.js</code> is generated by <code>scripts/gen_pinyin.py</code> (rerun after adding entries). Validate with <code>node scripts/validate.js</code> and check English coverage with <code>node scripts/en_coverage.js</code>; CI runs both. Enemy entries give identification and role only, no numbers; NPC dialogue collects talking points plus public English transcripts and Chinese translations. Operations missions have no regular objective type and carry <code>obj: '—'</code> with a note.</p>
 
       <h2>Roadmap</h2>
@@ -1933,6 +1990,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.20</td><td>Dialogue corpus Phase 1: 3,666 public-transcript NPC lines from the Fandom wiki in data/corpus (missions 3,151 / hub 438 / events 77), a lazy-loaded Dialogue Corpus view (#/corpus) with filters, 50-per-page paging and per-line source links; corpus validation in CI; mixed licensing (EN transcripts CC BY-SA 3.0, translations CC BY-NC-SA 4.0); 330 lines translated (133 from Raidenxe's Bilibili column), the rest marked pending. Addendum: Prine's story expanded (sections 3→6, relations 1→9, missions 0→4, updates 1→6; official short story and community campaign sources), Brahms / Hallowette / Brunt each gain a Depths of the Damned section; three campaign mission entries added (Noble Prerogative / Lords and Lies / Honour among Thieves), depths-of-the-damned gains a campaign section and its patch number is corrected 1.12.x→1.13.0; English overlay synced (232/232, 385 sections)</td><td>Done</td></tr>
         <tr><td>v1.21 – v1.22</td><td>Builds view (#/builds, #/b/&lt;id&gt;): 27 build cards (3–4 per class, incl. Havoc 40 for all 8 classes with <code>rank: "H40"</code>), full 1.14 talent trees for all 8 classes (696 nodes / 1223 edges) as a self-drawn SVG point simulator with adjacency / prerequisite / exclusive-group / 30-point rules, hover details, and "why these points" notes</td><td>Done</td></tr>
         <tr><td>v1.23</td><td>Weapon library view (#/weapons, #/w/&lt;id&gt;): 140 weapons / 75 families (incl. 8 new Sister Novitiate weapons), class unlock levels, dodge limit, special attack, damage table (132 weapons × 6 armour types × 4 hit types), 724 blessings (T4), 36 perks; class / melee-ranged / family filters; lazy-loaded details; snapshot basis 'theory', pending in-game verification</td><td>Done</td></tr>
+        <tr><td>v1.24</td><td>Builds × weapon library linked: all 27 build cards gain a structured <code>kit</code> (2 slots × mark / 2 blessings / 2 perks per card; mark is a weapon-library id, blessing and perk names come from that mark's pools and are validated by <code>validateBuildKits</code>); the build weapon wordlist is rewritten to 22 entries aligned with the library; build drawer gains a "Recommended loadout" block (mark links to <code>#/w/&lt;mark&gt;</code>), weapon drawer gains a "Used in builds" back-link (<code>#/b/&lt;id&gt;</code>); search covers kit marks / blessings / perks; audit fixes: two under-spent cards filled to 30 points, five loadout swaps, one contradictory blessing name and three stale pool names corrected</td><td>Done</td></tr>
       </table>
 
       <h2>Engineering &amp; access</h2>
@@ -1943,7 +2001,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
         <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
       </table>
-      <p class="updated">v1.20 · Dialogue corpus Phase 1 (3,666 public-transcript lines + corpus view) · 2026-12-18</p>
+      <p class="updated">v1.24 · Builds × weapon library linked (structured kits, two-way links) · 2026-12-22</p>
     </div>`;
   }
 
@@ -2054,8 +2112,8 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.23'
-      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.23';
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.24'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.24';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};

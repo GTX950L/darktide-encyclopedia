@@ -31,6 +31,9 @@ const res = sandbox.window.validateDB(DB);
 const wres = typeof sandbox.window.validateWeaponLibrary === 'function'
   ? sandbox.window.validateWeaponLibrary(sandbox.window.WEAPON_LIBRARY, sandbox.window.WEAPON_DETAILS)
   : { errors: ['validateWeaponLibrary 缺失'], warns: [], stats: null };
+const kres = typeof sandbox.window.validateBuildKits === 'function'
+  ? sandbox.window.validateBuildKits(DB, sandbox.window.WEAPON_LIBRARY, sandbox.window.WEAPON_DETAILS)
+  : { errors: ['validateBuildKits 缺失'], warns: [], stats: null };
 const cres = typeof sandbox.window.validateCorpus === 'function' ? sandbox.window.validateCorpus(DB) : { errors: ['validateCorpus 缺失'], warns: [], stats: null };
 const sum = {
   '人物': DB.characters ? DB.characters.length : 0,
@@ -57,9 +60,14 @@ if (wres && wres.stats) {
   wres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
   if (wres.warns.length > 10) console.log(`  W … 其余 ${wres.warns.length - 10} 条告警省略`);
 } else if (wres && wres.errors.length) console.log('武器库校验：' + wres.errors.join('; '));
+if (kres && kres.stats) {
+  console.log(`配装 kit：${kres.stats.builds} 张卡 / ${kres.stats.slots} 槽 / 祝福 ${kres.stats.bless} 条 / 专长 ${kres.stats.perk} 条；errors ${kres.errors.length} / warns ${kres.warns.length}`);
+  kres.errors.forEach(e => console.log('  E ' + e));
+  kres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
+} else if (kres && kres.errors.length) console.log('配装 kit 校验：' + kres.errors.join('; '));
 const st = cres.stats;
 if (st) console.log(`语料：任务 ${st.missions}（${st.missionPages} 页）+ 舰上 ${st.hub} + 活动 ${st.events} = ${st.missions + st.hub + st.events} 条；已有中译 ${st.zh} 条；errors ${cres.errors.length} / warns ${cres.warns.length}`);
 cres.errors.forEach(e => console.log('  E ' + e));
 cres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
 if (cres.warns.length > 10) console.log(`  W … 其余 ${cres.warns.length - 10} 条告警省略`);
-process.exit((res.errors.length + wres.errors.length + cres.errors.length) ? 1 : 0);
+process.exit((res.errors.length + wres.errors.length + kres.errors.length + cres.errors.length) ? 1 : 0);
