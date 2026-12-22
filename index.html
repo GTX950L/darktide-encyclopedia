@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://gtx950l.github.io/darktide-encyclopedia/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0b57a4">
-<meta name="description" id="meta-desc" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比亚六团、告诫会、版本更新时间轴与任务。纯文本无图排版，支持中英别名搜索、拼音搜索、剧透分级与中英对照台词。">
+<meta name="description" id="meta-desc" content="《战锤 40K：暗潮》人物与剧情档案：审判庭战帮、莫比亚六团、告诫会、版本更新时间轴与任务，并含构筑栏（职业 × 环境 × 武器：补丁快照数值 + 自绘 SVG 天赋树）。无位图排版，支持中英别名搜索、拼音搜索、剧透分级与中英对照台词。">
 <meta property="og:site_name" content="暗潮档案">
 <meta property="og:title" id="meta-og-title" content="暗潮档案 · 特提恩人物与剧情">
 <meta property="og:description" id="meta-og-desc" content="《战锤 40K：暗潮》人物、剧情、任务、区域、词条、职业、出身与 NPC 场景对话档案。">
@@ -308,6 +308,90 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 [data-theme="dark"] .cline .cwho{color:#7db7ee}
 [data-theme="dark"] .cline .cz{color:#b9c9dc}
 [data-theme="dark"] .cline .czref{color:#93a8c2;border-color:#33475e}
+/* 构筑栏目（建议层 · 补丁快照）与自绘天赋树 */
+.patchnote{font-size:12.5px;color:var(--sub);background:#f3f7fc;border:1px solid #e0ebf6;border-radius:8px;padding:8px 12px;margin:0 0 12px;line-height:1.7}
+.patchnote b{color:var(--brand);font-weight:500}
+.stale-flag{font-size:11px;color:var(--gold);border:1px solid #ecdfbe;background:#fdf8ec;border-radius:4px;padding:1px 6px}
+.ok-flag{font-size:11px;color:#1d6b3a;border:1px solid #bfe3cd;background:#f0fbf4;border-radius:4px;padding:1px 6px}
+.bsec{margin-top:18px}
+.bbrief{margin:10px 0 0;font-size:14px;color:#2c3f57;line-height:1.7}
+[data-theme="dark"] .bbrief{color:#cddaea}
+.bsec h4{margin:0 0 8px;font-size:13.5px;font-weight:500;color:var(--brand);letter-spacing:.3px}
+.cfg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cfg div{background:#f6faff;border:1px solid #e1ecf8;border-radius:8px;padding:6px 8px;font-size:12px;color:#2c3f57;line-height:1.5;min-width:0;word-break:break-word}
+.cfg span{display:block;font-size:11px;color:#8296b0;margin-bottom:2px}
+.ptline{font-size:12.5px;color:#41546e;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ptline .tag{font-size:11.5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px}
+.toolbar button{font-size:12px;border:1px solid #dbe7f4;border-radius:6px;padding:3px 9px;background:#fafdff;color:#25537f}
+.toolbar button:hover{background:#eef6fe;border-color:#a9cdf0}
+.toolbar button.on{background:#eaf3fd;border-color:#a9cdf0;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:#8296b0;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sw{display:inline-block;width:14px;height:11px;border-radius:3px;flex:none}
+.sw.pick{background:var(--brand);border:1px solid var(--brand)}
+.sw.plain{background:#fff;border:1px solid #cbd5e1}
+.sw.pill{border-radius:6px;background:#fff;border:1px solid #93c5fd}
+.sw.key{background:#fff;border:1px solid #94a3b8;clip-path:polygon(15% 0,85% 0,100% 50%,85% 100%,15% 100%,0 50%)}
+.sw.dash{background:#fff;border:1px dashed #cbd5e1}
+.treescroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.treesvg{display:block;width:100%;height:auto;min-width:680px}
+.treesvg text{font-family:inherit}
+.treesvg .tedge{stroke:#cbd5e1;stroke-width:1.6;fill:none}
+.treesvg .tedge.on{stroke:var(--brand);stroke-width:3;stroke-linecap:round}
+.treesvg .tnode{cursor:pointer}
+.treesvg .tnode rect,.treesvg .tnode polygon{fill:var(--card);stroke:#cbd5e1;stroke-width:1.2}
+.treesvg .tnode.notable rect{stroke:#94a3b8}
+.treesvg .tnode.ability rect,.treesvg .tnode.blitz rect,.treesvg .tnode.aura rect{stroke:#93c5fd}
+.treesvg .tnode text{fill:#64748b;font-size:11.5px}
+.treesvg .tnode.notable text{font-weight:600}
+.treesvg .tnode.picked rect,.treesvg .tnode.picked polygon{fill:var(--brand);stroke:var(--brand)}
+.treesvg .tnode.picked text{fill:#fff;font-weight:600}
+.treesvg .tnode.pending rect{stroke-dasharray:4 3}
+.treesvg .tnode:hover rect,.treesvg .tnode:hover polygon{stroke:var(--brand2);stroke-width:2}
+.treesvg .tnode:focus{outline:none}
+.treesvg .tnode:focus-visible rect,.treesvg .tnode:focus-visible polygon{stroke:var(--brand2);stroke-width:2.4}
+.treesvg .tierlabel{fill:#93a5bd;font-size:11px}
+.treesvg.only .tnode:not(.picked),.treesvg.only .tedge:not(.on){opacity:.08}
+.nodeinfo{margin-top:8px;border:1px solid #e1ecf8;border-radius:8px;background:#f8fbff;padding:8px 10px;font-size:12.5px;color:#34465f;line-height:1.65;min-height:38px}
+.nodeinfo b{color:var(--brand);font-weight:500}
+.nodeinfo .nk{display:inline-block;font-size:11px;color:#5c6d86;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:4px}
+.nodeinfo .mtag{margin-right:4px}
+.tlist{margin-top:8px;font-size:12.5px;color:#41546e}
+.tlist summary{cursor:pointer;color:var(--brand);font-size:12.5px}
+.tlist ol{margin:6px 0 0;padding-left:20px}
+.placeholder{border:1px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:#8296b0;font-size:12.5px;background:#fafcff}
+table.mech{width:100%;border-collapse:collapse;font-size:12.5px}
+table.mech th{background:#f4f8fd;color:var(--sub);font-weight:500;text-align:left;padding:6px 8px;border:1px solid var(--line);white-space:nowrap}
+table.mech td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;color:#34465f}
+table.mech td.k{font-weight:500;color:var(--ink);white-space:nowrap}
+table.mech td.v{color:#2c3f57}
+table.mech td.s{color:#8296b0;white-space:nowrap}
+.mtag{display:inline-block;font-size:11px;color:#39527a;background:#eef4fc;border:1px solid #e0ebf6;border-radius:4px;padding:0 5px;white-space:nowrap}
+.patchbar{margin-top:10px;font-size:12px;border-radius:8px;padding:7px 10px;line-height:1.6}
+.patchbar.ok{background:#f0fbf4;border:1px solid #bfe3cd;color:#1d6b3a}
+.patchbar.bad{background:#fdf8ec;border:1px solid #ecdfbe;color:#7a6320}
+.refs{margin:0;padding-left:18px;font-size:12.5px;line-height:1.9;color:#41546e}
+.refs a{color:var(--brand)}
+[data-theme="dark"] .patchnote,[data-theme="dark"] .cfg div,[data-theme="dark"] .nodeinfo{background:#17283b;border-color:#2a3f57;color:#bccadc}
+[data-theme="dark"] .cfg span,[data-theme="dark"] .legend,[data-theme="dark"] table.mech td.s,[data-theme="dark"] .placeholder,[data-theme="dark"] .refs{color:#8194ab}
+[data-theme="dark"] .treescroll,[data-theme="dark"] .placeholder{background:#141e2b;border-color:#26303f}
+[data-theme="dark"] .treesvg .tnode rect,[data-theme="dark"] .treesvg .tnode polygon{fill:#141e2b;stroke:#3a4f68}
+[data-theme="dark"] .treesvg .tnode text{fill:#9fb2c8}
+[data-theme="dark"] .treesvg .tnode.picked rect,[data-theme="dark"] .treesvg .tnode.picked polygon{fill:var(--brand);stroke:var(--brand)}
+[data-theme="dark"] .treesvg .tnode.picked text{fill:#0c1626}
+[data-theme="dark"] .treesvg .tedge{stroke:#33475e}
+[data-theme="dark"] table.mech th{background:#1a2534;color:var(--sub)}
+[data-theme="dark"] table.mech td{border-color:#26303f;color:#bccadc}
+[data-theme="dark"] table.mech td.k{color:var(--ink)}
+[data-theme="dark"] table.mech td.v{color:#cddaea}
+[data-theme="dark"] .patchbar.ok{background:#142b20;border-color:#27553d;color:#8fd9ae}
+[data-theme="dark"] .patchbar.bad,[data-theme="dark"] .stale-flag{background:#2a2416;border-color:#5a4a25;color:#d9b76a}
+[data-theme="dark"] .ok-flag{background:#142b20;border-color:#27553d;color:#8fd9ae}
+[data-theme="dark"] .mtag{background:#1a2534;border-color:#2a3748;color:#9cc9f5}
+[data-theme="dark"] .toolbar button{background:#17283b;border-color:#2a3f57;color:#9cc9f5}
+[data-theme="dark"] .toolbar button.on{background:#1d334b;border-color:#3d6b98}
+@media (max-width:720px){.cfg{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -318,7 +402,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.20</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘示意图 v1.21</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -371,12 +455,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
+<script src="data/weapons.js"></script>
+<script src="data/trees.js"></script>
+<script src="data/builds.js"></script>
 <script>
 (function(){
   const DB = window.DB || {characters:[],updates:[],missions:[],factions:[],zones:[],codex:[],classes:[],origins:[],scenes:[]};
   DB.classes = DB.classes || [];
   DB.origins = DB.origins || [];
   DB.scenes = DB.scenes || [];
+  DB.weapons = DB.weapons || [];
+  DB.builds = DB.builds || [];
   const $ = s => document.querySelector(s);
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
   const CAMP = {
@@ -399,6 +488,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   DB.classes.forEach(k => jmap[k.id]=k);
   DB.origins.forEach(o => omap[o.id]=o);
   DB.scenes.forEach(s => smap[s.id]=s);
+  /* 构筑栏目：武器 / 天赋树 / 构筑卡 */
+  const bmap={}, wmap={};
+  DB.weapons.forEach(w => wmap[w.id]=w);
+  DB.builds.forEach(b => bmap[b.id]=b);
+  const TREES = window.TREES || {};
+  const ENV_ZH = {}; (window.BUILD_ENVS || []).forEach(e => ENV_ZH[e.id]=e.zh);
+  const ENV_ORDER = (window.BUILD_ENVS || []).map(e => e.id);
+  const ROLES = window.BUILD_ROLES || [];
+  const MECH_TAGS = window.MECH_TAGS || [];
+  const BUILD_ALIASES = window.BUILD_ALIASES || {};
+  const envZh = id => ENV_ZH[id] || id;
+  const wname = id => wmap[id] ? wmap[id].name : id;
   const SCN = window.CHAR_DIALOGUE || {};
   const SCN_NOTES = window.CHAR_DIALOGUE_NOTES || {};
   DB.characters.forEach(c => { c.dialogue = SCN[c.id] || []; });
@@ -446,7 +547,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       });
     });
   }
-  const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
+  const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
   const VIEWS = [
     {id:'chars', label:'人物', n:DB.characters.length},
     {id:'story', label:'剧情', n:DB.updates.length},
@@ -455,6 +556,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     {id:'factions', label:'势力', n:DB.factions.length},
     {id:'codex', label:'词条', n:DB.codex.length},
     {id:'classes', label:'职业', n:DB.classes.length},
+    {id:'builds', label:'构筑', n:DB.builds.length},
     {id:'player', label:'玩家'},
     {id:'dialogue', label:'对话', n:DB.scenes.length},
     {id:'relations', label:'关系'},
@@ -466,6 +568,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   const state = {
     view:'chars', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
     corpusCat:'missions', corpusMission:'all', corpusWho:'all', corpusPage:0,
+    buildClass:'all', buildEnv:'all', buildRole:'all', buildOnly:false, buildNode:null,
     spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
     open:null
   };
@@ -481,6 +584,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     else if(a==='z' && zmap[b]){ state.view='zones'; state.open={kind:'z', id:b}; }
     else if(a==='x' && xmap[b]){ state.view='codex'; state.open={kind:'x', id:b}; }
     else if(a==='j' && jmap[b]){ state.view='classes'; state.open={kind:'j', id:b}; }
+    else if(a==='b' && bmap[b]){ state.view='builds'; state.open={kind:'b', id:b}; state.buildNode=null; }
     else if(a==='o' && omap[b]){ state.view='player'; state.open={kind:'o', id:b}; }
     else if(a==='s' && smap[b]){ state.view='dialogue'; state.open={kind:'s', id:b}; }
     else if(a==='r' && cmap[b]){ state.view='relations'; state.relCenter=b; state.open=null; }
@@ -501,14 +605,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     }
     return full ? full + ' ' + init : '';
   }
-  [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes, DB.origins, DB.scenes).forEach(o => {
+  [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes, DB.origins, DB.scenes, DB.weapons, DB.builds).forEach(o => {
     o._py = pyOf([o.name, (o.aliases||[]).join(' '), o.brief||''].join(' '));
   });
   function haystack(x){
-    return [x.name, x.en, (x.aliases||[]).join(' '), (x.tags||[]).join(' '), x.brief,
+    let s = [x.name, x.en, (x.aliases||[]).join(' '), (x.tags||[]).join(' '), x.brief,
       x.role||'', x.zone||'', x.patch||'', x.mode||'', x.code||'', x.key||'', x.category||'',
       x.faction ? fname(x.faction) : '',
-      (x.sections||[]).map(s => s.h+' '+s.p).join(' ')].join(' ').toLowerCase();
+      (x.sections||[]).map(s => s.h+' '+s.p).join(' ')].join(' ');
+    if(x.mechanics){
+      s += ' ' + (x.env||[]).map(envZh).join(' ') + ' ' + (x.cond||[]).join(' ');
+      s += ' ' + (x.mechanics||[]).map(m => m.tag+' '+m.k+' '+m.v+' '+m.src).join(' ');
+      s += ' ' + wname(x.weapons && x.weapons.melee) + ' ' + wname(x.weapons && x.weapons.ranged);
+      s += ' ' + Object.keys(x.setup||{}).map(k => x.setup[k]).join(' ');
+      Object.keys(BUILD_ALIASES).forEach(k => { if(s.includes(BUILD_ALIASES[k])) s += ' ' + k; });
+    }
+    return s.toLowerCase();
   }
   const match = x => {
     const q = state.q.trim().toLowerCase();
@@ -621,6 +733,183 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <p class="brief">${esc(s.brief)}</p>
       <div class="tags"><span class="tag">${(s.sections||[]).length} 段说明</span>${nl?`<span class="tag">${nl} 条原文</span>`:''}</div>
     </button>`;
+  }
+
+  /* ===== 构筑（建议层 · 补丁快照）与自绘天赋树 ===== */
+  const LATEST_PATCH = (() => {
+    const us = (DB.updates||[]).filter(u => u.patch && u.patch !== '—').slice().sort((a,b) => b.sort - a.sort);
+    return us.length ? us[0].patch : '—';
+  })();
+  const bStale = b => b.patch !== LATEST_PATCH;
+  const treeOf = b => TREES[b.class] || null;
+  const treeStale = t => !!(t && t.patch !== LATEST_PATCH);
+  const SETUP_LABEL = { keystone:'基石', ability:'能力', blitz:'闪击', aura:'光环' };
+  const TYPE_ZH = { minor:'普通', notable:'关键', ability:'能力', blitz:'闪击', aura:'光环', keystone:'基石' };
+  function nodeOf(tree, id){ if(!tree) return null; return (tree.nodes||[]).find(n => n.id === id) || null; }
+  function setupText(b, key){
+    const t = treeOf(b);
+    const v = (b.setup||{})[key];
+    if(t){ const n = nodeOf(t, v); return n ? (LANG === 'en' ? (n.en || n.name) : n.name) : (v || '—'); }
+    return v || '—';
+  }
+  function buildCard(b){
+    const stale = bStale(b);
+    const envs = (b.env||[]).map(e => `<span class="tag">${esc(envZh(e))}</span>`).join('');
+    return `<button class="card" style="--lc:var(--brand)" data-kind="b" data-id="${esc(b.id)}">
+      <div class="card-top"><span class="badge">${esc(b.badge||'构')}</span>
+        <span class="loyal">${esc(b.role)}</span></div>
+      <h3>${esc(b.name)}</h3>
+      <p class="en">${esc(b.en)}</p>
+      <p class="brief">${esc(b.brief)}</p>
+      <div class="tags">${envs}<span class="tag">v${esc(b.patch)}</span>${stale ? '<span class="stale-flag">待复核</span>' : ''}</div>
+    </button>`;
+  }
+  function viewBuilds(){
+    const en = LANG === 'en';
+    const list = DB.builds.filter(b => match(b)
+      && (state.buildClass === 'all' || b.class === state.buildClass)
+      && (state.buildEnv === 'all' || (b.env||[]).includes(state.buildEnv))
+      && (state.buildRole === 'all' || b.role === state.buildRole));
+    const clsChips = [`<button class="chip ${state.buildClass==='all'?'on':''}" data-bclass="all">${en?'All':'全部'}</button>`]
+      .concat(DB.classes.map(k => `<button class="chip ${state.buildClass===k.id?'on':''}" data-bclass="${esc(k.id)}">${esc(k.name)}</button>`)).join('');
+    const envChips = [`<button class="chip ${state.buildEnv==='all'?'on':''}" data-benv="all">${en?'All':'全部'}</button>`]
+      .concat(ENV_ORDER.map(id => `<button class="chip ${state.buildEnv===id?'on':''}" data-benv="${esc(id)}">${esc(envZh(id))}</button>`)).join('');
+    const roleChips = [`<button class="chip ${state.buildRole==='all'?'on':''}" data-brole="all">${en?'All':'全部'}</button>`]
+      .concat(ROLES.map(r => `<button class="chip ${state.buildRole===r?'on':''}" data-brole="${esc(r)}">${esc(r)}</button>`)).join('');
+    const intro = en
+      ? `<div class="patchnote"><b>Builds</b> · Community-informed recommendations frozen to a patch snapshot. Currently Chinese-only; values are tied to the card's patch and may be marked “pending review” after a new patch.</div>`
+      : `<div class="patchnote"><b>构筑 = 建议层 · 补丁快照</b>：每张卡标明适用补丁与核对日期；数值只收进「数值速查」并逐条带来源；补丁前进即整卡标 <span class="stale-flag">待复核</span>。天赋树为本站自绘示意图（非官方界面），节点名以游戏内中文为准。</div>`;
+    return `${intro}
+      <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Class':'职业'}</span>${clsChips}</div>
+      <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Env':'环境'}</span>${envChips}</div>
+      <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Role':'定位'}</span>${roleChips}</div>
+      <p class="meta-line">${en ? `${list.length} builds` : `共 ${list.length} 张构筑卡`} · ${en?'latest patch':'当前最新补丁'} ${esc(LATEST_PATCH)}${state.q?` · ${en?'query':'关键词'}「${esc(state.q)}」`:''}</p>
+      <div class="grid">${list.map(buildCard).join('')}</div>
+      ${list.length ? '' : `<div class="empty"><b>${en?'No matching builds':'没有匹配的构筑'}</b>${en?'Try another class / environment / role.':'换个职业、环境或定位，或清空关键词。'}</div>`}`;
+  }
+
+  /* 自绘天赋树：data/trees.js → 内联 SVG（不截图、不用社区图；几何与文字全部由本站数据生成） */
+  function treeSvg(t, picked, opt){
+    opt = opt || {};
+    const only = !!opt.only;
+    const colW = 220, rowH = 64, W = 900;
+    const x0 = 130, y0 = 56;
+    const H = y0 + (t.rows - 1) * rowH + 50;
+    const cx = c => x0 + (c - 1) * colW;
+    const cy = r => y0 + (r - 1) * rowH;
+    const nm = new Map((t.nodes||[]).map(n => [n.id, n]));
+    const pk = new Set(picked || []);
+    const b = opt.buildId && bmap[opt.buildId];
+    const cap = (b && b.points && b.points.total) || '—';
+    let s = `<svg class="treesvg${only?' only':''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L('自绘天赋树示意图','Self-drawn talent tree (schematic)'))}">`;
+    s += `<rect x="0.5" y="0.5" width="${W-1}" height="${H-1}" rx="10" fill="none" stroke="var(--line)"/>`;
+    s += `<text x="18" y="22" font-size="11" fill="#8296b0">${esc(L('自绘示意图 · 非官方界面 · 行列与连线以游戏内为准','Self-drawn schematic · not the in-game UI'))}</text>`;
+    s += `<text x="${W-18}" y="22" text-anchor="end" font-size="11" font-weight="600" fill="var(--brand)">${esc(L('已选','Picked'))} ${pk.size} / ${esc(cap)} ${esc(L('点','pts'))}</text>`;
+    for(let r = 1; r <= t.rows; r++) s += `<text class="tierlabel" x="16" y="${cy(r)+4}">${r}</text>`;
+    (t.edges||[]).forEach(([a, bId]) => {
+      const na = nm.get(a), nb = nm.get(bId);
+      if(!na || !nb) return;
+      const ax = cx(na.c), ay = cy(na.r), bx = cx(nb.c), by = cy(nb.r);
+      const on = pk.has(a) && pk.has(bId);
+      let d;
+      if(na.c === nb.c){
+        const y1 = ay + 16, y2 = by - 19;
+        d = `M${ax} ${y1} C${ax} ${y1+12}, ${bx} ${y2-12}, ${bx} ${y2}`;
+      } else if(na.r === nb.r){
+        const x1 = ax + (bx > ax ? 62 : -62), x2 = bx + (bx > ax ? -62 : 62);
+        d = `M${x1} ${ay} L${x2} ${by}`;
+      } else {
+        const y1 = ay + 16, y2 = by - 19;
+        d = `M${ax} ${y1} C${ax} ${y1+14}, ${bx} ${y2-14}, ${bx} ${y2}`;
+      }
+      s += `<path class="tedge${on?' on':''}" d="${d}"/>`;
+    });
+    (t.nodes||[]).forEach(n => {
+      const x = cx(n.c), y = cy(n.r);
+      const isP = pk.has(n.id);
+      const label = n.verified === false ? L('待核','TBD') : ((LANG === 'en' && n.en) ? n.en : n.name);
+      const tt = (n.verified === false ? L('待核节点','Unverified node') : label) + (n.en && n.verified !== false && LANG !== 'en' ? ' · ' + n.en : '') + ' · ' + (TYPE_ZH[n.type] || n.type);
+      s += `<g class="tnode ${esc(n.type)}${isP?' picked':''}${n.verified===false?' pending':''}" data-node="${esc(n.id)}" role="button" tabindex="0" aria-label="${esc(tt)}"><title>${esc(tt)}</title>`;
+      if(n.type === 'keystone'){
+        s += `<polygon points="${x-63},${y} ${x-50},${y-19} ${x+50},${y-19} ${x+63},${y} ${x+50},${y+19} ${x-50},${y+19}"/>`;
+      } else {
+        const rx = (n.type === 'ability' || n.type === 'blitz' || n.type === 'aura') ? 16 : 8;
+        s += `<rect x="${x-62}" y="${y-16}" width="124" height="32" rx="${rx}"/>`;
+      }
+      s += `<text x="${x}" y="${y+4}" text-anchor="middle">${esc(label)}</text></g>`;
+    });
+    if(state.buildNode){
+      const n = nm.get(state.buildNode);
+      if(n){
+        const x = cx(n.c), y = cy(n.r);
+        s += n.type === 'keystone'
+          ? `<polygon points="${x-67},${y} ${x-53},${y-23} ${x+53},${y-23} ${x+67},${y} ${x+53},${y+23} ${x-53},${y+23}" fill="none" stroke="var(--brand2)" stroke-width="2.4"/>`
+          : `<rect x="${x-66}" y="${y-20}" width="132" height="40" rx="10" fill="none" stroke="var(--brand2)" stroke-width="2.4"/>`;
+      }
+    }
+    return s + '</svg>';
+  }
+  function nodeInfoHTML(b, t){
+    if(!t) return '';
+    const id = state.buildNode;
+    const n = id ? nodeOf(t, id) : null;
+    if(!n) return `<div class="nodeinfo">${L('点树上的节点，在这里看它的类型与数值（数值取「数值速查」匹配条目）。','Click a node in the tree to see its type and value here.')}</div>`;
+    const ms = (b.mechanics||[]).filter(m => m.k === n.name || (n.en && m.k === n.en));
+    const detail = ms.length
+      ? ms.map(m => `<div><span class="mtag">${esc(m.tag)}</span>${esc(m.v)} <span style="color:#8296b0">· ${esc(m.src)}</span></div>`).join('')
+      : `<div style="color:#8296b0">${L('该节点暂无数值条目（机制描述待补）。','No value entry for this node yet.')}</div>`;
+    return `<div class="nodeinfo"><span class="nk">${esc(TYPE_ZH[n.type]||n.type)}</span><b>${esc(n.name)}</b>${n.en?` <span style="color:#8296b0">${esc(n.en)}</span>`:''}${detail}</div>`;
+  }
+  function buildTreeHTML(b, t){
+    const picked = b.picked || [];
+    const pickedNodes = picked.map(id => nodeOf(t, id)).filter(Boolean).sort((a, c) => (a.r - c.r) || (a.c - c.c));
+    const pathList = `<details class="tlist"><summary>${esc(L('文字版路径清单（按层级顺序，可复制）','Text path list'))}</summary><ol>${pickedNodes.map(n => `<li>${esc(n.name)}${n.en?` <span style="color:#93a5bd;font-size:11.5px">${esc(n.en)}</span>`:''} <span style="color:#93a5bd;font-size:11.5px">· ${esc(TYPE_ZH[n.type]||n.type)}</span></li>`).join('')}</ol></details>`;
+    return `<div class="toolbar">
+        <button type="button" class="${state.buildOnly?'on':''}" data-btoggle="1">${esc(state.buildOnly ? L('显示全部节点','Show all nodes') : L('只看已选','Picked only'))}</button>
+        <span style="font-size:11.5px;color:#8296b0">${esc(L('点节点看机制值；键盘 Tab + Enter 同效','Click or Tab+Enter a node'))}</span>
+      </div>
+      <div class="treescroll">${treeSvg(t, picked, {only: state.buildOnly, buildId: b.id})}</div>
+      <div class="legend">
+        <span><i class="sw pick"></i>${esc(L('已选节点','Picked'))}</span>
+        <span><i class="sw plain"></i>${esc(L('未选 · 普通 / 关键（粗字）','Unpicked · minor / notable'))}</span>
+        <span><i class="sw pill"></i>${esc(L('未选 · 能力 / 闪击 / 光环（胶囊）','Unpicked · ability / blitz / aura'))}</span>
+        <span><i class="sw key"></i>${esc(L('基石（六边形）','Keystone'))}</span>
+        <span><i class="sw dash"></i>${esc(L('待核节点（不显示名称）','Unverified (no name shown)'))}</span>
+      </div>
+      ${nodeInfoHTML(b, t)}
+      ${pathList}
+      ${t.note ? `<p class="meta-line" style="margin:8px 0 0">${L('树数据备注：','Tree note: ')}${esc(t.note)}</p>` : ''}`;
+  }
+  function buildDetailHTML(b){
+    const t = treeOf(b);
+    const stale = bStale(b);
+    const tStale = treeStale(t);
+    let html = '';
+    if(stale || tStale){
+      html += `<div class="patchbar bad">⚠ ${esc(L(`此卡为 ${b.patch} 补丁快照，当前最新补丁 ${LATEST_PATCH}：待复核。数值与树图仅供参考，请以游戏内为准。`, `This card is a ${b.patch} snapshot; the latest patch is ${LATEST_PATCH}. Pending review.`))}${tStale && !stale ? esc(L('（树图待复核）',' (tree pending review)')) : ''}</div>`;
+    }
+    html += `<p class="bbrief">${esc(b.brief)}</p>`;
+    html += `<div class="bsec"><h4>${esc(L('配置单','Loadout'))}</h4><div class="cfg">${['keystone','ability','blitz','aura'].map(k => `<div><span>${esc(L(SETUP_LABEL[k], k))}</span>${esc(setupText(b, k))}</div>`).join('')}</div>`;
+    const pts = b.points || {};
+    const used = (pts.spent||[]).reduce((n, s) => n + (s.n || 0), 0);
+    const pickedN = (b.picked||[]).length || used;
+    html += `<div class="ptline"><span class="tag">${esc(L('总点数','Total'))} ${esc(pts.total)}</span>${(pts.spent||[]).map(s => `<span class="tag">${esc(s.k)} ${esc(s.n)}</span>`).join('')}<span class="tag">${esc(L('已选','Picked'))} ${esc(pickedN)} · ${esc(L('余','left'))} ${esc(Math.max(0, (pts.total||0) - used))}</span></div>`;
+    html += `<div class="bsec"><h4>${esc(L('天赋树（自绘示意图）','Talent tree (self-drawn schematic)'))}</h4>${t ? buildTreeHTML(b, t) : `<div class="placeholder">${esc(L('树图 v1.22 补齐：该职业的天赋树尚未绘制，当前以配置单与数值速查为准。','Tree pending (v1.22): this class tree is not drawn yet.'))}</div>`}</div>`;
+    const tags = MECH_TAGS.length ? MECH_TAGS : ['天赋','技能','武器','祝福','专长','其他'];
+    html += `<div class="bsec"><h4>${esc(L('数值速查（补丁快照，逐条带来源）','Values (patch snapshot, each with source)'))}</h4><table class="mech"><thead><tr><th>${esc(L('类别','Tag'))}</th><th>${esc(L('名称','Name'))}</th><th>${esc(L('机制与数值','Mechanic / value'))}</th><th>${esc(L('来源','Source'))}</th></tr></thead><tbody>${(b.mechanics||[]).map(m => `<tr><td><span class="mtag">${esc(m.tag)}</span></td><td class="k">${esc(m.k)}</td><td class="v">${esc(m.v)}</td><td class="s">${esc(m.src)}</td></tr>`).join('')}</tbody></table></div>`;
+    html += (b.sections||[]).map(sectionHTML).join('');
+    html += `<div class="patchbar ${stale ? 'bad' : 'ok'}">${stale ? '⚠' : '✓'} ${esc(L('补丁校验','Patch check'))}：${esc(L('适用','applies to'))} ${esc(b.patch)} · ${esc(L('当前最新','latest'))} ${esc(LATEST_PATCH)} ${stale ? esc(L('（待复核）',' (pending review)')) : '=' + esc(L('在期','in date'))} · ${esc(L('依据','basis'))}：${esc((window.BUILD_BASIS||{})[b.basis] || b.basis)} · ${esc(L('核对','checked'))} ${esc(b.checked)}</div>`;
+    html += `<div class="bsec"><h4>${esc(L('武器与职业','Weapons & class'))}</h4><div class="rel"><a href="#/j/${esc(b.class)}" data-kind="j" data-id="${esc(b.class)}">${esc((jmap[b.class]||{}).name || b.class)}</a><span class="tag">${esc(L('近战','Melee'))}：${esc(wname(b.weapons && b.weapons.melee))}</span><span class="tag">${esc(L('远程','Ranged'))}：${esc(wname(b.weapons && b.weapons.ranged))}</span></div></div>`;
+    if((b.refs||[]).length){
+      html += `<div class="bsec"><h4>${esc(L('社区参考（只作线索，不计入信源权威性）','Community references (leads only)'))}</h4><ul class="refs">${b.refs.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.site)} · ${esc(r.author)}</a> <span style="color:#93a5bd">· ${esc(L('核对','checked'))} ${esc(r.updated)}</span></li>`).join('')}</ul></div>`;
+    }
+    if((b.revs||[]).length){
+      html += `<div class="bsec"><h4>${esc(L('修订记录（追加不改写历史）','Revision log'))}</h4><ul class="srcs">${b.revs.map(r => `<li>${esc(r.patch)} · ${esc(r.date)} · ${esc(r.note)}</li>`).join('')}</ul></div>`;
+    }
+    if((b.sources||[]).length) html += `<div class="sec"><h4>${esc(L('信源','Sources'))}</h4><ul class="srcs">${b.sources.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
+    if(b.note) html += `<div class="note">${esc(L('口径备注：','Editorial note: '))}${esc(b.note)}</div>`;
+    html += `<p class="updated">${esc(L('最后核对：','Last checked: '))}${esc(b.updated || '—')}</p>`;
+    return html;
   }
 
   /* 视图 */
@@ -854,7 +1143,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     return `<div class="about">
       <h2>这是什么</h2>
       <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的人物与剧情索引，范围限定在<b>亚托玛主星的莫比亚域</b>：哀星号上的审判庭战帮、莫比亚第六团与告诫会。不做整个 40K 宇宙的通用百科。</p>
-      <p>全部条目纯文本排版、不使用图片。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。</p>
+      <p>条目以文字排版为主、不使用位图。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。<b>构筑栏的天赋树是唯一图形</b>：由 <code>data/trees.js</code> 的数据现场生成内联 SVG 示意图（不截游戏界面、不用社区图片、无外链位图），已选路径高亮，点节点可看数值。</p>
 
       <h2>两条时间线，不要混用</h2>
       <table>
@@ -869,9 +1158,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>1</td><td>Fatshark 官方公告、补丁说明、游戏内台词与简报</td><td>基准事实</td></tr>
         <tr><td>2</td><td>官方美术/关卡设计日志、开发者直播</td><td>补充细节</td></tr>
         <tr><td>3</td><td>Wiki（Lexicanum / Fandom）</td><td>只作线索，须回落到 1 才能定稿</td></tr>
-        <tr><td>—</td><td>视频解说、论坛转述</td><td>不作信源</td></tr>
+        <tr><td>—</td><td>视频解说、论坛转述</td><td>不作数值与事实信源</td></tr>
       </table>
       <p>未确认的传闻写进 <code>note</code>，不进正文；同一概念全站只用一个叫法。译名优先官方中文，缺失时用通行译名并标注。</p>
+      <p>构筑栏另用一层<b>建议口径</b>：玩家社区（GamesLantern / Fextralife / r/DarkTide / Fatshark 官方论坛 / B站专栏 / 补丁追踪站）用于学习机制、归纳流派与术语对照，链接只进 <code>refs</code>（只作线索，不计入信源权威性，不摘抄正文）；写进卡片的数值必须回落到游戏内描述或官方补丁说明。</p>
+
+      <h2>构筑栏目（建议层 · 补丁快照）</h2>
+      <table>
+        <tr><th style="width:150px">项</th><th>口径</th></tr>
+        <tr><td>数值规则</td><td>构筑 = 带补丁版本的推荐，不是跨版本事实：每张卡标明适用补丁 <code>patch</code> 与核对日期 <code>checked</code>；机制数值只进「数值速查」<code>mechanics</code> 并逐条带来源（游戏内描述 / 官方补丁优先），正文不复述数字。补丁前进即整卡标「待复核」（琥珀提示条，旧值不自动删）。</td></tr>
+        <tr><td>过期检查</td><td>取版本表里最新补丁号做相等比对，不一致即待复核；<code>node scripts/build_freshness.js</code> 打出待复核清单（只作提醒，不阻断校验）。</td></tr>
+        <tr><td>天赋树</td><td>每职业一棵树存 <code>data/trees.js</code>，由 <code>renderTree</code> 现场画内联 SVG：已选高亮、未选淡显、能力 / 闪击 / 光环胶囊、基石六边形；<code>picked</code> 节点必须存在于树且已核，数量必须等于点数合计。<b>M1 先绘老兵与狂信徒 2 棵</b>（行列与连线为示意排版，待对照游戏内校核；节点中文名为暂译），其余 6 职业 v1.22 补齐。</td></tr>
+        <tr><td>社区参考</td><td>每卡至少 1 条 <code>refs</code>（站点 / 链接 / 作者 / 核对日期，域名白名单）；社区 tier 榜不收录。</td></tr>
+        <tr><td>不做</td><td>不写无来源的数值、不跨补丁混用数值、不靠解包取数、不截游戏界面、不做强度榜。</td></tr>
+      </table>
 
       <h2>剧透分级</h2>
       <table>
@@ -883,7 +1183,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length} · 天赋树 ${Object.keys(TREES).length}（节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)}）· 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
       <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
@@ -914,11 +1214,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en 覆盖机制（缺失自动回退中文）；词条 65/65 全译（brief + 120 段 sections）；英文模式词条页 UI、抽屉标签、导航 / 搜索占位 / 剧透选项已英化；支持 ?lang=en 直达；附 scripts/en_coverage.js</td><td>已完成</td></tr>
         <tr><td>v1.19</td><td>英文覆盖层 Phase 2：其余 8 类数据英译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；20 条词条 note 英译；校验纳入 quotes / EN 层并在 CI 跑 en_coverage.js；口径对齐、LICENSE 与 SEO / 路由收尾</td><td>已完成</td></tr>
         <tr><td>v1.20</td><td>台词库 Phase 1：从 Fandom 公开转录采集全量 NPC 台词进 data/corpus（3666 条：任务 3151 / 舰上 438 / 活动 77），新增台词库视图（#/corpus，懒加载 + 筛选 + 50 条分页 + 逐条来源链接）与语料校验；新增 LICENSE-TRANSCRIPTS.md（英文 CC BY-SA 3.0、中译 CC BY-NC-SA 4.0）；中译 330 条（含 B 站整理 133 条，其余标「中译待补」）</td><td>已完成</td></tr>
+        <tr><td>v1.21</td><td>构筑栏目 M1：新增「构筑」视图（#/builds、#/b/&lt;id&gt;，视图 13→14）；硬规则修订（数值绑定补丁 + 逐条来源 + 过期降级；无图片→无位图 + 自绘 SVG 示意图）；新增 weapons / trees（老兵、狂信徒 2 棵）/ builds（8 张种子卡）与自绘天赋树 SVG（已选高亮、只看已选、点节点看数值、文字版路径清单）；新增过期待复核清单脚本；全站搜索纳入构筑与机制数值与社区别名</td><td>已完成</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.21</td><td>构筑栏目 M1：新增 data/weapons.js（16 把武器词表）、data/trees.js（M1 精校老兵 / 狂信徒 2 棵树，40 + 33 节点；行列与连线为示意排版并写进 note；中文名为暂译）、data/builds.js（8 张种子卡：patch/checked/basis、points、picked、setup、mechanics 逐条带 src、refs 社区参考、revs 修订记录）；硬规则修订：数值「禁写」改为「绑定补丁 + 逐条来源 + 过期降级」，站点「无图片」改为「无位图 + 自绘 SVG 示意图」；index.html 增「构筑」视图与 #/b/&lt;id&gt; 抽屉、自绘 SVG 天赋树（已选高亮 / 只看已选 / 点节点看数值 / 文字版路径 / 深浅色 / 横向滚动）、三轴筛选、搜索纳入构筑与 mechanics 与社区别名、职业抽屉互链、EN 回退提示；scripts/validate.js 纳入 weapons/trees/builds 并加全部校验；新增 scripts/build_freshness.js（warn 不阻断）；README 与关于页口径同步</td></tr>
         <tr><td>v1.20</td><td>台词库 Phase 1：新增 scripts/collect_transcripts.js（抓取 Fandom 任务页 Mission Transcript、人物页 Vox Chatter、活动页台词 → data/corpus/{missions,hub,events}.js，展开表格 rowspan/colspan、拆分变体、清理 wiki 标记、剔除玩家行、对齐已有中译）；语料 3666 条（23 个任务页 3151 / 舰上 438 / 活动 77；Herald of Admonition 64 条）；新增导航视图「台词库」#/corpus（懒加载、任务/说话人/关键词筛选、50 条分页、逐条来源页链接、中译待补标注，中英 UI）；validate.js 加入 validateCorpus（id / who / 来源 url / eventId / 重复台词）；新增 LICENSE-TRANSCRIPTS.md 并在 README / LICENSE / 关于页说明混合授权；中译 258 条，其余待补。补录：对齐全 UP 主 Raidenxe（Raidenxex1）《人物志：军士长莫罗》专栏，123 条译文按小节与英文原文对齐，新增舰上中译 72 条（hub 111→183，全量 258→330），其中 51 条原有；语料新增 zhRef 来源标记，台词库逐条标「中译：B站整理」；collect_transcripts.js 重跑保留语料既有中译与 zhRef；勘误：普莱恩职能补正为哀星号赎罪圣所 / 苦修系统负责人，sections 370→372 并同步英文覆盖。人物补录：普莱恩事迹补全（sections 3→6、关系 1→9、任务 0→4、版本 1→6，补官方短篇与社区战役整理来源），布拉姆斯 / 哈洛薇特 / 布鲁特各补「受诅咒的深处」段；新增战役任务条目 Noble Prerogative（贵族特权）/ Lords and Lies（领主与谎言）/ Honour among Thieves（盗亦有道），受诅咒的深处补战役段、补丁号 1.12.x→1.13.0；英文层同步 232/232、385 段 sections</td></tr>
         <tr><td>v1.19</td><td>英文覆盖层 Phase 2 与全量收口：新增 8 个英文数据文件（characters / updates / missions / zones / factions / classes / origins / scenes），英文覆盖 229/229、370 段 sections，词条 20 条 note 英译；全部视图 UI 模板（人物 / 剧情 / 任务 / 区域 / 势力 / 职业 / 玩家 / 对话 / 关系 / 箴言 / 关于）与卡片、抽屉、搜索命中、meta 标题英化；关于页英文版；校验器加入 quotes 与 EN 层并校验每条台词 (who, scene) 挂接，workflow 加跑 en_coverage.js；正文去现实日期并移入口径备注（updates 等 26+ 处），台词补挂 3 人（brahms / dukane / wolfer）并补全 in-mission who；README / 注释 / 顶栏版本号口径对齐；补 LICENSE、关系中心 #/r/&lt;id&gt; 路由、sitemap、og:type 去重、noscript、势力 updated、关于页数据与变更记录、pinyin 重跑；删除失效 zorin 备注；活动场景补录 13 条真实台词（剧场一日 6 / 不退的尸潮 7，Fandom 活动页）</td></tr>
         <tr><td>v1.18</td><td>英文覆盖层 Phase 1：新增 data/en/codex.js（词条 65 条：name / brief / 120 段 sections 全译，与中文 sections 条数逐条校验通过，结构错误 0）；index.html 加入 applyLang() 覆盖与回退（EN 模式把 name 换成英文、中文名作副标题，缺失条目自动回退中文）；词条页筛选 / 计数 / 空状态与卡片标签（Enemy / Term / Codex / Glossary）、抽屉静态标签（Faction / Related updates / Sources / Editorial note 等）、sp-flag 已英化；支持 ?lang=en / ?lang=zh 直接切换并记入 localStorage；新增 scripts/en_coverage.js（当前覆盖 65/229 = 28.4%，词条 65/65）</td></tr>
@@ -949,7 +1251,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.20 · 台词库 Phase 1（全量公开台词语料 3666 条 + 台词库视图）· 2026-12-18</p>
+      <p class="updated">v1.21 · 构筑栏目 M1（数值口径修订 + 社区参考 + 自绘 SVG 天赋树）· 2026-12-22</p>
     </div>`;
   }
 
@@ -1370,8 +1672,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; Text-only v1.20'
-      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无图排版 v1.20';
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn SVG v1.21'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘示意图 v1.21';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -1384,7 +1686,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const all = [].concat(
       DB.characters.map(x=>({k:'c',x})), DB.updates.map(x=>({k:'u',x})), DB.missions.map(x=>({k:'m',x})),
       DB.zones.map(x=>({k:'z',x})), DB.codex.map(x=>({k:'x',x})),
-      DB.classes.map(x=>({k:'j',x})), DB.origins.map(x=>({k:'o',x})), DB.scenes.map(x=>({k:'s',x}))
+      DB.classes.map(x=>({k:'j',x})), DB.origins.map(x=>({k:'o',x})), DB.scenes.map(x=>({k:'s',x})),
+      DB.builds.map(x=>({k:'b',x}))
     );
     const out = [];
     for(const it of all){
@@ -1400,7 +1703,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(raw.length < 1) return '';
     const hits = searchAll(raw);
     if(!hits.length) return '';
-    const K = LANG==='en' ? {c:'Characters', u:'Updates', m:'Missions', z:'Zones', x:'Codex', j:'Classes', o:'Origins', s:'Scenes'} : {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'};
+    const K = LANG==='en' ? {c:'Characters', u:'Updates', m:'Missions', z:'Zones', x:'Codex', j:'Classes', o:'Origins', s:'Scenes', b:'Builds'} : {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑'};
     const shown = hits.slice(0, 14);
     return `<div class="sechits"><h4>${LANG==='en'?`All-section hits (${hits.length}${hits.length>14?' · first 14 shown':''}) · open an entry directly`:`全部栏目命中（${hits.length}${hits.length>14?'，示前 14 条':''}）· 点开直接看条目`}</h4><div class="hitlist">${shown.map(it=>
       `<button data-kind="${it.k}" data-id="${esc(it.x.id)}"><span class="hk">${K[it.k]}</span>${esc(it.x.name)}</button>`).join('')}</div></div>`;
@@ -1434,7 +1737,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const d=$('#drawer'), ov=$('#overlay'), head=$('#dhead'), body=$('#dbody');
     if(!state.open){ d.classList.remove('on'); ov.classList.remove('on'); document.body.style.overflow=''; return; }
     const kind = state.open.kind;
-    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap, s:smap}[kind];
+    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap, s:smap, b:bmap}[kind];
     const x = map[state.open.id];
     if(!x){ state.open=null; return; }
     const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' && x.category==='enemy' ? 'chaos' : 'brand');
@@ -1456,16 +1759,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       meta = `<span>${L('阶段：','Stage: ')}${esc(stageLabel(STAGE[x.stage])||x.stage)}</span>${x.applies?`<span>${L('适用：','Applies to: ')}${esc(x.applies)}</span>`:''}`;
     } else if(kind==='s'){
       meta = `<span>${DB.characters.filter(c=>(c.dialogue||[]).some(d=>d.scene===x.id)).length} ${L('人在说','speakers')}</span><span>${L('触发场景','Trigger scene')}</span>`;
+    } else if(kind==='b'){
+      meta = `${(x.env||[]).map(e => `<span>${esc(envZh(e))}</span>`).join('')}<span>${esc(x.role)}</span><span>${L('适用补丁','Patch')} ${esc(x.patch)}</span><span>${esc((window.BUILD_BASIS||{})[x.basis] || x.basis)}</span>${bStale(x) ? `<span class="stale-flag">${L('待复核','Pending review')}</span>` : ''}`;
     } else {
       meta = `<span>${LANG==='en'?'':esc(x.role)}</span><span>${L('加入：','Added in: ')}${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
     }
-    const fallback = (LANG === 'en' ? {u:'U', m:'M', z:'Z', x:'X', j:'J', o:'O', s:'S'} : {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景'})[kind] || (LANG === 'en' ? 'C' : '人');
+    const fallback = (LANG === 'en' ? {u:'U', m:'M', z:'Z', x:'X', j:'J', o:'O', s:'S', b:'B'} : {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑'})[kind] || (LANG === 'en' ? 'C' : '人');
     head.innerHTML = `<div class="d-title">
         <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
         <button class="d-link" data-copy title="${L('复制此条目的链接','Copy link to this entry')}">${L('复制链接','Copy link')}</button>
       </div>
       <div class="d-meta">${meta}</div>`;
+
+    if(kind==='b'){
+      body.innerHTML = buildDetailHTML(x); body.scrollTop = 0;
+      d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
+      return;
+    }
 
     let html = `<p class="brief" style="font-size:14px;color:#2c3f57">${esc(x.brief)}</p>`;
     html += (x.sections||[]).map(sectionHTML).join('');
@@ -1555,6 +1866,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         html += `<div class="sec"><h4>${LANG==='en'?`Personalities (${x.personalities.length})`:`可选性格（${x.personalities.length}）`}</h4><ul class="plist">${x.personalities.map(p=>
           `<li><b class="pen">${esc(p.en)}</b>${LANG==='en'?'':(p.zh?`<span class="pzh">${esc(p.zh)}</span>`:'')}${LANG==='en'?'':(p.brief?`<span class="pdesc">${esc(p.brief)}</span>`:'')}</li>`).join('')}</ul></div>`;
       }
+      html += `<div class="sec"><h4>${LANG==='en'?'Builds':'构筑'}</h4><div class="rel"><button class="tag" data-gobuilds="${esc(x.id)}">${LANG==='en'?`Builds for this class (${DB.builds.filter(b=>b.class===x.id).length})`:`查看该职业构筑（${DB.builds.filter(b=>b.class===x.id).length} 张）`}</button></div></div>`;
       html += `<div class="sec"><h4>${L('相关','Related')}</h4><div class="rel"><a href="#/player" data-view="player">${L('玩家创建：背景与对话','Player creation: backgrounds and dialogue')}</a></div></div>`;
     }
     if((x.sources||[]).length){
@@ -1567,16 +1879,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
 
   const BASE_DESC = (document.getElementById('meta-desc') && document.getElementById('meta-desc').getAttribute('content')) || '';
-  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', corpus:'台词库', about:'关于'};
-  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
-  const EN_DESC = 'Warhammer 40,000: Darktide character and lore archive: Inquisition warband, Moebian 6th, Admonition, update timeline and missions. Text-only, searchable in Chinese and English.';
+  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', builds:'构筑', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', corpus:'台词库', about:'关于'};
+  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
+  const EN_DESC = 'Warhammer 40,000: Darktide character and lore archive: Inquisition warband, Moebian 6th, Admonition, update timeline, missions, and a Chinese-only builds section (patch-snapshot values with self-drawn SVG talent trees). No bitmaps, searchable in Chinese and English.';
   function updateMeta(){
     const v = (LANG === 'en' ? VIEW_TITLE_EN : VIEW_TITLE)[state.view] || (LANG === 'en' ? 'Archive' : '档案');
     const site = LANG === 'en' ? 'Darktide Archive' : '暗潮档案';
     let title = `${v} · ${site}`;
     let desc = LANG === 'en' ? EN_DESC : BASE_DESC;
     if(state.open){
-      const x = ({c:cmap,u:umap,m:mmap,z:zmap,x:xmap,j:jmap,o:omap,s:smap}[state.open.kind]||{})[state.open.id];
+      const x = ({c:cmap,u:umap,m:mmap,z:zmap,x:xmap,j:jmap,o:omap,s:smap,b:bmap}[state.open.kind]||{})[state.open.id];
       if(x){ title = `${x.name} · ${v} · ${site}`; if(x.brief) desc = x.brief; }
     }
     document.title = title;
@@ -1594,6 +1906,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     else if(state.view==='factions') box.innerHTML=viewFactions();
     else if(state.view==='codex') box.innerHTML=viewCodex();
     else if(state.view==='classes') box.innerHTML=viewClasses();
+    else if(state.view==='builds') box.innerHTML=viewBuilds();
     else if(state.view==='player') box.innerHTML=viewPlayer();
     else if(state.view==='dialogue') box.innerHTML=viewDialogue();
     else if(state.view==='relations') box.innerHTML=viewRelations();
@@ -1621,7 +1934,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       navigator.clipboard.writeText(location.href).then(done).catch(()=>fallbackCopy(location.href, done));
     } else fallbackCopy(location.href, done);
   }
-  function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; setHash(kind+'/'+id, push!==false); render(); }
+  function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; if(kind==='b') state.buildNode=null; setHash(kind+'/'+id, push!==false); render(); }
   function close(){
     const ret = state._ret; state._ret = null;
     state.open=null; setHash(state.view,false); render();
@@ -1630,11 +1943,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-node]');
     if(!t) return;
     if(t.dataset.copy!==undefined){ copyLink(t); return; }
     if(t.dataset.ccat){ state.corpusCat=t.dataset.ccat; state.corpusMission='all'; state.corpusWho='all'; state.corpusPage=0; render(); return; }
     if(t.dataset.cpage){ if(t.disabled) return; state.corpusPage += t.dataset.cpage==='next'?1:-1; render(); window.scrollTo({top:0, behavior:'smooth'}); return; }
+    if(t.dataset.gobuilds){ state.buildClass=t.dataset.gobuilds; state.buildEnv='all'; state.buildRole='all'; state.buildNode=null; state.view='builds'; state.open=null; setHash('builds',true); render(); window.scrollTo({top:0}); return; }
+    if(t.dataset.bclass){ state.buildClass=t.dataset.bclass; render(); return; }
+    if(t.dataset.benv){ state.buildEnv=t.dataset.benv; render(); return; }
+    if(t.dataset.brole){ state.buildRole=t.dataset.brole; render(); return; }
+    if(t.dataset.btoggle){ state.buildOnly=!state.buildOnly; const sc=$('#dbody').scrollTop; renderDrawer(); $('#dbody').scrollTop=sc; return; }
+    if(t.dataset.node){ state.buildNode = state.buildNode===t.dataset.node ? null : t.dataset.node; const sc=$('#dbody').scrollTop; renderDrawer(); $('#dbody').scrollTop=sc; return; }
     if(t.dataset.view){ state.view=t.dataset.view; state.open=null; setHash(state.view,true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.rel){ state.relCenter=t.dataset.rel; state.view='relations'; state.open=null; setHash('r/'+t.dataset.rel,true); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.camp){ state.camp=t.dataset.camp; render(); return; }
@@ -1680,6 +1999,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   $('#dclose').addEventListener('click', close);
   $('#overlay').addEventListener('click', close);
   document.addEventListener('keydown', e => {
+    if((e.key==='Enter' || e.key===' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.node){
+      e.preventDefault(); document.activeElement.dispatchEvent(new MouseEvent('click', {bubbles:true})); return;
+    }
     if(e.key==='Escape' && state.open) close();
     if(e.key==='Escape' && document.activeElement===$('#q') && state.q){ state.q=''; $('#q').value=''; $('#qclear').hidden=true; render(); return; }
     if(e.key==='/' && document.activeElement!==$('#q')){ e.preventDefault(); $('#q').focus(); }

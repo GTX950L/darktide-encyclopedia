@@ -4,9 +4,9 @@
 
 《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的非官方中文资料站。范围只限**亚托玛主星的莫比亚域**：哀星号上的审判庭战帮、叛变的莫比亚第六团、告诫会教派，以及 2022 年发售至今的版本剧情线。
 
-纯静态、**无图片**、无构建、无依赖，GitHub Pages 直接从 `main` 根目录部署。本地直接双击 `index.html` 即可（数据是普通 `<script src>`，`file://` 下不会被 CORS 拦）。
+纯静态、**无位图**（不嵌游戏截图 / 图片；构筑栏的天赋树为本站自绘内联 SVG 示意图）、无构建、无依赖，GitHub Pages 直接从 `main` 根目录部署。本地直接双击 `index.html` 即可（数据是普通 `<script src>`，`file://` 下不会被 CORS 拦）。
 
-## 为什么无图
+## 为什么无位图
 
 识别不靠插图，靠三样东西：
 
@@ -14,21 +14,24 @@
 - **立场色条**：帝国蓝 / 纳垢病绿 / 贵族紫
 - **信息层级**：身份 → 一句话定位 → 首见版本 → 标签
 
-好处是加载快、可打印贴墙、离线可开、搜索引擎可索引，也不涉及美术版权。
+构筑栏的**天赋树是唯一图形**，但也不是位图：`data/trees.js` 存节点 / 连线 / 层级行列，由 `renderTree` 现场拼内联 SVG（已选路径高亮、点节点看数值），不截游戏界面、不用社区图片、无 base64 / 外链图，仍保持加载快、可打印贴墙、离线可开、搜索引擎可索引，也不涉及美术版权。
 
 ## 目录结构
 
 ```
 darktide-encyclopedia/
-├─ index.html            渲染层：样式 + 十一视图 + hash 路由 + 详情抽屉
+├─ index.html            渲染层：样式 + 十二视图 + hash 路由 + 详情抽屉（含构筑栏与自绘 SVG 天赋树）
 ├─ data/
-│  ├─ schema.js          字段说明 + validateDB() 启动校验
+│  ├─ schema.js          字段说明 + validateDB() 启动校验（含 weapon / tree / build）
 │  ├─ pinyin.js          汉字→拼音字典（生成物，scripts/gen_pinyin.py 产出，勿手改）
 │  ├─ factions.js        势力（13 个，按 3 类立场分组）
 │  ├─ zones.js           区域（11 个；key 与任务 zone 字段逐字一致）
 │  ├─ codex.js           词条（敌人图鉴 24 + 术语 41）
 │  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
 │  ├─ origins.js         玩家创建：四段背景 + 罪名（25 项，含 4 类判决），阶段定义与备注也在此
+│  ├─ weapons.js         武器词表（16 把，构筑栏引用；单一命名来源，不建全武器库）
+│  ├─ trees.js           天赋树（每职业一棵；M1 先绘老兵 / 狂信徒 2 棵，节点/连线/行列/verified 为本站自绘 SVG 数据源）
+│  ├─ builds.js          构筑卡（8 张种子卡：补丁快照 + 点数分配 + picked + 机制数值表 mechanics + 社区参考 refs + revs）
 │  ├─ dialogue.js        NPC 场景对话：8 类场景（含死灵试炼、灵能室低语）+ CHAR_DIALOGUE（18 人有要点、14 人写明无台词原因）
 │  ├─ lines.js           精编台词（307 条，按 scene × who 标注，ref 标来源；中译齐全，进场景与人物抽屉）
 │  ├─ corpus/            全量公开台词语料（3666 条：任务 3151 / 舰上 438 / 活动 77；逐条带 Fandom 来源页 url；中译 330 条，其中标 `zhRef: 'bili'` 的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏，缺省标「中译待补」；由 scripts/collect_transcripts.js 生成，见 LICENSE-TRANSCRIPTS.md）
@@ -41,6 +44,7 @@ darktide-encyclopedia/
 │  ├─ collect_transcripts.js  抓取 Fandom 公开转录并生成 data/corpus/*.js（全量 NPC 台词）
 │  ├─ gen_pinyin.py      重生成 pinyin.js（pip install pypinyin 后运行）
 │  └─ validate.js        一键校验（node scripts/validate.js，有错退出码 1）
+│  └─ build_freshness.js 过期待复核清单（node scripts/build_freshness.js，只作 warn，不挂 CI 与 validate）
 ├─ .github/workflows/validate.yml   推送时自动跑校验
 ├─ favicon.svg / robots.txt / sitemap.xml
 ├─ README.md
@@ -49,7 +53,7 @@ darktide-encyclopedia/
 
 新增内容只加数据，不动渲染层。
 
-## 十三个视图
+## 十四个视图
 
 | 视图 | 作用 | 路由 |
 |---|---|---|
@@ -60,21 +64,22 @@ darktide-encyclopedia/
 | 势力 | 按立场分组，点进去看该势力人物与相关任务 | `#/factions` |
 | 词条 | 敌人图鉴 + 术语表，可按「敌人 / 术语」筛选 | `#/codex` |
 | 职业 | 8 个可玩职业，含各自的可选性格档案 | `#/classes` |
+| 构筑 | 8 张种子构筑卡：职业 × 环境 × 武器，含点数分配、机制数值表、自绘 SVG 天赋树（M1 先绘老兵 / 狂信徒）、社区参考 | `#/builds` |
 | 玩家 | 角色创建五段（家园世界 / 童年 / 成长 / 决定性时刻 / 罪名）+ 八职业性格总表 + 对话变量表 | `#/player` |
 | 对话 | NPC 场景对话 8 类：舰上待机 / 任务简报 / 任务中插话 / 信任里程碑 / 限时活动与特殊模式 / 外部广播 / 死灵试炼 / 灵能室低语 | `#/dialogue` |
 | 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心（中心写入地址，可分享） | `#/relations`、`#/r/<id>` |
 | 台词库 | 全量公开台词语料（任务转录 / 舰上闲聊 / 活动），按任务、说话人、关键词筛选与分页；逐条附来源页，缺中译标「中译待补」 | `#/corpus` |
 | 箴言 | 加载界面箴言全量，可中英 / 编号检索 | `#/quotes` |
 | 关于 | 收录口径、剧透分级、数据规范、路线 | `#/about` |
-| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>`、`#/o/<id>`、`#/s/<id>` |
+| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>`、`#/b/<id>`、`#/o/<id>`、`#/s/<id>` |
 
 `/` 或 `Ctrl+K` 聚焦搜索，`Esc` 关抽屉。搜索覆盖中文名、英文名、别名、标签、正文，以及**拼音**：全拼（`zuola` → 奥古斯汀·佐拉）和首字母（`agstzl`）都能命中。字典来自 `data/pinyin.js`，数据里出现新汉字后要重跑 `python scripts/gen_pinyin.py`（依赖 `pypinyin`）；多音字按常用读音处理，如「长」按 chang。
 
 ## 数据规范
 
-完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果；命令行跑 `node scripts/validate.js`（有错退出码 1），英文覆盖再跑 `node scripts/en_coverage.js`（CI 两步都跑）。九类条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`。
+完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果；命令行跑 `node scripts/validate.js`（有错退出码 1），英文覆盖再跑 `node scripts/en_coverage.js`（CI 两步都跑）。九类档案条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`；构筑栏目另有三类：`weapon` / `tree` / `build`。
 
-校验器除了字段与 id 引用，还会比对：区域 `key` 与任务 `zone` 逐字一致、场景 `who` 与人物 `CHAR_DIALOGUE` 双向一致、每条台词必须有 `zh` 且 `scene` / `who` 存在、每条 `(who, scene)` 必须在 `CHAR_DIALOGUE` 有同场景条目且人物在场景 `who` 列表；并校验 325 条箴言的编号（现行 3 位数字 / 旧版 `L` + 2 位）、中英文齐全与 `legacy` 布尔，以及英文覆盖层的 id、`name/brief`、`sections` 条数与段落格式。
+校验器除了字段与 id 引用，还会比对：区域 `key` 与任务 `zone` 逐字一致、场景 `who` 与人物 `CHAR_DIALOGUE` 双向一致、每条台词必须有 `zh` 且 `scene` / `who` 存在、每条 `(who, scene)` 必须在 `CHAR_DIALOGUE` 有同场景条目且人物在场景 `who` 列表；并校验 325 条箴言的编号（现行 3 位数字 / 旧版 `L` + 2 位）、中英文齐全与 `legacy` 布尔，以及英文覆盖层的 id、`name/brief`、`sections` 条数与段落格式。构筑栏目另校验：weapon 槽位与可用职业、tree 节点 id/type/r,c 不重叠/edges 闭合、build 的 env/role 白名单、patch 真实、mechanics 条数与数字条数、points 合计、picked ⊆ 树节点且 `picked.length === Σspent.n`、setup 四格为 picked 内对应类型节点、refs 域名白名单、sources 含游戏内/补丁来源。
 
 **人物**
 
@@ -112,7 +117,27 @@ darktide-encyclopedia/
 - `category: 'term'` 术语，写清「在这款游戏里指什么」，不是 40K 通用设定摘抄。
 - 两者都可挂 `updates` 指回版本。
 
-**职业（class）** — `id / name / en / badge / role / added / brief / sections / sources`，以及 `personalities: [{ en, zh, brief? }]`。`added` 必须是 `updates.js` 里的版本 id；**只写背景与定位，不写天赋节点与数值**。性格是可选语音档案，无官方描述的性格只写 `en` 与 `zh`。
+**职业（class）** — `id / name / en / badge / role / added / brief / sections / sources`，以及 `personalities: [{ en, zh, brief? }]`。`added` 必须是 `updates.js` 里的版本 id；**职业条目只写背景与定位，不写天赋节点与数值**——天赋节点、机制、数值与树图全部放构筑栏，经 `builds.class` 反向互链。性格是可选语音档案，无官方描述的性格只写 `en` 与 `zh`。
+
+**构筑（build）** — 建议层，补丁快照。`id / type:'build' / class / name / en / badge / role / env / cond? / rank? / mode / patch / checked / basis / weapons{melee,ranged} / setup{keystone,ability,blitz,aura} / picked? / points{total,spent[]} / brief / sections(5–6 段) / mechanics[] / refs[] / revs[] / sources / note / updated`（完整字段见 `data/schema.js`）。
+
+- **新硬规则（2026-12 修订）**：原「数值不写（写进来必然过期）」改为「**数值可以写，但必须绑定补丁 + 逐条来源 + 过期降级**」。没有补丁号的数值不许进站；每个数值必须能找到来源。
+- `patch` 与 `checked` 构成卡级补丁快照；取 `updates.js` 里 sort 最大且 patch ≠「—」的版本号为当前补丁，`patch !== 当前` 即整卡标「待复核」（琥珀提示条，数值表与树图仍可读，旧值不自动删）。`node scripts/build_freshness.js` 打出待复核清单（只作 warn）。
+- `mechanics`：`[{ tag, k, v, src }]`，≥3 条、含阿拉伯数字 ≥2 条、每条带来源（游戏内描述 / 官方补丁说明优先；社区整理只作线索）；一条一值，正文不复述数字（只引条目名）。推算值标「理论推算」并给公式。
+- `points`：`{ total, spent:[{k,n}] }`，`sum(n) ≤ total`；有树职业 `picked.length` 必须等于 `sum(n)`（每节点 1 点）。
+- `setup` 四格：有树职业填节点 id（须在 `picked` 内且类型对应 keystone / ability / blitz / aura）；M1 无树职业暂填文字。
+- `refs`：社区参考 `[{ site, url, author, updated }]`，≥1 条、域名白名单；**只作学习与线索，不计入 `sources` 权威性，不摘抄正文**。`sources` 至少一条含「游戏内」或「补丁」。
+- `revs`：`[{ patch, date, note }]` 追加不改写历史；改数值 = 升 patch + 追加 revs。
+- 书写流程（第 0 步）：每职业读 ≥3 条社区构筑（跨 ≥2 站、≥1 中文，GamesLantern / Fextralife / r/DarkTide / Fatshark 论坛 / B站 / 补丁追踪），归纳流派原型 → 回游戏内描述与官方补丁复核数值 → 成文。社区 tier 榜不收录。
+
+**武器（weapon）** — `id / name / en / slot: melee|ranged / family / marks[] / classes[] / badge / brief`。单一命名来源，只收构筑引用到的武器，不建全武器库。
+
+**天赋树（tree）** — `window.TREES[class] = { class, patch, checked, rows, cols, nodes[], edges[], note }`；节点 `{ id, name, en, type: minor|notable|ability|blitz|aura|keystone, r, c, verified }`。
+
+- 每职业一棵树，本站自绘内联 SVG（`renderTree`）：已选节点高亮、未选淡显、能力/闪击/光环胶囊、基石六边形、点节点看 `mechanics` 匹配条目；`<details>` 提供文字版路径清单；无位图、无 base64、无外链图片。
+- 树也随补丁冻结（`patch` + `checked`）；节点名或结构变更时改树、升 patch、追加构筑卡 `revs`。
+- `verified:false` 只画「待核」占位、不显示名称，且不得被 `picked` 引用；补丁删改节点时校验器用 `picked ⊆ 树节点` 即刻报错，不会静默画错。
+- 布局口径（M1）：节点名与类型对照社区资料整理（中文名为本站暂译，以游戏内中文为准）；**行列与连线为本站示意排版**，尚未逐条对照游戏内树界面校核（写在 `note`）；M1 先精校老兵 / 狂信徒 2 棵，其余 6 职业 v1.22 补齐。
 
 **玩家背景（origin）** — `id / stage / name / en / brief / sections / sources`，可选 `applies`（与家园世界联动的阶段才填）。`stage` 取 `homeworld / childhood / growing-up / defining-moment / sentence`，阶段中文名、顺序与**待核备注**放在 `origins.js` 的 `ORIGIN_STAGES` 与 `ORIGIN_STAGE_NOTES`。
 
@@ -150,12 +175,15 @@ darktide-encyclopedia/
 | 1 | Fatshark 官方公告、补丁说明、游戏内台词与简报 | 基准事实 |
 | 2 | 官方美术/关卡设计日志、开发者直播 | 补充细节 |
 | 3 | Wiki（Lexicanum / Fandom） | 只作线索，须回落到 1 才能定稿 |
-| — | 视频解说、论坛转述 | 不作信源 |
+| 社区 | 玩家社区（GamesLantern / Fextralife / r/DarkTide / 官方论坛 / B站专栏 / 补丁追踪站） | **构筑栏专用**：学习机制、归纳流派、术语对照与检索线索；数值必须回落到游戏内描述或官方补丁，链接进 `refs`（只作线索，不计入 `sources` 权威性），不摘抄正文 |
+| — | 视频解说、论坛转述 | 不作数值与事实信源 |
 
 - 译名优先官方中文，缺失时用通行译名并在 `note` 标注。
 - 未确认的传闻写进 `note`，不进正文。例：沃尔弗记为 `escaped`（官方未确认死亡），不写「已击杀」。
 - 游戏机制不冒充剧情：卡纳克双胞胎的 Boss 可重复挑战，剧情状态仍为已死亡。
 - 敌人词条不写数值：血量、伤害、射程随补丁变动，写进来必然过期，只保留识别特征与定位。
+- **构筑栏数值例外（2026-12 修订）**：构筑 = 建议层 + 补丁快照，机制与数值全写，但必须绑定补丁（`patch`）与逐条来源（`src`），补丁前进即整卡标「待复核」；既有 9 类档案条目仍按原规则不补数值。
+- **图形口径（2026-12 修订）**：站点「无图片」改为「**无位图，允许自绘 SVG 示意图**」——不嵌游戏截图 / 社区图片 / 位图 / base64；天赋树由本站数据现场生成内联 SVG，图标「自绘示意图 · 非官方界面」，布局口径以 `trees.js` 的 `note` 为准。
 - 玩家背景不改变数值：真正影响语音与互动的是「职业 + 性格」；「出身决定台词」属二手口径，只进 `note`。
 - 台词原文只收公开转录的英文原句，不改写拼写、不补全残缺行（转录里 `line 3` 这类占位不收）；中译忠实原句，不添油加醋。
 - 口径有分歧时并列说明，不擅自选边。例：部分 Wiki 同时把兰尼克与佐拉写作「second-in-command」，本站表述为「核心副手」。
@@ -196,12 +224,13 @@ darktide-encyclopedia/
 - **v1.17（已完成）** 加载界面箴言全量：新增「箴言」栏目，325 条（现行 308 + 旧版独有 17）英文 + 中译，中英 / 编号检索
 - **v1.18（已完成）** 英文覆盖层 Phase 1：`data/en/codex.js` 词条 65/65 全译；`applyLang()` 覆盖 + 回退；词条页 / 抽屉标签英化；`?lang=en` 直达；`scripts/en_coverage.js` 覆盖率 65/229 = 28.4%
 - **v1.19（已完成）** 英文覆盖层 Phase 2：其余 8 类数据全译（229/229、370 段 sections）+ 11 个视图与卡片 / 抽屉 UI 模板英化 + 关于页英文版；词条 20 条 note 英译；校验器纳入 quotes 与 EN 层、CI 加跑 `en_coverage.js`；口径对齐（正文去现实日期移入 note、台词挂接、注释与 README）；补 LICENSE、关系中心路由、sitemap、noscript 与 pinyin 重跑；活动场景补录 13 条真实台词（剧场一日 6 / 不退的尸潮 7，Fandom 活动页）
-- **v1.20（当前）** 台词库 Phase 1：新增 `scripts/collect_transcripts.js` 从 Fandom 公开转录采集全量 NPC 台词进 `data/corpus/`（3666 条：23 个任务页 3151 / 人物页 Vox Chatter 438 / 活动页 77，含 Herald of Admonition 64 条）；新增「台词库」视图（`#/corpus`，懒加载、任务/说话人/关键词筛选、50 条分页、逐条来源页链接）；语料校验接入 `validate.js`；新增 `LICENSE-TRANSCRIPTS.md`（英文原文 CC BY-SA 3.0、中译 CC BY-NC-SA 4.0）；已有中译 258 条，其余标注「中译待补」
+- **v1.20（已完成）** 台词库 Phase 1：新增 `scripts/collect_transcripts.js` 从 Fandom 公开转录采集全量 NPC 台词进 `data/corpus/`（3666 条：23 个任务页 3151 / 人物页 Vox Chatter 438 / 活动页 77，含 Herald of Admonition 64 条）；新增「台词库」视图（`#/corpus`，懒加载、任务/说话人/关键词筛选、50 条分页、逐条来源页链接）；语料校验接入 `validate.js`；新增 `LICENSE-TRANSCRIPTS.md`（英文原文 CC BY-SA 3.0、中译 CC BY-NC-SA 4.0）；已有中译 258 条，其余标注「中译待补」
 - **v1.20 补录（已完成）** 台词库中译对齐 B 站现成译文：抓取 B 站 UP 主 Raidenxe（Raidenxex1，mid 7993761）《人物志：军士长莫罗》专栏（cv41581266），与 Fandom "Sergeant Major Morrow" 页 Vox Chatter 分节逐条对齐（杜坎 14 / 海德昂 10 / 哈洛薇特 35 / 马佐齐 10 / 梅尔克 12 / 凯克斯 8 / 兰尼克 32 / 塞福尼 2，共 123 条）；新增中译 72 条（另 51 条原有），hub 中译 111→183，全量 258→330；语料新增 `zhRef` 字段，台词库逐条标「中译：B站整理」；`collect_transcripts.js` 重跑保留语料既有中译与 `zhRef`；Zola 小节 13 条专栏未译、杜坎余 17 条与兰尼克余 3 条专栏略过，仍待译
 - **v1.20 勘误（已完成）** 赫斯提亚·普莱恩（Prine）条目职能补正：她是哀星号赎罪圣所（Shrine Penitentax）的圣梅塞利纳修女，负责记录废弃者的苦修（Penance）与成就、发放苦修奖励与「赫斯提亚的祝福」；改为「身份 / 赎罪圣所 / 在任务中」3 段并同步英文覆盖（sections 370→372），删除旧注「职能细节待核」
 - **v1.20 人物补录（已完成）** 普莱恩（Prine）事迹补全：`data/characters.js` 由 3 段扩为 6 段（身份补官方短篇《Into the Shadows》来途；在任务中补 Hab Dreyko、Enclavum Baross 表现；新增「斩首远征与赎罪日」「受诅咒的深处」「身份与动机」），关系 1→9 条（兰尼克 / 梅尔克 / 佐拉 / 布拉姆斯 / 哈洛薇特 / 布鲁特 / 褴褛王 / 上级修女，关联人物同步反向关系），相关任务 0→4、相关版本 1→6；布拉姆斯、哈洛薇特、布鲁特各补「受诅咒的深处」段；新增三关战役任务条目 Noble Prerogative（贵族特权）/ Lords and Lies（领主与谎言）/ Honour among Thieves（盗亦有道），`depths-of-the-damned` 补战役段与关联任务、补丁号勘误 1.12.x→1.13.0、关键人物补普莱恩 / 梅尔克 / 褴褛王；英文层同步（232/232、385 段 sections）；战役细节按社区整理标注待核，毒茶口径为「布拉姆斯下毒、哈洛薇特掩盖、普莱恩受益」
+- **v1.21（当前）** 构筑栏目 M1：新增「构筑」视图（`#/builds`、`#/b/<id>`，视图 13→14）；**硬规则修订**——原「数值不写」改为「数值绑定补丁 + 逐条来源 + 过期降级」，原「无图片」改为「无位图，允许自绘 SVG 示意图」；新增 `data/weapons.js`（16 把武器词表）、`data/trees.js`（M1 精校老兵 / 狂信徒 2 棵树，共 73 节点）、`data/builds.js`（8 张种子构筑卡：点数分配 + picked + 机制数值表 mechanics + 社区参考 refs + revs；数值依据官方补丁 / 游戏内描述 / 社区资料，`basis=theory` 待实测）；新增 `scripts/build_freshness.js` 过期待复核清单（只作 warn）；`index.html` 加自绘天赋树内联 SVG（已选高亮、只看已选、点节点看数值、文字版路径清单、深浅色适配、横向滚动）、三轴筛选（职业 / 环境 / 定位）、全站搜索纳入构筑与机制数值与社区别名、职业抽屉「该职业构筑」互链；站点口径与「为什么无位图」、关于页、schema 注释同步；`validateDB` 纳入 weapon / tree / build 校验
 
-当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 28 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 330，其中 B 站整理 133）· 箴言 325 · 关系 84 条 · 英文覆盖 232/232（9 类 100%，385 段 sections；UI 模板与关于页英文版）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 28 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 330，其中 B 站整理 133）· 箴言 325 · 关系 84 条 · 武器 16 · 构筑 8 · 天赋树 2（节点 73；其余 6 职业 v1.22 补齐）· 英文覆盖 232/232（9 类 100%，385 段 sections；UI 模板与关于页英文版；构筑栏中文优先、不进英文覆盖层）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 

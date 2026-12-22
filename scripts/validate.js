@@ -10,6 +10,7 @@ const root = path.resolve(__dirname, '..');
 const files = [
   'schema.js', 'pinyin.js', 'factions.js', 'zones.js', 'codex.js', 'classes.js',
   'origins.js', 'dialogue.js', 'lines.js', 'quotes.js', 'en/codex.js', 'missions.js', 'updates.js', 'characters.js',
+  'weapons.js', 'trees.js', 'builds.js',
   'corpus/missions.js', 'corpus/hub.js', 'corpus/events.js'
 ];
 
@@ -38,7 +39,10 @@ const sum = {
   '职业': DB.classes ? DB.classes.length : 0,
   '出身': DB.origins ? DB.origins.length : 0,
   '场景': DB.scenes ? DB.scenes.length : 0,
-  '台词': sandbox.window.LINES ? sandbox.window.LINES.length : 0
+  '台词': sandbox.window.LINES ? sandbox.window.LINES.length : 0,
+  '武器': DB.weapons ? DB.weapons.length : 0,
+  '构筑': DB.builds ? DB.builds.length : 0,
+  '树': sandbox.window.TREES ? Object.keys(sandbox.window.TREES).length : 0
 };
 console.log((res.errors.length ? '❌' : '✅') + ' 校验结果：' + Object.entries(sum).map(([k, v]) => `${k} ${v}`).join(' · '));
 console.log(`errors ${res.errors.length} / warns ${res.warns.length}`);

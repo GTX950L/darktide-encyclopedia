@@ -106,6 +106,52 @@ window.FIELD_DOCS = {
       dialogue: '（character 专用）[{ scene, note }]，场景化对话要点，来自 data/dialogue.js；不收逐字长台词',
       口径: '没有已核实台词的人物不要编对话，写进 CHAR_DIALOGUE_NOTES 说明原因'
     }
+  },
+  build: {
+    必填: ['id', 'type', 'class', 'name', 'en', 'badge', 'role', 'env', 'mode', 'patch', 'checked', 'basis', 'weapons', 'setup', 'points', 'brief', 'sections', 'mechanics', 'refs', 'revs', 'sources'],
+    说明: {
+      id: 'slug，URL：index.html#/b/<id>',
+      class: '职业 id，必须在 classes.js 中存在',
+      role: '队伍定位，∈ BUILD_ROLES（清潮 / 单体 / 控场 / 坦克 / 支援 / 灵能 / 全能）',
+      env: '环境标签数组，⊆ BUILD_ENVS（base 常规·金级 / auric 金级·漩涡 / havoc / mortis / expedition / leveling）',
+      rank: '可选：仅 havoc 目标等级，如 "H40"（须 env 含 havoc）',
+      cond: '可选：修正标签数组，引用「任务修正」词条名，不自造词',
+      mode: 'meta 通用 | niche 特化 | fun 整活',
+      patch: '补丁快照：必须出现在 updates.js 的非「—」patch 集合里（建议层数值随补丁冻结）',
+      checked: '最后核对日期 YYYY-MM-DD',
+      basis: 'tested 实测 | theory 理论',
+      weapons: '{ melee, ranged } 引用 weapons.js 的 id，槽位与可用职业要对',
+      setup: '配置单四格 { keystone, ability, blitz, aura }：有树时填节点 id（须在 picked 内且类型对应）；M1 无树职业暂填文字',
+      picked: '选中的节点 id 数组（有树职业必填）：⊆ 树节点且必须 verified；picked.length 必须等于 points.spent 合计（每节点 1 点）',
+      points: '{ total, spent:[{k,n}] }：sum(n) ≤ total；有树时 = picked.length',
+      mechanics: '机制数值表 [{ tag, k, v, src }]：≥3 条、含阿拉伯数字 ≥2 条、每条带来源；一条一值，正文不复述数字',
+      refs: '社区参考 [{ site, url, author, updated }]：≥1 条，域名白名单；只作线索与出处，不计入 sources 权威性，不摘抄正文',
+      revs: '修订记录 [{ patch, date, note }]：追加不改写历史',
+      sections: '正文 5–6 段 [{ h, p, s }]，总字数 ≤ 700；不写数值（只引 mechanics 条目名）',
+      sources: '≥1 条且至少一条含「游戏内」或「补丁」；社区链接只进 refs',
+      说明: '构筑 = 补丁快照 + 建议层；数值必须绑定补丁与来源，补丁前进即整卡「待复核」'
+    }
+  },
+  weapon: {
+    必填: ['id', 'name', 'en', 'slot', 'family', 'classes', 'brief'],
+    说明: {
+      id: 'kebab-case，构筑卡 weapons.* 引用',
+      slot: 'melee | ranged',
+      family: '武器族（剑 / 链锯 / 力场剑 / 盾锤 / 法杖 …）',
+      marks: '已核型号数组，可留空',
+      classes: '可用职业 id 数组（只列本站已核职业；留空表示待核）'
+    }
+  },
+  tree: {
+    必填: ['class', 'patch', 'checked', 'rows', 'cols', 'nodes', 'edges'],
+    说明: {
+      位置: 'window.TREES[class]；每职业一棵树，本站自绘内联 SVG 的数据源',
+      patch: '树也随补丁冻结；必须出现在 updates.js 的补丁集合里',
+      nodes: '[{ id, name, en, type, r, c, verified }]；type ∈ minor | notable | ability | blitz | aura | keystone；r/c 为本站栅格坐标（不得重叠）',
+      verified: '节点名与类型已核；verified:false 只画「待核」占位、不显示名称，且不得被 picked 引用',
+      edges: '[[from, to]]：两端 id 必须存在、无自环',
+      说明: '行列位置与连线为本站示意排版（标注在 note，不冒充游戏内精确坐标）；补丁后节点漂移由 picked 闭合校验报错'
+    }
   }
 };
 
@@ -233,7 +279,143 @@ window.validateDB = function (db) {
     });
   });
 
-  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length} / 台词 ${(window.LINES || []).length} / 箴言 ${Q.length}`, 'font-weight:600');
+  /* ===== 武器 / 天赋树 / 构筑卡（构筑栏目：建议层，补丁快照） ===== */
+  const wmap = new Map(), bmap = new Map();
+  const ENVS = new Set((window.BUILD_ENVS || []).map(e => e.id));
+  const ROLES = new Set(window.BUILD_ROLES || []);
+  const MTAGS = new Set(window.MECH_TAGS || []);
+  const TREES = window.TREES || {};
+  const patchSet = new Set(db.updates.map(u => u.patch).filter(p => p && p !== '—'));
+  const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
+  const REF_HOST = /(^|\.)(gameslantern\.com|wiki\.fextralife\.com|reddit\.com|forums\.fatsharkgames\.com|bilibili\.com|steamcommunity\.com|playdarktide\.com|ali213\.net|dontlag\.com)$/i;
+  const TYPES = ['minor', 'notable', 'ability', 'blitz', 'aura', 'keystone'];
+
+  (db.weapons || []).forEach(w => {
+    if (!w.id || !w.name) errors.push('[weapon] 缺少 id/name');
+    if (wmap.has(w.id)) errors.push(`[weapon] id 重复: ${w.id}`);
+    wmap.set(w.id, w);
+    if (!['melee', 'ranged'].includes(w.slot)) errors.push(`[weapon] ${w.id} 的 slot 非法: ${w.slot}`);
+    (w.classes || []).forEach(cid => { if (!ids.class.has(cid)) errors.push(`[weapon] ${w.id} 的可用职业不存在: ${cid}`); });
+  });
+
+  Object.keys(TREES).forEach(cls => {
+    const t = TREES[cls];
+    if (!ids.class.has(cls)) errors.push(`[tree] 未知职业: ${cls}`);
+    if (!patchSet.has(t.patch)) errors.push(`[tree] ${cls} 的 patch 不在版本集合: ${t.patch}`);
+    if (!isDate(t.checked)) errors.push(`[tree] ${cls} 的 checked 非 YYYY-MM-DD`);
+    const nset = new Map(), rc = new Set();
+    (t.nodes || []).forEach(n => {
+      if (!n.id || !n.type) errors.push(`[tree] ${cls} 节点缺少 id/type: ${n && n.id ? n.id : '?'}`);
+      if (nset.has(n.id)) errors.push(`[tree] ${cls} 节点 id 重复: ${n.id}`);
+      nset.set(n.id, n);
+      if (!TYPES.includes(n.type)) errors.push(`[tree] ${cls}.${n.id} 的 type 非法: ${n.type}`);
+      if (!(Number.isInteger(n.r) && n.r >= 1 && n.r <= t.rows)) errors.push(`[tree] ${cls}.${n.id} 的 r 越界: ${n.r}`);
+      if (!(Number.isInteger(n.c) && n.c >= 1 && n.c <= t.cols)) errors.push(`[tree] ${cls}.${n.id} 的 c 越界: ${n.c}`);
+      const key = n.r + ',' + n.c;
+      if (rc.has(key)) errors.push(`[tree] ${cls} 坐标重叠 (r${n.r},c${n.c}): ${n.id}`);
+      rc.add(key);
+      if (n.verified !== false && !n.name) errors.push(`[tree] ${cls}.${n.id} 缺少 name（verified 节点必须有名称）`);
+    });
+    (t.edges || []).forEach(e => {
+      if (!Array.isArray(e) || e.length !== 2) { errors.push(`[tree] ${cls} 边格式错误: ${JSON.stringify(e)}`); return; }
+      if (!nset.has(e[0]) || !nset.has(e[1])) errors.push(`[tree] ${cls} 边指向不存在节点: ${e.join('→')}`);
+      if (e[0] === e[1]) errors.push(`[tree] ${cls} 自环边: ${e[0]}`);
+    });
+  });
+
+  (db.builds || []).forEach(b => {
+    if (!b.id || !b.name) errors.push('[build] 缺少 id/name');
+    if (bmap.has(b.id)) errors.push(`[build] id 重复: ${b.id}`);
+    bmap.set(b.id, b);
+    if (!ids.class.has(b.class)) errors.push(`[build] ${b.id} 职业不存在: ${b.class}`);
+    if (!ROLES.has(b.role)) errors.push(`[build] ${b.id} 的 role 不在 BUILD_ROLES: ${b.role}`);
+    if (!Array.isArray(b.env) || !b.env.length) errors.push(`[build] ${b.id} 缺少 env`);
+    (b.env || []).forEach(e => { if (!ENVS.has(e)) errors.push(`[build] ${b.id} 的 env 非法: ${e}`); });
+    if (b.rank !== undefined && !/^H\d{1,2}$/.test(String(b.rank))) errors.push(`[build] ${b.id} 的 rank 格式非法: ${b.rank}`);
+    if (b.rank !== undefined && !(b.env || []).includes('havoc')) errors.push(`[build] ${b.id} 填了 rank 但 env 不含 havoc`);
+    if (b.mode !== undefined && !['meta', 'niche', 'fun'].includes(b.mode)) errors.push(`[build] ${b.id} 的 mode 非法: ${b.mode}`);
+    if (!['tested', 'theory'].includes(b.basis)) errors.push(`[build] ${b.id} 的 basis 非法: ${b.basis}`);
+    if (!patchSet.has(b.patch)) errors.push(`[build] ${b.id} 的 patch 不在版本集合: ${b.patch}`);
+    if (!isDate(b.checked)) errors.push(`[build] ${b.id} 的 checked 非 YYYY-MM-DD`);
+    const wm = b.weapons || {};
+    [['melee', '近战'], ['ranged', '远程']].forEach(([slot, lab]) => {
+      const w = wmap.get(wm[slot]);
+      if (!w) { errors.push(`[build] ${b.id} 的${lab}武器不存在: ${wm[slot]}`); return; }
+      if (w.slot !== slot) errors.push(`[build] ${b.id} 的${lab}武器槽位不符: ${wm[slot]} 是 ${w.slot}`);
+      if ((w.classes || []).length && ids.class.has(b.class) && !w.classes.includes(b.class)) errors.push(`[build] ${b.id} 的职业 ${b.class} 不在武器 ${wm[slot]} 的可用列表`);
+    });
+    const pts = b.points || {};
+    const spent = Array.isArray(pts.spent) ? pts.spent : [];
+    if (!(Number.isInteger(pts.total) && pts.total > 0)) errors.push(`[build] ${b.id} 的 points.total 非正整数`);
+    let sum = 0;
+    spent.forEach(s => {
+      if (!s || !s.k) errors.push(`[build] ${b.id} 的 points.spent 缺 k`);
+      if (!(Number.isInteger(s && s.n) && s.n > 0)) errors.push(`[build] ${b.id} 的 points.spent[].n 非正整数`);
+      else sum += s.n;
+    });
+    if (sum > (pts.total || 0)) errors.push(`[build] ${b.id} 的 spent 合计 ${sum} 超过 total ${pts.total}`);
+    const mech = Array.isArray(b.mechanics) ? b.mechanics : [];
+    if (mech.length < 3) errors.push(`[build] ${b.id} 的 mechanics 少于 3 条`);
+    let withNum = 0;
+    mech.forEach((m, i) => {
+      if (!m || !MTAGS.has(m.tag)) errors.push(`[build] ${b.id} mechanics#${i + 1} tag 非法: ${m && m.tag}`);
+      if (!m || !m.k || !m.v || !m.src) errors.push(`[build] ${b.id} mechanics#${i + 1} 缺 k/v/src`);
+      if (m && /\d/.test(String(m.v || ''))) withNum++;
+      if (m && String(m.v || '').length > 90) errors.push(`[build] ${b.id} mechanics#${i + 1} 的 v 超过 90 字`);
+    });
+    if (withNum < 2) errors.push(`[build] ${b.id} 含数字的 mechanics 少于 2 条`);
+    const refs = Array.isArray(b.refs) ? b.refs : [];
+    if (refs.length < 1) errors.push(`[build] ${b.id} 缺少 refs（至少 1 条社区参考）`);
+    refs.forEach((r, i) => {
+      if (!r || !r.site || !r.url || !r.author || !isDate(r.updated)) errors.push(`[build] ${b.id} refs#${i + 1} 缺 site/url/author/updated`);
+      const m = String(r && r.url || '').match(/^https?:\/\/([^\/?#]+)/);
+      if (!m) errors.push(`[build] ${b.id} refs#${i + 1} url 非法: ${r && r.url}`);
+      else if (!REF_HOST.test(m[1])) errors.push(`[build] ${b.id} refs#${i + 1} 域名不在白名单: ${m[1]}`);
+    });
+    const revs = Array.isArray(b.revs) ? b.revs : [];
+    if (!revs.length) errors.push(`[build] ${b.id} 缺少 revs`);
+    revs.forEach((r, i) => {
+      if (!r || !patchSet.has(r.patch) || !isDate(r.date) || !r.note) errors.push(`[build] ${b.id} revs#${i + 1} 缺 patch/date/note 或 patch 非法`);
+    });
+    const srcs = b.sources || [];
+    if (!srcs.length) errors.push(`[build] ${b.id} 缺少 sources`);
+    if (!srcs.some(s => /游戏内|补丁/.test(s))) errors.push(`[build] ${b.id} 的 sources 至少一条须含「游戏内」或「补丁」`);
+    const secs = b.sections || [];
+    if (secs.length < 5 || secs.length > 6) errors.push(`[build] ${b.id} 的 sections 须为 5–6 段（当前 ${secs.length}）`);
+    secs.forEach((s, i) => { if (!s || !s.h || !s.p) errors.push(`[build] ${b.id} sections#${i + 1} 缺 h/p`); });
+    if (secs.reduce((n, s) => n + String((s && s.p) || '').length, 0) > 700) errors.push(`[build] ${b.id} 正文总字数超过 700`);
+
+    const t = TREES[b.class];
+    const setup = b.setup || {};
+    const SETUP_TYPES = { keystone: 'keystone', ability: 'ability', blitz: 'blitz', aura: 'aura' };
+    if (t) {
+      const nmap = new Map(t.nodes.map(n => [n.id, n]));
+      const picked = Array.isArray(b.picked) ? b.picked : [];
+      if (!picked.length) errors.push(`[build] ${b.id} 所属职业已有树，必须填 picked`);
+      picked.forEach(id => {
+        const n = nmap.get(id);
+        if (!n) errors.push(`[build] ${b.id} picked 节点不在树中: ${id}`);
+        else if (n.verified === false) errors.push(`[build] ${b.id} picked 节点未核实（verified:false）: ${id}`);
+      });
+      if (new Set(picked).size !== picked.length) errors.push(`[build] ${b.id} picked 有重复节点`);
+      if (picked.length !== sum) errors.push(`[build] ${b.id} 点数与已选节点不一致: picked ${picked.length} ≠ spent 合计 ${sum}`);
+      Object.keys(SETUP_TYPES).forEach(k => {
+        const id = setup[k];
+        const n = nmap.get(id);
+        if (!n) { errors.push(`[build] ${b.id} setup.${k} 不是树内节点 id: ${id}`); return; }
+        if (n.type !== SETUP_TYPES[k]) errors.push(`[build] ${b.id} setup.${k} 节点类型不符: ${id} 是 ${n.type}`);
+        if (!picked.includes(id)) errors.push(`[build] ${b.id} setup.${k} 不在 picked 内: ${id}`);
+      });
+    } else {
+      warns.push(`[build] ${b.id} 所属职业 ${b.class} 尚无树数据（M1 允许，v1.22 补齐）`);
+      if (Array.isArray(b.picked) && b.picked.length) errors.push(`[build] ${b.id} 无树职业不应填 picked`);
+      Object.keys(SETUP_TYPES).forEach(k => { if (!setup[k] || typeof setup[k] !== 'string') errors.push(`[build] ${b.id} 无树职业的 setup.${k} 须为非空文字`); });
+    }
+  });
+  (db.classes || []).forEach(k => { if (!TREES[k.id]) warns.push(`[tree] 职业 ${k.id} 尚未绘制天赋树（M1 允许，v1.22 补齐）`); });
+
+  const treeNodes = Object.values(TREES).reduce((n, t) => n + (t.nodes || []).length, 0);
+  console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length} / 台词 ${(window.LINES || []).length} / 箴言 ${Q.length} / 武器 ${(db.weapons || []).length} / 构筑 ${(db.builds || []).length} / 树 ${Object.keys(TREES).length}（节点 ${treeNodes}）`, 'font-weight:600');
   errors.forEach(m => console.error(m));
   warns.forEach(m => console.warn(m));
   return { errors, warns };
