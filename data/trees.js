@@ -10,6 +10,8 @@ window.TREES = window.TREES || {};
 
 
 
+
+
 window.TREES["veteran"] = {
   class: "veteran",
   patch: "1.14.0",
@@ -108,7 +110,7 @@ window.TREES["zealot"] = {
   checked: "2026-12-22",
   maxPoints: 30,
   descSrc: "社区 1.14 天赋树数据（Miyuutsu/darktide-talent-simulator，标称同步自游戏 Lua 天赋树；节点名 / 机制摘要 / 连线 / 坐标 1.14）编译：中文名为本站暂译，摘要为中文编译，坐标与连线未逐条对照游戏界面校核。",
-  note: "社区源数据里环绕「至死不渝」的三个 keystone_mod 同名（Until Death，id 后缀 _heal / _fire 与本体），其中两个本站标作「至死不渝·改甲 / 改乙」并标机制待核；重复的过路节点「近战伤害强化」保留两条。",
+  note: "社区源数据里环绕「至死不渝」的三个 keystone_mod 同名（Until Death，id 后缀 _heal / _fire 与本体），其中两个本站标作「至死不渝·改甲 / 改乙」并标机制待核；重复的过路节点「近战伤害强化」保留两条。 「至死不渝」位于树中层（y7.43）且源数据无互斥组，按独立生存节点保留、不与底层三基石互斥，待游戏内核对。",
   groups: {"blitz":1,"resist_death_1":1,"aura":1,"combat":1,"prayer_1":1,"cdr_1":1,"keystone":1},
   nodes: [
     { id: "root", name: "起点", en: "Zealot Start", type: "root", x: 4.7, y: 0, verified: true, desc: "天赋树起点：默认激活，不占点数；由此沿连线向外加点。" },
@@ -405,7 +407,7 @@ window.TREES["arbites"] = {
   checked: "2026-12-22",
   maxPoints: 30,
   descSrc: "社区 1.14 天赋树数据（Miyuutsu/darktide-talent-simulator，标称同步自游戏 Lua 天赋树；节点名 / 机制摘要 / 连线 / 坐标 1.14）编译：中文名为本站暂译，摘要为中文编译，坐标与连线未逐条对照游戏界面校核。",
-  note: "起点为 Adamant Start；机械獒相关节点分散在联结（eg）与天赋中，构筑卡 setup 取 Castigator's Stance 一线。",
+  note: "起点为 Adamant Start；机械獒相关节点分散在联结（eg）与天赋中，构筑卡 setup 取 Castigator's Stance 一线。 源数据「孤狼」基石未标互斥组，2026-12-22 按机械獒系基石归入 dog_1（与释放凶性 / 上啊！互斥）；是否同时与 keystone_1 组互斥待游戏内核对。",
   groups: {"blitz_1":1,"aura_1":1,"dog_1":1,"ability_1":1,"keystone_1":1},
   nodes: [
     { id: "root", name: "起点", en: "Adamant Start", type: "root", x: 5.8, y: 0, verified: true, desc: "天赋树起点：默认激活，不占点数；由此沿连线向外加点。" },
@@ -440,7 +442,7 @@ window.TREES["arbites"] = {
     { id: "adamant_plasteel_plates", name: "塑钢甲板", en: "Plasteel Plates", type: "notable", x: 5.8, y: 11.71, verified: true, desc: "韧性上限 +25。" },
     { id: "adamant_companion_focus_elite", name: "释放凶性", en: "Unleashed Brutality", type: "keystone", x: 4.14, y: 12.9, eg: "dog_1", verified: true, desc: "机械獒优先攻击精英与专家，对其伤害 +25%。" },
     { id: "adamant_companion_focus_ranged", name: "上啊！", en: "Go Get 'Em!", type: "keystone", x: 7.46, y: 12.9, eg: "dog_1", verified: true, desc: "机械獒优先攻击远程敌人，对其伤害 +50%。" },
-    { id: "adamant_disable_companion", name: "孤狼", en: "Lone Wolf", type: "keystone", x: 5.8, y: 13.19, verified: true, desc: "不再携带机械獒；获得 +15% 韧性减伤、+10% 攻速、+20% 伤害，闪击 +1 充能；并按所选闪击定期补充充能（仲裁手雷每 45 秒、伏特地雷每 90 秒）。" },
+    { id: "adamant_disable_companion", name: "孤狼", en: "Lone Wolf", type: "keystone", x: 5.8, y: 13.19, eg: "dog_1", verified: true, desc: "不再携带机械獒；获得 +15% 韧性减伤、+10% 攻速、+20% 伤害，闪击 +1 充能；并按所选闪击定期补充充能（仲裁手雷每 45 秒、伏特地雷每 90 秒）。" },
     { id: "base_cleave_node_buff_medium_1", name: "劈砍强化", en: "Cleave Boost", type: "minor", x: 4.42, y: 14.09, verified: true, desc: "劈砍 +25%。" },
     { id: "base_impact_node_buff_medium_1", name: "冲击强化", en: "Impact Boost", type: "minor", x: 7.18, y: 14.09, verified: true, desc: "冲击 +25%。" },
     { id: "adamant_area_buff_drone_improved", name: "传令天鹰", en: "Nuncio-Aquila", type: "ability", x: 5.8, y: 15.27, eg: "ability_1", verified: true, desc: "朝目标方向部署传令天鹰，轻按则部署在脚下并跟随；7.5 米内队友每秒回复 7.5% 韧性，获得 +30% 压制、+30% 冲击与 -25% 后坐，并免疫眩晕、减速与压制；范围内敌人承受伤害 +15%。持续 20 秒，冷却 60 秒。" },

@@ -108,7 +108,7 @@ window.FIELD_DOCS = {
     }
   },
   build: {
-    必填: ['id', 'type', 'class', 'name', 'en', 'badge', 'role', 'env', 'mode', 'patch', 'checked', 'basis', 'weapons', 'setup', 'points', 'brief', 'sections', 'mechanics', 'refs', 'revs', 'sources'],
+    必填: ['id', 'type', 'class', 'name', 'en', 'badge', 'role', 'env', 'mode', 'patch', 'checked', 'basis', 'weapons', 'setup', 'points', 'brief', 'sections', 'mechanics', 'why', 'refs', 'revs', 'sources'],
     说明: {
       id: 'slug，URL：index.html#/b/<id>',
       class: '职业 id，必须在 classes.js 中存在',
@@ -128,6 +128,7 @@ window.FIELD_DOCS = {
       refs: '社区参考 [{ site, url, author, updated }]：≥1 条，域名白名单；只作线索与出处，不计入 sources 权威性，不摘抄正文',
       revs: '修订记录 [{ patch, date, note }]：追加不改写历史',
       sections: '正文 5–6 段 [{ h, p, s }]，总字数 ≤ 700；不写数值（只引 mechanics 条目名）',
+      why: '加点理由 [{ k, v }]：≥3 条，逐条说明为什么点这组节点 / 为什么不选替代；v ≤ 110 字，合计 ≤ 520 字（「为什么这么点」区块直接渲染）',
       sources: '≥1 条且至少一条含「游戏内」或「补丁」；社区链接只进 refs',
       说明: '构筑 = 补丁快照 + 建议层；数值必须绑定补丁与来源，补丁前进即整卡「待复核」'
     }
@@ -420,6 +421,13 @@ window.validateDB = function (db) {
     if (secs.length < 5 || secs.length > 6) errors.push(`[build] ${b.id} 的 sections 须为 5–6 段（当前 ${secs.length}）`);
     secs.forEach((s, i) => { if (!s || !s.h || !s.p) errors.push(`[build] ${b.id} sections#${i + 1} 缺 h/p`); });
     if (secs.reduce((n, s) => n + String((s && s.p) || '').length, 0) > 700) errors.push(`[build] ${b.id} 正文总字数超过 700`);
+    const why = Array.isArray(b.why) ? b.why : [];
+    if (why.length < 3) errors.push(`[build] ${b.id} 的 why 少于 3 条（加点理由）`);
+    why.forEach((w, i) => {
+      if (!w || !w.k || !w.v) errors.push(`[build] ${b.id} why#${i + 1} 缺 k/v`);
+      else if (String(w.v).length > 110) errors.push(`[build] ${b.id} why#${i + 1} 的 v 超过 110 字`);
+    });
+    if (why.reduce((n, w) => n + String((w && w.v) || '').length, 0) > 520) errors.push(`[build] ${b.id} why 合计字数超过 520`);
 
     const t = TREES[b.class];
     const setup = b.setup || {};
