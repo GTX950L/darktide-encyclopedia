@@ -531,3 +531,111 @@ window.validateCorpus = function (db) {
   (C.hub || []).forEach((l, i) => addDup(l.text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), `hub#${i + 1}`));
   return { errors, warns, stats };
 };
+
+/* 武器库（data/weapon-library.js 目录 + data/weapon-details.js 伤害/特性明细）校验。
+ * 数据口径：全 140 把武器型号（1.14），伤害表为 1.13.4 快照（132 把），祝福/专长池来自 1.14.3 解包计算值。
+ * 校验：id 唯一、槽位/家族闭合、职业解锁合法、特殊攻击非空、伤害数组 48 格完整、特性池非空且键存在。 */
+window.validateWeaponLibrary = function (lib, details) {
+  const errors = [], warns = [];
+  const stats = { weapons: 0, families: 0, damage: 0, traits: 0, perks: 0 };
+  if (!lib || !Array.isArray(lib.weapons) || !Array.isArray(lib.families)) return { errors: ['[wl] WEAPON_LIBRARY 未加载'], warns, stats };
+  const patchSet = new Set((window.DB && window.DB.updates || []).map(u => u.patch).filter(Boolean));
+  const classSet = new Set((window.DB && window.DB.classes || []).map(c => c.id));
+  const meta = lib.meta || {};
+  if (!patchSet.has(meta.patch)) errors.push(`[wl] meta.patch 不在版本集合: ${meta.patch}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(meta.checked || ''))) errors.push(`[wl] meta.checked 非 YYYY-MM-DD: ${meta.checked}`);
+  if (!Array.isArray(meta.sources) || !meta.sources.length) errors.push('[wl] meta.sources 缺失');
+  if (!meta.note) errors.push('[wl] meta.note 缺失');
+  const famIds = new Map();
+  (lib.families || []).forEach(f => {
+    if (!f.id || famIds.has(f.id)) errors.push(`[wl] family id 缺失或重复: ${f.id}`);
+    famIds.set(f.id, f);
+    if (!f.en || !f.zh) errors.push(`[wl] family ${f.id} 缺少 en/zh`);
+    if (!['melee', 'ranged'].includes(f.slot)) errors.push(`[wl] family ${f.id} slot 非法: ${f.slot}`);
+    if (!Array.isArray(f.weapons) || !f.weapons.length) errors.push(`[wl] family ${f.id} 没有武器`);
+  });
+  const wIds = new Map();
+  const touch = (arr, idx, key, ctx) => {
+    if (!Array.isArray(arr) || !arr[idx] || typeof arr[idx][key] !== 'number') { errors.push(`[wl] ${ctx} 伤害数组缺少数值格 #${idx}`); return; }
+  };
+  (lib.weapons || []).forEach(w => {
+    stats.weapons++;
+    if (!w.id || wIds.has(w.id)) errors.push(`[wl] weapon id 缺失或重复: ${w.id}`);
+    wIds.set(w.id, w);
+    if (!w.name || !w.en) errors.push(`[wl] weapon ${w.id} 缺少 name/en`);
+    if (!['melee', 'ranged'].includes(w.slot)) errors.push(`[wl] weapon ${w.id} slot 非法: ${w.slot}`);
+    const f = famIds.get(w.family);
+    if (!f) errors.push(`[wl] weapon ${w.id} 的 family 不存在: ${w.family}`);
+    else {
+      if (f.slot !== w.slot) errors.push(`[wl] weapon ${w.id} 槽位与 family 不符: ${w.slot} ≠ ${f.slot}`);
+      if (!f.weapons.includes(w.id)) errors.push(`[wl] weapon ${w.id} 不在 family ${f.id} 的 weapons 列表`);
+    }
+    if (!Array.isArray(w.classes) || !w.classes.length) errors.push(`[wl] weapon ${w.id} 缺少 classes`);
+    (w.classes || []).forEach(c => { if (!classSet.has(c)) errors.push(`[wl] weapon ${w.id} 职业不存在: ${c}`); });
+    const ul = w.unlocks || {};
+    Object.keys(ul).forEach(c => {
+      if (!(w.classes || []).includes(c)) errors.push(`[wl] weapon ${w.id} unlocks 含不在 classes 的职业: ${c}`);
+      if (!(Number.isInteger(ul[c]) && ul[c] >= 1 && ul[c] <= 30)) errors.push(`[wl] weapon ${w.id} unlocks.${c} 等级非法: ${ul[c]}`);
+    });
+    (w.classes || []).forEach(c => { if (!(c in ul)) errors.push(`[wl] weapon ${w.id} 缺少 unlocks.${c} 等级`); });
+    if (!w.special) errors.push(`[wl] weapon ${w.id} 缺少特殊攻击说明`);
+    if (!w.familyZh || !w.familyEn) errors.push(`[wl] weapon ${w.id} 缺少 familyZh/familyEn`);
+    if (typeof w.dmg !== 'boolean') errors.push(`[wl] weapon ${w.id} dmg 须为布尔`);
+    if (w.dmg) {
+      const d = details && details.dmg && details.dmg[w.id];
+      if (!d) errors.push(`[wl] weapon ${w.id} 标 dmg:true 但 WEAPON_DETAILS.dmg 无此条`);
+      else {
+        if (!Array.isArray(d) || !d.length) errors.push(`[wl] dmg ${w.id} 没有动作`);
+        else d.forEach((a, ai) => {
+          if (!['Primary', 'Secondary', 'Special', 'Extra'].includes(a.t)) errors.push(`[wl] dmg ${w.id}#${ai} t 非法: ${a.t}`);
+          if (!a.n) errors.push(`[wl] dmg ${w.id}#${ai} 缺动作名`);
+          if (!Array.isArray(a.v) || a.v.length !== 48) errors.push(`[wl] dmg ${w.id}#${ai} 数值格应为 48（当前 ${a.v && a.v.length}）`);
+          else for (let k = 0; k < 48; k++) if (typeof a.v[k] !== 'number') { errors.push(`[wl] dmg ${w.id}#${ai} 数值格 #${k} 非数字`); break; }
+        });
+      }
+    } else if (details && details.dmg && details.dmg[w.id]) errors.push(`[wl] dmg ${w.id} 标 false 但明细存在`);
+    if (w.traitsKey) {
+      const t = details && details.traits && details.traits[w.traitsKey];
+      if (!Array.isArray(t) || !t.length) errors.push(`[wl] weapon ${w.id} traitsKey 无对应祝福池: ${w.traitsKey}`);
+    } else {
+      const t = details && details.traits && details.traits[w.root];
+      if (!Array.isArray(t) || !t.length) errors.push(`[wl] weapon ${w.id} 无祝福池（root ${w.root}）`);
+    }
+  });
+  // families 的 weapons 必须都存在
+  (lib.families || []).forEach(f => (f.weapons || []).forEach(id => { if (!wIds.has(id)) errors.push(`[wl] family ${f.id} 引用了不存在的武器: ${id}`); }));
+  // details
+  const dim = details && details.dmg || {};
+  Object.keys(dim).forEach(id => { if (!wIds.has(id)) errors.push(`[wl] WEAPON_DETAILS.dmg 含未知武器: ${id}`); });
+  stats.damage = Object.keys(dim).length;
+  const tr = details && details.traits || {};
+  Object.keys(tr).forEach(root => {
+    const pool = tr[root];
+    if (!Array.isArray(pool) || !pool.length) { errors.push(`[wl] traits.${root} 为空`); return; }
+    const seen = new Set();
+    pool.forEach((x, i) => {
+      stats.traits++;
+      if (!x.id || seen.has(x.id)) errors.push(`[wl] traits.${root}#${i} id 缺失或重复: ${x.id}`);
+      seen.add(x.id);
+      if (!x.k || !x.en) errors.push(`[wl] traits.${root}#${i} 缺 k/en`);
+      if (typeof x.v !== 'string') errors.push(`[wl] traits.${root}#${i} v 须为字符串`);
+    });
+  });
+  (lib.weapons || []).forEach(w => { const k = w.traitsKey || w.root; if (!tr[k]) errors.push(`[wl] weapon ${w.id} 引用的 traits 池不存在: ${k}`); });
+  const pk = details && details.perks || {};
+  ['melee', 'ranged'].forEach(sl => {
+    const pool = pk[sl];
+    if (!Array.isArray(pool) || !pool.length) { errors.push(`[wl] perks.${sl} 为空`); return; }
+    const seen = new Set();
+    pool.forEach((x, i) => {
+      stats.perks++;
+      if (!x.id || seen.has(x.id)) errors.push(`[wl] perks.${sl}#${i} id 缺失或重复: ${x.id}`);
+      seen.add(x.id);
+      if (!x.k || !x.en) errors.push(`[wl] perks.${sl}#${i} 缺 k/en`);
+      if (typeof x.v !== 'string') errors.push(`[wl] perks.${sl}#${i} v 须为字符串`);
+    });
+  });
+  stats.families = (lib.families || []).length;
+  stats.perksTotal = stats.perks; // alias
+  return { errors, warns, stats };
+};

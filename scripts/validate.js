@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const files = [
   'schema.js', 'pinyin.js', 'factions.js', 'zones.js', 'codex.js', 'classes.js',
   'origins.js', 'dialogue.js', 'lines.js', 'quotes.js', 'en/codex.js', 'missions.js', 'updates.js', 'characters.js',
-  'weapons.js', 'trees.js', 'builds.js',
+  'weapons.js', 'weapon-library.js', 'weapon-details.js', 'trees.js', 'builds.js',
   'corpus/missions.js', 'corpus/hub.js', 'corpus/events.js'
 ];
 
@@ -28,6 +28,9 @@ for (const f of files) {
 
 const DB = sandbox.window.DB || {};
 const res = sandbox.window.validateDB(DB);
+const wres = typeof sandbox.window.validateWeaponLibrary === 'function'
+  ? sandbox.window.validateWeaponLibrary(sandbox.window.WEAPON_LIBRARY, sandbox.window.WEAPON_DETAILS)
+  : { errors: ['validateWeaponLibrary 缺失'], warns: [], stats: null };
 const cres = typeof sandbox.window.validateCorpus === 'function' ? sandbox.window.validateCorpus(DB) : { errors: ['validateCorpus 缺失'], warns: [], stats: null };
 const sum = {
   '人物': DB.characters ? DB.characters.length : 0,
@@ -48,9 +51,15 @@ console.log((res.errors.length ? '❌' : '✅') + ' 校验结果：' + Object.en
 console.log(`errors ${res.errors.length} / warns ${res.warns.length}`);
 res.errors.forEach(e => console.log('  E ' + e));
 res.warns.forEach(w => console.log('  W ' + w));
+if (wres && wres.stats) {
+  console.log(`武器库：${wres.stats.weapons} 把 / 家族 ${wres.stats.families} / 伤害表 ${wres.stats.damage} / 祝福 ${wres.stats.traits} / 专长 ${wres.stats.perks}；errors ${wres.errors.length} / warns ${wres.warns.length}`);
+  wres.errors.forEach(e => console.log('  E ' + e));
+  wres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
+  if (wres.warns.length > 10) console.log(`  W … 其余 ${wres.warns.length - 10} 条告警省略`);
+} else if (wres && wres.errors.length) console.log('武器库校验：' + wres.errors.join('; '));
 const st = cres.stats;
 if (st) console.log(`语料：任务 ${st.missions}（${st.missionPages} 页）+ 舰上 ${st.hub} + 活动 ${st.events} = ${st.missions + st.hub + st.events} 条；已有中译 ${st.zh} 条；errors ${cres.errors.length} / warns ${cres.warns.length}`);
 cres.errors.forEach(e => console.log('  E ' + e));
 cres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
 if (cres.warns.length > 10) console.log(`  W … 其余 ${cres.warns.length - 10} 条告警省略`);
-process.exit((res.errors.length + cres.errors.length) ? 1 : 0);
+process.exit((res.errors.length + wres.errors.length + cres.errors.length) ? 1 : 0);

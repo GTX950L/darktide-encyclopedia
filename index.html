@@ -439,7 +439,30 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
 [data-theme="dark"] .node-tip .nt-desc{color:#cddaea}
 [data-theme="dark"] .node-tip .nt-type{background:#1a2534;border-color:#2a3748;color:#9cc9f5}
 [data-theme="dark"] .node-tip .nt-state.new{background:#142b20;border-color:#27553d;color:#8fd9ae}
-@media (max-width:720px){.cfg{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.cfg{grid-template-columns:repeat(2,1fr)}.wcfg{grid-template-columns:repeat(3,1fr)}}
+/* 武器库 */
+.wcard .brief{-webkit-line-clamp:2}
+.wcfg{grid-template-columns:repeat(3,1fr)}
+.wtabs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.wtabs .chip{font-size:11.5px;padding:2px 8px}
+.dmg-table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.45;margin-top:4px}
+.dmg-table th,.dmg-table td{border:1px solid #e1ecf8;padding:3px 5px;text-align:center;white-space:nowrap;background:#fff;color:#2c3f57}
+.dmg-table th{background:#f3f8fe;color:#2c5172;font-weight:500}
+.dmg-table td:first-child,.dmg-table th:first-child{text-align:left;position:sticky;left:0}
+.wpool{margin-top:4px;border:1px solid #e1ecf8;border-radius:8px;padding:7px 10px;background:#f8fbff}
+.wpool summary{cursor:pointer;font-size:12.5px;color:var(--brand);font-weight:500;line-height:1.6}
+.wpool ul{margin:6px 0 0;padding-left:16px;font-size:12px;line-height:1.75;color:#334a63}
+.wpool li b{font-weight:500;color:#1f3550}
+.wpool .wen{color:#93a5bd;font-size:11.5px;font-family:"Segoe UI",ui-sans-serif}
+.wpool code{font-size:11px}
+[data-theme="dark"] .dmg-table th,[data-theme="dark"] .dmg-table td{background:#141e2b;border-color:#26303f;color:#bccadc}
+[data-theme="dark"] .dmg-table th{background:#1a2534;color:#9cc9f5}
+[data-theme="dark"] .wpool{background:#121b27;border-color:#26303f}
+[data-theme="dark"] .wpool summary{color:#8ec5ff}
+[data-theme="dark"] .wpool ul{color:#bccadc}
+[data-theme="dark"] .wpool li b{color:#e2ecf7}
+[data-theme="dark"] .wpool .wen{color:#8194ab}
+@media (max-width:720px){.dmg-table td:first-child,.dmg-table th:first-child{position:static}}
 </style>
 </head>
 <body>
@@ -450,7 +473,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 v1.22</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.23</p>
     </div>
     <div class="head-tools">
       <div class="search">
@@ -498,12 +521,12 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
 <script src="data/en/zones.js"></script>
 <script src="data/en/factions.js"></script>
 <script src="data/en/classes.js"></script>
-<script src="data/en/origins.js"></script>
 <script src="data/en/scenes.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/updates.js"></script>
 <script src="data/characters.js"></script>
 <script src="data/weapons.js"></script>
+<script src="data/weapon-library.js"></script>
 <script src="data/trees.js"></script>
 <script src="data/builds.js"></script>
 <script>
@@ -595,7 +618,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       });
     });
   }
-  const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
+  const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', weapons:'Weapons', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
   const VIEWS = [
     {id:'chars', label:'人物', n:DB.characters.length},
     {id:'story', label:'剧情', n:DB.updates.length},
@@ -605,6 +628,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     {id:'codex', label:'词条', n:DB.codex.length},
     {id:'classes', label:'职业', n:DB.classes.length},
     {id:'builds', label:'构筑', n:DB.builds.length},
+    {id:'weapons', label:'武器', n:(window.WEAPON_LIBRARY && window.WEAPON_LIBRARY.weapons || []).length},
     {id:'player', label:'玩家'},
     {id:'dialogue', label:'对话', n:DB.scenes.length},
     {id:'relations', label:'关系'},
@@ -617,6 +641,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     view:'chars', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
     corpusCat:'missions', corpusMission:'all', corpusWho:'all', corpusPage:0,
     buildClass:'all', buildEnv:'all', buildRole:'all', buildOnly:false, buildNode:null, sim:null,
+    wClass:'all', wSlot:'all', wFamily:'all', wHit:'Body',
     spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
     open:null
   };
@@ -633,6 +658,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     else if(a==='x' && xmap[b]){ state.view='codex'; state.open={kind:'x', id:b}; }
     else if(a==='j' && jmap[b]){ state.view='classes'; state.open={kind:'j', id:b}; }
     else if(a==='b' && bmap[b]){ state.view='builds'; state.open={kind:'b', id:b}; state.buildNode=null; state.sim=null; }
+    else if(a==='w' && window.WEAPON_LIBRARY && (window.WEAPON_LIBRARY.weapons||[]).some(w=>w.id===b)){ state.view='weapons'; state.open={kind:'w', id:b}; state.wHit='Body'; }
     else if(a==='o' && omap[b]){ state.view='player'; state.open={kind:'o', id:b}; }
     else if(a==='s' && smap[b]){ state.view='dialogue'; state.open={kind:'s', id:b}; }
     else if(a==='r' && cmap[b]){ state.view='relations'; state.relCenter=b; state.open=null; }
@@ -653,7 +679,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     }
     return full ? full + ' ' + init : '';
   }
-  [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes, DB.origins, DB.scenes, DB.weapons, DB.builds).forEach(o => {
+  [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes, DB.origins, DB.scenes, DB.weapons, DB.builds, (window.WEAPON_LIBRARY && window.WEAPON_LIBRARY.weapons) || []).forEach(o => {
     o._py = pyOf([o.name, (o.aliases||[]).join(' '), o.brief||''].join(' '));
   });
   function haystack(x){
@@ -661,6 +687,9 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       x.role||'', x.zone||'', x.patch||'', x.mode||'', x.code||'', x.key||'', x.category||'',
       x.faction ? fname(x.faction) : '',
       (x.sections||[]).map(s => s.h+' '+s.p).join(' ')].join(' ');
+    if(x.familyZh){
+      s += ' ' + [x.familyZh, x.familyEn, x.family, (x.classes||[]).map(id => (jmap[id]||{}).name || id).join(' '), x.special||'', x.tpl||''].join(' ');
+    }
     if(x.mechanics){
       s += ' ' + (x.env||[]).map(envZh).join(' ') + ' ' + (x.cond||[]).join(' ');
       s += ' ' + (x.rank||'') + ' ' + (x.why||[]).map(w => w.k+' '+w.v).join(' ');
@@ -1124,6 +1153,130 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     return html;
   }
 
+  /* ===== 武器库（data/weapon-library.js 全量型号目录；data/weapon-details.js 明细懒加载） ===== */
+  const WLIB = window.WEAPON_LIBRARY || { meta:{}, families:[], weapons:[] };
+  const WLMAP = {}, WFAMILY = {};
+  WLIB.weapons.forEach(w => { WLMAP[w.id] = w; });
+  WLIB.families.forEach(f => { WFAMILY[f.id] = f; });
+  let WD_STATE = (window.WEAPON_DETAILS ? 'ready' : 'idle');
+  function ensureWeaponDetails(){
+    if(WD_STATE === 'ready' || WD_STATE === 'loading') return;
+    WD_STATE = 'loading';
+    const el = document.createElement('script');
+    el.src = 'data/weapon-details.js';
+    el.onload = () => { WD_STATE = 'ready'; if(state.open && state.open.kind === 'w') renderDrawer(); };
+    el.onerror = () => { WD_STATE = 'error'; if(state.open && state.open.kind === 'w') renderDrawer(); };
+    document.head.appendChild(el);
+  }
+  const WD = () => window.WEAPON_DETAILS || { meta:{}, dmg:{}, traits:{}, perks:{} };
+  const SLOT_ZH = { melee:'近战', ranged:'远程' };
+  const SLOT_EN = { melee:'Melee', ranged:'Ranged' };
+  const ARMOR_ZH = ['无甲','感染','防弹甲','狂人','硬壳甲','不屈'];
+  const ARMOR_EN = ['Unarmoured','Infested','Flak','Maniac','Carapace','Unyielding'];
+  const HIT_ZH = { Body:'躯干', Weakspot:'弱点', Critical:'暴击', 'Critical Weakspot':'暴击弱点' };
+  const HIT_EN = { Body:'Body', Weakspot:'Weak spot', Critical:'Critical', 'Critical Weakspot':'Crit + Weak spot' };
+  const ACT_SHORT = { Primary:'轻/主', Secondary:'重/副', Special:'特殊', Extra:'额外' };
+  function weaponCard(w){
+    const en = LANG === 'en';
+    const clsNames = (w.classes||[]).map(id => (jmap[id]||{}).name || id);
+    return `<button class="card wcard" style="--lc:var(--brand)" data-kind="w" data-id="${esc(w.id)}">
+      <div class="card-top"><span class="badge">${w.slot==='melee' ? '近' : '远'}</span>
+        <span class="loyal">${esc(en ? SLOT_EN[w.slot] : SLOT_ZH[w.slot])} · ${esc(w.familyZh)}</span></div>
+      <h3>${esc(w.name)}</h3>
+      <p class="en">${esc(w.en)}</p>
+      <p class="brief">${esc(w.brief)}${w.dmg ? '' : (en ? ' · no damage table yet' : ' · 伤害表待补')}</p>
+      <div class="tags"><span class="tag">${esc(w.familyZh)}</span>${clsNames.slice(0,4).map(n => `<span class="tag">${esc(n)}</span>`).join('')}${clsNames.length>4 ? `<span class="tag">+${clsNames.length-4}</span>` : ''}</div>
+    </button>`;
+  }
+  function viewWeapons(){
+    const en = LANG === 'en';
+    const list = WLIB.weapons.filter(w => match(w)
+      && (state.wClass === 'all' || (w.classes||[]).includes(state.wClass))
+      && (state.wSlot === 'all' || w.slot === state.wSlot)
+      && (state.wFamily === 'all' || w.family === state.wFamily));
+    const clsChips = [`<button class="chip ${state.wClass==='all'?'on':''}" data-wclass="all">${en?'All':'全部'}</button>`]
+      .concat(DB.classes.map(k => `<button class="chip ${state.wClass===k.id?'on':''}" data-wclass="${esc(k.id)}">${esc(k.name)}</button>`)).join('');
+    const slotChips = [`<button class="chip ${state.wSlot==='all'?'on':''}" data-wslot="all">${en?'All':'全部'}</button>`,
+      `<button class="chip ${state.wSlot==='melee'?'on':''}" data-wslot="melee">${en?'Melee':'近战'}</button>`,
+      `<button class="chip ${state.wSlot==='ranged'?'on':''}" data-wslot="ranged">${en?'Ranged':'远程'}</button>`].join('');
+    const famOpts = [`<option value="all">${en?'All families':'全部武器族'}</option>`]
+      .concat(WLIB.families.map(f => `<option value="${esc(f.id)}" ${state.wFamily===f.id?'selected':''}>${esc(en ? f.en : f.zh)} (${(f.weapons||[]).length})</option>`)).join('');
+    const meta = WLIB.meta || {};
+    const intro = en
+      ? `<div class="patchnote"><b>Weapons · full armory (${WLIB.weapons.length} marks)</b> · Chinese-first data. Snapshot 1.14, values pending in-game check. The damage table is a 1.13.4 community snapshot (132 marks); Sister Novitiate's 8 new marks have no damage rows yet.</div>`
+      : `<div class="patchnote"><b>武器库 = 全量型号 · 补丁快照</b>：${WLIB.weapons.length} 把武器 / ${WLIB.families.length} 个武器族（含 1.14 见习修女 8 把新武器；记录 ${esc(meta.patch||'1.14.0')} / 核对 ${esc(meta.checked||'—')}）。点卡片看：可用职业与解锁等级、特殊攻击、伤害速查（1.13.4 快照：6 类甲 × 4 命中类型）与祝福 / 专长池（1.14.3 计算值 T4）。中文名为站点译名，数值待游戏内实测校核（basis=theory）。</div>`;
+    return `${intro}
+      <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Class':'职业'}</span>${clsChips}</div>
+      <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Slot':'槽位'}</span>${slotChips}</div>
+      <div class="corpus-bar"><select id="wfSel" class="csel">${famOpts}</select><span class="meta-line">${en ? `${list.length} weapons` : `共 ${list.length} 把武器`}${state.q ? ` · ${en?'query':'关键词'}「${esc(state.q)}」` : ''}</span></div>
+      <div class="grid">${list.map(weaponCard).join('')}</div>
+      ${list.length ? '' : `<div class="empty"><b>${en?'No matching weapons':'没有匹配的武器'}</b>${en?'Try another class / slot / family, or clear the keyword.':'换个职业、槽位或武器族，或清空关键词。'}</div>`}`;
+  }
+  function weaponDetailHTML(w){
+    const en = LANG === 'en';
+    const D = WD();
+    const cls = (w.classes||[]).map(c => {
+      const k = jmap[c] || { name:c };
+      return `<span class="tag">${esc(k.name)} Lv ${esc(w.unlocks[c] || '—')}</span>`;
+    }).join('');
+    let html = `<p class="bbrief">${esc(w.brief)}</p>`;
+    html += `<div class="bsec"><h4>${esc(en?'Basics':'基础信息')}</h4>
+      <div class="cfg wcfg">
+        <div><span>${en?'Slot':'槽位'}</span>${esc(en ? SLOT_EN[w.slot] : SLOT_ZH[w.slot])}</div>
+        <div><span>${en?'Family':'武器族'}</span>${esc(en ? w.familyEn : w.familyZh)}</div>
+        <div><span>${en?'Dodge limit':'闪避上限'}</span>${esc(w.dodge || '—')}</div>
+      </div>
+      <div class="ptline" style="margin-top:8px">${cls}</div>
+      <p class="meta-line" style="margin:6px 0 0">${en?'Template':'数据模板'}：<code>${esc(w.tpl)}</code></p></div>`;
+    html += `<div class="bsec"><h4>${esc(en?'Special attack':'特殊攻击')}</h4><p class="bbrief" style="margin-top:0">${esc(w.special)}</p></div>`;
+    // 伤害速查
+    html += `<div class="bsec"><h4>${esc(en?'Damage (1.13.4 snapshot)':'伤害速查（1.13.4 快照）')}</h4>`;
+    if(WD_STATE === 'loading' || (w.dmg && !D.dmg[w.id])){
+      html += `<div class="placeholder">${en?'Loading weapon data…':'正在载入武器明细…'}</div>`;
+    } else if(!w.dmg || !D.dmg[w.id]){
+      html += `<div class="placeholder">${en?'No damage table yet (this mark was added in 1.14; the damage source database is 1.13.4).':'暂无伤害表：这把武器是 1.14 新增，伤害源库（1.13.4）未收录。'}</div>`;
+    } else {
+      const hit = state.wHit || 'Body';
+      const hitKeys = Object.keys(HIT_ZH);
+      const tabs = hitKeys.map(k => `<button class="chip ${hit===k?'on':''}" data-whit="${esc(k)}">${esc(en ? HIT_EN[k] : HIT_ZH[k])}</button>`).join('');
+      const hi = hitKeys.indexOf(hit);
+      const rows = D.dmg[w.id].map(a => {
+        const cells = [];
+        for(let ai=0; ai<6; ai++){
+          const base = (hi*6 + ai)*2;
+          cells.push(`<td>${a.v[base]}–${a.v[base+1]}</td>`);
+        }
+        return `<tr><td>${esc(en ? a.t : (ACT_SHORT[a.t]||a.t))} · ${esc(a.n)}${a.c>1 ? ' #'+a.c : ''}</td>${cells.join('')}</tr>`;
+      }).join('');
+      html += `<div class="wtabs">${tabs}</div>
+        <div style="overflow-x:auto"><table class="dmg-table"><thead><tr><th>${en?'Attack':'动作'}</th>${ARMOR_ZH.map((z,i) => `<th>${esc(en ? ARMOR_EN[i] : z)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="meta-line" style="margin-top:4px">${esc(en ? 'Low–high damage range vs each armour type for the selected hit type (source database: game 1.13.4); excludes blessings and perks.' : '所选命中类型下，对 6 类护甲的伤害区间（低–高，源库游戏 1.13.4 快照）；未含祝福 / 专长加成。')}</p>`;
+    }
+    html += `</div>`;
+    // 祝福池
+    const tk = w.traitsKey || w.root;
+    const pool = (D.traits && D.traits[tk]) || [];
+    html += `<div class="bsec"><h4>${esc(en ? 'Blessing pool' : '祝福池')}${pool.length ? `（${pool.length}）` : ''}</h4>`;
+    if(!pool.length){
+      html += `<div class="placeholder">${en ? 'Loading…' : '正在载入…'}</div>`;
+    } else {
+      html += `<details class="wpool"><summary>${esc(en ? `${pool.length} blessings · T4 values extracted from source calc (conditions pending in-game check)` : `展开 ${pool.length} 个祝福（数值为 T4，来自解包计算值；条件与叠层待游戏内校核）`)}</summary><ul>${pool.map(t => `<li><b>${esc(t.k)}</b> <span class="wen">${esc(t.en)}</span>${t.v ? ` — ${esc(t.v)}` : ''}</li>`).join('')}</ul></details>`;
+    }
+    html += `</div>`;
+    // 专长池
+    const perms = (D.perks && D.perks[w.slot]) || [];
+    html += `<div class="bsec"><h4>${esc(en ? 'Common perks' : '通用专长池')}（${esc(en ? SLOT_EN[w.slot] : SLOT_ZH[w.slot])}${perms.length ? ` · ${perms.length}` : ''}）</h4>`;
+    if(!perms.length){
+      html += `<div class="placeholder">${en ? 'Loading…' : '正在载入…'}</div>`;
+    } else {
+      html += `<details class="wpool"><summary>${esc(en ? `${perms.length} perks for ${w.slot} weapons (T4 values)` : `展开 ${perms.length} 个${SLOT_ZH[w.slot]}专长（T4 数值）`)}</summary><ul>${perms.map(t => `<li><b>${esc(t.k)}</b> <span class="wen">${esc(t.en)}</span>${t.v ? ` — ${esc(t.v)}` : ''}</li>`).join('')}</ul></details>`;
+    }
+    html += `</div>`;
+    const m = WLIB.meta || {};
+    html += `<div class="bsec"><h4>${esc(en ? 'Sources & note' : '来源与口径')}</h4><ul class="tlist">${(m.sources||[]).map(s => `<li>${esc(s)}</li>`).join('')}</ul><p class="meta-line" style="margin-top:6px">${esc(m.note || '')}</p></div>`;
+    return html;
+  }
+
   /* 视图 */
   function viewChars(){
     if (LANG === 'en') return viewCharsEN();
@@ -1383,7 +1536,8 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>天赋树</td><td><b>全 8 职业 1.14 完整树</b>存 <code>data/trees.js</code>（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点用源坐标 <code>x, y</code>（连续值），带 <code>eg</code>（互斥组）/ <code>req</code>（全部前置）/ <code>desc</code>（机制摘要）；由 <code>treeSvg</code> 现场画内联 SVG，并作为<b>加点模拟器</b>：<b>加点须与已点亮节点相邻（沿连线）、满足 <code>req</code> 全部前置、互斥组不超上限（能力 / 闪击 / 光环 / 基石各 1，修女信仰之举 2）、≤ 30 点；取消时若下游仍依赖（断开连通或缺前置）则拦截并列出节点</b>；<code>root</code> 起点默认激活、不占点。实时显示已选 / 总点数 / 剩余与「较推荐 +a −r」，本次新增描绿边加绿色 +，可「还原推荐」或「清空」。悬停（触屏走点击）/ 键盘聚焦弹出详解：类型、中英文名、层数、状态、机制摘要、互斥组 / 前置规则与匹配的 <code>mechanics</code> 条目；改动只作试算，不写回推荐。<code>picked</code> 须与模拟器同规则合法且数量等于点数合计；节点中文名（暂译）与摘要编译自社区 1.14 树数据（树级 <code>descSrc</code> 记来源，待游戏内校核）。</td></tr>
         <tr><td>加点理由</td><td>每张构筑卡含 <code>why</code>（≥3 条、每条 ≤110 字、合计 ≤520 字），在抽屉「加点理由（为什么这么点）」区块按「为什么点 / 为什么不选替代」逐条解释；每职业 3–4 套推荐（金级通用 + 2 套特化 + H40 专项），共 27 张卡（其中 <b>Havoc 40 专项 8 张、8 职业各 1 套</b>，带 <code>rank: "H40"</code> 与武器搭配），<code>picked</code> 均由模拟器同规则生成并校验。</td></tr>
         <tr><td>社区参考</td><td>每卡至少 1 条 <code>refs</code>（站点 / 链接 / 作者 / 核对日期，域名白名单）；社区 tier 榜不收录。</td></tr>
-        <tr><td>不做</td><td>不写无来源的数值、不跨补丁混用数值、不靠解包取数、不截游戏界面、不做强度榜。</td></tr>
+        <tr><td>武器库</td><td><b>全量武器库</b>单独成视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>）：<code>data/weapon-library.js</code> 收 140 把型号 / 75 武器族（含 1.14 见习修女 8 把新武器：可用职业与解锁等级、闪避上限、特殊攻击、数据模板），<code>data/weapon-details.js</code> 首次打开抽屉时懒加载（132 把伤害速查：6 类甲 × 4 命中类型；祝福池 724 条 T4；通用专长池 36 条）。<code>meta</code> 标 <code>patch</code> / <code>checked</code> / <code>basis: 'theory'</code> / <code>sources</code> / <code>note</code>，来源为社区公开整理（1.14.2/1.14.3 解锁表与特性计算值、1.13.4 伤害表、社区武器页、Enhanced Descriptions 模组中文名参考），<b>全部待实测校核</b>；见习修女 8 把新武器暂无伤害表，界面如实说明、不编造。两个文件是生成物，不要手改。</td></tr>
+        <tr><td>不做</td><td>不写无来源的数值、不跨补丁混用数值、不截游戏界面、不做强度榜；本站不自行解包游戏文件——武器库取自社区已公开的解包归档（1.14.2 解锁表 / 1.14.3 特性计算值），来源与版本列在 <code>meta.sources</code>。</td></tr>
       </table>
 
       <h2>剧透分级</h2>
@@ -1396,7 +1550,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2>当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length} · 天赋树 ${Object.keys(TREES).length}（全 8 职业 1.14 完整树 · 节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)} / 连线 ${Object.values(TREES).reduce((n,t)=>n+(t.edges||[]).length,0)}）· 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length} · 武器库 ${WLIB.weapons.length} 把（${WLIB.families.length} 家族；含 1.14 见习修女 8 把新武器，1.14 快照待实测校核；伤害表 ${WLIB.weapons.filter(w=>w.dmg).length} 把 = 6 类甲 × 4 命中类型，明细首次打开武器时懒加载）· 天赋树 ${Object.keys(TREES).length}（全 8 职业 1.14 完整树 · 节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)} / 连线 ${Object.values(TREES).reduce((n,t)=>n+(t.edges||[]).length,0)}）· 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
       <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
 
       <h2>版本路线</h2>
@@ -1432,12 +1586,14 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.22</td><td><b>全 8 职业 1.14 完整天赋树 + 规则模拟器</b>：696 节点 / 1223 条连线（老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），源坐标连续排版；模拟器执行真实规则（相邻加点、req 前置、互斥组上限、30 点、取消防断链 / 缺前置）；8 张卡 setup 与 picked 按 1.14 树重排</td><td>已完成</td></tr>
         <tr><td>v1.22 扩卡</td><td>每职业 3 套天赋推荐（24 张卡，含 8 张旧卡重排 picked）+「加点理由」why 区块</td><td>已完成</td></tr>
         <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵 / 狂信徒 / 巢都渣滓 3 张 H40 卡，原有 5 张 Havoc 卡补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场）→ 8 职业各 1 套；卡片 / 抽屉显示 H40 标签，搜索支持 H40 / 浩劫</td><td>已完成</td></tr>
-        <tr><td>v1.23</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.23</td><td><b>全量武器库</b>：新增「武器」视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>，视图 14→15）；140 把型号 / 75 武器族，职业解锁等级、闪避上限、特殊攻击、伤害速查（132 把 × 6 类甲 × 4 命中类型）、祝福池 724 条（T4）、通用专长池 36 条；明细懒加载</td><td>已完成</td></tr>
+        <tr><td>v1.24</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.23</td><td>全量武器库：新增「武器」视图（<code>#/weapons</code>、<code>#/w/&lt;id&gt;</code>，视图 14→15）——<code>data/weapon-library.js</code> 收全 140 把型号 / 75 武器族（含 1.14 见习修女 8 把新武器；可用职业与解锁等级、闪避上限、特殊攻击、数据模板），<code>data/weapon-details.js</code> 懒加载（132 把伤害速查：6 类甲 × 4 命中类型，命中类型 tab 切换；祝福池 724 条 T4；通用专长池 36 条 = 远程 17 / 近战 19；修女新武器无伤害表时显示占位、不编造）；卡片按职业 / 近战远程 / 武器族筛选，抽屉 6 个版块（基础信息 / 特殊攻击 / 伤害速查 / 祝福池 / 通用专长池 / 来源与口径）；全站搜索纳入武器（中英文名 / 武器族 / 职业 / 特殊攻击 / 别名），拼音字典重跑；<code>schema.js</code> 加 <code>validateWeaponLibrary</code>（<code>[wl]</code>：id / 字段 / dmg 行结构 / traits / perks）并在 <code>scripts/validate.js</code> 输出统计（140 / 75 / 132 / 724 / 36，errors 0 / warns 0）；来源为社区公开数据（1.14.2 解锁表、1.14.3 特性计算值、1.13.4 伤害表、bloxodes 武器页、Enhanced Descriptions 模组中文名参考），<code>basis: 'theory'</code> 全部待实测校核；README / 关于页 / 副标题同步</td></tr>
         <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵（动力剑 & 等离子枪 · 战吼标记）、狂信徒（战斗匕首 · 咏唱殉道）、巢都渣滓（破片自动手枪 · 兴奋剂支援）3 张 H40 卡，按树规则生成并校验 picked（30 点），带武器搭配 / 数值速查 / 加点理由 why；原有 5 张 Havoc 卡（灵能者 / 欧格林 / 仲裁官 / 护教军 / 见习修女）补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场），构筑卡 24 → 27，8 职业各 1 套 H40；index.html 卡片与抽屉显示 H40 标签，搜索纳入 rank 与 why，别名加浩劫 / 浩劫40；README / 关于页同步</td></tr>
         <tr><td>v1.22 扩卡</td><td>每职业 3 套天赋推荐（构筑卡 8 → 24）：新增 16 张特化卡（金级漩涡 / Havoc / 死灵试炼 / 远征），按树规则生成并校验 picked；新增 why[][] 加点理由（≥3 条 / 每条 ≤110 字 / 合计 ≤520 字）并在抽屉渲染「加点理由（为什么这么点）」；原有 8 张卡 picked 按文案重排并补 why，同步正文 / 速查（狂信徒去掉 1.14 树中不存在的神圣亡魂、修女去掉第三件信仰之举、护教军删 Chordclaw 冲突名）；schema 校验 why；「孤狼」归入 dog_1（与释放凶性 / 上啊！互斥，待游戏内核），至死不渝确认中层独立节点；README / 关于页 / 副标题同步</td></tr>
         <tr><td>v1.22 校对</td><td>逐条对照源 1.14 描述校对 696 节点摘要：补全/修正 22 条机制数值（审视凝视、亚空间虹吸、扰乱天命、强化灵能、传令天鹰、终点执行令、化学手雷、强化亡命徒、暴怒、兴奋剂补给、秃鹫印记、肾上腺素狂热、伏特发射器、能量过载、动力驱动、伺服颅骨、高级战斗教义、剥离协议、自动广播器/圣化手雷、神皇信标等）；术语统一（Stagger→踉跄、Stun→眩晕、危力过载、背击、Unkillable→不死）；消除跨职业同名（至臻完美、出手精准、渴血、弹药补给）；8 张卡数值速查修正 20 处（生存主义者 0.5%、至死不渝 8 秒、战吼/开祷/慰藉尖啸踉跄、Heavy Hitter、No Hurting Friends、Bombs Away!、Castigator's Stance、Rampage!、Voltaic Emitter、Sainted Reliquae、Shield of Aversion 等），正文无敌→不死；数值词差异 46 项均为口语/写法差异</td></tr>
@@ -1474,7 +1630,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.22 · 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
+      <p class="updated">v1.23 · 全量武器库 140 把（伤害速查 / 祝福池 / 专长池）+ 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
     </div>`;
   }
 
@@ -1765,6 +1921,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
 
       <h2>Current data</h2>
       <p>Characters ${DB.characters.length} · Updates ${DB.updates.length} · Missions ${DB.missions.length} · Zones ${DB.zones.length} · Factions ${DB.factions.length} · Codex ${DB.codex.length} · Classes ${DB.classes.length} · Origins ${DB.origins.length} · Scenes ${DB.scenes.length} · Dialogue lines ${LINES.length} · Quotes ${(window.QUOTES||[]).length} · Relations ${rels}. Validation prints in the browser console (F12) and lists any offending entry ids.</p>
+      <p>Weapon library: ${WLIB.weapons.length} weapons across ${WLIB.families.length} families (including 8 new Sister Novitiate weapons from 1.14) with class unlock levels, dodge limit and special attack; 132 damage tables (6 armour types × 4 hit types), 724 blessings (T4) and 36 perks (ranged 17 / melee 19) loaded on demand. A 1.14 snapshot from community-compiled public data, <code>basis: 'theory'</code>, all pending in-game verification; the 8 new weapons have no damage table yet.</p>
       <p>Search covers Chinese, English, aliases and pinyin (full pinyin such as <code>zuola</code>, initials such as <code>agstzl</code>). The pinyin dictionary <code>data/pinyin.js</code> is generated by <code>scripts/gen_pinyin.py</code> (rerun after adding entries). Validate with <code>node scripts/validate.js</code> and check English coverage with <code>node scripts/en_coverage.js</code>; CI runs both. Enemy entries give identification and role only, no numbers; NPC dialogue collects talking points plus public English transcripts and Chinese translations. Operations missions have no regular objective type and carry <code>obj: '—'</code> with a note.</p>
 
       <h2>Roadmap</h2>
@@ -1774,6 +1931,8 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.18</td><td>English overlay Phase 1: codex 65/65 translated; overlay and fallback mechanism</td><td>Done</td></tr>
         <tr><td>v1.19</td><td>English overlay Phase 2: all nine entry types (229/229, 370 sections), all view UI templates and the About page in English; quotes and EN overlay added to validation and CI; date-wording, schema and SEO cleanup</td><td>Done</td></tr>
         <tr><td>v1.20</td><td>Dialogue corpus Phase 1: 3,666 public-transcript NPC lines from the Fandom wiki in data/corpus (missions 3,151 / hub 438 / events 77), a lazy-loaded Dialogue Corpus view (#/corpus) with filters, 50-per-page paging and per-line source links; corpus validation in CI; mixed licensing (EN transcripts CC BY-SA 3.0, translations CC BY-NC-SA 4.0); 330 lines translated (133 from Raidenxe's Bilibili column), the rest marked pending. Addendum: Prine's story expanded (sections 3→6, relations 1→9, missions 0→4, updates 1→6; official short story and community campaign sources), Brahms / Hallowette / Brunt each gain a Depths of the Damned section; three campaign mission entries added (Noble Prerogative / Lords and Lies / Honour among Thieves), depths-of-the-damned gains a campaign section and its patch number is corrected 1.12.x→1.13.0; English overlay synced (232/232, 385 sections)</td><td>Done</td></tr>
+        <tr><td>v1.21 – v1.22</td><td>Builds view (#/builds, #/b/&lt;id&gt;): 27 build cards (3–4 per class, incl. Havoc 40 for all 8 classes with <code>rank: "H40"</code>), full 1.14 talent trees for all 8 classes (696 nodes / 1223 edges) as a self-drawn SVG point simulator with adjacency / prerequisite / exclusive-group / 30-point rules, hover details, and "why these points" notes</td><td>Done</td></tr>
+        <tr><td>v1.23</td><td>Weapon library view (#/weapons, #/w/&lt;id&gt;): 140 weapons / 75 families (incl. 8 new Sister Novitiate weapons), class unlock levels, dodge limit, special attack, damage table (132 weapons × 6 armour types × 4 hit types), 724 blessings (T4), 36 perks; class / melee-ranged / family filters; lazy-loaded details; snapshot basis 'theory', pending in-game verification</td><td>Done</td></tr>
       </table>
 
       <h2>Engineering &amp; access</h2>
@@ -1895,8 +2054,8 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees v1.22'
-      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 v1.22';
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.23'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.23';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -1910,7 +2069,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       DB.characters.map(x=>({k:'c',x})), DB.updates.map(x=>({k:'u',x})), DB.missions.map(x=>({k:'m',x})),
       DB.zones.map(x=>({k:'z',x})), DB.codex.map(x=>({k:'x',x})),
       DB.classes.map(x=>({k:'j',x})), DB.origins.map(x=>({k:'o',x})), DB.scenes.map(x=>({k:'s',x})),
-      DB.builds.map(x=>({k:'b',x}))
+      DB.builds.map(x=>({k:'b',x})), WLIB.weapons.map(x=>({k:'w',x}))
     );
     const out = [];
     for(const it of all){
@@ -1926,7 +2085,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     if(raw.length < 1) return '';
     const hits = searchAll(raw);
     if(!hits.length) return '';
-    const K = LANG==='en' ? {c:'Characters', u:'Updates', m:'Missions', z:'Zones', x:'Codex', j:'Classes', o:'Origins', s:'Scenes', b:'Builds'} : {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑'};
+    const K = LANG==='en' ? {c:'Characters', u:'Updates', m:'Missions', z:'Zones', x:'Codex', j:'Classes', o:'Origins', s:'Scenes', b:'Builds', w:'Weapons'} : {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑', w:'武器'};
     const shown = hits.slice(0, 14);
     return `<div class="sechits"><h4>${LANG==='en'?`All-section hits (${hits.length}${hits.length>14?' · first 14 shown':''}) · open an entry directly`:`全部栏目命中（${hits.length}${hits.length>14?'，示前 14 条':''}）· 点开直接看条目`}</h4><div class="hitlist">${shown.map(it=>
       `<button data-kind="${it.k}" data-id="${esc(it.x.id)}"><span class="hk">${K[it.k]}</span>${esc(it.x.name)}</button>`).join('')}</div></div>`;
@@ -1960,7 +2119,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     const d=$('#drawer'), ov=$('#overlay'), head=$('#dhead'), body=$('#dbody');
     if(!state.open){ d.classList.remove('on'); ov.classList.remove('on'); document.body.style.overflow=''; return; }
     const kind = state.open.kind;
-    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap, s:smap, b:bmap}[kind];
+    const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap, s:smap, b:bmap, w:WLMAP}[kind];
     const x = map[state.open.id];
     if(!x){ state.open=null; return; }
     const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' && x.category==='enemy' ? 'chaos' : 'brand');
@@ -1984,10 +2143,13 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       meta = `<span>${DB.characters.filter(c=>(c.dialogue||[]).some(d=>d.scene===x.id)).length} ${L('人在说','speakers')}</span><span>${L('触发场景','Trigger scene')}</span>`;
     } else if(kind==='b'){
       meta = `${x.rank ? `<span class="tag h40" style="margin-right:6px">${esc(x.rank)}</span>` : ''}${(x.env||[]).map(e => `<span>${esc(envZh(e))}</span>`).join('')}<span>${esc(x.role)}</span><span>${L('适用补丁','Patch')} ${esc(x.patch)}</span><span>${esc((window.BUILD_BASIS||{})[x.basis] || x.basis)}</span>${bStale(x) ? `<span class="stale-flag">${L('待复核','Pending review')}</span>` : ''}`;
+    } else if(kind==='w'){
+      const wm = WLIB.meta || {};
+      meta = `<span>${esc(LANG==='en' ? SLOT_EN[x.slot] : SLOT_ZH[x.slot])}</span><span>${esc(LANG==='en' ? x.familyEn : x.familyZh)}</span><span>${L('适用补丁','Patch')} ${esc(wm.patch || '1.14.0')}</span><span>${esc(L('理论 · 待实测校核','Theory · pending in-game check'))}</span>`;
     } else {
       meta = `<span>${LANG==='en'?'':esc(x.role)}</span><span>${L('加入：','Added in: ')}${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
     }
-    const fallback = (LANG === 'en' ? {u:'U', m:'M', z:'Z', x:'X', j:'J', o:'O', s:'S', b:'B'} : {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑'})[kind] || (LANG === 'en' ? 'C' : '人');
+    const fallback = (LANG === 'en' ? {u:'U', m:'M', z:'Z', x:'X', j:'J', o:'O', s:'S', b:'B', w:'W'} : {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑', w:'武'})[kind] || (LANG === 'en' ? 'C' : '人');
     head.innerHTML = `<div class="d-title">
         <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
@@ -1999,6 +2161,18 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       body.innerHTML = buildDetailHTML(x); body.scrollTop = 0;
       const tsc = body.querySelector('.treescroll');
       if(tsc) tsc.scrollLeft = Math.max(0, Math.round((tsc.scrollWidth - tsc.clientWidth) / 2));
+      d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
+      return;
+    }
+    if(kind==='w'){
+      if(WD_STATE==='idle') ensureWeaponDetails();
+      const same = body.dataset.wid === x.id, sc = body.scrollTop;
+      if(WD_STATE==='error'){
+        body.innerHTML = `<div class="empty"><b>${L('武器明细加载失败','Failed to load weapon details')}</b>${L('请检查 data/weapon-details.js。','Check data/weapon-details.js.')}</div>`;
+      } else {
+        body.innerHTML = weaponDetailHTML(x);
+      }
+      body.dataset.wid = x.id; body.scrollTop = same ? sc : 0;
       d.classList.add('on'); ov.classList.add('on'); document.body.style.overflow='hidden';
       return;
     }
@@ -2104,8 +2278,8 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   }
 
   const BASE_DESC = (document.getElementById('meta-desc') && document.getElementById('meta-desc').getAttribute('content')) || '';
-  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', builds:'构筑', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', corpus:'台词库', about:'关于'};
-  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
+  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', builds:'构筑', weapons:'武器', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', corpus:'台词库', about:'关于'};
+  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', weapons:'Weapons', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
   const EN_DESC = 'Warhammer 40,000: Darktide character and lore archive: Inquisition warband, Moebian 6th, Admonition, update timeline, missions, and a Chinese-only builds section (patch-snapshot values with self-drawn SVG talent trees). No bitmaps, searchable in Chinese and English.';
   function updateMeta(){
     const v = (LANG === 'en' ? VIEW_TITLE_EN : VIEW_TITLE)[state.view] || (LANG === 'en' ? 'Archive' : '档案');
@@ -2113,7 +2287,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     let title = `${v} · ${site}`;
     let desc = LANG === 'en' ? EN_DESC : BASE_DESC;
     if(state.open){
-      const x = ({c:cmap,u:umap,m:mmap,z:zmap,x:xmap,j:jmap,o:omap,s:smap,b:bmap}[state.open.kind]||{})[state.open.id];
+      const x = ({c:cmap,u:umap,m:mmap,z:zmap,x:xmap,j:jmap,o:omap,s:smap,b:bmap,w:WLMAP}[state.open.kind]||{})[state.open.id];
       if(x){ title = `${x.name} · ${v} · ${site}`; if(x.brief) desc = x.brief; }
     }
     document.title = title;
@@ -2132,6 +2306,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     else if(state.view==='codex') box.innerHTML=viewCodex();
     else if(state.view==='classes') box.innerHTML=viewClasses();
     else if(state.view==='builds') box.innerHTML=viewBuilds();
+    else if(state.view==='weapons') box.innerHTML=viewWeapons();
     else if(state.view==='player') box.innerHTML=viewPlayer();
     else if(state.view==='dialogue') box.innerHTML=viewDialogue();
     else if(state.view==='relations') box.innerHTML=viewRelations();
@@ -2159,7 +2334,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       navigator.clipboard.writeText(location.href).then(done).catch(()=>fallbackCopy(location.href, done));
     } else fallbackCopy(location.href, done);
   }
-  function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; if(kind==='b'){ state.buildNode=null; state.sim=null; } hideNodeTip(); setHash(kind+'/'+id, push!==false); render(); }
+  function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; if(kind==='b'){ state.buildNode=null; state.sim=null; } if(kind==='w'){ state.wHit='Body'; } hideNodeTip(); setHash(kind+'/'+id, push!==false); render(); }
   function close(){
     const ret = state._ret; state._ret = null;
     hideNodeTip(); state.buildNode=null; state.sim=null;
@@ -2169,7 +2344,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-node]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-node],[data-wclass],[data-wslot],[data-whit]');
     if(!t) return;
     if(t.dataset.copy!==undefined){ copyLink(t); return; }
     if(t.dataset.ccat){ state.corpusCat=t.dataset.ccat; state.corpusMission='all'; state.corpusWho='all'; state.corpusPage=0; render(); return; }
@@ -2178,6 +2353,9 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     if(t.dataset.bclass){ state.buildClass=t.dataset.bclass; render(); return; }
     if(t.dataset.benv){ state.buildEnv=t.dataset.benv; render(); return; }
     if(t.dataset.brole){ state.buildRole=t.dataset.brole; render(); return; }
+    if(t.dataset.wclass){ state.wClass=t.dataset.wclass; render(); return; }
+    if(t.dataset.wslot){ state.wSlot=t.dataset.wslot; render(); return; }
+    if(t.dataset.whit){ state.wHit=t.dataset.whit; const sc=$('#dbody').scrollTop; renderDrawer(); $('#dbody').scrollTop=sc; return; }
     if(t.dataset.btoggle){ state.buildOnly=!state.buildOnly; hideNodeTip(); rerenderBuildDrawer(); return; }
     if(t.dataset.breset || t.dataset.bclear){
       const b = state.open && state.open.kind==='b' ? bmap[state.open.id] : null;
@@ -2251,6 +2429,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   document.addEventListener('change', ev => {
     if(ev.target && ev.target.id==='cmSel'){ state.corpusMission=ev.target.value; state.corpusPage=0; render(); }
     if(ev.target && ev.target.id==='cwSel'){ state.corpusWho=ev.target.value; state.corpusPage=0; render(); }
+    if(ev.target && ev.target.id==='wfSel'){ state.wFamily=ev.target.value; render(); }
   });
   const topBtn = $('#topBtn');
   window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 520; }, {passive:true});

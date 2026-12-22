@@ -20,7 +20,7 @@
 
 ```
 darktide-encyclopedia/
-├─ index.html            渲染层：样式 + 十二视图 + hash 路由 + 详情抽屉（含构筑栏与自绘 SVG 天赋树）
+├─ index.html            渲染层：样式 + 十五视图 + hash 路由 + 详情抽屉（含构筑栏与自绘 SVG 天赋树、武器库）
 ├─ data/
 │  ├─ schema.js          字段说明 + validateDB() 启动校验（含 weapon / tree / build）
 │  ├─ pinyin.js          汉字→拼音字典（生成物，scripts/gen_pinyin.py 产出，勿手改）
@@ -29,14 +29,16 @@ darktide-encyclopedia/
 │  ├─ codex.js           词条（敌人图鉴 24 + 术语 41）
 │  ├─ classes.js         职业（8 个可玩职业 + 各自的可选性格）
 │  ├─ origins.js         玩家创建：四段背景 + 罪名（25 项，含 4 类判决），阶段定义与备注也在此
-│  ├─ weapons.js         武器词表（16 把，构筑栏引用；单一命名来源，不建全武器库）
+│  ├─ weapons.js         武器词表（16 把，构筑栏引用；构筑卡武器名的命名来源）
+│  ├─ weapon-library.js  武器库（140 把全量型号 / 75 武器族，含 1.14 见习修女 8 把新武器；职业解锁等级、闪避上限、特殊攻击、数据模板；1.14 快照）
+│  ├─ weapon-details.js  武器库明细（懒加载）：伤害速查（132 把 × 6 类甲 × 4 命中类型）、祝福池 724 条（T4）、通用专长池 36 条（远程 17 / 近战 19）
 │  ├─ trees.js           天赋树（全 8 职业 1.14 完整树，696 节点 / 1223 条连线；连续坐标 x,y + 机制摘要 desc + 互斥组 eg + 前置 req；本站自绘 SVG 与加点模拟器数据源）
 │  ├─ builds.js          构筑卡（27 张 = 每职业 3–4 套：金级通用 / 特化 / H40 专项；Havoc 40 全 8 职业各 1 套、带 rank；补丁快照 + 点数分配 + picked + 机制数值表 mechanics + 加点理由 why + 社区参考 refs + revs）
 │  ├─ dialogue.js        NPC 场景对话：8 类场景（含死灵试炼、灵能室低语）+ CHAR_DIALOGUE（18 人有要点、14 人写明无台词原因）
 │  ├─ lines.js           精编台词（307 条，按 scene × who 标注，ref 标来源；中译齐全，进场景与人物抽屉）
 │  ├─ corpus/            全量公开台词语料（3666 条：任务 3151 / 舰上 438 / 活动 77；逐条带 Fandom 来源页 url；中译 330 条，其中标 `zhRef: 'bili'` 的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏，缺省标「中译待补」；由 scripts/collect_transcripts.js 生成，见 LICENSE-TRANSCRIPTS.md）
 │  ├─ quotes.js          加载界面箴言全量（325 条：现行 308 + 旧版 Gist 独有 17；英文原句 + 本站中译，逐条比对 Gist）
-│  ├─ en/*.js 英文覆盖层（9 个文件：codex / characters / updates / missions / zones / factions / classes / origins / scenes；9 类 232/232 条、385 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
+│  ├─ en/*.js 英文覆盖层（8 个文件：codex / characters / updates / missions / zones / factions / classes（含 origins）/ scenes；9 类 232/232 条、385 段 sections 全译；结构与 sections 条数镜像中文，缺失自动回退中文；scripts/en_coverage.js 统计覆盖率）
 │  ├─ updates.js         版本 / 剧情线 / 限时活动（按现实上线日期排序）
 │  ├─ missions.js        任务（区域 + 目标类型 + 敌方势力）
 │  └─ characters.js      人物（32 条）
@@ -53,7 +55,7 @@ darktide-encyclopedia/
 
 新增内容只加数据，不动渲染层。
 
-## 十四个视图
+## 十五个视图
 
 | 视图 | 作用 | 路由 |
 |---|---|---|
@@ -65,19 +67,20 @@ darktide-encyclopedia/
 | 词条 | 敌人图鉴 + 术语表，可按「敌人 / 术语」筛选 | `#/codex` |
 | 职业 | 8 个可玩职业，含各自的可选性格档案 | `#/classes` |
 | 构筑 | 27 张构筑卡（每职业 3–4 套：金级通用 + 金级漩涡 / Havoc / 试炼 / 远征特化；含 **Havoc 40 专项 8 张、8 职业各 1 套**），含点数分配、**加点理由 why（为什么这么点）**、机制数值表、**全 8 职业 1.14 完整树加点模拟器**（连续 / 前置 / 互斥组 / 30 点校验、取消防断链、悬停看节点详解、还原 / 清空）、社区参考 | `#/builds` |
+| 武器 | 武器库：全 140 把型号（含 1.14 见习修女 8 把新武器），按职业 / 近战远程 / 武器族筛选；卡片与抽屉显示可用职业与解锁等级、特殊攻击、闪避上限、伤害速查（6 类甲 × 4 命中类型）与祝福 / 专长池 | `#/weapons` |
 | 玩家 | 角色创建五段（家园世界 / 童年 / 成长 / 决定性时刻 / 罪名）+ 八职业性格总表 + 对话变量表 | `#/player` |
 | 对话 | NPC 场景对话 8 类：舰上待机 / 任务简报 / 任务中插话 / 信任里程碑 / 限时活动与特殊模式 / 外部广播 / 死灵试炼 / 灵能室低语 | `#/dialogue` |
 | 关系 | 以某个人物为中心的一度关系 SVG 图，点节点换中心（中心写入地址，可分享） | `#/relations`、`#/r/<id>` |
 | 台词库 | 全量公开台词语料（任务转录 / 舰上闲聊 / 活动），按任务、说话人、关键词筛选与分页；逐条附来源页，缺中译标「中译待补」 | `#/corpus` |
 | 箴言 | 加载界面箴言全量，可中英 / 编号检索 | `#/quotes` |
 | 关于 | 收录口径、剧透分级、数据规范、路线 | `#/about` |
-| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>`、`#/b/<id>`、`#/o/<id>`、`#/s/<id>` |
+| 条目详情 | 右侧抽屉，可直接分享 | `#/c/<id>`、`#/u/<id>`、`#/m/<id>`、`#/z/<id>`、`#/x/<id>`、`#/j/<id>`、`#/b/<id>`、`#/w/<id>`、`#/o/<id>`、`#/s/<id>` |
 
 `/` 或 `Ctrl+K` 聚焦搜索，`Esc` 关抽屉。搜索覆盖中文名、英文名、别名、标签、正文，以及**拼音**：全拼（`zuola` → 奥古斯汀·佐拉）和首字母（`agstzl`）都能命中。字典来自 `data/pinyin.js`，数据里出现新汉字后要重跑 `python scripts/gen_pinyin.py`（依赖 `pypinyin`）；多音字按常用读音处理，如「长」按 chang。
 
 ## 数据规范
 
-完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果；命令行跑 `node scripts/validate.js`（有错退出码 1），英文覆盖再跑 `node scripts/en_coverage.js`（CI 两步都跑）。九类档案条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`；构筑栏目另有三类：`weapon` / `tree` / `build`。
+完整字段在 `data/schema.js`，启动时 `validateDB()` 校验并在控制台打结果；命令行跑 `node scripts/validate.js`（有错退出码 1），英文覆盖再跑 `node scripts/en_coverage.js`（CI 两步都跑）。九类档案条目：`character` / `faction` / `zone` / `codex` / `class` / `origin` / `scene` / `update` / `mission`；构筑与武器另有两类：`weapon` / `tree` / `build`，以及武器库 `weaponLibrary` / `weaponDetails`。
 
 校验器除了字段与 id 引用，还会比对：区域 `key` 与任务 `zone` 逐字一致、场景 `who` 与人物 `CHAR_DIALOGUE` 双向一致、每条台词必须有 `zh` 且 `scene` / `who` 存在、每条 `(who, scene)` 必须在 `CHAR_DIALOGUE` 有同场景条目且人物在场景 `who` 列表；并校验 325 条箴言的编号（现行 3 位数字 / 旧版 `L` + 2 位）、中英文齐全与 `legacy` 布尔，以及英文覆盖层的 id、`name/brief`、`sections` 条数与段落格式。构筑栏目另校验：weapon 槽位与可用职业、tree 节点 id/type/r,c 不重叠/edges 闭合、build 的 env/role 白名单、patch 真实、mechanics 条数与数字条数、points 合计、picked ⊆ 树节点且 `picked.length === Σspent.n`、setup 四格为 picked 内对应类型节点、refs 域名白名单、sources 含游戏内/补丁来源。
 
@@ -132,7 +135,15 @@ darktide-encyclopedia/
 - `revs`：`[{ patch, date, note }]` 追加不改写历史；改数值 = 升 patch + 追加 revs。
 - 书写流程（第 0 步）：每职业读 ≥3 条社区构筑（跨 ≥2 站、≥1 中文，GamesLantern / Fextralife / r/DarkTide / Fatshark 论坛 / B站 / 补丁追踪），归纳流派原型 → 回游戏内描述与官方补丁复核数值 → 成文。社区 tier 榜不收录。
 
-**武器（weapon）** — `id / name / en / slot: melee|ranged / family / marks[] / classes[] / badge / brief`。单一命名来源，只收构筑引用到的武器，不建全武器库。
+**武器（weapon）** — `id / name / en / slot: melee|ranged / family / marks[] / classes[] / badge / brief`。构筑卡引用到的 16 把武器的命名来源（单一命名来源，避免构筑卡里三种叫法）。
+
+**武器库（weapon-library / weapon-details）** — 全量型号的补丁快照，**不写进构筑卡**，单独成视图。`window.WEAPON_LIBRARY = { meta, families[], weapons[] }`、`window.WEAPON_DETAILS = { meta, dmg{}, traits{}, perks{melee,ranged} }`（完整结构见 `data/schema.js` 的 `validateWeaponLibrary`）。
+
+- `weapons`：140 把全量型号（含 1.14 见习修女 8 把新武器）→ `{ id, name, en, slot: melee|ranged, family, familyZh, familyEn, tpl, root, classes[], unlocks{class: level}, dodge, special, brief, dmg, traitsKey }`；`families` 75 个武器族（`{ id, en, zh, slot, weapons[] }`）。`id` 为 kebab-case 型号 slug（如 `m35-magnacore-mk-ii-plasma-gun`）。
+- `dmg`：伤害速查，132 把 × 6 类甲（无甲 / 感染 / 防弹甲 / 狂人 / 硬壳甲 / 不屈）× 4 命中类型（躯干 / 弱点 / 暴击 / 暴击弱点），每个数值区间 `v` 48 个数（`(命中*6+护甲)*2` 为低值、`+1` 为高值）；见习修女 8 把新武器暂无伤害表，界面显示占位说明，不编造。
+- `traits`：祝福池（724 条，按 `traitsKey` 取），`[{ k, en, v }]`，`v` 为 T4 计算值；`perks`：通用专长池 36 条（远程 17 / 近战 19）。
+- `meta`：`patch: '1.14.0'`、`checked`、`basis: 'theory'`（建议/参考层，**全部待实测校核**）、`sources`、`note`（口径与已知缺口）。数据来自社区公开整理（游戏 1.14.2/1.14.3 解包归档的解锁表与特性计算值、Darktide_Weapons_Database 1.13.4 伤害表、bloxodes 武器页、Enhanced Descriptions 模组中文名参考），不截游戏界面；`weapon-library.js` 随页面加载，`weapon-details.js` 首次打开武器抽屉时懒加载。
+- 两个文件是**生成物**（整理管线的产出，脚本一次性使用、未入库），不要手改；源与口径以 `meta` 为准。
 
 **天赋树（tree）** — `window.TREES[class] = { class, patch, checked, maxPoints, descSrc, groups, nodes[], edges[], note }`；节点 `{ id, name, en, type: root|minor|notable|ability|blitz|aura|keystone|act, x, y, eg?, req?, verified, desc }`。**全 8 职业 1.14 完整树**（696 节点：老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102）。
 
@@ -180,14 +191,14 @@ darktide-encyclopedia/
 | 1 | Fatshark 官方公告、补丁说明、游戏内台词与简报 | 基准事实 |
 | 2 | 官方美术/关卡设计日志、开发者直播 | 补充细节 |
 | 3 | Wiki（Lexicanum / Fandom） | 只作线索，须回落到 1 才能定稿 |
-| 社区 | 玩家社区（GamesLantern / Fextralife / r/DarkTide / 官方论坛 / B站专栏 / 补丁追踪站） | **构筑栏专用**：学习机制、归纳流派、术语对照与检索线索；数值必须回落到游戏内描述或官方补丁，链接进 `refs`（只作线索，不计入 `sources` 权威性），不摘抄正文 |
+| 社区 | 玩家社区（GamesLantern / Fextralife / r/DarkTide / 官方论坛 / B站专栏 / 补丁追踪站 / GitHub 公开整理） | **构筑栏与武器库专用**：学习机制、归纳流派、术语对照与检索线索；构筑卡数值必须回落到游戏内描述或官方补丁，链接进 `refs`（只作线索，不计入 `sources` 权威性），不摘抄正文；武器库为社区公开数据汇总的快照（`basis: theory`、全部待实测校核，来源列在 `meta.sources`） |
 | — | 视频解说、论坛转述 | 不作数值与事实信源 |
 
 - 译名优先官方中文，缺失时用通行译名并在 `note` 标注。
 - 未确认的传闻写进 `note`，不进正文。例：沃尔弗记为 `escaped`（官方未确认死亡），不写「已击杀」。
 - 游戏机制不冒充剧情：卡纳克双胞胎的 Boss 可重复挑战，剧情状态仍为已死亡。
 - 敌人词条不写数值：血量、伤害、射程随补丁变动，写进来必然过期，只保留识别特征与定位。
-- **构筑栏数值例外（2026-12 修订）**：构筑 = 建议层 + 补丁快照，机制与数值全写，但必须绑定补丁（`patch`）与逐条来源（`src`），补丁前进即整卡标「待复核」；既有 9 类档案条目仍按原规则不补数值。
+- **构筑栏数值例外（2026-12 修订）**：构筑 = 建议层 + 补丁快照，机制与数值全写，但必须绑定补丁（`patch`）与逐条来源（`src`），补丁前进即整卡标「待复核」；既有 9 类档案条目仍按原规则不补数值。武器库同属补丁快照（`meta.patch` + `checked` + `basis: theory`），数值标明来源层级与缺口（修女新武器暂无伤害表）。
 - **图形口径（2026-12 修订）**：站点「无图片」改为「**无位图，允许自绘 SVG**」——不嵌游戏截图 / 社区图片 / 位图 / base64；天赋树由本站数据现场生成内联 SVG（v1.22 起为全 8 职业 1.14 完整树，坐标与连线取自社区 1.14 树数据，仍待对照游戏界面逐条校核，口径以 `trees.js` 的 `note` 为准）。
 - 玩家背景不改变数值：真正影响语音与互动的是「职业 + 性格」；「出身决定台词」属二手口径，只进 `note`。
 - 台词原文只收公开转录的英文原句，不改写拼写、不补全残缺行（转录里 `line 3` 这类占位不收）；中译忠实原句，不添油加醋。
@@ -235,12 +246,13 @@ darktide-encyclopedia/
 - **v1.20 人物补录（已完成）** 普莱恩（Prine）事迹补全：`data/characters.js` 由 3 段扩为 6 段（身份补官方短篇《Into the Shadows》来途；在任务中补 Hab Dreyko、Enclavum Baross 表现；新增「斩首远征与赎罪日」「受诅咒的深处」「身份与动机」），关系 1→9 条（兰尼克 / 梅尔克 / 佐拉 / 布拉姆斯 / 哈洛薇特 / 布鲁特 / 褴褛王 / 上级修女，关联人物同步反向关系），相关任务 0→4、相关版本 1→6；布拉姆斯、哈洛薇特、布鲁特各补「受诅咒的深处」段；新增三关战役任务条目 Noble Prerogative（贵族特权）/ Lords and Lies（领主与谎言）/ Honour among Thieves（盗亦有道），`depths-of-the-damned` 补战役段与关联任务、补丁号勘误 1.12.x→1.13.0、关键人物补普莱恩 / 梅尔克 / 褴褛王；英文层同步（232/232、385 段 sections）；战役细节按社区整理标注待核，毒茶口径为「布拉姆斯下毒、哈洛薇特掩盖、普莱恩受益」
 - **v1.22 H40 专项（已完成，同日）** Havoc 40 全职业推荐：新增 3 张 H40 卡——老兵（动力剑 & 等离子枪 · 战吼标记：战吼 + 职责与荣耀 + 焦点目标三件套 + 克拉克回雷 / 手雷改装 / 战地改装 + 灵活交战）、狂信徒（战斗匕首 · 咏唱殉道：开祷 + 教宗召唤 + 死亡祈召 / 灾祸 + 殉道三强化）、巢都渣滓（破片自动手枪 · 兴奋剂支援：兴奋剂补给 + 熟练部署 / 诡雷 + 化学依赖四件套 + 涂层武器 / 剧毒菌株 / 定向毒素 / 毒素新生 + 化学手雷）；均 30 点、picked 按树规则生成并校验，含武器搭配、数值速查（每条带来源）与 why 加点理由；原有 5 张 Havoc 卡（灵能者 / 欧格林 / 仲裁官 / 护教军 / 见习修女）补 `rank: "H40"`（灵能者卡名统一为 Havoc 40 控场）→ 构筑卡 24 → 27、8 职业各 1 套 H40；index.html 卡片 / 抽屉加 H40 标签，搜索纳入 `rank` 与 `why`，别名加 浩劫 / 浩劫40；README / 关于页同步
 - **v1.22 扩卡（已完成，同日）** 每职业 3 套天赋推荐（构筑卡 8 → 24）：每职业保留 1 套金级通用，新增 2 套特化（老兵：等离子渗透狙杀 / 电击锤处刑者清潮；狂信徒：动力剑炽热暴击 / 战斗匕首遮蔽之域；灵能者：念力护盾 Havoc 控场 / 战斗匕首凝视近战；欧格林：不知疼痛嘲讽守护 / 轰鸣者抵近弹幕；仲裁官：处决令标记 / 伏特地雷孤狼突进；巢都渣滓：肾上腺素暴怒狂战 / 化学手雷毒伤游击；护教军：能量过载 Havoc / 红线电容弦爪近战；见习修女：圣髑盾祷守护 / 神皇信标鞭笞）；新增 `why[]`「加点理由」（≥3 条，逐条讲为什么点 / 为什么不选替代，抽屉渲染）；`picked` 按树规则（相邻 / 前置 / 互斥组 / 30 点）逐卡重生成并用校验器复核；原有 8 张卡的 `picked` 一并按文案重排（修正此前随机填充导致「文案提到但未点选」的偏差），旧卡补 `why`、灵能者 / 狂信徒等速查与正文同步；补 `孤狼` 归入 dog_1（与释放凶性 / 上啊！互斥，待游戏内核），`至死不渝` 确认为树中层独立节点（不加互斥组）；schema 校验 `why`（≥3 条、每条 ≤110 字、合计 ≤520 字）
-- **v1.22（当前）** 全 8 职业 1.14 完整天赋树 + 规则模拟器：`data/trees.js` 由示意栅格改为**全 8 职业 1.14 完整树**（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点使用源坐标 `x,y`、新增 `eg`（互斥组）/`req`（全部前置）/`groups`/`maxPoints`，每节点中文名（暂译）与机制摘要 `desc`（编译自社区 1.14 树数据，树级 `descSrc` 记来源；待游戏内校核）；`treeSvg` 改为连续坐标排版（宽约 1000–1600px、1:1 文本、容器横向滚动）；模拟器升级为真实规则：**加点须与已点亮节点相邻、`req` 前置齐全、互斥组不超限（能力/闪击/光环/基石各 1，修女信仰之举 2）、≤30 点；取消时若下游仍依赖（断链或缺前置）拦截并列出节点；root 起点默认激活不占点**；悬停 / 聚焦浮层新增互斥组与前置说明；`schema.js` 校验新树结构（root 唯一、坐标重叠、连通性、desc、eg/groups、req）与 8 张卡 picked 合法性（连通 / 前置 / 互斥 / 点数）；8 张卡 `setup` 与 `picked` 按 1.14 真实树重排（老兵 26 / 狂信徒 25 / 其余 30 点；欧格林「Big Box of Hurt」对应 `Bombs Away!`、仲裁官 / 渣滓 / 修女补齐真实节点 id）；README / 关于页同步
+- **v1.23（当前）** 全量武器库：新增「武器」视图（`#/weapons`、`#/w/<id>`，视图 14→15）；`data/weapon-library.js`（140 把全量型号 / 75 家族 / 职业解锁等级 / 闪避上限 / 特殊攻击）与 `data/weapon-details.js`（懒加载：132 把伤害表 × 6 类甲 × 4 命中类型、祝福池 724 条 T4、通用专长池 36 条）；筛选（职业 / 近战远程 / 武器族）、抽屉 6 个版块（基础信息 / 特殊攻击 / 伤害速查 / 祝福池 / 通用专长池 / 来源与口径）、全站搜索纳入武器、拼音字典重跑；`schema.js` + `validate.js` 增加武器库校验（`[wl]`）；README / 关于页同步。原计划「节点中文名与机制对照游戏内逐条校核」顺延为 v1.24
+- **v1.22（已完成）** 全 8 职业 1.14 完整天赋树 + 规则模拟器：`data/trees.js` 由示意栅格改为**全 8 职业 1.14 完整树**（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点使用源坐标 `x,y`、新增 `eg`（互斥组）/`req`（全部前置）/`groups`/`maxPoints`，每节点中文名（暂译）与机制摘要 `desc`（编译自社区 1.14 树数据，树级 `descSrc` 记来源；待游戏内校核）；`treeSvg` 改为连续坐标排版（宽约 1000–1600px、1:1 文本、容器横向滚动）；模拟器升级为真实规则：**加点须与已点亮节点相邻、`req` 前置齐全、互斥组不超限（能力/闪击/光环/基石各 1，修女信仰之举 2）、≤30 点；取消时若下游仍依赖（断链或缺前置）拦截并列出节点；root 起点默认激活不占点**；悬停 / 聚焦浮层新增互斥组与前置说明；`schema.js` 校验新树结构（root 唯一、坐标重叠、连通性、desc、eg/groups、req）与 8 张卡 picked 合法性（连通 / 前置 / 互斥 / 点数）；8 张卡 `setup` 与 `picked` 按 1.14 真实树重排（老兵 26 / 狂信徒 25 / 其余 30 点；欧格林「Big Box of Hurt」对应 `Bombs Away!`、仲裁官 / 渣滓 / 修女补齐真实节点 id）；README / 关于页同步
 - **v1.22 校对（已完成，同日）** 逐条对照源 1.14 描述校对 696 节点摘要：补全/修正 22 条机制数值（审视凝视、亚空间虹吸、扰乱天命、强化灵能、传令天鹰、终点执行令、化学手雷、强化亡命徒、暴怒、兴奋剂补给、秃鹫印记、肾上腺素狂热、伏特发射器、能量过载、动力驱动、医疗 / 净化伺服颅骨、高级战斗教义、剥离协议、自动广播器 / 圣化手雷、神皇信标等）；术语统一（Stagger→踉跄、Stun→眩晕、Peril 过载→危力过载、Backstab→背击、Unkillable→不死）；消除跨职业同名冲突（完美主义→至臻完美、Strike True→出手精准、Bloodlust→渴血、Ammunition Deposit→弹药补给、修女荡涤不洁去后缀）；8 张卡数值速查修正 20 处（生存主义者 1%→0.5%、Until Death 5 秒→8 秒、战吼 / 开祷 / 慰藉尖啸的击退 / 眩晕改踉跄、Heavy Hitter / No Hurting Friends / Bombs Away! / Castigator's Stance / Rampage! / Voltaic Emitter / Sainted Reliquae / Shield of Aversion 等）并同步正文「无敌」→「不死」；复核脚本结果：中英数值词差异 46 项均为口语「1 层」/小数写法 / 源描述省略等非实质差异，标点括号无异常，跨职业同名冲突 0
 - **v1.21 增量（已完成）** 构筑加点模拟器：仓库升级为可交互加点——点节点加点 / 取消，实时已选 / 30 点 / 剩余与「较推荐 +a −r」，本次新增描绿边加绿色 +，能力 / 闪击 / 光环 / 基石各限 1（自动替换并提示），点数用满拦截提示，新增「还原推荐」「清空」；悬停（触屏走点击）/ 键盘聚焦弹出浮层详解（类型、中英文名、层数、状态、`desc` 机制摘要 + 匹配 `mechanics`），触屏与点击走下方固定面板；`data/trees.js` 给 73 个节点补 `desc`（编译自社区 1.14 树数据，树级 `descSrc` 记来源，旧版节点名 3 个只标待核），`validateDB` 校验 `desc` 必填与 ≤180 字
 - **v1.21（已完成）** 构筑栏目 M1：新增「构筑」视图（`#/builds`、`#/b/<id>`，视图 13→14）；**硬规则修订**——原「数值不写」改为「数值绑定补丁 + 逐条来源 + 过期降级」，原「无图片」改为「无位图，允许自绘 SVG 示意图」；新增 `data/weapons.js`（16 把武器词表）、`data/trees.js`（M1 精校老兵 / 狂信徒 2 棵树，共 73 节点）、`data/builds.js`（8 张种子构筑卡：点数分配 + picked + 机制数值表 mechanics + 社区参考 refs + revs；数值依据官方补丁 / 游戏内描述 / 社区资料，`basis=theory` 待实测）；新增 `scripts/build_freshness.js` 过期待复核清单（只作 warn）；`index.html` 加自绘天赋树内联 SVG（已选高亮、只看已选、点节点看数值、文字版路径清单、深浅色适配、横向滚动）、三轴筛选（职业 / 环境 / 定位）、全站搜索纳入构筑与机制数值与社区别名、职业抽屉「该职业构筑」互链；站点口径与「为什么无位图」、关于页、schema 注释同步；`validateDB` 纳入 weapon / tree / build 校验
 
-当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 28 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 330，其中 B 站整理 133）· 箴言 325 · 关系 84 条 · 武器 16 · 构筑 27（每职业 3–4 套：老兵 / 狂信徒 / 巢都渣滓各 4 张，其余各 3 张；含 Havoc 40 专项 8 张 = 8 职业各 1 套、均带 rank "H40" 与武器搭配；picked 按 1.14 树规则与文案重排，含 why 加点理由）· 天赋树 8（1.14 完整树 696 节点 / 1223 条连线，全部带 desc 机制摘要；各职业 77–102 节点）· 英文覆盖 232/232（9 类 100%，385 段 sections；UI 模板与关于页英文版；构筑栏中文优先、不进英文覆盖层）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
+当前数据：人物 32 · 版本 42（含 21 条限时活动）· 任务 28 · 区域 11 · 势力 13 · 词条 65（敌人 24 / 术语 41）· 职业 8（含 27 个性格）· 出身 25 · 场景 8 · 精编台词 307 · 全量语料 3666（任务 3151 / 舰上 438 / 活动 77；中译 330，其中 B 站整理 133）· 箴言 325 · 关系 84 条 · 武器 16 · 构筑 27（每职业 3–4 套：老兵 / 狂信徒 / 巢都渣滓各 4 张，其余各 3 张；含 Havoc 40 专项 8 张 = 8 职业各 1 套、均带 rank "H40" 与武器搭配；picked 按 1.14 树规则与文案重排，含 why 加点理由）· 武器库 140 把（75 家族；含 1.14 见习修女 8 把新武器；1.14 快照待实测校核）· 伤害表 132 把（6 类甲 × 4 命中类型；修女新 8 把暂无）· 祝福 724 条（T4）· 专长 36 条（远程 17 / 近战 19）· 天赋树 8（1.14 完整树 696 节点 / 1223 条连线，全部带 desc 机制摘要；各职业 77–102 节点）· 英文覆盖 232/232（9 类 100%，385 段 sections；UI 模板与关于页英文版；构筑栏中文优先、不进英文覆盖层）。任务中仅「无人之境行动」「钢铁疾驰」（Operations，不归常规七类）的 obj 为 `—`，非待核。
 
 ## 部署
 
@@ -249,7 +261,7 @@ darktide-encyclopedia/
 ## 授权与致谢
 
 - **授权**：本站原创文字与代码采用 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享）授权，详见 [LICENSE](LICENSE)。`data/corpus/` 里的英文台词原文来自 Fandom Darktide Wiki（CC BY-SA 3.0），逐条附来源链接，按相同方式共享继续以 CC BY-SA 提供，详见 [LICENSE-TRANSCRIPTS.md](LICENSE-TRANSCRIPTS.md)；其中中文翻译按 CC BY-NC-SA 4.0。《战锤 40K：暗潮》及相关名称、角色、台词归 Games Workshop 与 Fatshark 所有；本站为非官方粉丝资料站，与二者无关联。
-- **致谢**：Fatshark 官方公告 / 补丁说明 / 开发者日志；Fandom / BreezeWiki 社区台词整理；GitHub Gist（pmarreck）的加载界面箴言提取；Miyuutsu/darktide-talent-simulator 的暗潮 1.14 天赋树数据（节点机制摘要编译的参考来源，未使用其图片与代码）；B 站 UP 主 Raidenxe（Raidenxex1）的 Fandom 专栏翻译（《人物志：军士长莫罗》等；全量语料中标 `zhRef: 'bili'` 的 133 条译文取自该专栏并逐条对齐英文原文）。
+- **致谢**：Fatshark 官方公告 / 补丁说明 / 开发者日志；Fandom / BreezeWiki 社区台词整理；GitHub Gist（pmarreck）的加载界面箴言提取；Miyuutsu/darktide-talent-simulator 的暗潮 1.14 天赋树数据（节点机制摘要编译的参考来源，未使用其图片与代码）；B 站 UP 主 Raidenxe（Raidenxex1）的 Fandom 专栏翻译（《人物志：军士长莫罗》等；全量语料中标 `zhRef: 'bili'` 的 133 条译文取自该专栏并逐条对齐英文原文）；武器库数据：Darktide_Weapons_Database（1.13.4 伤害表）、hadrons-blessing（1.14.3 特性计算值）、bloxodes 暗潮武器页（特殊攻击 / 闪避上限 / 可用职业）、Nicheuji/Darktide-Lua-Archive 与 Aussiemon/Darktide-Source-Code（1.14.2 武器解锁表）、Enhanced Descriptions 模组（祝福 / 专长中文名参考）。
 - **反馈**：发现错漏或口径分歧，欢迎在 GitHub 仓库提交 Issue。
 
 ## 待定
