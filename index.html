@@ -626,7 +626,7 @@ code{color:#7a1810;background:#efe6cf}
     <div class="mark">DT</div>
     <div>
       <h1>暗潮档案</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.26</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.27</p>
     </div>
     <div class="head-tools">
       <div class="search" role="search">
@@ -921,17 +921,17 @@ code{color:#7a1810;background:#efe6cf}
     </button>`;
   }
   function codexCard(x){
-    const enemy = x.category==='enemy';
-    const lc = enemy ? 'chaos' : 'brand';
+    const enemy = x.category==='enemy', mech = x.category==='mech';
+    const lc = enemy ? 'chaos' : (mech ? 'gold' : 'brand');
     const en = LANG === 'en';
     return `<button class="card" style="--lc:var(--${lc})" data-kind="x" data-id="${esc(x.id)}">
       <div class="card-top"><span class="badge">${esc(x.badge||x.name.slice(0,1))}</span>
-        <span class="loyal">${enemy ? (en ? 'Enemy' : '敌人') + (x.faction?' · '+esc(fname(x.faction)):'') : (en ? 'Term' : '术语')}</span></div>
+        <span class="loyal">${enemy ? (en ? 'Enemy' : '敌人') + (x.faction?' · '+esc(fname(x.faction)):'') : (mech ? (en ? 'Mechanic' : '机制') : (en ? 'Term' : '术语'))}</span></div>
       <h3>${esc(x.name)}</h3>
       <p class="en">${esc(x.en)}</p>
       <p class="brief">${esc(x.brief)}</p>
       <div class="tags">
-        <span class="tag">${enemy ? (en ? 'Codex' : '敌人图鉴') : (en ? 'Glossary' : '术语表')}</span>
+        <span class="tag">${enemy ? (en ? 'Codex' : '敌人图鉴') : (mech ? (en ? 'Mechanics' : '机制术语') : (en ? 'Glossary' : '术语表'))}</span>
         ${(x.updates||[])[0]&&umap[x.updates[0]]?`<span class="tag">${esc(umap[x.updates[0]].name)}</span>`:''}
         ${spoilerMax(x.sections)>=2 ? '<span class="sp-flag">含重度剧透</span>' : ''}
       </div>
@@ -1552,8 +1552,8 @@ code{color:#7a1810;background:#efe6cf}
   }
   function viewCodex(){
     const en = LANG === 'en';
-    const cats = en ? [{k:'all',label:'All'},{k:'enemy',label:'Enemies'},{k:'term',label:'Terms'}]
-                    : [{k:'all',label:'全部'},{k:'enemy',label:'敌人'},{k:'term',label:'术语'}];
+    const cats = en ? [{k:'all',label:'All'},{k:'enemy',label:'Enemies'},{k:'term',label:'Terms'},{k:'mech',label:'Mechanics'}]
+                    : [{k:'all',label:'全部'},{k:'enemy',label:'敌人'},{k:'term',label:'术语'},{k:'mech',label:'机制'}];
     let chips = cats.map(c =>
       `<button class="chip ${state.codexCat===c.k?'on':''}" data-cat="${c.k}">${c.label}</button>`).join('');
     const list = DB.codex.filter(x => match(x) && (state.codexCat==='all' || x.category===state.codexCat));
@@ -1562,9 +1562,9 @@ code{color:#7a1810;background:#efe6cf}
     const xcount = k => k === 'all' ? xpool.length : xpool.filter(x => x.category === k).length;
     chips = cats.map(c => `<button class="chip ${state.codexCat===c.k?'on':''}" data-cat="${c.k}">${c.label}<span class="cn">${xcount(c.k)}</span></button>`).join('');
     return `<div class="filters">${chips}</div>
-      <p class="meta-line">${en ? `${list.length} entries · Enemies list identification traits only, not numbers (numbers change with patches)` : `共 ${list.length} 条 · 敌人只写识别特征，不写数值（数值随补丁变动）`}</p>
+      <p class="meta-line">${en ? `${list.length} entries · Enemies cover identification, stagger & suppression, armour & weakspots and counter-play (no health or weapon-damage numbers); mechanic terms explain how each rule works — values change with patches` : `共 ${list.length} 条 · 敌人写识别特征 + 硬直与压制 / 护甲与弱点 / 应对（不写血量与伤害数值）；机制术语写清怎么算、哪些词条吃它（数值随补丁变动）`}</p>
       <div class="grid">${list.map(codexCard).join('')}</div>
-      ${list.length?'':(en ? `<div class="empty"><b>No matching entries</b>Try "Dreg", "Scab" or "Reject".</div>` : `<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「血痂」「废弃者」。</div>`)}`;
+      ${list.length?'':(en ? `<div class="empty"><b>No matching entries</b>Try "Dreg", "Stagger" or "Reject".</div>` : `<div class="empty"><b>没有匹配的词条</b>试试「渣滓」「踉跄」「废弃者」。</div>`)}`;
   }
   function viewClasses(){
     if (LANG === 'en') return viewClassesEN();
@@ -1775,8 +1775,8 @@ code{color:#7a1810;background:#efe6cf}
       <p>等级写在每段的 <code>s</code> 字段，条目级由段落推导，不手填。</p>
 
       <h2 id="sec-data">当前数据</h2>
-      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length}（均带结构化配装 <code>kit</code>：${DB.builds.filter(b=>b.kit).length} 卡 / ${DB.builds.filter(b=>b.kit).length*2} 槽，每槽 2 祝福 + 2 专长，名称取自武器库池并逐条校验）· 武器库 ${WLIB.weapons.length} 把（${WLIB.families.length} 家族；含 1.14 见习修女 8 把新武器，1.14 快照待实测校核；伤害表 ${WLIB.weapons.filter(w=>w.dmg).length} 把 = 6 类甲 × 4 命中类型，明细首次打开武器时懒加载）· 天赋树 ${Object.keys(TREES).length}（全 8 职业 1.14 完整树 · 节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)} / 连线 ${Object.values(TREES).reduce((n,t)=>n+(t.edges||[]).length,0)}）· 英文覆盖 232/232（9 类全译、385 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
-      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条只做识别层，不写数值；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
+      <p>人物 ${DB.characters.length} · 版本 ${DB.updates.length} · 任务 ${DB.missions.length} · 区域 ${DB.zones.length} · 势力 ${DB.factions.length} · 词条 ${DB.codex.length} · 职业 ${DB.classes.length} · 出身 ${DB.origins.length} · 场景 ${DB.scenes.length} · 台词 ${LINES.length} · 箴言 ${(window.QUOTES||[]).length} · 关系 ${DB.characters.reduce((s,c)=>s+(c.relations||[]).filter(r=>cmap[r.id]).length,0)} 条 · 武器 ${DB.weapons.length} · 构筑 ${DB.builds.length}（均带结构化配装 <code>kit</code>：${DB.builds.filter(b=>b.kit).length} 卡 / ${DB.builds.filter(b=>b.kit).length*2} 槽，每槽 2 祝福 + 2 专长，名称取自武器库池并逐条校验）· 武器库 ${WLIB.weapons.length} 把（${WLIB.families.length} 家族；含 1.14 见习修女 8 把新武器，1.14 快照待实测校核；伤害表 ${WLIB.weapons.filter(w=>w.dmg).length} 把 = 6 类甲 × 4 命中类型，明细首次打开武器时懒加载）· 天赋树 ${Object.keys(TREES).length}（全 8 职业 1.14 完整树 · 节点 ${Object.values(TREES).reduce((n,t)=>n+(t.nodes||[]).length,0)} / 连线 ${Object.values(TREES).reduce((n,t)=>n+(t.edges||[]).length,0)}）· 英文覆盖 249/249（9 类全译、525 段 sections + 视图 UI 模板 + 关于页英文版；构筑栏中文优先、不进英文覆盖层）· 全量公开台词语料 3666 条（任务 3151 / 舰上 438 / 活动 77；已有中译 330（其中标「中译：B站整理」的 133 条取自 B 站 Raidenxe《人物志：军士长莫罗》专栏），其余见「台词库」并标中译待补）。校验结果打印在浏览器控制台（F12），有错会列出条目 id。</p>
+      <p>搜索支持中文、英文、别名与拼音（全拼如「zuola」，首字母如「agstzl」）；拼音字典 <code>data/pinyin.js</code> 由 <code>scripts/gen_pinyin.py</code> 生成，新增条目后要重跑。校验用 <code>node scripts/validate.js</code>（有错退出码 1），英文覆盖用 <code>node scripts/en_coverage.js</code>。敌人词条写识别特征 + 硬直与压制 / 护甲与弱点 / 应对三段机制，不写血量与伤害数值；机制术语（踉跄、冲击、踉跄池、眩晕、灵巧、劈裂、撕裂、脆弱、压制等 17 条）写清怎么算、哪些词条吃它，数值为社区口径并标待核；NPC 场景对话收要点 + 公开转录的英文原句与中译。全站专名以官方中译为准（哀星号 / 特提恩 / 亚托玛 / 哈米吉多顿 / 废弃者 / 海德昂 / 哈洛薇特 / 马佐齐 / 莫比亚 / 沙漏区；Wyrmwood 作「苦艾」、Explicator 作「刑讯者」），旧称保留为检索别名。除「无人之境行动」「钢铁疾驰」两张行动任务（Operations）、不归常规七类而记「—」外，任务目标类型已补齐。正文（摘要 / 段落）一律按宇宙内口径与事件名叙述，不写现实年份；现实上线日期只留在版本时间轴、首见版本与口径备注（note）等元数据里。不猜测、不填补。</p>
 
       <h2 id="sec-roadmap">版本路线</h2>
       <table>
@@ -1815,12 +1815,14 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.24</td><td><b>构筑 × 武器库打通</b>：27 张构筑卡补结构化配装 <code>kit</code>（每卡 2 槽 × 型号 / 2 祝福 / 2 专长，名称取自武器库池并逐条校验）；词表收 22 把（只留被构筑引用的武器，<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐）；抽屉新增「配装推荐」区块（型号可点进武器抽屉），武器抽屉新增「用于构筑」回链；补满 2 张低点卡至 30 点、5 套换装对齐、修 1 处祝福名矛盾与 3 处陈旧词条名</td><td>已完成</td></tr>
         <tr><td>v1.25</td><td><b>交互与视觉打磨</b>：浅色背景渐变与导航悬停 / 选中态、卡片悬停与按压反馈、小节竖标、表格斑马纹、抽屉顶部品牌条与细滚动条、回到顶部悬停；构筑卡卡片补近战 / 远程型号行；筛选 chip 计数角标与「重置筛选」（构筑 / 武器），人物立场与词条分类也带计数；关于页中英页内目录（平滑滚动定位）；全站搜索无命中提示；抽屉打开后聚焦与 ARIA 补齐；移动端 chip / 导航 / 目录按钮可点区域加大</td><td>已完成</td></tr>
         <tr><td>v1.26</td><td><b>战锤 40K 风格重塑</b>：全站配色改为「帝国档案纸」——浅色羊皮纸底（<code>--bg</code> #e8e1cd / 卡 #f8f3e5）、墨色文字、国教血红（<code>--brand</code> #8c1c13）+ 黄铜金（#c9a227）点缀；深色同步改为烟黑底（#0f0d0a）+ 暗金（#d9b45a）；顶部警戒带改黑金斜纹 + 血红底线，标题 / 小节改离线衬线刻印字（不引外链字体），站徽改血红火漆印 + 黄铜细边，卡片加纸面受光与右上黄铜角饰，选中 chip 改盖印底，关于页表头改血红底浅金列，提示条加血红双线，抽屉标题下加黄铜细线，目录加黄铜左边条；JS / 内联 SVG 的硬编码色（势力色 <code>CAMP_COLOR</code>、关系图与天赋树文字 / 连线 / 节点、新增角标）改羊皮纸系或 <code>var(--*)</code> 变量，<code>favicon.svg</code> 与 <code>theme-color</code> 同步；不改任何数据口径与交互逻辑</td><td>已完成</td></tr>
-        <tr><td>v1.27</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.27</td><td><b>机制术语与敌人机制资料</b>：词条页新增第 4 类「机制」（<code>category: 'mech'</code>，17 条：踉跄 / 冲击 / 踉跄池 / 眩晕 / 灵巧 / 劈裂 / 撕裂 / 脆弱 / 压制 / 弱点 / 韧性 / 护甲类型 / 推击 / 流血 / 处决 / 闪避 / 蓄力与重击），每条 4 段（是什么 / 怎么算 / 哪些词条吃它 / 易混与用法）；24 条敌人词条各补 3 段（硬直与压制 / 护甲与弱点 / 应对）；词条抽屉新增「相关词条」互链（<code>rel</code>）；英文覆盖 249/249、525 段 sections</td><td>已完成</td></tr>
+        <tr><td>v1.28</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
       <h2 id="sec-changelog">变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.27</td><td>机制术语与敌人机制资料（<code>data/codex.js</code> 65→82 条，<code>data/en/codex.js</code> 同步，<code>data/schema.js</code> 扩 category 白名单并校验 <code>rel</code>）：词条页新增第 4 类「机制」（<code>category: 'mech'</code>，17 条：踉跄 / 冲击 / 踉跄池 / 眩晕 / 灵巧 / 劈裂 / 撕裂 / 脆弱 / 压制 / 弱点 / 韧性 / 护甲类型 / 推击 / 流血 / 处决 / 闪避 / 蓄力与重击），每条 4 段（是什么 / 怎么算 / 哪些词条吃它 / 易混与用法），口径以社区拆包与实测（kuli《Enemy Stats &amp; Mechanics》、Clem 社区整理、GamesLantern）为准并标「待游戏内校核」；24 条敌人词条各补 3 段（硬直与压制 / 护甲与弱点 / 应对），写入各怪能否被打断、出招时的踉跄削减、是否免疫压制、分部位护甲与弱点（Crusher 头部口径冲突标待核）；词条新增可选 <code>rel</code> 字段，抽屉底部渲染「相关词条」互链；词条卡片 / 抽屉类别徽标加「机制」与金色标；重跑 <code>scripts/gen_pinyin.py</code>；README 同步</td></tr>
         <tr><td>v1.26</td><td>战锤 40K 风格重塑（只改 <code>index.html</code> 的样式 / 内联 SVG 配色、<code>favicon.svg</code> 与文档，不改数据口径与交互逻辑）：<code>&lt;style&gt;</code> 内旧蓝系色值整体替换为「帝国档案纸」——浅色 <code>:root</code> 改羊皮纸 <code>--bg:#e8e1cd</code> / <code>--card:#f8f3e5</code>、墨色 <code>--ink:#1c1812</code>、血红 <code>--brand:#8c1c13</code> / <code>--brand2:#b3261a</code>、黄铜 <code>--gold:#7a5a17</code>，深色改烟黑 <code>--bg:#0f0d0a</code> / <code>--card:#191611</code> / 暗金 <code>--brand:#d9b45a</code>，并同步各深色覆盖规则；末尾追加 v1.26 样式块：<code>::selection</code>、纸面细纤维底、顶部黑金警戒带（<code>.rule</code> 斜纹 + 血红底线）、标题 / 小节 / 条目名衬线字、血红火漆站徽、导航黄铜下划、chip 盖印态、卡片受光与右上黄铜角饰、时间轴黄铜轨道、关于页血红表头、提示条血红双线、抽屉标题黄铜细线、目录黄铜左边条、代码块与天赋树文字配色；JS / 内联 SVG 剩余硬编码色改主题变量或新色（<code>CAMP_COLOR</code> → 血红 / 橄榄 / 青，<code>relSvg()</code> 节点 / 连线 / 文字用 <code>var(--card)</code> / <code>var(--line)</code> / <code>var(--ink)</code> / <code>var(--brand)</code>，<code>treeSvg()</code> 说明文字 <code>var(--sub)</code>、新增角标改墨绿，节点提示与台词小字改 <code>var(--sub)</code>）；<code>favicon.svg</code> 改血红底 + 黄铜框 <code>DT</code>，<code>theme-color</code> 改 <code>#8c1c13</code>；中英副标题、关于页版本路线 / 变更记录 / <code>.updated</code> 与 <code>README.md</code> 同步到 v1.26</td></tr>
         <tr><td>v1.25</td><td>交互与视觉打磨（不改数据口径，只改 <code>index.html</code> 样式 / 交互与 <code>README.md</code>）：<code>index.html</code> 新增 v1.25 样式块（浅色为主、深色同步覆盖）——<code>body</code> 顶部浅蓝渐变、导航按钮圆角与 hover / 选中底、<code>.card</code> 悬停描边与上浮（按压回落）、<code>.bsec h4</code> / <code>.sec h4</code> 左侧品牌色竖标、机制表与关于页表格斑马纹、抽屉顶部 3px 品牌渐变条与细滚动条、<code>.empty</code> 空状态虚线卡片、<code>.topbtn</code> 悬停、移动端 chip / 导航 / 目录按钮加大内边距；构筑卡卡片在摘要与标签之间新增 <code>.wline</code> 武器行（从 <code>kit.mark</code> 取型号名，回退构筑词表）；构筑筛选三行 chip 加计数角标 <code>.cn</code>（按当前关键词过滤后的池计数）、任一筛选非「全部」时出现「重置筛选」<code>.chip.reset</code>（<code>data-bfreset</code>，不动模拟器的 <code>data-breset</code> / <code>data-bclear</code>）；武器视图职业 / 槽位 chip 加计数并有「重置筛选」（<code>data-wfreset</code>，同时清空武器族下拉）；人物立场 / 词条分类 chip 加计数；关于页中文 9 节、英文 7 节加 <code>id</code> 与顶部 <code>.toc</code> 页内目录（<code>data-toc</code> 平滑滚动、<code>scroll-margin-top</code> 避开吸顶导航）；搜索无命中时顶部显示 <code>.nohit</code> 提示（试拼音 / 英文 / Esc 清空，台词库视图除外）；抽屉 <code>role="dialog" aria-modal="true" tabindex="-1"</code>，打开后 <code>focus({preventScroll:true})</code>、关闭仍归还焦点；搜索框 <code>role="search"</code> 与 <code>aria-label</code>；中英副标题、关于页版本路线 / 变更记录 / <code>.updated</code> 与 README 同步到 v1.25</td></tr>
         <tr><td>v1.24</td><td>构筑与武器库打通（按全项目审计报告 P0 / P1 / P2 全部修复）：27 张构筑卡补结构化配装 <code>kit</code>（每卡 <code>melee</code> / <code>ranged</code> 各 <code>{ mark, bless[2], perk[2] }</code>，<code>mark</code> 取武器库型号 id，祝福 / 专长名取该型号祝福池与槽位专长池的 <code>k</code>）；<code>data/weapons.js</code> 词表由 16 条重写为 22 条（只留被构筑引用的武器，<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐）；<code>schema.js</code> 加词表校验与 <code>validateBuildKits</code>（配装逐条对武器库 / 明细细表校验），<code>scripts/validate.js</code> 输出「27 卡 / 54 槽 / 祝福 108 / 专长 108；errors 0 / warns 0」；构筑抽屉新增「配装推荐（型号 / 祝福 / 专长）」区块，型号可点进 <code>#/w/&lt;mark&gt;</code> 武器抽屉；武器抽屉底部新增「用于构筑」回链（<code>#/b/&lt;id&gt;</code>，标槽位）；搜索纳入 <code>kit</code> 型号名 / 祝福 / 专长；<code>wname</code> 兼容武器库型号名；审计修复：老兵动力剑卡补满 30 点（职责与荣耀 / 神射手 / 近距击杀区 / 掷弹兵）、狂信徒开膛剑卡补满 30 点（灾祸 / 坚忍信仰 / 恢复信仰 / 狂徒 / 我不倒下）、狂信徒「动力剑 · 炽热暴击」改名「圣物剑 · 金级漩涡 炽热暴击」并重写与殉道矛盾的文案与 why（含所选全部节点）、护教军红线电容卡改电流步枪并修错述、欧格林弹幕卡改动力锤、仲裁官孤狼卡改处决者霰弹枪并澄清机械獒系 3 点、巢都渣滓秃鹫卡改毒针手枪、见习修女信标卡改手持喷火器、3 处陈旧祝福 / 专长名改池内规范、渣滓肾上腺素卡分线名去多余空格；每卡 <code>revs</code> 追加 v1.24 条目；README / 关于页 / 副标题同步（副标题 v1.24）</td></tr>
@@ -1861,7 +1863,7 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.26 · 战锤 40K 风格重塑（帝国档案纸：羊皮纸 + 墨 + 国教血红 / 黄铜，深色为烟黑 + 暗金；无位图、字体全离线）+ 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
+      <p class="updated">v1.27 · 机制术语与敌人机制资料（新增 17 条机制术语 + 24 条敌人各补 3 段机制 + 相关词条互链；英文覆盖 249/249、525 段 sections；数值为社区口径、待校核）+ 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
     </div>`;
   }
 
@@ -2131,7 +2133,7 @@ code{color:#7a1810;background:#efe6cf}
       </div></div>
       <h2 id="sec-about">What this is</h2>
       <p>An unofficial archive of characters, story, missions, zones, codex entries, classes, backgrounds and NPC dialogue for <b>Warhammer 40,000: Darktide</b>, scoped to the <b>Moebian Domain of Atoma Prime</b>: the Inquisition warband aboard the Mourningstar, the traitor Moebian 6th and the Admonition. Not a general encyclopedia of the 40K universe.</p>
-      <p>Everything is text-only, no images. Recognition relies on <b>Chinese-character badges</b>, camp colour bars and information hierarchy. An English overlay (data/en/) covers all 229 entries; missing translations fall back to Chinese.</p>
+      <p>Everything is text-only, no images. Recognition relies on <b>Chinese-character badges</b>, camp colour bars and information hierarchy. An English overlay (data/en/) covers all 249 entries; missing translations fall back to Chinese.</p>
       <p>The <b>Dialogue Corpus</b> view (#/corpus) holds 3,666 public-transcript NPC lines (missions 3,151 / hub 438 / events 77) with a source link on every line. English transcripts come from the Fandom Darktide Wiki under CC BY-SA 3.0; Chinese translations by this site and, for 133 lines marked "Translation: Bilibili compilation", from Raidenxe's Bilibili column "人物志：军士长莫罗" (Matched line-by-line to the Fandom English text), all under CC BY-NC-SA 4.0 (330 done, the rest marked pending). See LICENSE-TRANSCRIPTS.md.</p>
 
       <h2 id="sec-timeline">Two timelines, never mixed</h2>
@@ -2163,7 +2165,7 @@ code{color:#7a1810;background:#efe6cf}
       <h2 id="sec-data">Current data</h2>
       <p>Characters ${DB.characters.length} · Updates ${DB.updates.length} · Missions ${DB.missions.length} · Zones ${DB.zones.length} · Factions ${DB.factions.length} · Codex ${DB.codex.length} · Classes ${DB.classes.length} · Origins ${DB.origins.length} · Scenes ${DB.scenes.length} · Dialogue lines ${LINES.length} · Quotes ${(window.QUOTES||[]).length} · Relations ${rels}. Validation prints in the browser console (F12) and lists any offending entry ids.</p>
       <p>Weapon library: ${WLIB.weapons.length} weapons across ${WLIB.families.length} families (including 8 new Sister Novitiate weapons from 1.14) with class unlock levels, dodge limit and special attack; 132 damage tables (6 armour types × 4 hit types), 724 blessings (T4) and 36 perks (ranged 17 / melee 19) loaded on demand. A 1.14 snapshot from community-compiled public data, <code>basis: 'theory'</code>, all pending in-game verification; the 8 new weapons have no damage table yet. Build cards carry a structured loadout <code>kit</code> (<code>{ melee, ranged }</code> → mark / 2 blessings / 2 perks, names taken from the weapon-library blessing and perk pools and validated per card) with two-way links: build drawer → weapon drawer (<code>#/w/&lt;mark&gt;</code>), weapon drawer → "Used in builds" (<code>#/b/&lt;id&gt;</code>). Build text stays Chinese-first.</p>
-      <p>Search covers Chinese, English, aliases and pinyin (full pinyin such as <code>zuola</code>, initials such as <code>agstzl</code>). The pinyin dictionary <code>data/pinyin.js</code> is generated by <code>scripts/gen_pinyin.py</code> (rerun after adding entries). Validate with <code>node scripts/validate.js</code> and check English coverage with <code>node scripts/en_coverage.js</code>; CI runs both. Enemy entries give identification and role only, no numbers; NPC dialogue collects talking points plus public English transcripts and Chinese translations. Operations missions have no regular objective type and carry <code>obj: '—'</code> with a note.</p>
+      <p>Search covers Chinese, English, aliases and pinyin (full pinyin such as <code>zuola</code>, initials such as <code>agstzl</code>). The pinyin dictionary <code>data/pinyin.js</code> is generated by <code>scripts/gen_pinyin.py</code> (rerun after adding entries). Validate with <code>node scripts/validate.js</code> and check English coverage with <code>node scripts/en_coverage.js</code>; CI runs both. Enemy entries give identification and role plus three mechanic sections (stagger &amp; suppression, armour &amp; weakspots, how to fight it) without health or weapon-damage numbers; 17 mechanic terms (Stagger, Impact, Stagger Pool, Stun, Finesse, Cleave, Rending, Brittleness, Suppression, Weakspot, Toughness, Armour Types, Push, Bleed, Execution, Dodge, Charged &amp; Heavy Attacks) explain how each rule works and which modifiers use it, with community figures marked pending verification; NPC dialogue collects talking points plus public English transcripts and Chinese translations. Operations missions have no regular objective type and carry <code>obj: '—'</code> with a note.</p>
 
       <h2 id="sec-roadmap">Roadmap</h2>
       <table>
@@ -2176,6 +2178,8 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.23</td><td>Weapon library view (#/weapons, #/w/&lt;id&gt;): 140 weapons / 75 families (incl. 8 new Sister Novitiate weapons), class unlock levels, dodge limit, special attack, damage table (132 weapons × 6 armour types × 4 hit types), 724 blessings (T4), 36 perks; class / melee-ranged / family filters; lazy-loaded details; snapshot basis 'theory', pending in-game verification</td><td>Done</td></tr>
         <tr><td>v1.24</td><td>Builds × weapon library linked: all 27 build cards gain a structured <code>kit</code> (2 slots × mark / 2 blessings / 2 perks per card; mark is a weapon-library id, blessing and perk names come from that mark's pools and are validated by <code>validateBuildKits</code>); the build weapon wordlist is rewritten to 22 entries aligned with the library; build drawer gains a "Recommended loadout" block (mark links to <code>#/w/&lt;mark&gt;</code>), weapon drawer gains a "Used in builds" back-link (<code>#/b/&lt;id&gt;</code>); search covers kit marks / blessings / perks; audit fixes: two under-spent cards filled to 30 points, five loadout swaps, one contradictory blessing name and three stale pool names corrected</td><td>Done</td></tr>
         <tr><td>v1.25</td><td>Interaction and visual polish (no data changes): light-first styling with dark overrides — header gradient, nav / card hover and press states, section heading accent bars, zebra tables, drawer top brand bar and thin scrollbar, top-button hover; build cards show a melee / ranged weapon line; filter chips carry result counts and a "Reset filters" chip on the Builds and Weapons views (character camp and codex category chips carry counts too); in-page table of contents on the Chinese and English About pages (smooth scroll with sticky-header offset); site-wide "no matches" notice for searches; drawer opens focused with dialog ARIA; larger tap targets on mobile</td><td>Done</td></tr>
+        <tr><td>v1.27</td><td>Mechanic terms &amp; enemy mechanics: codex 65→82 — a fourth category "Mechanics" (<code>category: 'mech'</code>, 17 entries: Stagger, Impact, Stagger Pool, Stun, Finesse, Cleave, Rending, Brittleness, Suppression, Weakspot, Toughness, Armour Types, Push, Bleed, Execution, Dodge, Charged &amp; Heavy Attacks), four sections each (what it is / how it is calculated / what modifiers use it / confusions and use); all 24 enemy entries gain three mechanic sections (stagger &amp; suppression, armour &amp; weakspots, how to fight it); optional <code>rel</code> cross-links rendered as "Related entries" in the drawer; English overlay synced (249/249, 525 sections); community-sourced figures marked pending in-game verification</td><td>Done</td></tr>
+        <tr><td>v1.27</td><td>Mechanic terms &amp; enemy mechanics (<code>data/codex.js</code> 65→82, <code>data/en/codex.js</code> synced, <code>data/schema.js</code> category whitelist extended and <code>rel</code> validated): the Codex gains a fourth category "Mechanics" (<code>category: 'mech'</code>, 17 entries) with four sections each; every enemy entry gains three sections (stagger &amp; suppression, armour &amp; weakspots, how to fight it) covering whether and how each enemy can be staggered, its stagger reduction while acting, suppression immunity, per-part armour and weakspots; new optional <code>rel</code> field renders "Related entries" links at the bottom of the drawer; codex cards and drawer meta gain a "Mechanics" label and gold accent; pinyin dictionary regenerated; README synced. Values are community figures (kuli's Enemy Stats &amp; Mechanics, Clem's community testing, GamesLantern) marked pending an in-game check</td></tr>
         <tr><td>v1.26</td><td>Warhammer 40K restyle (styling, inline-SVG colours, <code>favicon.svg</code> and docs only; no data or interaction-logic changes): every old blue-family hex / rgba in the style sheet is remapped to an "Imperial dossier paper" palette — light <code>:root</code> becomes parchment <code>--bg:#e8e1cd</code> / <code>--card:#f8f3e5</code>, ink <code>--ink:#1c1812</code>, crimson <code>--brand:#8c1c13</code> / <code>--brand2:#b3261a</code>, brass <code>--gold:#7a5a17</code>; dark becomes soot <code>--bg:#0f0d0a</code> / <code>--card:#191611</code> with antique gold <code>--brand:#d9b45a</code>, and the dark overrides follow; a v1.26 style block is appended: <code>::selection</code> colours, faint paper-fibre background, black-and-gold hazard band at the very top, serif display type for headings and section titles (offline font stack), crimson wax-seal site mark with a brass edge, brass underline on the active nav tab, stamped active chips, card light wash with a brass corner bracket, brass timeline rail, crimson table headers on the About page, crimson double rule on notes, brass hairline under the drawer title, brass edge on the table of contents, code and talent-tree text colours; remaining hard-coded colours in JS / inline SVG use theme variables or the new palette (<code>CAMP_COLOR</code> → crimson / olive / teal; <code>relSvg()</code> nodes, links and text use <code>var(--card)</code> / <code>var(--line)</code> / <code>var(--ink)</code> / <code>var(--brand)</code>; <code>treeSvg()</code> hint uses <code>var(--sub)</code> and the added marker turns ink-green); <code>favicon.svg</code> is crimson with a brass frame and <code>DT</code>, <code>theme-color</code> becomes <code>#8c1c13</code>; CN / EN subtitles, About roadmap / changelog / <code>.updated</code> and <code>README.md</code> are bumped to v1.26</td></tr>
       </table>
 
@@ -2187,7 +2191,7 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
         <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
       </table>
-      <p class="updated">v1.26 · Warhammer 40K restyle (Imperial dossier paper: parchment + ink + crimson / brass; dark = soot + antique gold) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-22</p>
+      <p class="updated">v1.27 · Mechanic terms & enemy mechanics (17 mechanic entries + 3 mechanic sections on all 24 enemy entries + related-entry links; English overlay 249/249, 525 sections; community figures pending in-game verification) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-22</p>
     </div>`;
   }
 
@@ -2298,8 +2302,8 @@ code{color:#7a1810;background:#efe6cf}
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.26'
-      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.26';
+      ? 'Tertium · Moebia · Characters &amp; Lore &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.27'
+      : '特提恩 · 莫比亚 · 人物与剧情 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.27';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -2382,7 +2386,7 @@ code{color:#7a1810;background:#efe6cf}
     const map = {c:cmap, u:umap, m:mmap, z:zmap, x:xmap, j:jmap, o:omap, s:smap, b:bmap, w:WLMAP}[kind];
     const x = map[state.open.id];
     if(!x){ state.open=null; return; }
-    const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' && x.category==='enemy' ? 'chaos' : 'brand');
+    const lc = kind==='c' ? CAMP[x.camp].cls : (kind==='x' ? (x.category==='enemy' ? 'chaos' : (x.category==='mech' ? 'gold' : 'brand')) : 'brand');
     let meta = '';
     if(kind==='c'){
       meta = `<span>${LANG==='en'?'':esc(x.role)}</span><span>${esc(fname(x.faction))}</span><span>${(LANG==='en'?STATUS_EN:STATUS)[x.status]||esc(x.status)}</span>
@@ -2396,7 +2400,7 @@ code{color:#7a1810;background:#efe6cf}
     } else if(kind==='z'){
       meta = `<span>${esc(x.code||'')}</span><span>${DB.missions.filter(m=>m.zone===x.key).length} ${L('个任务','missions')}</span>`;
     } else if(kind==='x'){
-      meta = `<span>${x.category==='enemy'?L('敌人图鉴','Enemy codex'):L('术语表','Glossary')}</span>${x.faction?`<span>${esc(fname(x.faction))}</span>`:''}`;
+      meta = `<span>${x.category==='enemy'?L('敌人图鉴','Enemy codex'):(x.category==='mech'?L('机制术语','Mechanics'):L('术语表','Glossary'))}</span>${x.faction?`<span>${esc(fname(x.faction))}</span>`:''}`;
     } else if(kind==='o'){
       meta = `<span>${L('阶段：','Stage: ')}${esc(stageLabel(STAGE[x.stage])||x.stage)}</span>${x.applies?`<span>${L('适用：','Applies to: ')}${esc(x.applies)}</span>`:''}`;
     } else if(kind==='s'){
@@ -2511,6 +2515,11 @@ code{color:#7a1810;background:#efe6cf}
       if(x.faction){
         const f=fmap[x.faction];
         html += `<div class="sec"><h4>${L('所属势力','Faction')}</h4><div class="rel"><button class="tag" data-faction="${esc(x.faction)}">${esc(f?f.name:x.faction)} · ${L('看该势力人物','view faction characters')}</button></div></div>`;
+      }
+      if((x.rel||[]).length){
+        html += `<div class="sec"><h4>${L('相关词条','Related entries')}</h4><div class="rel">${x.rel.map(id=>{
+          const t=xmap[id]; return t?`<a href="#/x/${esc(id)}" data-kind="x" data-id="${esc(id)}">${esc(t.name)}</a>`:'';
+        }).join('')}</div></div>`;
       }
       if((x.updates||[]).length){
         html += `<div class="sec"><h4>${L('相关版本','Related updates')}</h4><div class="rel">${x.updates.map(id=>{

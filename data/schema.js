@@ -72,9 +72,10 @@ window.FIELD_DOCS = {
     必填: ['id', 'category', 'name', 'en', 'badge', 'brief', 'sections', 'sources'],
     说明: {
       id: 'slug，URL：index.html#/x/dreg',
-      category: 'enemy 敌人图鉴 | term 术语表',
-      说明: '敌人只写识别特征与定位，不写数值（数值随补丁变动）；术语写清「在这款游戏里指什么」',
+      category: 'enemy 敌人图鉴 | term 术语表 | mech 机制术语',
+      说明: '敌人写识别特征与定位 + 硬直与压制 / 护甲与弱点 / 应对三段机制（不写血量与武器伤害数值）；术语写清「在这款游戏里指什么」；机制术语写清怎么算、哪些词条吃它，数值为社区口径并标在 note（随补丁变动）',
       faction: '所属势力 id（仅敌人，可选）',
+      rel: '相关词条 id 数组（可选）：抽屉底部渲染为「相关词条」互链，目标必须是已收录词条',
       updates: '相关版本 id 数组'
     }
   },
@@ -209,9 +210,18 @@ window.validateDB = function (db) {
   db.codex.forEach(x => {
     if (!x.id || !x.name) errors.push('[codex] 缺少 id/name');
     dup('codex', x.id);
-    if (!['enemy', 'term'].includes(x.category)) errors.push(`[codex] ${x.id} 的 category 非法: ${x.category}`);
+    if (!['enemy', 'term', 'mech'].includes(x.category)) errors.push(`[codex] ${x.id} 的 category 非法: ${x.category}`);
     if (x.faction && !ids.faction.has(x.faction)) errors.push(`[codex] ${x.id} 的势力不存在: ${x.faction}`);
     (x.updates || []).forEach(id => { if (!ids.update.has(id)) errors.push(`[codex] ${x.id} 引用了不存在的版本: ${id}`); });
+    if (x.rel !== undefined && !Array.isArray(x.rel)) errors.push(`[codex] ${x.id} 的 rel 不是数组`);
+  });
+  const codexIdSet = new Set(db.codex.map(x => x.id));
+  db.codex.forEach(x => {
+    (x.rel || []).forEach(id => {
+      if (id === x.id) errors.push(`[codex] ${x.id} 的 rel 指向自己`);
+      else if (!codexIdSet.has(id)) errors.push(`[codex] ${x.id} 的 rel 引用了不存在的词条: ${id}`);
+    });
+    if (Array.isArray(x.rel) && new Set(x.rel).size !== x.rel.length) errors.push(`[codex] ${x.id} 的 rel 有重复项`);
   });
   (db.classes || []).forEach(k => {
     if (!k.id || !k.name) errors.push('[class] 缺少 id/name');
