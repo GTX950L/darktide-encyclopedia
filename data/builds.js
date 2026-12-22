@@ -16,7 +16,7 @@ window.BUILD_ENVS = [
 ];
 window.BUILD_ROLES = ['清潮', '单体', '控场', '坦克', '支援', '灵能', '全能'];
 window.MECH_TAGS = ['天赋', '技能', '武器', '祝福', '专长', '其他'];
-window.BUILD_ALIASES = { '金漩涡': '金级 · 漩涡', 'Auric Maelstrom': '金级 · 漩涡', 'H40': 'Havoc 40', '开祷': 'Chorus of Spiritual Fortitude' };
+window.BUILD_ALIASES = { '金漩涡': '金级 · 漩涡', 'Auric Maelstrom': '金级 · 漩涡', 'H40': 'Havoc 40', '浩劫': 'Havoc', '浩劫40': 'H40', '开祷': 'Chorus of Spiritual Fortitude' };
 window.BUILD_MODES = { meta: '通用', niche: '特化', fun: '整活' };
 window.BUILD_BASIS = { tested: '实测', theory: '理论' };
 
@@ -671,11 +671,12 @@ window.DB.builds.push(
     id: "psyker-shield-havoc",
     type: "build",
     class: "psyker",
-    name: "灵能者 · 念力护盾 · Havoc 控场",
-    en: "Psyker · Telekine Shield · Havoc Controller",
+    name: "灵能者 · 念力护盾 · Havoc 40 控场",
+    en: "Psyker · Telekine Shield · Havoc 40 Controller",
     badge: "灵",
     role: "控场",
     env: ["havoc", "auric"],
+    rank: "H40",
     cond: [],
     mode: "meta",
     patch: "1.14.0",
@@ -797,6 +798,7 @@ window.DB.builds.push(
     badge: "欧",
     role: "坦克",
     env: ["havoc"],
+    rank: "H40",
     cond: [],
     mode: "meta",
     patch: "1.14.0",
@@ -928,6 +930,7 @@ window.DB.builds.push(
     badge: "仲",
     role: "控场",
     env: ["havoc"],
+    rank: "H40",
     cond: [],
     mode: "meta",
     patch: "1.14.0",
@@ -1168,6 +1171,7 @@ window.DB.builds.push(
     badge: "机",
     role: "清潮",
     env: ["havoc"],
+    rank: "H40",
     cond: [],
     mode: "meta",
     patch: "1.14.0",
@@ -1300,6 +1304,7 @@ window.DB.builds.push(
     badge: "修",
     role: "支援",
     env: ["havoc"],
+    rank: "H40",
     cond: [],
     mode: "meta",
     patch: "1.14.0",
@@ -1409,6 +1414,253 @@ window.DB.builds.push(
     ],
     sources: ["游戏内描述（社区 1.14 树数据，待实测抄录）", "官方 Feature Highlight（修女天赋与信仰之举）", "官方补丁 1.14.0 说明"],
     note: "1.14 完整树推荐：picked 按树规则（相邻 / 前置 / 互斥组 / 30 点）生成并逐项校验，setup 为推荐核心节点；机制数值取社区 1.14 树数据，中文名暂译，待对照游戏内校核；basis=theory 表示尚未实测。",
+    updated: "2026-12-22"
+  },
+
+  /* ============ veteran · 老兵 · 动力剑 & 等离子枪 · Havoc 40 战吼标记 ============ */
+  {
+    id: "veteran-power-sword-havoc40",
+    type: "build",
+    class: "veteran",
+    name: "老兵 · 动力剑 & 等离子枪 · Havoc 40 战吼标记",
+    en: "Veteran · Power Sword & Plasma · Havoc 40 Voice of Command",
+    badge: "老",
+    role: "清潮",
+    env: ["havoc"],
+    rank: "H40",
+    cond: [],
+    mode: "meta",
+    patch: "1.14.0",
+    checked: "2026-12-22",
+    basis: "theory",
+    weapons: { melee: "power-sword", ranged: "plasma-gun" },
+    setup: { keystone: "veteran_improved_tag", ability: "veteran_combat_ability_stagger_nearby_enemies", blitz: "veteran_krak_grenade", aura: "veteran_aura_gain_ammo_on_elite_kill_improved" },
+    picked: ["veteran_krak_grenade", "veteran_reduced_toughness_damage_in_coherency", "veteran_faster_reload_on_non_empty_clips", "veteran_all_kills_replenish_toughness", "veteran_extra_grenade", "veteran_replenish_grenades", "veteran_improved_grenades", "veteran_increase_damage_vs_elites", "veteran_tdr_on_high_toughness", "veteran_better_deployables", "veteran_aura_gain_ammo_on_elite_kill_improved", "veteran_replenish_toughness_outside_melee", "veteran_combat_ability_increase_and_restore_toughness_to_coherency", "veteran_combat_ability_stagger_nearby_enemies", "base_toughness_node_buff_medium_2", "veteran_elite_kills_reduce_cooldown", "veteran_increased_weakspot_damage", "veteran_rending_bonus", "veteran_big_game_hunter", "veteran_improved_tag", "veteran_improved_tag_dead_bonus", "veteran_improved_tag_dead_coherency_bonus", "veteran_kill_grants_damage_to_other_slot", "veteran_continous_hits_apply_rending", "veteran_improved_tag_more_damage", "veteran_replenish_toughness_on_weakspot_kill", "veteran_elite_kills_replenish_toughness", "veteran_reload_speed_on_elite_kill", "veteran_increased_damage_based_on_range", "veteran_replenish_toughness_and_boost_allies"],
+    points: {
+      total: 30,
+      spent: [
+        { k: "左线", n: 8 },
+        { k: "中线", n: 16 },
+        { k: "右线", n: 6 }
+      ]
+    },
+    brief: "浩劫 40 野队老兵标准答案：战吼保底，焦点目标增伤，克拉克清硬壳；动力剑清潮、等离子点杀重甲与专家。",
+    sections: [
+      { h: "核心思路", p: "H40 老兵就做三件事：战吼保底、焦点目标增伤、克拉克清硬壳。动力剑清潮、等离子点重甲与专家，靠切枪与回雷把节奏拉满。", s: 0 },
+      { h: "天赋路径", p: "中线拿战吼、职责与荣耀，并补焦点目标分支（集火、击倒目标、转移火力）；右线克拉克三件套（爆破储备、手雷改装、战地改装），左线补灵活交战、撕裂打击与钢铁意志。", s: 0 },
+      { h: "武器联动", p: "动力剑充能轻击清潮、砍罐头；等离子蓄力点杀重甲与远程专家。专长优先硬壳 / 不屈与狂人，祝福选能量循环、升温与急剧升温。", s: 0 },
+      { h: "可换与不点", p: "缺机动可把动力剑换成决斗剑（更吃站位、少清潮）；队伍已有人负责标记时可按需微调焦点目标分支，但战吼、克拉克回雷与生存主义者不动。渗透、处刑者姿态不建议带进 H40 野队。", s: 0 },
+      { h: "输出循环", p: "开波前先标签记精英，近战清潮同时叠灵活交战；硬壳与不屈群直接丢克拉克；等离子处理被标记的专家和 Boss；崩血立刻战吼，给全队套 +75 韧性硬吃下一波。", s: 0 },
+      { h: "版本备注", p: "按 1.14.0 树与社区 1.14 数据整理，H40 具体表现与数值仍属理论（basis=theory）；后续补丁若有改动以官方说明为准。", s: 0 }
+    ],
+    mechanics: [
+      { tag: "技能", k: "战吼", v: "冷却 40 秒；回复自身韧性并使 9 米内所有敌人踉跄", src: "游戏内描述" },
+      { tag: "天赋", k: "职责与荣耀", v: "战吼额外为你与连携队友 +75 韧性 10 秒，可超过韧性上限", src: "游戏内描述" },
+      { tag: "天赋", k: "焦点目标", v: "每 1.5 秒 +1 层（上限 4）；标记时把层数挂给目标，每层使其额外承受 5% 伤害", src: "游戏内描述" },
+      { tag: "天赋", k: "集火", v: "焦点目标层数上限提高到 6 层", src: "游戏内描述" },
+      { tag: "天赋", k: "击倒目标", v: "被标记敌人死亡时，按层数每层为你与连携队友回复 5% 韧性与 5% 耐力", src: "游戏内描述" },
+      { tag: "天赋", k: "转移火力", v: "被标记敌人死亡时，按层数每层为你与连携队友 +2.5% 伤害 10 秒", src: "游戏内描述" },
+      { tag: "天赋", k: "灵活交战", v: "近战击杀使远程伤害 +25%，远程击杀使近战伤害 +25%，持续 6 秒", src: "游戏内描述" },
+      { tag: "天赋", k: "手雷改装", v: "克拉克手雷伤害 +75%；破片手雷伤害与范围 +25%；烟雾手雷持续时间 +100%", src: "游戏内描述" },
+      { tag: "天赋", k: "战地改装", v: "弹药箱额外补充手雷；医疗包治疗速度 +100%，净化腐化并每秒回复 1% 韧性", src: "游戏内描述" },
+      { tag: "天赋", k: "爆破储备", v: "定期回复 1 枚手雷：烟雾 / 破片每 60 秒，克拉克每 90 秒", src: "游戏内描述" },
+      { tag: "天赋", k: "生存主义者", v: "连携内任一成员击杀精英或专家时为全员回复 0.5% 弹药，每 5 秒最多一次", src: "游戏内描述" },
+      { tag: "天赋", k: "钢铁意志", v: "韧性高于 75% 时，所受韧性伤害 -50%", src: "游戏内描述" },
+      { tag: "天赋", k: "撕裂打击", v: "所有武器 +10% 撕裂（提高对护甲目标的伤害效率）", src: "游戏内描述" }
+    ],
+    why: [
+      { k: "战吼 + 职责与荣耀", v: "H40 最稳的团队保命键：战吼回韧并把 9 米内敌人全部踉跄，职责与荣耀再给全队 +75 韧性 10 秒，顶住高压波次。" },
+      { k: "焦点目标 + 集火 / 击倒目标 / 转移火力", v: "1.5 秒自动叠层，标记给精英后每层 +5% 承伤；击杀再按层数回韧回耐力并给全队 +2.5%/层增伤，越打雪球越大。" },
+      { k: "克拉克三件套", v: "爆破储备定时回雷、手雷改装 +75% 伤害、战地改装让弹药箱补雷；H40 硬壳与不屈精英多，克拉克是处理罐头和 Boss 的主力消耗品。" },
+      { k: "灵活交战 + 撕裂打击 + 钢铁意志", v: "切枪给 +25% 增伤窗口配等离子爆发；撕裂补对甲效率；钢铁意志在韧性高于 75% 时减半韧性伤害，防高压波次猝死。" },
+      { k: "不选渗透 / 处刑者姿态", v: "H40 野队更需要战吼的群体容错和标记增伤；渗透吃熟练度与队友配合，处刑者姿态窗口短，都不如战吼稳。" }
+    ],
+    refs: [
+      {
+        site: "GamesLantern",
+        url: "https://darktide.gameslantern.com/builds/a1209123-2ebc-4e80-8ca9-1bf14b580ac3/the-havoc40-vet-build-2026",
+        author: "THE Havoc40 Vet Build 2026",
+        updated: "2026-12-22"
+      },
+      {
+        site: "Steam社区",
+        url: "https://steamcommunity.com/app/1361210/discussions/0/805723292794114399",
+        author: "Steam 讨论《What is currently the best build for havoc 40 as veteran》",
+        updated: "2026-12-22"
+      },
+      { site: "B站", url: "https://www.bilibili.com/opus/1006387352338169881", author: "B站专栏《老兵职业BD配装【猫猫秘籍】》", updated: "2026-12-22" }
+    ],
+    revs: [
+      { patch: "1.14.0", date: "2026-12-22", note: "初版整理（H40 专项；1.14 完整树节点 + 社区 H40 构筑归纳；picked 按树规则生成）" }
+    ],
+    sources: ["游戏内描述（社区 1.14 树数据，待实测抄录）", "官方补丁 1.14.0 说明", "游戏内机制（社区 H40 讨论，仅作线索）"],
+    note: "1.14 完整树推荐（H40 专项）：picked 按树规则（相邻 / 前置 / 互斥组 / 30 点）生成并逐项校验，setup 为推荐核心节点；机制数值取社区 1.14 树数据，中文名暂译，待对照游戏内校核；H40 实战表现与数值仍属理论（basis=theory），待实测。",
+    updated: "2026-12-22"
+  },
+
+  /* ============ zealot · 狂信徒 · 战斗匕首 · Havoc 40 咏唱殉道 ============ */
+  {
+    id: "zealot-combatblade-chorus-havoc40",
+    type: "build",
+    class: "zealot",
+    name: "狂信徒 · 战斗匕首 · Havoc 40 咏唱殉道",
+    en: "Zealot · Combat Blade · Havoc 40 Chorus & Martyrdom",
+    badge: "狂",
+    role: "支援",
+    env: ["havoc"],
+    rank: "H40",
+    cond: [],
+    mode: "meta",
+    patch: "1.14.0",
+    checked: "2026-12-22",
+    basis: "theory",
+    weapons: { melee: "combat-blade", ranged: "shredder-autopistol" },
+    setup: { keystone: "zealot_martyrdom", ability: "zealot_bolstering_prayer", blitz: "zealot_throwing_knives", aura: "zealot_stamina_cost_multiplier_aura" },
+    picked: ["zealot_toughness_in_melee", "zealot_increase_ranged_close_damage", "zealot_toughness_on_dodge", "zealot_throwing_knives", "zealot_damage_vs_elites", "zealot_increased_damage_vs_resilient", "zealot_ally_damage_taken_reduced", "zealot_resist_death", "zealot_stamina_cost_multiplier_aura", "zealot_reduced_damage_after_dodge", "zealot_revive_speed", "zealot_bolstering_prayer", "zealot_attack_speed", "zealot_channel_grants_damage", "zealot_crits_apply_bleed", "base_melee_damage_node_buff_medium_1", "base_toughness_damage_reduction_node_buff_medium_1", "zealot_crits_grant_cd", "zealot_crits_reduce_toughness_damage", "zealot_martyrdom", "zealot_additional_wounds", "zealot_martyrdom_grants_toughness", "zealot_martyrdom_grants_attack_speed", "zealot_martyrdom_toughness_modifier", "zealot_multi_hits_increase_damage", "zealot_backstab_damage", "zealot_toughness_while_shooting", "zealot_toughness_on_heavy_kills", "zealot_reduced_damage_from_ranged", "zealot_increased_crit_and_weakspot_damage_after_dodge"],
+    points: {
+      total: 30,
+      spent: [
+        { k: "左线", n: 6 },
+        { k: "中线", n: 14 },
+        { k: "右线", n: 10 }
+      ]
+    },
+    brief: "开祷流 H40 团队核心：匕首暴击刷冷却，开祷给全队不死、增伤与减伤；殉道把空伤口换成攻速与近战面板。",
+    sections: [
+      { h: "核心思路", p: "以开祷为轴：近战暴击刷冷却，空出窗口就举圣物，给全队上不死、增伤和韧性减伤；殉道把承伤换成攻速与近战面板，残血也能反打。", s: 0 },
+      { h: "天赋路径", p: "中线拿咏唱、教宗召唤；下路死亡祈召、灾祸、坚忍信仰补冷却与暴击生存；基石走殉道，带狂徒、我不倒下、恢复诗篇；光环选狂热减耐力消耗；闪击信仰之刃补远程。", s: 0 },
+      { h: "武器联动", p: "战斗匕首主打暴击与闪避，专长选硬壳 / 不屈，祝福用撕碎、神秘打击、助推等暴击向；破片自动手枪负责点远程专家和打断，专长狂人、防弹。", s: 0 },
+      { h: "可换与不点", p: "缺远程处理可把自动手枪换成速拔左轮；队伍有灵能者穹顶时可把轻蔑之盾换成净化信标。不建议把匕首换成重型开膛剑：开祷流吃攻速与暴击，慢武器刷不动冷却。", s: 0 },
+      { h: "输出循环", p: "接敌先匕首轻击刷暴击触发死亡祈召；波次高压或队友倒地就开祷，站在连携里叠满 5 层；空档飞刀点特感，残血靠殉道减伤与内外皆敌硬顶。", s: 0 },
+      { h: "版本备注", p: "按 1.14.0 树整理；社区 H40 经验认为咏唱应配高暴击 / 高攻速近战（匕首、战术斧、决斗剑）而非慢速重武器；数值与中文名为站点暂译，待实测校核。", s: 0 }
+    ],
+    mechanics: [
+      { tag: "技能", k: "灵性坚韧咏唱", v: "每 0.8 秒脉冲使附近敌人踉跄；连携队友免眩晕且不死，每次脉冲回 45% 韧性并 +15 最大韧性", src: "游戏内描述" },
+      { tag: "天赋", k: "教宗召唤", v: "每次脉冲为连携内你与队友 +6% 伤害，可叠 5 层，持续 10 秒", src: "游戏内描述" },
+      { tag: "天赋", k: "殉道", v: "每缺失 1 个伤口近战伤害 +10%，最多按 5 个缺失伤口计", src: "游戏内描述" },
+      { tag: "天赋", k: "狂徒", v: "殉道每层额外 +6% 攻击速度", src: "游戏内描述" },
+      { tag: "天赋", k: "我不倒下", v: "殉道每层额外 +7.5% 韧性减伤", src: "游戏内描述" },
+      { tag: "天赋", k: "死亡祈召", v: "近战暴击后 3.25 秒内技能冷却回复 +100%", src: "游戏内描述" },
+      { tag: "天赋", k: "灾祸", v: "近战暴击使目标流血；近战命中流血敌人 +10% 暴击率 3 秒，可叠 3 层", src: "游戏内描述" },
+      { tag: "天赋", k: "坚忍信仰", v: "暴击后 4 秒内韧性减伤 +40%", src: "游戏内描述" },
+      { tag: "天赋", k: "轻蔑之盾", v: "你或连携队友受伤时 +60% 减伤 4 秒，每 8 秒触发一次", src: "游戏内描述" },
+      { tag: "天赋", k: "狂热", v: "你与连携队友耐力消耗 -15%，耐力回复延迟 -0.15 秒", src: "游戏内描述" },
+      { tag: "天赋", k: "信仰之刃", v: "高单体伤害飞刀；近战击杀精英与专家回收 1 把，弹药箱补充", src: "游戏内描述" }
+    ],
+    why: [
+      { k: "灵性坚韧咏唱 + 教宗召唤", v: "开祷是 H40 最强团队保命：脉冲踉跄、队友不死；叠满 5 层教宗召唤再给全队 +30% 伤害，全队站着打。神圣事业与它同属祈祷互斥组（二选一），开祷回韧已够保命，选增伤。" },
+      { k: "死亡祈召 + 灾祸", v: "近战暴击后 3.25 秒技能冷却回复 +100%，是开祷高覆盖的核心；灾祸让暴击挂流血并反哺 3 层暴击率，让冷却一直转。" },
+      { k: "殉道 + 狂徒 / 我不倒下 / 恢复诗篇", v: "每缺 1 个伤口换 +10% 近战伤害、+6% 攻速、+7.5% 韧性减伤；H40 很难保持满血，把空伤口转成面板和减伤最划算。" },
+      { k: "战斗匕首 + 破片自动手枪", v: "匕首高暴击、高闪避，配殉道攻速和灾祸流血滚雪球；自动手枪清远程和贴脸杂兵，补近战手短。" },
+      { k: "不选炽热虔诚 / 遮蔽之域", v: "咏唱流要的是开祷覆盖率与团队增益；炽热虔诚要持续击杀维持，遮蔽之域偏个人，H40 野队容错都不如开祷。" }
+    ],
+    refs: [
+      {
+        site: "GamesLantern",
+        url: "https://darktide.gameslantern.com/builds/a23c8d9e-489f-406c-a187-79972a2dcf4b/actual-chorus-meta-havoc-40",
+        author: "Actual Chorus Meta (Havoc 40)",
+        updated: "2026-12-22"
+      },
+      {
+        site: "GamesLantern",
+        url: "https://darktide.gameslantern.com/builds/a28c455d-b04b-43e7-b4cb-1b1615ecb9c4/perma-chorus-h40-tacaxe-support-zealot-full-guide",
+        author: "PERMA CHORUS H40 Support Zealot",
+        updated: "2026-12-22"
+      },
+      { site: "B站", url: "https://www.bilibili.com/opus/772998344329920521", author: "B站专栏《狂信徒全武器天赋配装推荐 26/12 版》", updated: "2026-12-22" }
+    ],
+    revs: [
+      { patch: "1.14.0", date: "2026-12-22", note: "初版整理（H40 专项；1.14 完整树节点 + 社区 H40 构筑归纳；picked 按树规则生成）" }
+    ],
+    sources: ["游戏内描述（社区 1.14 树数据，待实测抄录）", "官方补丁 1.14.0 说明", "游戏内机制（社区 H40 讨论，仅作线索）"],
+    note: "1.14 完整树推荐（H40 专项）：picked 按树规则（相邻 / 前置 / 互斥组 / 30 点）生成并逐项校验，setup 为推荐核心节点；机制数值取社区 1.14 树数据，中文名暂译，待对照游戏内校核；H40 实战表现与数值仍属理论（basis=theory），待实测。",
+    updated: "2026-12-22"
+  },
+
+  /* ============ hive-scum · 巢都渣滓 · 破片自动手枪 · Havoc 40 兴奋剂支援 ============ */
+  {
+    id: "hive-scum-shredder-stimm-havoc40",
+    type: "build",
+    class: "hive-scum",
+    name: "巢都渣滓 · 破片自动手枪 · Havoc 40 兴奋剂支援",
+    en: "Hive Scum · Shredder Autopistol · Havoc 40 Stimm Support",
+    badge: "渣",
+    role: "支援",
+    env: ["havoc"],
+    rank: "H40",
+    cond: [],
+    mode: "meta",
+    patch: "1.14.0",
+    checked: "2026-12-22",
+    basis: "theory",
+    weapons: { melee: "combat-blade", ranged: "shredder-autopistol" },
+    setup: { keystone: "broker_keystone_chemical_dependency", ability: "broker_ability_stimm_field", blitz: "broker_blitz_tox_grenade", aura: "broker_coherency_anarchist" },
+    picked: ["broker_blitz_tox_grenade", "broker_passive_ninja_grants_crit_chance", "broker_passive_first_target_damage", "broker_passive_stimm_cd_on_kill", "broker_passive_replenish_toughness_on_ranged_toughness_damage", "broker_coherency_anarchist", "broker_passive_stimm_increased_duration", "broker_passive_stimm_cleanse_on_kill", "broker_ability_stimm_field", "broker_ability_stimm_field_sub_2", "broker_ability_stimm_field_sub_3", "broker_passive_melee_attacks_apply_toxin", "base_toxin_power_boost_1", "broker_passive_low_ammo_regen", "broker_passive_extended_mag", "base_crit_chance_node_buff_low_1", "base_melee_damage_node_buff_medium_1", "broker_passive_increased_blitz_ammo", "broker_passive_blitz_inflicts_toxin", "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity", "broker_passive_toxin_infected_enemies_take_increased_damage", "broker_keystone_chemical_dependency", "broker_passive_reduced_damage_by_toxined", "broker_keystone_chemical_dependency_sub_1", "broker_keystone_chemical_dependency_sub_3", "broker_keystone_chemical_dependency_sub_2", "broker_passive_close_range_damage_on_dodge", "broker_passive_restore_toughness_on_close_ranged_kill", "broker_passive_restore_toughness_on_weakspot_kill", "broker_passive_close_ranged_damage"],
+    points: {
+      total: 30,
+      spent: [
+        { k: "左线", n: 4 },
+        { k: "中线", n: 9 },
+        { k: "右线", n: 17 }
+      ]
+    },
+    brief: "H40 团队辅助向：兴奋剂补给管腐化与回复，化学手雷封路叠毒，化学依赖提供冷却、暴击与减伤，把团队容错拉满。",
+    sections: [
+      { h: "核心思路", p: "当团队辅助打：兴奋剂补给管腐化与回复，化学手雷封路叠毒，化学依赖提供冷却、暴击与减伤；不追单体爆发，把团队容错与持续毒伤拉满。", s: 0 },
+      { h: "天赋路径", p: "基石走化学依赖并点满强化、加固、药物拉满；能力线拿兴奋剂补给、熟练部署、诡雷；闪击线拿化学手雷、口袋毒素、额外口袋；涂层武器、剧毒菌株、定向毒素、毒素新生补毒伤与减伤。", s: 0 },
+      { h: "武器联动", p: "破片自动手枪负责清远程和爆桶、补压制，专长选狂人、防弹；战斗匕首暴击挂毒、闪避保命，专长硬壳、不屈，祝福选暴击向。", s: 0 },
+      { h: "可换与不点", p: "缺 Boss 输出可把化学手雷换成轰击者（口袋毒素变 6 层）或黑屏控场；队伍已有稳定补弹药时可把顺手牵羊换成额外口袋或强效毒素。不推荐暴怒！：那是近战自循环，和兴奋剂支援轴冲突。", s: 0 },
+      { h: "输出循环", p: "开怪前在阵地放兴奋剂补给并喝兴奋剂叠依赖，往波次必经口丢化学手雷；近战暴击挂毒，后撤用自动手枪点远程；依赖快断时用下一瓶兴奋剂续层并触发诡雷。", s: 0 },
+      { h: "版本备注", p: "按 1.14.0 树整理；社区 H40 经验里渣滓有兴奋剂支援、强化亡命徒、暴怒三轴，本卡走团队向的兴奋剂轴；数值与中文名为站点暂译，待实测校核。", s: 0 }
+    ],
+    mechanics: [
+      { tag: "技能", k: "兴奋剂补给", v: "部署 20 秒医疗云：范围内队友治疗至多 40 腐化并免疫腐化；携兴奋剂时复制成分并散布给附近队友；冷却 60 秒", src: "游戏内描述" },
+      { tag: "天赋", k: "化学依赖", v: "使用兴奋剂得 1 层依赖（90 秒）：每层 +10% 技能冷却缩减，最多 3 层，逐层衰减", src: "游戏内描述" },
+      { tag: "天赋", k: "化学强化", v: "每层依赖额外 +5% 暴击率", src: "游戏内描述" },
+      { tag: "天赋", k: "化学加固", v: "使用兴奋剂回复 50% 韧性；每层依赖额外 +5% 韧性减伤", src: "游戏内描述" },
+      { tag: "天赋", k: "药物拉满", v: "每层依赖持续时间改为 60 秒，层数上限提高到 4 层", src: "游戏内描述" },
+      { tag: "天赋", k: "熟练部署", v: "一旦有兴奋剂可用（拾取或其它方式），兴奋剂补给立即就绪", src: "游戏内描述" },
+      { tag: "天赋", k: "诡雷", v: "兴奋剂补给结束时爆炸，使附近敌人感染 7 层化学毒素", src: "游戏内描述" },
+      { tag: "天赋", k: "化学手雷", v: "毒液扩散 15 秒；范围内敌人至多叠 6 层化学毒素，死亡时爆炸；最多携带 2 枚", src: "游戏内描述" },
+      { tag: "天赋", k: "口袋毒素", v: "闪击附加化学毒素：黑屏 3 层、轰击者 6 层、化学手雷 10 层", src: "游戏内描述" },
+      { tag: "天赋", k: "涂层武器", v: "近战暴击使敌人感染 1 层化学毒素", src: "游戏内描述" },
+      { tag: "天赋", k: "剧毒菌株", v: "敌人感染化学毒素时，5 秒内承受的所有来源伤害 +10%", src: "游戏内描述" },
+      { tag: "天赋", k: "定向毒素", v: "被你感染化学毒素的敌人伤害 -15%；巨兽为 -30%", src: "游戏内描述" },
+      { tag: "天赋", k: "毒素新生", v: "15 米内每个感染化学毒素的敌人每秒 +1% 韧性，最多 10 个", src: "游戏内描述" },
+      { tag: "天赋", k: "无政府主义者", v: "你与连携队友暴击率 +5%", src: "游戏内描述" }
+    ],
+    why: [
+      { k: "兴奋剂补给 + 熟练部署 / 诡雷", v: "H40 的腐化与持续掉血很要命：医疗云治疗至多 40 腐化并免腐化；熟练部署让有兴奋剂就刷新，诡雷结束时炸 7 层毒接控场。" },
+      { k: "化学依赖 + 强化 / 加固 / 药物拉满", v: "每层依赖 +10% 冷却、+5% 暴击、+5% 韧性减伤，化学加固再用兴奋剂回 50% 韧性；药物拉满把上限提到 4 层、持续 60 秒。" },
+      { k: "涂层武器 + 剧毒菌株 / 定向毒素 / 毒素新生", v: "近战暴击挂毒，感染敌人 5 秒内多承受 10% 全伤害、伤害输出 -15%（巨兽 -30%），每个毒敌再给你回 1% 韧性。" },
+      { k: "化学手雷 + 口袋毒素 + 额外口袋", v: "毒云 15 秒持续叠毒、封路；口袋毒素让化学手雷单次挂 10 层；被封路的波次和精英群正是 H40 的主要减员点。" },
+      { k: "破片自动手枪 + 战斗匕首 + 顺手牵羊", v: "渣滓缺弹药：低备弹时近战击杀精英直接补到 20%；自动手枪清远程和爆桶，匕首暴击触发涂层毒与暴击循环。" }
+    ],
+    refs: [
+      {
+        site: "GamesLantern",
+        url: "https://darktide.gameslantern.com/builds/a0bb2162-f043-4266-a50c-d586906d674e/havoc-40-scum-2m-stimm-boss",
+        author: "Havoc 40 Scum 2M Stimm Boss",
+        updated: "2026-12-22"
+      },
+      {
+        site: "GamesLantern",
+        url: "https://darktide.gameslantern.com/builds/a11385fc-5d9b-4893-9ff2-4034f5cfa623/local-stimm-dealer-breaking-tide-havoc-40",
+        author: "Local Stimm Dealer (Breaking Tide) Havoc 40",
+        updated: "2026-12-22"
+      },
+      {
+        site: "Steam社区",
+        url: "https://steamcommunity.com/app/1361210/discussions/0/806848045381669952/",
+        author: "Steam 讨论《What role for hive scum in team for havok now?》",
+        updated: "2026-12-22"
+      }
+    ],
+    revs: [
+      { patch: "1.14.0", date: "2026-12-22", note: "初版整理（H40 专项；1.14 完整树节点 + 社区 H40 构筑归纳；picked 按树规则生成）" }
+    ],
+    sources: ["游戏内描述（社区 1.14 树数据，待实测抄录）", "官方补丁 1.14.0 说明", "游戏内机制（社区 H40 讨论，仅作线索）"],
+    note: "1.14 完整树推荐（H40 专项）：picked 按树规则（相邻 / 前置 / 互斥组 / 30 点）生成并逐项校验，setup 为推荐核心节点；机制数值取社区 1.14 树数据，中文名暂译，待对照游戏内校核；H40 实战表现与数值仍属理论（basis=theory），待实测。",
     updated: "2026-12-22"
   }
 );

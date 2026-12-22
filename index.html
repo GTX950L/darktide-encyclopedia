@@ -95,6 +95,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
 .brief{margin:6px 0 8px;color:#41546e;font-size:13px;line-height:1.62;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
 .tag{font-size:11.5px;color:var(--sub);background:#f3f7fc;border:1px solid #e6eef8;border-radius:4px;padding:1px 6px}
+.tag.h40{color:#1559a8;background:#e8f2fe;border-color:#a9cdf0;font-weight:600}
 .sp-flag{font-size:11px;color:var(--gold);border:1px solid #ecdfbe;background:#fdf8ec;border-radius:4px;padding:1px 6px}
 
 /* 时间轴 */
@@ -243,6 +244,7 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f3f7fc;border:1
 [data-theme="dark"] .tag,[data-theme="dark"] .dchip,[data-theme="dark"] .relnote,[data-theme="dark"] .d-meta span,[data-theme="dark"] .pblock,[data-theme="dark"] .card{background:#141e2b;border-color:#26303f}
 [data-theme="dark"] .card{background:var(--card)}
 [data-theme="dark"] .tag{color:var(--sub);background:#1a2534;border-color:#2a3748}
+[data-theme="dark"] .tag.h40{color:#8ec5ff;background:#17283b;border-color:#3d6b98}
 [data-theme="dark"] .dchip{color:#8ec5ff;background:#17283b;border-color:#2a3f57}
 [data-theme="dark"] .dchip:hover{background:#1d334b;border-color:#3d6b98}
 [data-theme="dark"] .qen{color:#7d91a9}
@@ -661,6 +663,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       (x.sections||[]).map(s => s.h+' '+s.p).join(' ')].join(' ');
     if(x.mechanics){
       s += ' ' + (x.env||[]).map(envZh).join(' ') + ' ' + (x.cond||[]).join(' ');
+      s += ' ' + (x.rank||'') + ' ' + (x.why||[]).map(w => w.k+' '+w.v).join(' ');
       s += ' ' + (x.mechanics||[]).map(m => m.tag+' '+m.k+' '+m.v+' '+m.src).join(' ');
       s += ' ' + wname(x.weapons && x.weapons.melee) + ' ' + wname(x.weapons && x.weapons.ranged);
       s += ' ' + Object.keys(x.setup||{}).map(k => x.setup[k]).join(' ');
@@ -800,13 +803,14 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
   function buildCard(b){
     const stale = bStale(b);
     const envs = (b.env||[]).map(e => `<span class="tag">${esc(envZh(e))}</span>`).join('');
+    const rankTag = b.rank ? `<span class="tag h40">${esc(b.rank)}</span>` : '';
     return `<button class="card" style="--lc:var(--brand)" data-kind="b" data-id="${esc(b.id)}">
       <div class="card-top"><span class="badge">${esc(b.badge||'构')}</span>
         <span class="loyal">${esc(b.role)}</span></div>
       <h3>${esc(b.name)}</h3>
       <p class="en">${esc(b.en)}</p>
       <p class="brief">${esc(b.brief)}</p>
-      <div class="tags">${envs}<span class="tag">v${esc(b.patch)}</span>${stale ? '<span class="stale-flag">待复核</span>' : ''}</div>
+      <div class="tags">${rankTag}${envs}<span class="tag">v${esc(b.patch)}</span>${stale ? '<span class="stale-flag">待复核</span>' : ''}</div>
     </button>`;
   }
   function viewBuilds(){
@@ -823,7 +827,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
       .concat(ROLES.map(r => `<button class="chip ${state.buildRole===r?'on':''}" data-brole="${esc(r)}">${esc(r)}</button>`)).join('');
     const intro = en
       ? `<div class="patchnote"><b>Builds</b> · Community-informed recommendations frozen to a patch snapshot. Currently Chinese-only; values are tied to the card's patch and may be marked “pending review” after a new patch.</div>`
-      : `<div class="patchnote"><b>构筑 = 建议层 · 补丁快照</b>：每张卡标明适用补丁与核对日期；数值只收进「数值速查」并逐条带来源；补丁前进即整卡标 <span class="stale-flag">待复核</span>。点开卡片进<b>1.14 完整树加点模拟器</b>（全 8 职业，每职业 3 套推荐）：点节点加点 / 取消，按真实树规则校验（须与已选相连、前置齐全、互斥组限选、30 点上限）；悬停看节点机制详解；卡内「加点理由」逐条解释为什么这么点。</div>`;
+      : `<div class="patchnote"><b>构筑 = 建议层 · 补丁快照</b>：每张卡标明适用补丁与核对日期；数值只收进「数值速查」并逐条带来源；补丁前进即整卡标 <span class="stale-flag">待复核</span>。点开卡片进<b>1.14 完整树加点模拟器</b>（全 8 职业，共 27 张卡：每职业 3–4 套，含 <b>Havoc 40 专项</b>，全 8 职业各 1 套）：点节点加点 / 取消，按真实树规则校验（须与已选相连、前置齐全、互斥组限选、30 点上限）；悬停看节点机制详解；卡内「加点理由」逐条解释为什么这么点。</div>`;
     return `${intro}
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Class':'职业'}</span>${clsChips}</div>
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Env':'环境'}</span>${envChips}</div>
@@ -1377,7 +1381,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>数值规则</td><td>构筑 = 带补丁版本的推荐，不是跨版本事实：每张卡标明适用补丁 <code>patch</code> 与核对日期 <code>checked</code>；机制数值只进「数值速查」<code>mechanics</code> 并逐条带来源（游戏内描述 / 官方补丁优先），正文不复述数字。补丁前进即整卡标「待复核」（琥珀提示条，旧值不自动删）。</td></tr>
         <tr><td>过期检查</td><td>取版本表里最新补丁号做相等比对，不一致即待复核；<code>node scripts/build_freshness.js</code> 打出待复核清单（只作提醒，不阻断校验）。</td></tr>
         <tr><td>天赋树</td><td><b>全 8 职业 1.14 完整树</b>存 <code>data/trees.js</code>（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点用源坐标 <code>x, y</code>（连续值），带 <code>eg</code>（互斥组）/ <code>req</code>（全部前置）/ <code>desc</code>（机制摘要）；由 <code>treeSvg</code> 现场画内联 SVG，并作为<b>加点模拟器</b>：<b>加点须与已点亮节点相邻（沿连线）、满足 <code>req</code> 全部前置、互斥组不超上限（能力 / 闪击 / 光环 / 基石各 1，修女信仰之举 2）、≤ 30 点；取消时若下游仍依赖（断开连通或缺前置）则拦截并列出节点</b>；<code>root</code> 起点默认激活、不占点。实时显示已选 / 总点数 / 剩余与「较推荐 +a −r」，本次新增描绿边加绿色 +，可「还原推荐」或「清空」。悬停（触屏走点击）/ 键盘聚焦弹出详解：类型、中英文名、层数、状态、机制摘要、互斥组 / 前置规则与匹配的 <code>mechanics</code> 条目；改动只作试算，不写回推荐。<code>picked</code> 须与模拟器同规则合法且数量等于点数合计；节点中文名（暂译）与摘要编译自社区 1.14 树数据（树级 <code>descSrc</code> 记来源，待游戏内校核）。</td></tr>
-        <tr><td>加点理由</td><td>每张构筑卡含 <code>why</code>（≥3 条、每条 ≤110 字、合计 ≤520 字），在抽屉「加点理由（为什么这么点）」区块按「为什么点 / 为什么不选替代」逐条解释；每职业 3 套推荐（金级通用 + 2 套特化），共 24 张卡，<code>picked</code> 均由模拟器同规则生成并校验。</td></tr>
+        <tr><td>加点理由</td><td>每张构筑卡含 <code>why</code>（≥3 条、每条 ≤110 字、合计 ≤520 字），在抽屉「加点理由（为什么这么点）」区块按「为什么点 / 为什么不选替代」逐条解释；每职业 3–4 套推荐（金级通用 + 2 套特化 + H40 专项），共 27 张卡（其中 <b>Havoc 40 专项 8 张、8 职业各 1 套</b>，带 <code>rank: "H40"</code> 与武器搭配），<code>picked</code> 均由模拟器同规则生成并校验。</td></tr>
         <tr><td>社区参考</td><td>每卡至少 1 条 <code>refs</code>（站点 / 链接 / 作者 / 核对日期，域名白名单）；社区 tier 榜不收录。</td></tr>
         <tr><td>不做</td><td>不写无来源的数值、不跨补丁混用数值、不靠解包取数、不截游戏界面、不做强度榜。</td></tr>
       </table>
@@ -1427,12 +1431,14 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>v1.21 增量</td><td>构筑加点模拟器：点节点加点 / 取消、实时点数与「较推荐 +a −r」、新增加点亮绿边与 + 角标、能力 / 闪击 / 光环 / 基石各限 1（自动替换提示）、点数用满拦截、还原推荐 / 清空；悬停与键盘聚焦节点弹出浮层详解（类型 / 中英文名 / 层数 / 状态 / 机制摘要 / 匹配数值条目），触屏走点击面板；trees.js 73 节点补 desc 与树级 descSrc，schema 校验 desc 必填与 ≤180 字</td><td>已完成</td></tr>
         <tr><td>v1.22</td><td><b>全 8 职业 1.14 完整天赋树 + 规则模拟器</b>：696 节点 / 1223 条连线（老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），源坐标连续排版；模拟器执行真实规则（相邻加点、req 前置、互斥组上限、30 点、取消防断链 / 缺前置）；8 张卡 setup 与 picked 按 1.14 树重排</td><td>已完成</td></tr>
         <tr><td>v1.22 扩卡</td><td>每职业 3 套天赋推荐（24 张卡，含 8 张旧卡重排 picked）+「加点理由」why 区块</td><td>已完成</td></tr>
-        <tr><td>v1.23</td><td>Havoc 等环境构筑卡扩充；节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵 / 狂信徒 / 巢都渣滓 3 张 H40 卡，原有 5 张 Havoc 卡补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场）→ 8 职业各 1 套；卡片 / 抽屉显示 H40 标签，搜索支持 H40 / 浩劫</td><td>已完成</td></tr>
+        <tr><td>v1.23</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
       <h2>变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.22 H40 专项</td><td>Havoc 40 全职业推荐：新增老兵（动力剑 & 等离子枪 · 战吼标记）、狂信徒（战斗匕首 · 咏唱殉道）、巢都渣滓（破片自动手枪 · 兴奋剂支援）3 张 H40 卡，按树规则生成并校验 picked（30 点），带武器搭配 / 数值速查 / 加点理由 why；原有 5 张 Havoc 卡（灵能者 / 欧格林 / 仲裁官 / 护教军 / 见习修女）补 <code>rank: "H40"</code>（灵能者卡名统一为 Havoc 40 控场），构筑卡 24 → 27，8 职业各 1 套 H40；index.html 卡片与抽屉显示 H40 标签，搜索纳入 rank 与 why，别名加浩劫 / 浩劫40；README / 关于页同步</td></tr>
         <tr><td>v1.22 扩卡</td><td>每职业 3 套天赋推荐（构筑卡 8 → 24）：新增 16 张特化卡（金级漩涡 / Havoc / 死灵试炼 / 远征），按树规则生成并校验 picked；新增 why[][] 加点理由（≥3 条 / 每条 ≤110 字 / 合计 ≤520 字）并在抽屉渲染「加点理由（为什么这么点）」；原有 8 张卡 picked 按文案重排并补 why，同步正文 / 速查（狂信徒去掉 1.14 树中不存在的神圣亡魂、修女去掉第三件信仰之举、护教军删 Chordclaw 冲突名）；schema 校验 why；「孤狼」归入 dog_1（与释放凶性 / 上啊！互斥，待游戏内核），至死不渝确认中层独立节点；README / 关于页 / 副标题同步</td></tr>
         <tr><td>v1.22 校对</td><td>逐条对照源 1.14 描述校对 696 节点摘要：补全/修正 22 条机制数值（审视凝视、亚空间虹吸、扰乱天命、强化灵能、传令天鹰、终点执行令、化学手雷、强化亡命徒、暴怒、兴奋剂补给、秃鹫印记、肾上腺素狂热、伏特发射器、能量过载、动力驱动、伺服颅骨、高级战斗教义、剥离协议、自动广播器/圣化手雷、神皇信标等）；术语统一（Stagger→踉跄、Stun→眩晕、危力过载、背击、Unkillable→不死）；消除跨职业同名（至臻完美、出手精准、渴血、弹药补给）；8 张卡数值速查修正 20 处（生存主义者 0.5%、至死不渝 8 秒、战吼/开祷/慰藉尖啸踉跄、Heavy Hitter、No Hurting Friends、Bombs Away!、Castigator's Stance、Rampage!、Voltaic Emitter、Sainted Reliquae、Shield of Aversion 等），正文无敌→不死；数值词差异 46 项均为口语/写法差异</td></tr>
         <tr><td>v1.22</td><td>全 8 职业 1.14 完整树 + 规则模拟器：data/trees.js 换成社区 1.14 树数据（696 节点 / 1223 条连线；连续坐标 x,y、eg 互斥组、req 前置、groups、maxPoints、每节点中文名暂译与机制摘要 desc；树级 descSrc 记来源）；index.html treeSvg 改连续坐标 SVG（约 1000–1600px 宽、1:1 文字、横向滚动）、模拟器改真实规则（相邻 / 前置 / 互斥组 / 30 点 / 取消防断链并提示依赖节点 / root 不占点；浮层新增互斥组与前置规则）；schema 校验新树结构（root 唯一、坐标重叠、连通、req、eg、groups）与 8 张卡 picked 合法性（连通 / 前置 / 互斥 / 点数）及 setup 类型映射；builds.js 8 张卡 setup / picked 按 1.14 树重排（26 / 25 / 30×6 点；欧格林 Big Box of Hurt→Bombs Away!、仲裁官 / 渣滓 / 修女补真实 id）并同步注释与旧称口径；README / 关于页 / 站点副标题 v1.22</td></tr>
@@ -1468,7 +1474,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.22 · 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 每职业 3 套构筑推荐（24 张卡 / 加点理由）· 2026-12-22</p>
+      <p class="updated">v1.22 · 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
     </div>`;
   }
 
@@ -1977,7 +1983,7 @@ table.mech td.s{color:#8296b0;white-space:nowrap}
     } else if(kind==='s'){
       meta = `<span>${DB.characters.filter(c=>(c.dialogue||[]).some(d=>d.scene===x.id)).length} ${L('人在说','speakers')}</span><span>${L('触发场景','Trigger scene')}</span>`;
     } else if(kind==='b'){
-      meta = `${(x.env||[]).map(e => `<span>${esc(envZh(e))}</span>`).join('')}<span>${esc(x.role)}</span><span>${L('适用补丁','Patch')} ${esc(x.patch)}</span><span>${esc((window.BUILD_BASIS||{})[x.basis] || x.basis)}</span>${bStale(x) ? `<span class="stale-flag">${L('待复核','Pending review')}</span>` : ''}`;
+      meta = `${x.rank ? `<span class="tag h40" style="margin-right:6px">${esc(x.rank)}</span>` : ''}${(x.env||[]).map(e => `<span>${esc(envZh(e))}</span>`).join('')}<span>${esc(x.role)}</span><span>${L('适用补丁','Patch')} ${esc(x.patch)}</span><span>${esc((window.BUILD_BASIS||{})[x.basis] || x.basis)}</span>${bStale(x) ? `<span class="stale-flag">${L('待复核','Pending review')}</span>` : ''}`;
     } else {
       meta = `<span>${LANG==='en'?'':esc(x.role)}</span><span>${L('加入：','Added in: ')}${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
     }
