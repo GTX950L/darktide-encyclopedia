@@ -147,7 +147,9 @@ window.FIELD_DOCS = {
     说明: {
       位置: 'window.TREES[class]；每职业一棵树，本站自绘内联 SVG 的数据源',
       patch: '树也随补丁冻结；必须出现在 updates.js 的补丁集合里',
-      nodes: '[{ id, name, en, type, r, c, verified }]；type ∈ minor | notable | ability | blitz | aura | keystone；r/c 为本站栅格坐标（不得重叠）',
+      nodes: '[{ id, name, en, type, r, c, verified, desc }]；type ∈ minor | notable | ability | blitz | aura | keystone；r/c 为本站栅格坐标（不得重叠）',
+      desc: '节点机制摘要（悬停详解与模拟器面板用）：verified 节点必填、≤180 字；逐条编译自社区 1.14 树数据，来源记在树级 descSrc，待对照游戏内校核；旧版节点名只写「机制待核」，不编效果',
+      descSrc: '树级字段：机制摘要的来源与核对状态',
       verified: '节点名与类型已核；verified:false 只画「待核」占位、不显示名称，且不得被 picked 引用',
       edges: '[[from, to]]：两端 id 必须存在、无自环',
       说明: '行列位置与连线为本站示意排版（标注在 note，不冒充游戏内精确坐标）；补丁后节点漂移由 picked 闭合校验报错'
@@ -315,7 +317,12 @@ window.validateDB = function (db) {
       if (rc.has(key)) errors.push(`[tree] ${cls} 坐标重叠 (r${n.r},c${n.c}): ${n.id}`);
       rc.add(key);
       if (n.verified !== false && !n.name) errors.push(`[tree] ${cls}.${n.id} 缺少 name（verified 节点必须有名称）`);
+      if (n.verified !== false) {
+        if (!n.desc) errors.push(`[tree] ${cls}.${n.id} 缺少 desc（节点机制摘要，悬停详解用）`);
+        else if (String(n.desc).length > 180) errors.push(`[tree] ${cls}.${n.id} 的 desc 超过 180 字`);
+      }
     });
+    if (!t.descSrc) errors.push(`[tree] ${cls} 缺少 descSrc（节点摘要来源说明）`);
     (t.edges || []).forEach(e => {
       if (!Array.isArray(e) || e.length !== 2) { errors.push(`[tree] ${cls} 边格式错误: ${JSON.stringify(e)}`); return; }
       if (!nset.has(e[0]) || !nset.has(e[1])) errors.push(`[tree] ${cls} 边指向不存在节点: ${e.join('→')}`);
