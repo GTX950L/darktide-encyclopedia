@@ -121,7 +121,7 @@ window.FIELD_DOCS = {
       checked: '最后核对日期 YYYY-MM-DD',
       basis: 'tested 实测 | theory 理论',
       weapons: '{ melee, ranged } 引用 weapons.js 的 id，槽位与可用职业要对',
-      setup: '配置单四格 { keystone, ability, blitz, aura }：有树时填节点 id（须在 picked 内且类型对应）；M1 无树职业暂填文字',
+      setup: '配置单四格 { keystone, ability, blitz, aura }：树内节点 id，须在 picked 内或为 root；类型 keystone→keystone、ability→ability|act、blitz→blitz|act、aura→aura|act|root',
       picked: '选中的节点 id 数组（有树职业必填）：⊆ 树节点且必须 verified；picked.length 必须等于 points.spent 合计（每节点 1 点）',
       points: '{ total, spent:[{k,n}] }：sum(n) ≤ total；有树时 = picked.length',
       mechanics: '机制数值表 [{ tag, k, v, src }]：≥3 条、含阿拉伯数字 ≥2 条、每条带来源；一条一值，正文不复述数字',
@@ -143,16 +143,20 @@ window.FIELD_DOCS = {
     }
   },
   tree: {
-    必填: ['class', 'patch', 'checked', 'rows', 'cols', 'nodes', 'edges'],
+    必填: ['class', 'patch', 'checked', 'maxPoints', 'descSrc', 'groups', 'nodes', 'edges'],
     说明: {
-      位置: 'window.TREES[class]；每职业一棵树，本站自绘内联 SVG 的数据源',
+      位置: 'window.TREES[class]；每职业一棵树（全 8 职业 1.14 版），本站自绘内联 SVG + 加点模拟器的数据源',
       patch: '树也随补丁冻结；必须出现在 updates.js 的补丁集合里',
-      nodes: '[{ id, name, en, type, r, c, verified, desc }]；type ∈ minor | notable | ability | blitz | aura | keystone；r/c 为本站栅格坐标（不得重叠）',
-      desc: '节点机制摘要（悬停详解与模拟器面板用）：verified 节点必填、≤180 字；逐条编译自社区 1.14 树数据，来源记在树级 descSrc，待对照游戏内校核；旧版节点名只写「机制待核」，不编效果',
-      descSrc: '树级字段：机制摘要的来源与核对状态',
+      maxPoints: '点数上限（30）；与卡片 points.total 一致',
+      nodes: '[{ id, name, en, type, x, y, eg?, req?, verified, desc }]；type ∈ root | minor | notable | ability | blitz | aura | keystone | act；x/y 为社区 1.14 树源坐标（连续值，不得重叠）；root 节点 id 固定为 root，有且仅有一个',
+      eg: '互斥组 id（可选）：须在树级 groups 内；每组上限见 groups[eg]',
+      req: '全部前置节点 id（可选，数组）：加点时必须已全部选中',
+      desc: '节点机制摘要（悬停详解与模拟器面板用）：verified 节点必填、≤180 字；中文编译自社区 1.14 树数据，来源记在树级 descSrc，待对照游戏内中文与界面校核',
+      descSrc: '树级字段：节点名 / 机制摘要 / 坐标 / 连线的来源与核对状态',
+      groups: '{ 互斥组id: 上限 }，如 { combat: 1, keystone: 1, acts_of_faith: 2 }',
       verified: '节点名与类型已核；verified:false 只画「待核」占位、不显示名称，且不得被 picked 引用',
-      edges: '[[from, to]]：两端 id 必须存在、无自环',
-      说明: '行列位置与连线为本站示意排版（标注在 note，不冒充游戏内精确坐标）；补丁后节点漂移由 picked 闭合校验报错'
+      edges: '[[from, to]]：无向连线，两端 id 必须存在、无自环；所有节点必须与 root 连通',
+      说明: '坐标与连线取自社区 1.14 树数据（源坐标，非本站示意排版；仍待对照游戏界面逐条校核）；加点规则 = 上限 30 点 + 与已选相邻 + req 前置 + 互斥组上限；移除不得使其它已选节点失连或缺前置'
     }
   }
 };
@@ -290,7 +294,7 @@ window.validateDB = function (db) {
   const patchSet = new Set(db.updates.map(u => u.patch).filter(p => p && p !== '—'));
   const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
   const REF_HOST = /(^|\.)(gameslantern\.com|wiki\.fextralife\.com|reddit\.com|forums\.fatsharkgames\.com|bilibili\.com|steamcommunity\.com|playdarktide\.com|ali213\.net|dontlag\.com)$/i;
-  const TYPES = ['minor', 'notable', 'ability', 'blitz', 'aura', 'keystone'];
+  const TYPES = ['root', 'minor', 'notable', 'ability', 'blitz', 'aura', 'keystone', 'act'];
 
   (db.weapons || []).forEach(w => {
     if (!w.id || !w.name) errors.push('[weapon] 缺少 id/name');
@@ -305,29 +309,54 @@ window.validateDB = function (db) {
     if (!ids.class.has(cls)) errors.push(`[tree] 未知职业: ${cls}`);
     if (!patchSet.has(t.patch)) errors.push(`[tree] ${cls} 的 patch 不在版本集合: ${t.patch}`);
     if (!isDate(t.checked)) errors.push(`[tree] ${cls} 的 checked 非 YYYY-MM-DD`);
+    if (!(Number.isInteger(t.maxPoints) && t.maxPoints > 0)) errors.push(`[tree] ${cls} 的 maxPoints 非正整数`);
+    if (!t.descSrc) errors.push(`[tree] ${cls} 缺少 descSrc（节点名 / 摘要来源说明）`);
+    if (!t.groups || typeof t.groups !== 'object') errors.push(`[tree] ${cls} 缺少 groups（互斥组上限表）`);
+    Object.entries(t.groups || {}).forEach(([g, m]) => { if (!(Number.isInteger(m) && m > 0)) errors.push(`[tree] ${cls} 的 groups.${g} 上限非正整数: ${m}`); });
     const nset = new Map(), rc = new Set();
+    let roots = 0;
     (t.nodes || []).forEach(n => {
       if (!n.id || !n.type) errors.push(`[tree] ${cls} 节点缺少 id/type: ${n && n.id ? n.id : '?'}`);
       if (nset.has(n.id)) errors.push(`[tree] ${cls} 节点 id 重复: ${n.id}`);
       nset.set(n.id, n);
       if (!TYPES.includes(n.type)) errors.push(`[tree] ${cls}.${n.id} 的 type 非法: ${n.type}`);
-      if (!(Number.isInteger(n.r) && n.r >= 1 && n.r <= t.rows)) errors.push(`[tree] ${cls}.${n.id} 的 r 越界: ${n.r}`);
-      if (!(Number.isInteger(n.c) && n.c >= 1 && n.c <= t.cols)) errors.push(`[tree] ${cls}.${n.id} 的 c 越界: ${n.c}`);
-      const key = n.r + ',' + n.c;
-      if (rc.has(key)) errors.push(`[tree] ${cls} 坐标重叠 (r${n.r},c${n.c}): ${n.id}`);
+      if (n.type === 'root') roots++;
+      if (!(typeof n.x === 'number' && isFinite(n.x) && n.x >= 0 && n.x <= 40)) errors.push(`[tree] ${cls}.${n.id} 的 x 越界: ${n.x}`);
+      if (!(typeof n.y === 'number' && isFinite(n.y) && n.y >= 0 && n.y <= 50)) errors.push(`[tree] ${cls}.${n.id} 的 y 越界: ${n.y}`);
+      const key = Math.round(n.x * 1000) + ',' + Math.round(n.y * 1000);
+      if (rc.has(key)) errors.push(`[tree] ${cls} 坐标重叠 (x${n.x},y${n.y}): ${n.id}`);
       rc.add(key);
-      if (n.verified !== false && !n.name) errors.push(`[tree] ${cls}.${n.id} 缺少 name（verified 节点必须有名称）`);
+      if (n.eg && !(n.eg in (t.groups || {}))) errors.push(`[tree] ${cls}.${n.id} 的 eg 不在 groups: ${n.eg}`);
       if (n.verified !== false) {
+        if (!n.name) errors.push(`[tree] ${cls}.${n.id} 缺少 name（verified 节点必须有名称）`);
         if (!n.desc) errors.push(`[tree] ${cls}.${n.id} 缺少 desc（节点机制摘要，悬停详解用）`);
         else if (String(n.desc).length > 180) errors.push(`[tree] ${cls}.${n.id} 的 desc 超过 180 字`);
       }
     });
-    if (!t.descSrc) errors.push(`[tree] ${cls} 缺少 descSrc（节点摘要来源说明）`);
+    if (roots !== 1) errors.push(`[tree] ${cls} 必须有且仅有一个 root 节点（当前 ${roots}）`);
+    (t.nodes || []).forEach(n => {
+      if (n.type === 'root' && n.eg) errors.push(`[tree] ${cls} root 节点不应带互斥组`);
+      if (n.req !== undefined) {
+        if (!Array.isArray(n.req)) errors.push(`[tree] ${cls}.${n.id} 的 req 须为数组`);
+        else n.req.forEach(r => {
+          if (!nset.has(r)) errors.push(`[tree] ${cls}.${n.id} 的 req 指向不存在节点: ${r}`);
+          if (r === n.id) errors.push(`[tree] ${cls}.${n.id} 的 req 自引用`);
+          if (r === 'root') errors.push(`[tree] ${cls}.${n.id} 的 req 不应写 root（起点默认激活）`);
+        });
+      }
+    });
+    const adj = new Map([...nset.keys()].map(id => [id, new Set()]));
     (t.edges || []).forEach(e => {
       if (!Array.isArray(e) || e.length !== 2) { errors.push(`[tree] ${cls} 边格式错误: ${JSON.stringify(e)}`); return; }
       if (!nset.has(e[0]) || !nset.has(e[1])) errors.push(`[tree] ${cls} 边指向不存在节点: ${e.join('→')}`);
-      if (e[0] === e[1]) errors.push(`[tree] ${cls} 自环边: ${e[0]}`);
+      else if (e[0] === e[1]) errors.push(`[tree] ${cls} 自环边: ${e[0]}`);
+      else { adj.get(e[0]).add(e[1]); adj.get(e[1]).add(e[0]); }
     });
+    if (nset.has('root')) {
+      const vis = new Set(['root']), q = ['root'];
+      while (q.length) { const x = q.shift(); adj.get(x).forEach(y => { if (!vis.has(y)) { vis.add(y); q.push(y); } }); }
+      nset.forEach((n, id) => { if (!vis.has(id)) errors.push(`[tree] ${cls}.${id} 与起点不连通: ${n.name || id}`); });
+    }
   });
 
   (db.builds || []).forEach(b => {
@@ -394,32 +423,49 @@ window.validateDB = function (db) {
 
     const t = TREES[b.class];
     const setup = b.setup || {};
-    const SETUP_TYPES = { keystone: 'keystone', ability: 'ability', blitz: 'blitz', aura: 'aura' };
-    if (t) {
-      const nmap = new Map(t.nodes.map(n => [n.id, n]));
-      const picked = Array.isArray(b.picked) ? b.picked : [];
-      if (!picked.length) errors.push(`[build] ${b.id} 所属职业已有树，必须填 picked`);
-      picked.forEach(id => {
-        const n = nmap.get(id);
-        if (!n) errors.push(`[build] ${b.id} picked 节点不在树中: ${id}`);
-        else if (n.verified === false) errors.push(`[build] ${b.id} picked 节点未核实（verified:false）: ${id}`);
+    const SETUP_OK = {
+      keystone: n => n.type === 'keystone',
+      ability: n => n.type === 'ability' || n.type === 'act',
+      blitz: n => n.type === 'blitz' || n.type === 'act',
+      aura: n => n.type === 'aura' || n.type === 'act' || n.type === 'root'
+    };
+    if (!t) { errors.push(`[build] ${b.id} 所属职业 ${b.class} 缺少天赋树数据`); return; }
+    const nmap = new Map(t.nodes.map(n => [n.id, n]));
+    const picked = Array.isArray(b.picked) ? b.picked : [];
+    if (!picked.length) errors.push(`[build] ${b.id} 所属职业已有树，必须填 picked`);
+    picked.forEach(id => {
+      const n = nmap.get(id);
+      if (!n) errors.push(`[build] ${b.id} picked 节点不在树中: ${id}`);
+      else if (n.verified === false) errors.push(`[build] ${b.id} picked 节点未核实（verified:false）: ${id}`);
+      else if (n.type === 'root') errors.push(`[build] ${b.id} picked 不应包含 root（起点默认激活）`);
+    });
+    if (new Set(picked).size !== picked.length) errors.push(`[build] ${b.id} picked 有重复节点`);
+    if (picked.length !== sum) errors.push(`[build] ${b.id} 点数与已选节点不一致: picked ${picked.length} ≠ spent 合计 ${sum}`);
+    // setup：必须在 picked 或为 root，且类型对应
+    Object.keys(SETUP_OK).forEach(k => {
+      const id = setup[k];
+      const n = nmap.get(id);
+      if (!n) { errors.push(`[build] ${b.id} setup.${k} 不是树内节点 id: ${id}`); return; }
+      if (!SETUP_OK[k](n)) errors.push(`[build] ${b.id} setup.${k} 节点类型不符: ${id} 是 ${n.type}`);
+      if (id !== 'root' && !picked.includes(id)) errors.push(`[build] ${b.id} setup.${k} 不在 picked 内: ${id}`);
+    });
+    // picked 合法性（与模拟器同规则）：root 连通、req 前置齐全、互斥组不超限
+    if (!errors.some(e => e.startsWith(`[build] ${b.id} picked`) || e.startsWith(`[build] ${b.id} 点数与已选`))) {
+      const pset = new Set(picked);
+      const adj = new Map([...nmap.keys()].map(id => [id, new Set()]));
+      (t.edges || []).forEach(([a, c]) => { if (adj.has(a) && adj.has(c)) { adj.get(a).add(c); adj.get(c).add(a); } });
+      const vis = new Set(['root']), q = ['root'];
+      while (q.length) { const x = q.shift(); adj.get(x).forEach(y => { if (pset.has(y) && !vis.has(y)) { vis.add(y); q.push(y); } }); }
+      pset.forEach(id => { if (!vis.has(id)) errors.push(`[build] ${b.id} picked 与起点不连通: ${id}`); });
+      const gc = {};
+      pset.forEach(id => {
+        const n = nmap.get(id); if (!n) return;
+        (n.req || []).forEach(r => { if (!pset.has(r)) errors.push(`[build] ${b.id} picked 缺少前置 ${r}（${id} 依赖）`); });
+        if (n.eg) { gc[n.eg] = (gc[n.eg] || 0) + 1; if (gc[n.eg] > (t.groups[n.eg] || 1)) errors.push(`[build] ${b.id} picked 互斥组 ${n.eg} 超限: ${gc[n.eg]} > ${t.groups[n.eg] || 1}`); }
       });
-      if (new Set(picked).size !== picked.length) errors.push(`[build] ${b.id} picked 有重复节点`);
-      if (picked.length !== sum) errors.push(`[build] ${b.id} 点数与已选节点不一致: picked ${picked.length} ≠ spent 合计 ${sum}`);
-      Object.keys(SETUP_TYPES).forEach(k => {
-        const id = setup[k];
-        const n = nmap.get(id);
-        if (!n) { errors.push(`[build] ${b.id} setup.${k} 不是树内节点 id: ${id}`); return; }
-        if (n.type !== SETUP_TYPES[k]) errors.push(`[build] ${b.id} setup.${k} 节点类型不符: ${id} 是 ${n.type}`);
-        if (!picked.includes(id)) errors.push(`[build] ${b.id} setup.${k} 不在 picked 内: ${id}`);
-      });
-    } else {
-      warns.push(`[build] ${b.id} 所属职业 ${b.class} 尚无树数据（M1 允许，v1.22 补齐）`);
-      if (Array.isArray(b.picked) && b.picked.length) errors.push(`[build] ${b.id} 无树职业不应填 picked`);
-      Object.keys(SETUP_TYPES).forEach(k => { if (!setup[k] || typeof setup[k] !== 'string') errors.push(`[build] ${b.id} 无树职业的 setup.${k} 须为非空文字`); });
     }
   });
-  (db.classes || []).forEach(k => { if (!TREES[k.id]) warns.push(`[tree] 职业 ${k.id} 尚未绘制天赋树（M1 允许，v1.22 补齐）`); });
+  (db.classes || []).forEach(k => { if (!TREES[k.id]) errors.push(`[tree] 职业 ${k.id} 缺少天赋树`); });
 
   const treeNodes = Object.values(TREES).reduce((n, t) => n + (t.nodes || []).length, 0);
   console.log(`%c${errors.length ? '❌ 数据校验未通过' : '✅ 数据校验通过'}  人物 ${db.characters.length} / 版本 ${db.updates.length} / 任务 ${db.missions.length} / 势力 ${db.factions.length} / 区域 ${db.zones.length} / 词条 ${db.codex.length} / 职业 ${(db.classes || []).length} / 出身 ${(db.origins || []).length} / 场景 ${(db.scenes || []).length} / 台词 ${(window.LINES || []).length} / 箴言 ${Q.length} / 武器 ${(db.weapons || []).length} / 构筑 ${(db.builds || []).length} / 树 ${Object.keys(TREES).length}（节点 ${treeNodes}）`, 'font-weight:600');
