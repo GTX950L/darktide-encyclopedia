@@ -152,9 +152,10 @@ window.FIELD_DOCS = {
       patch: '树也随补丁冻结；必须出现在 updates.js 的补丁集合里',
       maxPoints: '点数上限（30）；与卡片 points.total 一致',
       nodes: '[{ id, name, en, type, x, y, eg?, req?, verified, desc }]；type ∈ root | minor | notable | ability | blitz | aura | keystone | act；x/y 为社区 1.14 树源坐标（连续值，不得重叠）；root 节点 id 固定为 root，有且仅有一个',
-      eg: '互斥组 id（可选）：须在树级 groups 内；每组上限见 groups[eg]',
+      eg: '互斥组 id（可选）：须在树级 groups 内；每组上限见 groups[eg]；每个声明的组须关联 ≥2 个节点，上限 ≤ 组内节点数',
       req: '全部前置节点 id（可选，数组）：加点时必须已全部选中',
       desc: '节点机制摘要（悬停详解与模拟器面板用）：verified 节点必填、≤180 字；中文编译自社区 1.14 树数据，来源记在树级 descSrc，待对照游戏内中文与界面校核',
+      name: '节点中文名：同一棵树内不得重名（避免 picked / 搜索指认不清）；en 为节点英文名，verified 节点必填（英文界面标签用）',
       descSrc: '树级字段：节点名 / 机制摘要 / 坐标 / 连线的来源与核对状态',
       groups: '{ 互斥组id: 上限 }，如 { combat: 1, keystone: 1, acts_of_faith: 2 }',
       verified: '节点名与类型已核；verified:false 只画「待核」占位、不显示名称，且不得被 picked 引用',
@@ -340,7 +341,7 @@ window.validateDB = function (db) {
     if (!t.descSrc) errors.push(`[tree] ${cls} 缺少 descSrc（节点名 / 摘要来源说明）`);
     if (!t.groups || typeof t.groups !== 'object') errors.push(`[tree] ${cls} 缺少 groups（互斥组上限表）`);
     Object.entries(t.groups || {}).forEach(([g, m]) => { if (!(Number.isInteger(m) && m > 0)) errors.push(`[tree] ${cls} 的 groups.${g} 上限非正整数: ${m}`); });
-    const nset = new Map(), rc = new Set();
+    const nset = new Map(), rc = new Set(), nameOwner = new Map(), egCount = {};
     let roots = 0;
     (t.nodes || []).forEach(n => {
       if (!n.id || !n.type) errors.push(`[tree] ${cls} 节点缺少 id/type: ${n && n.id ? n.id : '?'}`);
@@ -353,14 +354,25 @@ window.validateDB = function (db) {
       const key = Math.round(n.x * 1000) + ',' + Math.round(n.y * 1000);
       if (rc.has(key)) errors.push(`[tree] ${cls} 坐标重叠 (x${n.x},y${n.y}): ${n.id}`);
       rc.add(key);
-      if (n.eg && !(n.eg in (t.groups || {}))) errors.push(`[tree] ${cls}.${n.id} 的 eg 不在 groups: ${n.eg}`);
+      if (n.eg) {
+        egCount[n.eg] = (egCount[n.eg] || 0) + 1;
+        if (!(n.eg in (t.groups || {}))) errors.push(`[tree] ${cls}.${n.id} 的 eg 不在 groups: ${n.eg}`);
+      }
       if (n.verified !== false) {
         if (!n.name) errors.push(`[tree] ${cls}.${n.id} 缺少 name（verified 节点必须有名称）`);
+        else if (nameOwner.has(n.name)) errors.push(`[tree] ${cls} 节点名重复: ${n.name}（${nameOwner.get(n.name)} / ${n.id}）`);
+        else nameOwner.set(n.name, n.id);
+        if (!n.en) errors.push(`[tree] ${cls}.${n.id} 缺少 en（节点英文名，英文界面标签用）`);
         if (!n.desc) errors.push(`[tree] ${cls}.${n.id} 缺少 desc（节点机制摘要，悬停详解用）`);
         else if (String(n.desc).length > 180) errors.push(`[tree] ${cls}.${n.id} 的 desc 超过 180 字`);
       }
     });
     if (roots !== 1) errors.push(`[tree] ${cls} 必须有且仅有一个 root 节点（当前 ${roots}）`);
+    Object.keys(t.groups || {}).forEach(g => {
+      const c = egCount[g] || 0;
+      if (c < 2) errors.push(`[tree] ${cls} 的互斥组 ${g} 只关联 ${c} 个节点（应 ≥ 2）`);
+      if (c && Number.isInteger(t.groups[g]) && t.groups[g] > c) errors.push(`[tree] ${cls} 的互斥组 ${g} 上限 ${t.groups[g]} 大于组内节点数 ${c}`);
+    });
     (t.nodes || []).forEach(n => {
       if (n.type === 'root' && n.eg) errors.push(`[tree] ${cls} root 节点不应带互斥组`);
       if (n.req !== undefined) {

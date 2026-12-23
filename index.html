@@ -625,6 +625,41 @@ code{color:#7a1810;background:#efe6cf}
   .about th,.about td{padding:6px 8px}
   .about table{font-size:12.5px}
 }
+/* ===== v1.31 天赋树系统优化：锁因 / 撤销重做 / 缩放 / 本次取消标记 ===== */
+.treebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.treebar button{font-size:12px;border:1px solid #d5c8a8;border-radius:6px;padding:3px 9px;background:#f8f4e6;color:#6b1d14;line-height:1.5}
+.treebar button:hover{background:#f0e8d3;border-color:#c2ad80}
+.treebar button.on{background:#e8dfc6;border-color:#c2ad80;font-weight:500}
+.treebar button[disabled]{opacity:.45;cursor:default}
+.zoomctl{display:inline-flex;align-items:stretch;border:1px solid #d5c8a8;border-radius:6px;overflow:hidden;background:#f8f4e6;margin-left:auto}
+.zoomctl button{border:0;border-radius:0;background:transparent;min-width:28px;padding:3px 8px}
+.zoomctl button + button{border-left:1px solid #dcd1b4}
+.zoomctl button.zoomval{min-width:46px;font-variant-numeric:tabular-nums;font-size:11.5px;color:#443b2d}
+.zoomctl button:hover{background:#f0e8d3}
+.zoomctl button[disabled]{opacity:.4;cursor:default}
+.zoomctl button[disabled]:hover{background:transparent}
+.treesvg .tnode.avail rect,.treesvg .tnode.avail polygon{stroke:#a8842c;stroke-dasharray:3 2.5;stroke-width:1.6}
+.treesvg .tnode.removed rect,.treesvg .tnode.removed polygon{stroke:#a3261c;stroke-dasharray:4 2.5;stroke-width:2}
+.sw.add{background:#eaf0de;border:1px solid #2e6b3a}
+.sw.del{background:#f3e1dd;border:1px solid #a3261c}
+.sw.avl{background:#f8f3e5;border:1px dashed #a8842c}
+.node-tip .nt-rules div{margin:1px 0}
+.node-tip .nt-state.del{color:#8c1c13;background:#f3e1dd;border:1px solid #d9b8b2}
+.nodeinfo .nirule{font-size:11.5px;color:#6f5618;background:#f7efd8;border:1px solid #dfcfa6;border-radius:4px;padding:2px 6px;margin:4px 0;line-height:1.55}
+[data-theme="dark"] .treesvg .tnode.avail rect,[data-theme="dark"] .treesvg .tnode.avail polygon{stroke:#d9b45a}
+[data-theme="dark"] .treesvg .tnode.removed rect,[data-theme="dark"] .treesvg .tnode.removed polygon{stroke:#e07a6a}
+[data-theme="dark"] .treebar button,[data-theme="dark"] .zoomctl{background:#221d14;border-color:#463a24;color:#e6c67f}
+[data-theme="dark"] .treebar button.on{background:#2e2517;border-color:#7d6220}
+[data-theme="dark"] .zoomctl button + button{border-left-color:#463a24}
+[data-theme="dark"] .zoomctl button.zoomval{color:#cfc2a6}
+[data-theme="dark"] .treebar button:hover,[data-theme="dark"] .zoomctl button:hover{background:#2e2517}
+[data-theme="dark"] .node-tip .nt-state.del{background:#2e1b18;border-color:#5c3a33;color:#e2a195}
+[data-theme="dark"] .nodeinfo .nirule{background:#2b2414;border-color:#5c4a22;color:#d9b76a}
+@media (max-width:720px){
+  .treebar{gap:6px}
+  .zoomctl{margin-left:0}
+  .treebar button{padding:5px 10px}
+}
 </style>
 </head>
 <body>
@@ -635,7 +670,7 @@ code{color:#7a1810;background:#efe6cf}
     <div class="mark">DT</div>
     <div>
       <h1>暗潮百科</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.30</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.31</p>
     </div>
     <div class="head-tools">
       <div class="search" role="search">
@@ -807,7 +842,7 @@ code{color:#7a1810;background:#efe6cf}
   const state = {
     view:'chars', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
     corpusCat:'missions', corpusMission:'all', corpusWho:'all', corpusPage:0,
-    buildClass:'all', buildEnv:'all', buildRole:'all', buildOnly:false, buildNode:null, sim:null,
+    buildClass:'all', buildEnv:'all', buildRole:'all', buildOnly:false, buildNode:null, sim:null, treeZoom:1,
     wClass:'all', wSlot:'all', wFamily:'all', wHit:'Body',
     spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
     open:null
@@ -824,7 +859,7 @@ code{color:#7a1810;background:#efe6cf}
     else if(a==='z' && zmap[b]){ state.view='zones'; state.open={kind:'z', id:b}; }
     else if(a==='x' && xmap[b]){ state.view='codex'; state.open={kind:'x', id:b}; }
     else if(a==='j' && jmap[b]){ state.view='classes'; state.open={kind:'j', id:b}; }
-    else if(a==='b' && bmap[b]){ state.view='builds'; state.open={kind:'b', id:b}; state.buildNode=null; state.sim=null; }
+    else if(a==='b' && bmap[b]){ state.view='builds'; state.open={kind:'b', id:b}; state.buildNode=null; state.sim=null; state.treeZoom=1; }
     else if(a==='w' && window.WEAPON_LIBRARY && (window.WEAPON_LIBRARY.weapons||[]).some(w=>w.id===b)){ state.view='weapons'; state.open={kind:'w', id:b}; state.wHit='Body'; }
     else if(a==='o' && omap[b]){ state.view='player'; state.open={kind:'o', id:b}; }
     else if(a==='s' && smap[b]){ state.view='dialogue'; state.open={kind:'s', id:b}; }
@@ -846,8 +881,21 @@ code{color:#7a1810;background:#efe6cf}
     }
     return full ? full + ' ' + init : '';
   }
+  /* 构筑搜索补充：setup 与 picked 节点的中英文名（搜「战吼」「Focus Target」能命中用了它的构筑卡） */
+  function buildTreeText(b){
+    if(b._tt !== undefined) return b._tt;
+    const tr = (window.TREES || {})[b.class];
+    if(!tr || !Array.isArray(tr.nodes)) return (b._tt = '');
+    const nm = new Map(tr.nodes.map(n => [n.id, n]));
+    const ids = new Set([...(b.picked || [])]);
+    Object.values(b.setup || {}).forEach(id => ids.add(id));
+    const out = [];
+    ids.forEach(id => { const n = nm.get(id); if(n && n.type !== 'root'){ out.push(n.name || ''); if(n.en) out.push(n.en); } });
+    return (b._tt = out.join(' '));
+  }
   [].concat(DB.characters, DB.updates, DB.missions, DB.zones, DB.factions, DB.codex, DB.classes, DB.origins, DB.scenes, DB.weapons, DB.builds, (window.WEAPON_LIBRARY && window.WEAPON_LIBRARY.weapons) || []).forEach(o => {
-    o._py = pyOf([o.name, (o.aliases||[]).join(' '), o.brief||''].join(' '));
+    const extra = Array.isArray(o.picked) ? buildTreeText(o) : '';
+    o._py = pyOf([o.name, (o.aliases||[]).join(' '), o.brief||''].join(' ') + (extra ? ' ' + extra : ''));
   });
   function haystack(x){
     let s = [x.name, x.en, (x.aliases||[]).join(' '), (x.tags||[]).join(' '), x.brief,
@@ -864,6 +912,7 @@ code{color:#7a1810;background:#efe6cf}
       s += ' ' + wname(x.weapons && x.weapons.melee) + ' ' + wname(x.weapons && x.weapons.ranged);
       if(x.kit) s += ' ' + ['melee','ranged'].map(k => { const c = x.kit[k]; return c ? [wname(c.mark), (c.bless||[]).join(' '), (c.perk||[]).join(' ')].join(' ') : ''; }).join(' ');
       s += ' ' + Object.keys(x.setup||{}).map(k => x.setup[k]).join(' ');
+      if(Array.isArray(x.picked)) s += ' ' + buildTreeText(x);
       Object.keys(BUILD_ALIASES).forEach(k => { if(s.includes(BUILD_ALIASES[k])) s += ' ' + k; });
     }
     return s.toLowerCase();
@@ -1037,7 +1086,7 @@ code{color:#7a1810;background:#efe6cf}
       .concat(ROLES.map(r => `<button class="chip ${state.buildRole===r?'on':''}" data-brole="${esc(r)}">${esc(r)}<span class="cn">${nOf(b => b.role === r)}</span></button>`)).join('') + resetBtn;
     const intro = en
       ? `<div class="patchnote"><b>Builds</b> · Community-informed recommendations frozen to a patch snapshot. Currently Chinese-only; values are tied to the card's patch and may be marked “pending review” after a new patch.</div>`
-      : `<div class="patchnote"><b>构筑 = 建议层 · 补丁快照</b>：每张卡标明适用补丁与核对日期；数值只收进「数值速查」并逐条带来源；补丁前进即整卡标 <span class="stale-flag">待复核</span>。点开卡片进<b>1.14 完整树加点模拟器</b>（全 8 职业，共 27 张卡：每职业 3–4 套，含 <b>Havoc 40 专项</b>，全 8 职业各 1 套）：点节点加点 / 取消，按真实树规则校验（须与已选相连、前置齐全、互斥组限选、30 点上限）；悬停看节点机制详解；卡内「加点理由」逐条解释为什么这么点。</div>`;
+      : `<div class="patchnote"><b>构筑 = 建议层 · 补丁快照</b>：每张卡标明适用补丁与核对日期；数值只收进「数值速查」并逐条带来源；补丁前进即整卡标 <span class="stale-flag">待复核</span>。点开卡片进<b>1.14 完整树加点模拟器</b>（全 8 职业，共 27 张卡：每职业 3–4 套，含 <b>Havoc 40 专项</b>，全 8 职业各 1 套）：点节点加点 / 取消，按真实树规则校验（须与已选相连、前置齐全、互斥组限选、30 点上限）；可撤销 / 重做与缩放（适应宽度看全貌）；悬停看节点机制详解、不可加原因与互斥组同组节点；卡内「加点理由」逐条解释为什么这么点。</div>`;
     return `${intro}
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Class':'职业'}</span>${clsChips}</div>
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en?'Env':'环境'}</span>${envChips}</div>
@@ -1049,10 +1098,13 @@ code{color:#7a1810;background:#efe6cf}
 
   /* 自绘天赋树 + 加点模拟器（全 8 职业 1.14 完整树；data/trees.js 连续坐标 → 内联 SVG；不截图、不用社区图） */
   const TYPE_ZH = { root:'起点', minor:'过路', notable:'天赋', ability:'能力', blitz:'闪击', aura:'光环', keystone:'基石', act:'信仰之举' };
+  const TYPE_EN = { root:'Start', minor:'Minor', notable:'Notable', ability:'Ability', blitz:'Blitz', aura:'Aura', keystone:'Keystone', act:'Act of Faith' };
+  const typeLabel = t => LANG === 'en' ? (TYPE_EN[t] || t) : (TYPE_ZH[t] || t);
   const SIM_GROUP_ZH = { ability:'能力', blitz:'闪击', aura:'光环', keystone:'基石', act:'信仰之举' };
   const SVG_W = 92, SVG_H = 26, STEP_X = 116, STEP_Y = 52, PAD_L = 52, PAD_T = 46, PAD_B = 46;
+  const ZOOMS = [0.4, 0.5, 0.65, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
   function simOf(b){
-    if(!state.sim || state.sim.id !== b.id) state.sim = { id: b.id, set: new Set(b.picked || []), msg: '' };
+    if(!state.sim || state.sim.id !== b.id) state.sim = { id: b.id, set: new Set(b.picked || []), msg: '', undo: [], redo: [] };
     return state.sim;
   }
   function simDiff(b, set){
@@ -1061,59 +1113,129 @@ code{color:#7a1810;background:#efe6cf}
     const removed = [...orig].filter(id => !set.has(id));
     return { added, removed, dirty: added.length + removed.length > 0 };
   }
+  function simRecord(s, prev){
+    s.undo.push([...prev]);
+    if(s.undo.length > 40) s.undo.shift();
+    s.redo = [];
+  }
+  function simUndo(b){
+    const s = simOf(b);
+    if(!s.undo.length) return;
+    s.redo.push([...s.set]);
+    s.set = new Set(s.undo.pop());
+    s.msg = '';
+  }
+  function simRedo(b){
+    const s = simOf(b);
+    if(!s.redo.length) return;
+    s.undo.push([...s.set]);
+    s.set = new Set(s.redo.pop());
+    s.msg = '';
+  }
   function treeAdj(t){
     const adj = new Map(t.nodes.map(n => [n.id, new Set()]));
     (t.edges || []).forEach(([a, b]) => { if(adj.has(a) && adj.has(b)){ adj.get(a).add(b); adj.get(b).add(a); } });
     return adj;
   }
-  function simGroupLabel(n){
-    if(SIM_GROUP_ZH[n.type]) return SIM_GROUP_ZH[n.type];
-    return '同类强化';
+  function simCtx(t){
+    return { nm: new Map(t.nodes.map(n => [n.id, n])), adj: treeAdj(t) };
   }
-  function simBroken(t, set, adj){
-    const nm = new Map(t.nodes.map(n => [n.id, n]));
+  function simGroupLabel(n){
+    if(SIM_GROUP_ZH[n.type]) return typeLabel(n.type);
+    return L('同类强化','Stat group');
+  }
+  /* 加点规则唯一来源：能否加这个节点 / 为什么不能（点击提示、浮层与节点面板共用） */
+  function simAddCheck(b, t, set, nid, ctx){
+    ctx = ctx || simCtx(t);
+    const { nm, adj } = ctx;
+    const n = nm.get(nid);
+    if(!n) return { ok:false, reason:L('节点不存在','Unknown node') };
+    if(n.type === 'root') return { ok:false, reason:L('起点默认激活，不占点数','Start is always active') };
+    const total = (b.points || {}).total || 0;
+    if(set.size >= total) return { ok:false, reason:L(`点数已用完（${set.size} / ${total}），先取消一个节点再加点`, `Points full (${set.size} / ${total}); remove a node first`) };
+    const active = new Set([...set, 'root']);
+    const nbs = adj.get(nid) || new Set();
+    if(![...nbs].some(x => active.has(x))) return { ok:false, reason:L('须与已选节点相邻（沿连线加点）','must neighbor a picked node') };
+    const missing = (n.req || []).filter(r => r !== 'root' && !set.has(r));
+    if(missing.length) return { ok:false, reason:L(`需先点前置：${missing.map(r => (nm.get(r) || {}).name || r).join('、')}`, `requires first: ${missing.map(r => (nm.get(r) || {}).en || r).join(', ')}`) };
+    if(n.eg){
+      const max = ((t.groups || {})[n.eg]) || 1;
+      const activeIn = [...set].map(id => nm.get(id)).filter(x => x && x.eg === n.eg);
+      if(activeIn.length >= max) return { ok:false, reason:L(`${simGroupLabel(n)}最多选 ${max} 个（已选：${activeIn.map(x => x.name).join('、')}），先取消再换`, `${simGroupLabel(n)}: only ${max} allowed (picked: ${activeIn.map(x => x.en || x.name).join(', ')})`) };
+    }
+    return { ok:true, reason:'' };
+  }
+  /* 取消某节点会被哪些下游节点拦住（断连或缺前置） */
+  function simRemovalBlocked(t, set, nid, ctx){
+    ctx = ctx || simCtx(t);
+    const { nm, adj } = ctx;
+    const next = new Set(set); next.delete(nid);
     const vis = new Set(['root']), q = ['root'];
-    while(q.length){ const x = q.shift(); (adj.get(x) || new Set()).forEach(y => { if(set.has(y) && !vis.has(y)){ vis.add(y); q.push(y); } }); }
+    while(q.length){ const x = q.shift(); (adj.get(x) || new Set()).forEach(y => { if(next.has(y) && !vis.has(y)){ vis.add(y); q.push(y); } }); }
     const bad = [];
-    set.forEach(id => {
+    next.forEach(id => {
       const n = nm.get(id); if(!n) return;
-      const missReq = (n.req || []).some(r => r !== 'root' && !set.has(r));
+      const missReq = (n.req || []).some(r => r !== 'root' && !next.has(r));
       if(!vis.has(id) || missReq) bad.push(n);
     });
     return bad;
   }
   function simToggle(b, t, nid){
     const s = simOf(b);
-    const nm = new Map(t.nodes.map(n => [n.id, n]));
-    const n = nm.get(nid);
+    const n = nodeOf(t, nid);
     if(!n) return;
-    if(n.type === 'root'){ s.msg = '起点默认激活、不占点数，无需加点或取消。'; return; }
-    const adj = treeAdj(t);
+    if(n.type === 'root'){ s.msg = L('起点默认激活、不占点数，无需加点或取消。','Start is always active and free.'); return; }
+    const ctx = simCtx(t);
     if(s.set.has(nid)){
-      const next = new Set(s.set); next.delete(nid);
-      const bad = simBroken(t, next, adj);
+      const bad = simRemovalBlocked(t, s.set, nid, ctx);
       if(bad.length){
         s.msg = `无法取消「${n.name}」：${bad.slice(0,3).map(x => `「${x.name}」`).join('、')}${bad.length > 3 ? ` 等 ${bad.length} 个节点` : ''}仍依赖它（先取消这些下游节点）。`;
         return;
       }
-      s.set = next; s.msg = ''; return;
+      const prev = new Set(s.set); s.set.delete(nid); simRecord(s, prev); s.msg = ''; return;
     }
+    const chk = simAddCheck(b, t, s.set, nid, ctx);
+    if(!chk.ok){ s.msg = `「${n.name}」${chk.reason}${/[。.]$/.test(chk.reason) ? '' : '。'}`; return; }
+    const prev = new Set(s.set); s.set.add(nid); simRecord(s, prev); s.msg = '';
+  }
+  function simAvail(b, t, set, ctx){
     const total = (b.points || {}).total || 0;
-    if(s.set.size >= total){ s.msg = `点数已用完（${s.set.size} / ${total}），先取消一个节点再加点。`; return; }
-    const active = new Set([...s.set, 'root']);
-    const nbs = adj.get(nid) || new Set();
-    if(![...nbs].some(x => active.has(x))){ s.msg = `「${n.name}」必须与已点亮节点相邻（沿连线加点）。`; return; }
-    const missing = (n.req || []).filter(r => r !== 'root' && !s.set.has(r));
-    if(missing.length){ s.msg = `「${n.name}」需要先点：${missing.map(r => `「${(nm.get(r) || {}).name || r}」`).join('、')}。`; return; }
-    if(n.eg){
-      const max = ((t.groups || {})[n.eg]) || 1;
-      const activeIn = [...s.set].map(id => nm.get(id)).filter(x => x && x.eg === n.eg);
-      if(activeIn.length >= max){
-        s.msg = `${simGroupLabel(n)}最多选 ${max} 个（已选：${activeIn.map(x => x.name).join('、')}），先取消再换。`;
-        return;
-      }
+    const out = new Set();
+    if(set.size >= total) return out;
+    t.nodes.forEach(n => {
+      if(n.type === 'root' || set.has(n.id)) return;
+      if(simAddCheck(b, t, set, n.id, ctx).ok) out.add(n.id);
+    });
+    return out;
+  }
+  /* 节点规则说明（前置 / 互斥组同组节点与当前已选 / 可加、可取消或不可加原因） */
+  function simRuleText(b, t, n, s, orig){
+    const out = [];
+    if(n.type === 'root'){ out.push(L('起点：默认激活，不占点数，沿连线向外加点','Start: always active, free; build outward along links')); return out; }
+    const ctx = simCtx(t);
+    const en = LANG === 'en';
+    const nmOf = x => en ? (x.en || x.name) : x.name;
+    if((n.req || []).length){
+      out.push(L(`前置：${n.req.map(r => (ctx.nm.get(r) || {}).name || r).join('、')}`,
+        `Requires: ${n.req.map(r => (ctx.nm.get(r) || {}).en || r).join(', ')}`));
     }
-    s.set.add(nid); s.msg = '';
+    if(n.eg){
+      const peers = t.nodes.filter(x => x.eg === n.eg);
+      const max = ((t.groups || {})[n.eg]) || 1;
+      const cur = [...s.set].map(id => ctx.nm.get(id)).filter(x => x && x.eg === n.eg);
+      out.push(L(`互斥组 · ${simGroupLabel(n)}（限 ${max}）：${peers.map(nmOf).join(' / ')}${cur.length ? `；当前已选：${cur.map(nmOf).join('、')}` : ''}`,
+        `Exclusive · ${simGroupLabel(n)} (max ${max}): ${peers.map(nmOf).join(' / ')}${cur.length ? `; picked: ${cur.map(nmOf).join(', ')}` : ''}`));
+    }
+    if(s.set.has(n.id)){
+      const bad = simRemovalBlocked(t, s.set, n.id, ctx);
+      if(bad.length) out.push(L(`取消前须先取消：${bad.slice(0,3).map(nmOf).join('、')}${bad.length > 3 ? ` 等 ${bad.length} 个` : ''}`,
+        `Remove first: ${bad.slice(0,3).map(nmOf).join(', ')}${bad.length > 3 ? ` +${bad.length - 3}` : ''}`));
+      else out.push(L('可取消（点击移除）','Can remove (click)'));
+    } else {
+      const chk = simAddCheck(b, t, s.set, n.id, ctx);
+      out.push(chk.ok ? L('可加点（点击加入）','Can add (click)') : L(`当前不可加：${chk.reason}`, `Locked: ${chk.reason}`));
+    }
+    return out;
   }
   function mechOfNode(b, n){
     return (b.mechanics || []).filter(m => m.k === n.name || (n.en && m.k === n.en) || m.k.indexOf(n.name) >= 0);
@@ -1143,17 +1265,29 @@ code{color:#7a1810;background:#efe6cf}
     for(const ch of String(label)) w += /[\u2e80-\u9fff]/.test(ch) ? 1 : 0.56;
     return Math.max(8.5, Math.min(11, maxW / Math.max(1, w)));
   }
+  /* 图内显示名：过路节点省掉「（过路）」后缀（类型已在浮层 / 图例标明），「（过路二）」压成「·2」以免长标签溢出节点框 */
+  function nodeShortName(n){
+    if(n.type !== 'minor') return n.name || '';
+    return String(n.name || '').replace(/（过路二）$/, '·2').replace(/（过路）$/, '');
+  }
+  function zoomNeighbor(z, dir){
+    if(dir > 0){ for(const v of ZOOMS){ if(v > z + 0.001) return v; } return null; }
+    for(let i = ZOOMS.length - 1; i >= 0; i--){ if(ZOOMS[i] < z - 0.001) return ZOOMS[i]; }
+    return null;
+  }
   function treeSvg(t, picked, opt){
     opt = opt || {};
     const only = !!opt.only;
     const m = svgMetrics(t);
+    const z = opt.zoom || 1;
     const nm = new Map(t.nodes.map(n => [n.id, n]));
     const pk = new Set(picked || []);
     const active = new Set([...pk, 'root']);
     const orig = opt.orig || null;
+    const avail = opt.avail || null;
     const b = opt.buildId && bmap[opt.buildId];
     const cap = (b && b.points && b.points.total) || t.maxPoints || '—';
-    let s = `<svg class="treesvg${only?' only':''}" style="width:${m.W}px;height:${m.H}px" viewBox="0 0 ${m.W} ${m.H}" role="group" aria-label="${esc(L('1.14 完整天赋树（可点击加点）','Darktide 1.14 talent tree (interactive)'))}">`;
+    let s = `<svg class="treesvg${only?' only':''}" style="width:${Math.round(m.W*z)}px;height:${Math.round(m.H*z)}px" viewBox="0 0 ${m.W} ${m.H}" data-natw="${m.W}" data-nath="${m.H}" role="group" aria-label="${esc(L('1.14 完整天赋树（可点击加点）','Darktide 1.14 talent tree (interactive)'))}">`;
     s += `<text x="14" y="20" font-size="11" fill="var(--sub)">${esc(L('1.14 完整树 · 社区 1.14 树数据（坐标 / 连线待游戏内校核）','1.14 full tree · community 1.14 tree data'))}</text>`;
     s += `<text x="${m.W-14}" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--brand)">${esc(L('已选','Picked'))} ${pk.size} / ${esc(cap)} ${esc(L('点','pts'))}</text>`;
     // 连线
@@ -1169,11 +1303,13 @@ code{color:#7a1810;background:#efe6cf}
       const isRoot = n.type === 'root';
       const isP = isRoot || pk.has(n.id);
       const added = !isRoot && pk.has(n.id) && orig && !orig.has(n.id);
-      const rawLabel = LANG === 'en' && n.en && n.verified !== false ? n.en : (n.verified === false ? L('待核','TBD') : n.name);
+      const removed = !isRoot && !pk.has(n.id) && orig && orig.has(n.id);
+      const isAvail = !isRoot && !pk.has(n.id) && avail && avail.has(n.id);
+      const rawLabel = LANG === 'en' && n.en && n.verified !== false ? n.en : (n.verified === false ? L('待核','TBD') : nodeShortName(n));
       const label = LANG === 'en' && rawLabel.length > 17 ? rawLabel.slice(0, 16) + '…' : rawLabel;
       const fs = fitLabelFont(label, SVG_W - 10);
-      const tt = (isRoot ? L('起点','Start') : (TYPE_ZH[n.type] || n.type)) + ' · ' + (LANG === 'en' && n.en ? n.en : n.name) + (n.en && LANG !== 'en' ? ' · ' + n.en : '');
-      s += `<g class="tnode ${esc(n.type)}${isP?' picked':''}${isRoot?' root':''}${added?' added':''}${n.verified===false?' pending':''}" data-node="${esc(n.id)}" role="button" tabindex="0" aria-pressed="${isP?'true':'false'}" aria-label="${esc(tt)}">`;
+      const tt = (isRoot ? L('起点','Start') : typeLabel(n.type)) + ' · ' + (LANG === 'en' && n.en ? n.en : n.name) + (n.en && LANG !== 'en' ? ' · ' + n.en : '');
+      s += `<g class="tnode ${esc(n.type)}${isP?' picked':''}${isRoot?' root':''}${added?' added':''}${removed?' removed':''}${isAvail?' avail':''}${n.verified===false?' pending':''}" data-node="${esc(n.id)}" role="button" tabindex="0" aria-pressed="${isP?'true':'false'}" aria-label="${esc(tt)}">`;
       if(n.type === 'keystone'){
         const hw = 50, hh = 17;
         s += `<polygon points="${x-hw},${y} ${x-hw+11},${y-hh} ${x+hw-11},${y-hh} ${x+hw},${y} ${x+hw-11},${y+hh} ${x-hw+11},${y+hh}"/>`;
@@ -1183,8 +1319,9 @@ code{color:#7a1810;background:#efe6cf}
         const rx = (n.type === 'ability' || n.type === 'blitz' || n.type === 'aura' || n.type === 'act') ? 13 : 7;
         s += `<rect x="${x-SVG_W/2}" y="${y-SVG_H/2}" width="${SVG_W}" height="${SVG_H}" rx="${rx}"/>`;
       }
-      s += `<text x="${x}" y="${y+fs*0.36}" text-anchor="middle" font-size="${fs.toFixed(1)}">${esc(label)}</text>`;
+      s += `<text x="${x}" y="${y+fs*0.36}" text-anchor="middle" font-size="${fs.toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${esc(label)}</text>`;
       if(added) s += `<circle cx="${x+SVG_W/2-6}" cy="${y-SVG_H/2+2}" r="7" fill="#2e6b3a"/><text class="plusmark" x="${x+SVG_W/2-6}" y="${y-SVG_H/2+6.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#f8f3e5">+</text>`;
+      if(removed) s += `<circle cx="${x+SVG_W/2-6}" cy="${y-SVG_H/2+2}" r="7" fill="#a3261c"/><text class="minusmark" x="${x+SVG_W/2-6}" y="${y-SVG_H/2+6.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#f8f3e5">−</text>`;
       s += `</g>`;
     });
     if(state.buildNode){
@@ -1202,7 +1339,7 @@ code{color:#7a1810;background:#efe6cf}
     if(!t) return '';
     const id = state.buildNode;
     const n = id ? nodeOf(t, id) : null;
-    if(!n) return `<div class="nodeinfo">${L('悬停任意节点弹出详解；点击节点加点 / 再点取消。加点须沿连线与已选相邻，能力、闪击、光环、基石按互斥组限选。','Hover a node for details; click to add/remove. Nodes must connect to picked ones; exclusive groups are limited.')}</div>`;
+    if(!n) return `<div class="nodeinfo">${L('悬停任意节点弹出详解；点击节点加点 / 再点取消。金色虚线为当前可加节点；悬停可看前置、互斥组与不可加原因。','Hover a node for details; click to add/remove. Dashed gold nodes can be added now; hover for prerequisites, exclusive group and lock reasons.')}</div>`;
     const s = simOf(b);
     const orig = new Set(b.picked || []);
     const isRoot = n.type === 'root';
@@ -1210,14 +1347,16 @@ code{color:#7a1810;background:#efe6cf}
     const stateTag = isRoot
       ? `<span class="ok-flag">${L('起点 · 默认激活','Start · always on')}</span>`
       : picked
-        ? (orig.has(n.id) ? `<span class="ok-flag">${L('已选 · 推荐内','Picked · recommended')}</span>` : `<span class="ok-flag">${L('已选 · 本次加点','Picked · added')}</span>`)
-        : (orig.has(n.id) ? `<span class="stale-flag">${L('已取消','Removed')}</span>` : `<span class="tag">${L('未选','Not picked')}</span>`);
+        ? (orig.has(n.id) ? `<span class="ok-flag">${L('推荐内','In recommended')}</span>` : `<span class="ok-flag">${L('本次新增','Added')}</span>`)
+        : (orig.has(n.id) ? `<span class="stale-flag">${L('本次取消','Removed')}</span>` : `<span class="tag">${L('未选','Unpicked')}</span>`);
     const desc = n.desc ? `<div style="margin:3px 0 4px">${esc(n.desc)}</div>` : `<div style="color:var(--sub)">${L('该节点机制待核。','Pending verification.')}</div>`;
+    const rules = simRuleText(b, t, n, s, orig);
+    const ruleHtml = rules.length ? `<div class="nirule">${rules.map(esc).join(' · ')}</div>` : '';
     const ms = mechOfNode(b, n);
     const detail = ms.length
       ? ms.map(m => `<div><span class="mtag">${esc(m.tag)}</span>${esc(m.v)} <span style="color:var(--sub)">· ${esc(m.src)}</span></div>`).join('')
       : `<div style="color:var(--sub)">${L('该节点暂无独立的数值速查条目（机制摘要见上）。','No separate value entry for this node yet.')}</div>`;
-    return `<div class="nodeinfo"><span class="nk">${esc(TYPE_ZH[n.type]||n.type)}</span><b>${esc(n.name)}</b>${n.en?` <span style="color:var(--sub)">${esc(n.en)}</span>`:''} ${stateTag}${desc}${detail}</div>`;
+    return `<div class="nodeinfo"><span class="nk">${esc(typeLabel(n.type))}</span><b>${esc(n.name)}</b>${n.en?` <span style="color:var(--sub)">${esc(n.en)}</span>`:''} ${stateTag}${ruleHtml}${desc}${detail}</div>`;
   }
   function buildTreeHTML(b, t){
     const s = simOf(b);
@@ -1225,25 +1364,43 @@ code{color:#7a1810;background:#efe6cf}
     const d = simDiff(b, set);
     const total = (b.points || {}).total || 0;
     const left = Math.max(0, total - set.size);
+    const orig = new Set(b.picked || []);
+    const ctx = simCtx(t);
+    const avail = simAvail(b, t, set, ctx);
+    const zoom = state.treeZoom || 1;
+    const zOut = zoom <= ZOOMS[0] + 0.001, zIn = zoom >= ZOOMS[ZOOMS.length - 1] - 0.001;
     const pickedNodes = [...set].map(id => nodeOf(t, id)).filter(Boolean).sort((a, c) => (a.y - c.y) || (a.x - c.x));
-    const pathList = `<details class="tlist"><summary>${esc(L('已选节点清单（按层级顺序，可复制）','Selected nodes (text, by tier)'))}</summary><ol>${pickedNodes.map(n => `<li>${esc(n.name)}${n.en?` <span style="color:var(--sub);font-size:11.5px">${esc(n.en)}</span>`:''} <span style="color:var(--sub);font-size:11.5px">· ${esc(TYPE_ZH[n.type]||n.type)}</span></li>`).join('')}</ol></details>`;
-    const msg = s.msg ? `<div class="simmsg">${esc(s.msg)}</div>` : `<div class="simhint">${esc(L('1.14 完整树：点击加点（须与已选节点相邻；有前置或互斥组的按规则校验），再点取消（下游仍依赖时先取消下游）。悬停或键盘聚焦看该节点机制详解。树较宽，在图内左右拖动可看全貌。改动只作试算，不写回推荐。','Click to add (must neighbor a picked node; prerequisites & exclusive groups enforced); click again to remove. Hover or focus for details. Dry run only.'))}</div>`;
+    const pathList = `<details class="tlist"><summary>${esc(L('已选节点清单（按层级顺序，可复制）','Selected nodes (text, by tier)'))}</summary><ol>${pickedNodes.map(n => `<li>${esc(n.name)}${n.en?` <span style="color:var(--sub);font-size:11.5px">${esc(n.en)}</span>`:''} <span style="color:var(--sub);font-size:11.5px">· ${esc(typeLabel(n.type))}</span></li>`).join('')}</ol></details>`;
+    const msg = s.msg ? `<div class="simmsg">${esc(s.msg)}</div>` : `<div class="simhint">${esc(L('1.14 完整树：点击加点（须与已选节点相邻；有前置或互斥组的按规则校验），再点取消（下游仍依赖时先取消下游）。悬停或键盘聚焦看节点机制与解锁原因；金色虚线是可加节点，绿 + / 红 − 是本次新增 / 取消。可撤销 / 重做与缩放；树较宽，可「适应宽度」看全貌。改动只作试算，不写回推荐。','Click to add (must neighbor a picked node; prerequisites & exclusive groups enforced); click again to remove. Hover or focus for details and lock reasons; dashed gold nodes can be added, green + / red − mark this run’s additions / removals. Undo / redo and zoom available; use Fit width for an overview. Dry run only.'))}</div>`;
+    const legend = [
+      `<span><i class="sw pick"></i>${esc(L('已选节点','Picked'))}</span>`,
+      `<span><i class="sw plain"></i>${esc(L('未选 · 过路 / 天赋（粗字）','Unpicked · minor / notable'))}</span>`,
+      `<span><i class="sw pill"></i>${esc(L('未选 · 能力 / 闪击 / 光环 / 信仰之举（胶囊）','Unpicked · ability / blitz / aura / act'))}</span>`,
+      `<span><i class="sw key"></i>${esc(L('基石（六边形）','Keystone'))}</span>`,
+      `<span><i class="sw add"></i>${esc(L('本次新增（绿色 +）','Added (green +)'))}</span>`,
+      d.removed.length ? `<span><i class="sw del"></i>${esc(L('本次取消（红色 −）','Removed (red −)'))}</span>` : '',
+      avail.size ? `<span><i class="sw avl"></i>${esc(L('当前可加（金色虚线）','Available now (dashed gold)'))}</span>` : ''
+    ].filter(Boolean).join('');
     return `<div class="toolbar">
-        <button type="button" class="${state.buildOnly?'on':''}" data-btoggle="1">${esc(state.buildOnly ? L('显示全部节点','Show all nodes') : L('只看已选','Picked only'))}</button>
+        <button type="button" data-bundo="1"${s.undo.length?'':' disabled'} title="${esc(L('撤销上一步','Undo last change'))}">${esc(L('撤销','Undo'))}</button>
+        <button type="button" data-bredo="1"${s.redo.length?'':' disabled'} title="${esc(L('重做','Redo'))}">${esc(L('重做','Redo'))}</button>
         <button type="button" data-breset="1"${d.dirty?'':' disabled'}>${esc(L('还原推荐','Reset to recommended'))}</button>
         <button type="button" data-bclear="1"${set.size?'':' disabled'}>${esc(L('清空','Clear'))}</button>
         <span class="simstat">${esc(L('已选','Picked'))} <b>${set.size}</b> / ${esc(total)} ${esc(L('点','pts'))}${LANG==='en'?'':' · 剩余 '+left}</span>
         ${d.dirty ? `<span class="simdiff">${esc(L('较推荐','vs recommended'))} +${d.added.length} −${d.removed.length}</span>` : `<span class="simok">${esc(L('与推荐一致','Matches recommendation'))}</span>`}
       </div>
-      ${msg}
-      <div class="treescroll">${treeSvg(t, set, {only: state.buildOnly, buildId: b.id, orig: new Set(b.picked||[])})}</div>
-      <div class="legend">
-        <span><i class="sw pick"></i>${esc(L('已选节点','Picked'))}</span>
-        <span><i class="sw plain"></i>${esc(L('未选 · 过路 / 天赋（粗字）','Unpicked · minor / notable'))}</span>
-        <span><i class="sw pill"></i>${esc(L('未选 · 能力 / 闪击 / 光环 / 信仰之举（胶囊）','Unpicked · ability / blitz / aura / act'))}</span>
-        <span><i class="sw key"></i>${esc(L('基石（六边形）','Keystone'))}</span>
-        <span><i class="sw reg"></i>${esc(L('本次加点（绿色 +）','Added in this run (green +)'))}</span>
+      <div class="treebar">
+        <button type="button" class="${state.buildOnly?'on':''}" data-btoggle="1">${esc(state.buildOnly ? L('显示全部节点','Show all nodes') : L('只看已选','Picked only'))}</button>
+        <span class="zoomctl" role="group" aria-label="${esc(L('缩放','Zoom'))}">
+          <button type="button" data-bzoom="out"${zOut?' disabled':''} aria-label="${esc(L('缩小','Zoom out'))}" title="${esc(L('缩小','Zoom out'))}">−</button>
+          <button type="button" class="zoomval" data-bzoom="reset" title="${esc(L('重置为 100%','Reset to 100%'))}">${Math.round(zoom*100)}%</button>
+          <button type="button" data-bzoom="in"${zIn?' disabled':''} aria-label="${esc(L('放大','Zoom in'))}" title="${esc(L('放大','Zoom in'))}">+</button>
+          <button type="button" data-bzoom="fit" title="${esc(L('缩放到适应抽屉宽度（看全貌）','Scale to fit the drawer width (overview)'))}">${esc(L('适应宽度','Fit width'))}</button>
+        </span>
       </div>
+      ${msg}
+      <div class="treescroll">${treeSvg(t, set, {only: state.buildOnly, buildId: b.id, orig, zoom, avail})}</div>
+      <div class="legend">${legend}</div>
       ${nodeInfoHTML(b, t)}
       ${pathList}
       ${t.note ? `<p class="meta-line" style="margin:8px 0 0">${esc(L('树数据备注：','Tree note: '))}${esc(t.note)}</p>` : ''}
@@ -1278,19 +1435,15 @@ code{color:#7a1810;background:#efe6cf}
     const { b, t, n } = ctx, s = simOf(b), orig = new Set(b.picked || []);
     const isRoot = n.type === 'root';
     const picked = isRoot || s.set.has(n.id);
-    const stateCls = isRoot ? 'pick' : (picked ? (orig.has(n.id) ? 'pick' : 'new') : (orig.has(n.id) ? 'no' : 'no'));
-    const stateTxt = isRoot ? L('起点 · 默认激活','Start · always on') : (picked ? (orig.has(n.id) ? L('已选 · 推荐','Picked') : L('已选 · 新增','Added')) : (orig.has(n.id) ? L('已取消','Removed') : L('未选','Unpicked')));
+    const stateCls = isRoot ? 'pick' : (picked ? (orig.has(n.id) ? 'pick' : 'new') : (orig.has(n.id) ? 'del' : 'no'));
+    const stateTxt = isRoot ? L('起点 · 默认激活','Start · always on') : (picked ? (orig.has(n.id) ? L('推荐内','In recommended') : L('本次新增','Added')) : (orig.has(n.id) ? L('本次取消','Removed') : L('未选','Unpicked')));
     const ms = mechOfNode(b, n);
-    const nm = new Map(t.nodes.map(z => [z.id, z]));
-    const rules = [];
-    if((n.req || []).length) rules.push(`前置：${n.req.map(r => (nm.get(r) || {}).name || r).join('、')}`);
-    if(n.eg) rules.push(`${simGroupLabel(n)}互斥组（限 ${(t.groups || {})[n.eg] || 1} 个）`);
-    if(isRoot) rules.push('不占点数，沿连线向外加点');
+    const rules = simRuleText(b, t, n, s, orig);
     if(!tipEl){ tipEl = document.createElement('div'); tipEl.className = 'node-tip'; tipEl.setAttribute('role','tooltip'); document.body.appendChild(tipEl); }
-    tipEl.innerHTML = `<div class="nt-head"><span class="nt-type">${esc(TYPE_ZH[n.type]||n.type)}</span><span class="nt-name">${esc(LANG==='en' && n.en ? n.en : n.name)}</span><span class="nt-state ${stateCls}">${esc(stateTxt)}</span></div>
+    tipEl.innerHTML = `<div class="nt-head"><span class="nt-type">${esc(typeLabel(n.type))}</span><span class="nt-name">${esc(LANG==='en' && n.en ? n.en : n.name)}</span><span class="nt-state ${stateCls}">${esc(stateTxt)}</span></div>
       ${n.en && LANG !== 'en' ? `<div class="nt-en">${esc(n.en)}</div>` : ''}
       <div class="nt-desc">${esc(n.desc || L('该节点机制待核。','Pending verification.'))}</div>
-      ${rules.length ? `<div class="nt-rules">${esc(rules.join(' · '))}</div>` : ''}
+      ${rules.length ? `<div class="nt-rules">${rules.map(r => `<div>${esc(r)}</div>`).join('')}</div>` : ''}
       ${ms.length ? `<div class="nt-mech">${ms.map(m => `<div><span class="mtag">${esc(m.tag)}</span>${esc(m.v)} <span class="nt-src">· ${esc(m.src)}</span></div>`).join('')}</div>` : ''}
       <div class="nt-foot">${esc(LANG==='en' ? `Tier ${tierOf(t, n)} · ${isRoot ? 'free' : '1 point per node · click to ' + (picked ? 'remove' : 'add')}` : `第 ${tierOf(t, n)} 层 · ${isRoot ? '起点不占点' : '每节点 1 点 · 点击' + (picked ? '取消' : '加点')}`)}</div>`;
     tipEl.hidden = false;
@@ -1741,7 +1894,7 @@ code{color:#7a1810;background:#efe6cf}
       </div></div>
       <h2 id="sec-about">这是什么</h2>
       <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的非官方中文资料站：人物与剧情索引（范围限定在<b>亚托玛主星的莫比亚域</b>：哀星号上的审判庭战帮、莫比亚第六团与告诫会）、任务与区域、词条与机制数值、全量武器库、构筑推荐与天赋树加点模拟器、台词库与箴言。剧情不做整个 40K 宇宙的通用百科，机制、武器与职业则按现行版本全量收录。</p>
-      <p>条目以文字排版为主、不使用位图。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。<b>构筑栏的天赋树是唯一图形</b>：全 8 职业 1.14 完整树，由 <code>data/trees.js</code> 的坐标 / 连线 / 机制摘要现场生成内联 SVG（不截游戏界面、不用社区图片、无外链位图），已选路径高亮；<b>点节点可加点 / 取消</b>并按真实树规则（相邻、前置、互斥组、30 点）校验，<b>悬停或键盘聚焦节点弹出机制详解</b>（点节点也可在下方固定面板看）。节点中文名为暂译、坐标与连线取自社区 1.14 树数据，待对照游戏内校核。</p>
+      <p>条目以文字排版为主、不使用位图。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。<b>构筑栏的天赋树是唯一图形</b>：全 8 职业 1.14 完整树，由 <code>data/trees.js</code> 的坐标 / 连线 / 机制摘要现场生成内联 SVG（不截游戏界面、不用社区图片、无外链位图），已选路径高亮；<b>点节点可加点 / 取消</b>并按真实树规则（相邻、前置、互斥组、30 点）校验，<b>悬停或键盘聚焦节点弹出机制详解</b>（点节点也可在下方固定面板看）。模拟器支持 <b>撤销 / 重做</b>、<b>缩放（− / + / 重置 / 适应宽度）</b>，标出<b>本次取消（红 −）</b>与<b>当前可加节点（金色虚线）</b>，节点浮层与下方固定面板直接写明<b>当前不可加原因、互斥组同组节点与当前已选、取消前须先取消的下游</b>。节点中文名为暂译、坐标与连线取自社区 1.14 树数据，待对照游戏内校核。</p>
 
       <h2 id="sec-timeline">两条时间线，不要混用</h2>
       <table>
@@ -1766,7 +1919,7 @@ code{color:#7a1810;background:#efe6cf}
         <tr><th style="width:150px">项</th><th>口径</th></tr>
         <tr><td>数值规则</td><td>构筑 = 带补丁版本的推荐，不是跨版本事实：每张卡标明适用补丁 <code>patch</code> 与核对日期 <code>checked</code>；机制数值只进「数值速查」<code>mechanics</code> 并逐条带来源（游戏内描述 / 官方补丁优先），正文不复述数字。补丁前进即整卡标「待复核」（琥珀提示条，旧值不自动删）。</td></tr>
         <tr><td>过期检查</td><td>取版本表里最新补丁号做相等比对，不一致即待复核；<code>node scripts/build_freshness.js</code> 打出待复核清单（只作提醒，不阻断校验）。</td></tr>
-        <tr><td>天赋树</td><td><b>全 8 职业 1.14 完整树</b>存 <code>data/trees.js</code>（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点用源坐标 <code>x, y</code>（连续值），带 <code>eg</code>（互斥组）/ <code>req</code>（全部前置）/ <code>desc</code>（机制摘要）；由 <code>treeSvg</code> 现场画内联 SVG，并作为<b>加点模拟器</b>：<b>加点须与已点亮节点相邻（沿连线）、满足 <code>req</code> 全部前置、互斥组不超上限（能力 / 闪击 / 光环 / 基石各 1，修女信仰之举 2）、≤ 30 点；取消时若下游仍依赖（断开连通或缺前置）则拦截并列出节点</b>；<code>root</code> 起点默认激活、不占点。实时显示已选 / 总点数 / 剩余与「较推荐 +a −r」，本次新增描绿边加绿色 +，可「还原推荐」或「清空」。悬停（触屏走点击）/ 键盘聚焦弹出详解：类型、中英文名、层数、状态、机制摘要、互斥组 / 前置规则与匹配的 <code>mechanics</code> 条目；改动只作试算，不写回推荐。<code>picked</code> 须与模拟器同规则合法且数量等于点数合计；节点中文名（暂译）与摘要编译自社区 1.14 树数据（树级 <code>descSrc</code> 记来源，待游戏内校核）。</td></tr>
+        <tr><td>天赋树</td><td><b>全 8 职业 1.14 完整树</b>存 <code>data/trees.js</code>（696 节点 / 1223 条连线；老兵 77 / 狂信徒 83 / 灵能者 82 / 欧格林 87 / 仲裁官 87 / 巢都渣滓 80 / 护教军 98 / 见习修女 102），节点用源坐标 <code>x, y</code>（连续值），带 <code>eg</code>（互斥组）/ <code>req</code>（全部前置）/ <code>desc</code>（机制摘要）；由 <code>treeSvg</code> 现场画内联 SVG，并作为<b>加点模拟器</b>：<b>加点须与已点亮节点相邻（沿连线）、满足 <code>req</code> 全部前置、互斥组不超上限（能力 / 闪击 / 光环 / 基石各 1，修女信仰之举 2）、≤ 30 点；取消时若下游仍依赖（断开连通或缺前置）则拦截并列出节点</b>；<code>root</code> 起点默认激活、不占点。实时显示已选 / 总点数 / 剩余与「较推荐 +a −r」；本次新增绿边 + 角标、本次取消红边 − 角标、当前可加节点金色虚线；可<b>撤销 / 重做</b>（最多 40 步）、<b>还原推荐</b>、<b>清空</b>，可<b>缩放</b>（− / 100% / + / 适应宽度，20%–150%）。悬停（触屏走点击）/ 键盘聚焦弹出详解：类型、中英文名、层数、状态、机制摘要、前置、互斥组同组节点与当前已选、<b>当前不可加原因 / 取消前须先取消的下游</b>与匹配的 <code>mechanics</code> 条目；改动只作试算，不写回推荐。<code>picked</code> 须与模拟器同规则合法且数量等于点数合计；校验器另查节点名同树唯一、<code>en</code> 必填、每个互斥组关联 ≥2 节点且上限不超组内节点数；节点中文名（暂译）与摘要编译自社区 1.14 树数据（树级 <code>descSrc</code> 记来源，待游戏内校核）。</td></tr>
         <tr><td>加点理由</td><td>每张构筑卡含 <code>why</code>（≥3 条、每条 ≤110 字、合计 ≤520 字），在抽屉「加点理由（为什么这么点）」区块按「为什么点 / 为什么不选替代」逐条解释；每职业 3–4 套推荐（金级通用 + 2 套特化 + H40 专项），共 27 张卡（其中 <b>Havoc 40 专项 8 张、8 职业各 1 套</b>，带 <code>rank: "H40"</code> 与武器搭配），<code>picked</code> 均由模拟器同规则生成并校验。</td></tr>
         <tr><td>配装（kit）</td><td>每张构筑卡带结构化配装 <code>kit: { melee, ranged }</code>：每槽 <code>{ mark, bless[2], perk[2] }</code>。<code>mark</code> 取武器库型号 id（须在 <code>data/weapons.js</code> 词表 marks 内、槽位与职业相符），祝福名取该型号所在祝福池（<code>WEAPON_DETAILS.traits[traitsKey||root]</code>）的 <code>k</code>，专长名取对应槽位专长池（<code>perks[slot]</code>）的 <code>k</code>，各 2 条不重复；由 <code>validateBuildKits</code> 对照武器库与武器明细细表逐条校验。正文只写方向，数值仍进 <code>mechanics</code>。构筑抽屉「配装推荐」区块按槽位列型号（可点进 <code>#/w/&lt;mark&gt;</code> 武器抽屉）与祝福 / 专长；武器抽屉「用于构筑」回链列出装备该型号的构筑卡。词表 <code>data/weapons.js</code> 是构筑栏的单一命名来源，只收被构筑卡引用的武器（当前 22 把），<code>family</code> / <code>marks</code> / <code>classes</code> 与武器库对齐。</td></tr>
         <tr><td>社区参考</td><td>每卡至少 1 条 <code>refs</code>（站点 / 链接 / 作者 / 核对日期，域名白名单）；社区 tier 榜不收录。</td></tr>
@@ -1828,12 +1981,14 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.28</td><td><b>词条与敌人数值补全</b>：机制术语 16 条「怎么算」补公式与典型数值 + 24 条敌人各补「数值速查」段（SR / 基础削减 / 质量 / 四档阈值 / 出招覆盖 / 压制 / 盾牌）+ 修正踉跄 / 狂怒者 / 撕裂 / 变异体 / 盾卫 / 压制名单等口径冲突 + 英文覆盖 249/249、549 段</td><td>已完成</td></tr>
         <tr><td>v1.29</td><td><b>移动端窄屏修复</b>：关于页「口径」等表格被长串 <code>code</code>（如 <code>node scripts/build_freshness.js</code>）撑宽到约 384 px，320–390 px 视口下整页横向溢出；现窄屏表头允许换行、单元格与 <code>code</code> 允许断行并收紧内边距，320 / 360 / 390 / 768 / 1440 px 与中英文各视图均不再溢出</td><td>已完成</td></tr>
         <tr><td>v1.30</td><td><b>站名与定位更新</b>：站点更名「<b>暗潮百科</b> · 战锤 40K：暗潮中文资料站」（英文 Darktide Encyclopedia），去掉「特提恩人物与剧情」的旧限定；同步 <code>&lt;title&gt;</code> / OG 标签 / 页首 h1 / 副标题 / 动态标题 / 关于页「这是什么」中英 / README</td><td>已完成</td></tr>
-        <tr><td>v1.31</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.31</td><td><b>天赋树系统优化</b>：不可加原因 / 互斥组同组节点 / 取消依赖直显；本次取消红 −；撤销 / 重做；缩放与适应宽度；可加节点金色虚线；英文界面类型与规则；构筑搜索纳入节点名与拼音；过路节点图内标签压缩并修复字号覆盖（27 张卡 0 溢出）；校验器加节点名唯一 / en / 互斥组完整性</td><td>已完成</td></tr>
+        <tr><td>v1.32</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
       <h2 id="sec-changelog">变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.31</td><td><b>天赋树系统优化</b>（只改 <code>index.html</code>、<code>data/schema.js</code>、README）：节点浮层与 <code>nodeinfo</code> 直接写出前置 / 互斥组同组节点与当前已选 / 当前不可加原因 / 取消前须先取消的下游（<code>simAddCheck</code> 为唯一规则来源）；本次取消节点红边 + 红色 − 角标，当前可加节点金色虚线，图例随状态出现；模拟器加撤销 / 重做（40 步）与缩放（− / 100% / + / 适应宽度，20%–150%）；状态措辞统一为「推荐内 / 本次新增 / 本次取消 / 未选」；过路节点图内省「（过路）」后缀、「（过路二）」压成「·2」；修复 <code>.treesvg .tnode text</code> 固定 <code>font-size</code> 覆盖 <code>fitLabelFont</code> 内联字号的问题，长标签按可用宽度缩放，27 张卡逐卡复核 0 处溢出节点框；英文界面节点类型 / 规则 / 按钮同步；构筑搜索纳入 <code>setup</code> 与 <code>picked</code> 节点中英文名及拼音；校验器加节点名同树唯一、<code>en</code> 必填、每个互斥组关联 ≥2 节点且上限不超组内节点数；中英副标题、关于页口径 / 路线 / 变更记录 / <code>.updated</code> 与 README 同步到 v1.31</td></tr>
         <tr><td>v1.30</td><td>站名与定位更新：由「暗潮档案 · 特提恩人物与剧情」更名为「<b>暗潮百科</b> · 战锤 40K：暗潮中文资料站」——页首 h1、副标题、<code>&lt;title&gt;</code>、<code>og:site_name</code> / <code>og:title</code> / <code>og:description</code>、<code>meta description</code>、动态标题（<code>updateMeta</code> 兜底前缀由「档案 / Archive」改「百科 / Encyclopedia」）全站同步；关于页「这是什么」中英文段改写为全站定位（人物与剧情 + 任务与区域 + 词条与机制数值 + 全量武器库 + 构筑与天赋树模拟器 + 台词库与箴言），不再只写「人物与剧情索引」；英文站名 Darktide Archive → Darktide Encyclopedia；README 标题与简介同步；不改任何数据与交互</td></tr>
         <tr><td>v1.29</td><td>移动端窄屏修复：关于页表格第一列有固定 150 px 宽，第二列最长的不可断行内容是 <code>code</code>（<code>node scripts/build_freshness.js</code>）与长英文串，导致 320–390 px 视口下表格宽约 384 px、整页横向溢出约 10 px。样式补丁（<code>&lt;/style&gt;</code> 前 v1.29 块）：桌面端 <code>.about td</code> 允许 <code>overflow-wrap:break-word</code>、<code>code</code> 允许任意断行；≤720 px 时表头取消 <code>nowrap</code>、单元格允许任意断行、内边距与字号略收。仅改样式，数据与交互不变</td></tr>
         <tr><td>v1.28</td><td>词条与敌人数值补全（<code>data/codex.js</code> 与 <code>data/en/codex.js</code> 同步）：16 条机制术语「怎么算」重写，补入公式、通用表与典型数值——踉跄（SR 作除数、BSR 作减数、逆转计数、积累系数、已踉跄质量 ×90/75/50%）、冲击（×(1 + 威力) ×(1 + 冲击)）、踉跄池（约 50% 入池、Boss 无池）、眩晕（电击 DoT 8 秒 / 3 秒、8 点基础伤害、7 类甲修正、手雷 1.5 秒引信 · 8 m 半径 · 15 m 压制）、灵巧 / 弱点（武器库 132 把统计：弱点比 1.00–2.90、中位 1.49，暴击中位 1.57）、劈裂（有效劈裂公式 + 逐档质量表）、撕裂 / 脆弱（统一为脆弱 16 层 × 2.5% ≈ +40%、5 秒，与撕裂加法叠加）、压制（通用压制表 + 9 类可压制名单 + 收割者免疫 2.75–3.25 秒）、韧性（对韧倍率：近战 2× / 重锤兵 4× / 瘟疫欧格林 10×，远程 1× / 霰弹 3× / 狙击 10× / 收割者 0.5×）、护甲类型（补虚空盾规则）、推击（Push Cost、内圈 198° / 外圈 162° 角度体系、先锋 2 秒推两次开盾）、流血（0.5 秒一跳 / 16 层 / 单层 1.5 秒 / 16 层 175 的非线性曲线 / 6 类甲修正 / 穿透盾与虚空盾 / 层主口径）、闪避（约 1 秒回满、暂停体力回复、滑铲规则）、蓄力与重击（按蓄力时间最多 +30% 伤害与冲击、蓄力不被打断 +15% 减伤、重击移速惩罚 −100%）；24 条敌人各补第 5 段「数值速查」（SR / 基础削减 / 质量 / 轻中重爆阈值 / 出招覆盖 / 压制表 / 盾牌与虚空盾），并追加 <code>note</code> 口径；修正口径冲突与错误陈述：踉跄抗性由「乘」改为「除以」、狂怒者出招削减 51 / 71 改为 20 / 50（连招 50、近战弱点 25）、撕裂 8 层改为脆弱 16 层、变异体由「个别重击可打断」改为 SR 2000 基本免疫、盾卫由「爆炸破盾」改为盾无敌 + 爆炸 / DoT 绕过 + 正面 140°、腐朽先知改为明确不可被踉跄、纳垢之兽改为无积累池而靠背部弱点 −200、压制名单按拆包重写（狙击手 / 捕兽者 / 霰弹手 / 等离子枪手 / 喷火兵 / 毒气兵均不可压制；仅 9 类可压制）、连长去掉「爆炸可踉跄」并补上 Scab 连长续节数值；各条 <code>sources</code> 追加 kuli 指南与官方阴森协议补丁；英文覆盖 249/249、549 段 sections（新增 24 段「Numbers at a glance」）；关于页中英口径 / 路线 / 变更记录 / <code>.updated</code>、副标题与 README 同步</td></tr>
@@ -1878,7 +2033,7 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.30 · 站名与定位更新（站名改「暗潮百科 · 战锤 40K：暗潮中文资料站」）+ v1.29 · 移动端窄屏修复（关于页表格在 320–720 px 不再横向溢出）+ v1.28 · 词条与敌人数值补全（16 条机制术语「怎么算」补公式与数字 + 24 条敌人各补「数值速查」段 + 修正踉跄 / 狂怒者 / 撕裂 / 变异体 / 盾卫 / 压制名单等口径；英文覆盖 249/249、549 段 sections；数值为社区拆包口径、待校核）+ v1.27 · 机制术语与敌人机制资料（新增 17 条机制术语 + 24 条敌人各补 3 段机制 + 相关词条互链） + 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-22</p>
+      <p class="updated">v1.31 · 天赋树系统优化（不可加原因 / 互斥组同组节点 / 取消依赖直显 + 本次取消红 − + 当前可加虚线 + 撤销重做 + 缩放与适应宽度 + 节点名搜索与拼音索引 + 校验增强）+ v1.30 · 站名与定位更新（站名改「暗潮百科 · 战锤 40K：暗潮中文资料站」）+ v1.29 · 移动端窄屏修复（关于页表格在 320–720 px 不再横向溢出）+ v1.28 · 词条与敌人数值补全（16 条机制术语「怎么算」补公式与数字 + 24 条敌人各补「数值速查」段 + 修正踉跄 / 狂怒者 / 撕裂 / 变异体 / 盾卫 / 压制名单等口径；英文覆盖 249/249、549 段 sections；数值为社区拆包口径、待校核）+ v1.27 · 机制术语与敌人机制资料（新增 17 条机制术语 + 24 条敌人各补 3 段机制 + 相关词条互链） + 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-23</p>
     </div>`;
   }
 
@@ -2197,7 +2352,8 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.27</td><td>Mechanic terms &amp; enemy mechanics: codex 65→82 — a fourth category "Mechanics" (<code>category: 'mech'</code>, 17 entries: Stagger, Impact, Stagger Pool, Stun, Finesse, Cleave, Rending, Brittleness, Suppression, Weakspot, Toughness, Armour Types, Push, Bleed, Execution, Dodge, Charged &amp; Heavy Attacks), four sections each (what it is / how it is calculated / what modifiers use it / confusions and use); all 24 enemy entries gain three mechanic sections (stagger &amp; suppression, armour &amp; weakspots, how to fight it); optional <code>rel</code> cross-links rendered as "Related entries" in the drawer; English overlay synced (249/249, 525 sections); community-sourced figures marked pending in-game verification</td><td>Done</td></tr>
         <tr><td>v1.29</td><td>Mobile narrow-screen fix: the About page tables (fixed 150 px first column plus long unbreakable <code>code</code> tokens such as <code>node scripts/build_freshness.js</code>) were about 384 px wide and pushed the whole page ~10 px sideways at 320–390 px viewports. Style-only patch (v1.29 block before <code>&lt;/style&gt;</code>): cells wrap long words, <code>code</code> may break anywhere, and at ≤720 px table headers drop <code>nowrap</code> with slightly tighter padding and font size. No data or interaction changes; 320 / 360 / 390 / 768 / 1440 px in Chinese and English show no horizontal overflow</td><td>Done</td></tr>
         <tr><td>v1.30</td><td><b>Site name and positioning</b>: renamed to <b>暗潮百科 · 战锤 40K：暗潮中文资料站</b> (English: Darktide Encyclopedia), dropping the old "Tertien characters &amp; lore" limit; <code>&lt;title&gt;</code> / OG tags / header h1 / subtitle / dynamic title / About "What this is" (CN + EN) / README synced</td><td>Done</td></tr>
-        <tr><td>v1.31</td><td>Node Chinese names and mechanics checked one by one against the game</td><td>Planned</td></tr>
+        <tr><td>v1.31</td><td><b>Talent-tree system polish</b> (only <code>index.html</code>, <code>data/schema.js</code>, README): node tooltip and <code>nodeinfo</code> now state prerequisites, exclusive-group peers and current pick, why a node cannot be added, and which downstream nodes block removal (<code>simAddCheck</code> as single rule source); removed nodes get a red dashed edge and red − badge, addable nodes a dashed gold edge, legend adapts to state; simulator gains undo / redo (40 steps) and zoom (− / 100% / + / Fit width, 20%–150%); state wording unified as In recommended / Added / Removed / Unpicked; minor-node labels drop the “（过路）” suffix and compress “（过路二）” to “·2”, and computed <code>fitLabelFont</code> sizes now override the stylesheet (no overflowing labels on any of the 27 builds); English UI for node types, rules and buttons; build search now indexes setup and picked node names (Chinese, English, pinyin); validator adds unique node names, required <code>en</code>, and exclusive groups with ≥2 members and a limit no larger than the group; CN / EN subtitle, About spec / roadmap / changelog / <code>.updated</code> and README synced to v1.31</td><td>Done</td></tr>
+        <tr><td>v1.32</td><td>Node Chinese names and mechanics checked one by one against the game</td><td>Planned</td></tr>
         <tr><td>v1.30</td><td>Site rename and positioning: "暗潮档案 · 特提恩人物与剧情" becomes "<b>暗潮百科</b> · 战锤 40K：暗潮中文资料站" (English name Darktide Archive → Darktide Encyclopedia) — header h1, subtitle, <code>&lt;title&gt;</code>, <code>og:site_name</code> / <code>og:title</code> / <code>og:description</code>, <code>meta description</code> and the dynamic title (fallback prefix 档案 / Archive → 百科 / Encyclopedia) are synced site-wide; the About page "What this is" paragraphs (CN + EN) are rewritten to describe the whole site — characters and story, missions and zones, codex entries with mechanic figures, the full weapon library, builds with the talent-tree planner, the dialogue corpus and quotes — instead of only a character/lore index; README title and intro synced; no data or interaction changes</td></tr>
         <tr><td>v1.28</td><td>Codex and enemy figures filled in (<code>data/codex.js</code> and <code>data/en/codex.js</code> synced): the "How it is calculated" section of 16 mechanic terms is rewritten with formulas, general tables and typical numbers — stagger (SR as divisor, BSR as subtrahend, reverse stagger count, accumulative multiplier, staggered hit mass ×90/75/50%), impact (×(1 + power)×(1 + impact)), stagger pool (about 50% banked, bosses have none), stun (shock DoTs 8 s / 3 s, 8 base damage, 7 armour modifiers, grenade 1.5 s fuse · 8 m radius · 15 m suppression), finesse / weakspot (132-weapon library: weakspot ratio 1.00–2.90, median 1.49; crit median 1.57), cleave (effective-cleave formula plus a per-tier mass table), rending / brittleness (unified to 16 stacks × 2.5% ≈ +40% over 5 s, additive with rending), suppression (general table + the 9 suppressible units + Reaper immunity 2.75–3.25 s), toughness (melee 2×, Mauler 4×, Plague Ogryn 10×; ranged 1×, shotguns 3×, Sniper 10×, Reaper 0.5×), armour types (Void Shield rule), push (Push Cost, inner 198° / outer 162° arcs, two pushes within 2 s open a Vanguard shield), bleed (0.5 s tick / 16 stacks / 1.5 s per stack / non-linear curve to 175 at 16 / 6 armour modifiers / bypasses shields and Void Shields / stack-owner rule), dodge (about 1 s refill, stamina regen pause, slide rules), charged &amp; heavy attacks (up to +30% damage and impact by charge time, uninterruptible +15% damage reduction, heavy movement penalty −100%); all 24 enemy entries gain a fifth section "Numbers at a glance" (SR / base reduction / mass / light-medium-heavy-explosion thresholds / action overrides / suppression / shields and Void Shield) plus a <code>note</code> caveat; contradictions corrected: SR is divided not multiplied, Rager acting reduction 51 / 71 corrected to 20 / 50 (combo 50, melee weakspot 25), the 8-stack rending claim replaced by 16-stack brittleness, Mutant changed from "some heavies interrupt" to SR 2000 effectively immune, Bulwark changed from "explosions break the shield" to invulnerable shield bypassed by explosions / DoT with a 140° front, Prophet of Decay explicitly cannot be staggered, Beast of Nurgle loses the accumulative pool and relies on −200 back weakspot hits, the suppression list rewritten from the datamined table (Snipers, Trappers, Shotgunners, Plasma Gunner, Flamers and Bombers cannot be suppressed; only 9 units can), Captains lose the "explosions stagger" claim and gain the Scab Captain continuation figures; <code>sources</code> extended with kuli's guide and official Grim Protocols notes; English overlay 249/249, 549 sections (24 new "Numbers at a glance"); About page CN / EN sourcing, roadmap, changelog, <code>.updated</code>, subtitles and README synced</td></tr>
         <tr><td>v1.27</td><td>Mechanic terms &amp; enemy mechanics (<code>data/codex.js</code> 65→82, <code>data/en/codex.js</code> synced, <code>data/schema.js</code> category whitelist extended and <code>rel</code> validated): the Codex gains a fourth category "Mechanics" (<code>category: 'mech'</code>, 17 entries) with four sections each; every enemy entry gains three sections (stagger &amp; suppression, armour &amp; weakspots, how to fight it) covering whether and how each enemy can be staggered, its stagger reduction while acting, suppression immunity, per-part armour and weakspots; new optional <code>rel</code> field renders "Related entries" links at the bottom of the drawer; codex cards and drawer meta gain a "Mechanics" label and gold accent; pinyin dictionary regenerated; README synced. Values are community figures (kuli's Enemy Stats &amp; Mechanics, Clem's community testing, GamesLantern) marked pending an in-game check</td></tr>
@@ -2212,7 +2368,7 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
         <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
       </table>
-      <p class="updated">v1.30 · Site rename and positioning (暗潮百科 · 战锤 40K：暗潮中文资料站 / Darktide Encyclopedia) + v1.29 · Mobile narrow-screen fix (About-page tables no longer overflow at 320–720 px) + v1.28 · Codex and enemy figures (formulas and numbers in 16 mechanic terms + a "Numbers at a glance" section on all 24 enemy entries + contradiction and suppression-list fixes; English overlay 249/249, 549 sections; community figures pending in-game verification) + v1.27 · Mechanic terms & enemy mechanics (17 mechanic entries + 3 mechanic sections on all 24 enemy entries + related-entry links) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-22</p>
+      <p class="updated">v1.31 · Talent-tree system polish (lock reasons / exclusive-group peers / removal dependencies + red − removed markers + dashed-gold addable nodes + undo/redo + zoom &amp; fit width + node-name search &amp; pinyin + validator checks) + v1.30 · Site rename and positioning (暗潮百科 · 战锤 40K：暗潮中文资料站 / Darktide Encyclopedia) + v1.29 · Mobile narrow-screen fix (About-page tables no longer overflow at 320–720 px) + v1.28 · Codex and enemy figures (formulas and numbers in 16 mechanic terms + a "Numbers at a glance" section on all 24 enemy entries + contradiction and suppression-list fixes; English overlay 249/249, 549 sections; community figures pending in-game verification) + v1.27 · Mechanic terms & enemy mechanics (17 mechanic entries + 3 mechanic sections on all 24 enemy entries + related-entry links) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-23</p>
     </div>`;
   }
 
@@ -2323,8 +2479,8 @@ code{color:#7a1810;background:#efe6cf}
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Warhammer 40,000: Darktide unofficial reference &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.30'
-      : '特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.30';
+      ? 'Tertium · Moebia · Warhammer 40,000: Darktide unofficial reference &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library v1.31'
+      : '特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 v1.31';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -2626,7 +2782,7 @@ code{color:#7a1810;background:#efe6cf}
       navigator.clipboard.writeText(location.href).then(done).catch(()=>fallbackCopy(location.href, done));
     } else fallbackCopy(location.href, done);
   }
-  function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; if(kind==='b'){ state.buildNode=null; state.sim=null; } if(kind==='w'){ state.wHit='Body'; } hideNodeTip(); setHash(kind+'/'+id, push!==false); render(); }
+  function open(kind,id,push){ state._ret = document.activeElement; state.open={kind,id}; if(kind==='b'){ state.buildNode=null; state.sim=null; state.treeZoom=1; } if(kind==='w'){ state.wHit='Body'; } hideNodeTip(); setHash(kind+'/'+id, push!==false); render(); }
   function close(){
     const ret = state._ret; state._ret = null;
     const last = state.open;
@@ -2645,7 +2801,7 @@ code{color:#7a1810;background:#efe6cf}
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-bfreset],[data-wfreset],[data-toc],[data-node],[data-wclass],[data-wslot],[data-whit]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-bundo],[data-bredo],[data-bzoom],[data-bfreset],[data-wfreset],[data-toc],[data-node],[data-wclass],[data-wslot],[data-whit]');
     if(!t) return;
     if(t.dataset.toc){ const el = document.getElementById(t.dataset.toc); if(el) el.scrollIntoView({behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth', block:'start'}); return; }
     if(t.dataset.bfreset){ state.buildClass='all'; state.buildEnv='all'; state.buildRole='all'; hideNodeTip(); render(); return; }
@@ -2661,12 +2817,34 @@ code{color:#7a1810;background:#efe6cf}
     if(t.dataset.wslot){ state.wSlot=t.dataset.wslot; render(); return; }
     if(t.dataset.whit){ state.wHit=t.dataset.whit; const sc=$('#dbody').scrollTop; renderDrawer(); $('#dbody').scrollTop=sc; return; }
     if(t.dataset.btoggle){ state.buildOnly=!state.buildOnly; hideNodeTip(); rerenderBuildDrawer(); return; }
+    if(t.dataset.bundo || t.dataset.bredo){
+      const b = state.open && state.open.kind==='b' ? bmap[state.open.id] : null;
+      if(!b) return;
+      if(t.dataset.bundo) simUndo(b); else simRedo(b);
+      hideNodeTip(); rerenderBuildDrawer(); return;
+    }
+    if(t.dataset.bzoom){
+      const act = t.dataset.bzoom;
+      if(act === 'reset') state.treeZoom = 1;
+      else if(act === 'in' || act === 'out'){
+        const nz = zoomNeighbor(state.treeZoom || 1, act === 'in' ? 1 : -1);
+        if(nz) state.treeZoom = nz;
+      } else if(act === 'fit'){
+        const svgEl = document.querySelector('.treesvg'), scEl = document.querySelector('.treescroll');
+        const natW = svgEl ? Number(svgEl.dataset.natw) : 0;
+        const cw = scEl ? scEl.clientWidth - 2 : 0;
+        if(natW && cw > 0) state.treeZoom = Math.round(Math.min(1.5, Math.max(0.2, cw / natW)) * 100) / 100;
+      }
+      hideNodeTip(); rerenderBuildDrawer(); return;
+    }
     if(t.dataset.breset || t.dataset.bclear){
       const b = state.open && state.open.kind==='b' ? bmap[state.open.id] : null;
       if(!b) return;
       const s = simOf(b);
-      s.set = t.dataset.breset ? new Set(b.picked || []) : new Set();
-      s.msg = ''; state.buildNode = null; hideNodeTip(); rerenderBuildDrawer(); return;
+      const next = t.dataset.breset ? new Set(b.picked || []) : new Set();
+      const same = next.size === s.set.size && [...next].every(id => s.set.has(id));
+      if(!same){ const prev = new Set(s.set); s.set = next; simRecord(s, prev); s.msg = ''; }
+      state.buildNode = null; hideNodeTip(); rerenderBuildDrawer(); return;
     }
     if(t.dataset.node){
       const b = state.open && state.open.kind==='b' ? bmap[state.open.id] : null;
