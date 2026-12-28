@@ -61,11 +61,35 @@ h1{
 select.sp{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#f8f3e5;color:var(--sub);font-size:13px;outline:none}
 
 /* 导航 */
-nav{max-width:1240px;margin:18px auto 0;padding:0 24px;display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-nav button{padding:10px 14px;color:var(--sub);font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s}
-nav button:hover{color:var(--ink)}
-nav button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:500}
-nav .cnt{font-size:11px;color:#7a6e57;margin-left:4px}
+/* ===== v1.33 导航：吸顶 / 分组 / 浮层 / 二级栏 ===== */
+.navbar{position:sticky;top:0;z-index:26;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+.navbar.stuck{box-shadow:0 6px 18px rgba(40,32,16,.10)}
+.nav-in{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;gap:2px}
+.nv{padding:10px 13px;color:var(--sub);font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s;display:inline-flex;align-items:center;white-space:nowrap;background:none;line-height:1.5}
+.nv:hover{color:var(--ink)}
+.nv.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:500}
+.nv .cnt{font-size:11px;color:#7a6e57;margin-left:4px;font-weight:400}
+.nv .caret{width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4.5px solid currentColor;margin-left:4px;font-size:0;line-height:0;opacity:.55;transform:translateY(1px)}
+.nav-sp{flex:1 1 auto}
+.ngroup{position:relative;display:flex}
+.ngroup.on>.ng{color:var(--brand);border-bottom-color:var(--brand);font-weight:500}
+.ngroup.on>.ng .caret{color:var(--brand)}
+.nfly{display:none;position:absolute;left:0;top:100%;z-index:30;min-width:300px;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 34px rgba(40,32,16,.18);padding:6px}
+@media (hover:hover){.ngroup:hover .nfly,.ngroup:focus-within .nfly{display:block}}
+.nfly-h{padding:5px 9px 7px;margin-bottom:3px;border-bottom:1px dashed var(--line);font-size:11.5px;color:#7a6e57;line-height:1.55}
+.nfly-h b{display:block;font-size:12px;color:var(--brand);letter-spacing:.8px;font-weight:600}
+.nfi{display:block;width:100%;text-align:left;padding:6px 9px;border-radius:7px;line-height:1.45}
+.nfi:hover,.nfi:focus-visible,.nfi.on{background:#efe8d6}
+.nfi-t{display:flex;align-items:center;font-size:13.5px;color:var(--ink)}
+.nfi.on .nfi-t{color:var(--brand);font-weight:500}
+.nfi-t .cnt{font-size:11px;color:#7a6e57;margin-left:5px;font-weight:400}
+.nfi-d{display:block;font-size:11.5px;color:#7a6e57;line-height:1.5;margin-top:1px}
+.subnav{max-width:1240px;margin:0 auto;padding:0 24px}
+.subnav[hidden]{display:none}
+.subnav-in{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav-g{flex:0 0 auto;font-size:11.5px;color:#7a6e57;letter-spacing:1.5px;margin-right:4px;padding-right:10px;border-right:1px solid var(--line)}
+.subnav .nv{padding:7px 10px;font-size:13px}
 main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
 
 /* 筛选 */
@@ -185,16 +209,19 @@ main{max-width:1240px;margin:0 auto;padding:18px 24px 80px}
 code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#efe8d6;border:1px solid #efe6cf;border-radius:4px;padding:1px 5px;color:#6b1d14}
 @media (max-width:720px){
   header{padding:18px 16px 0}
-  nav{padding:0 16px}
+  .navbar{margin-top:14px}
+  .nav-in{padding:0 10px;gap:0}
+  .nv{padding:9px 8px;font-size:13.5px}
+  .nv .caret{display:none}
+  .subnav{padding:0 10px}
+  .subnav-g{margin-right:0;padding-right:7px;letter-spacing:.5px}
+  .subnav .nv{padding:6px 8px;font-size:12.5px}
   main{padding:14px 16px 70px}
   h1{font-size:21px}
   .head-tools{width:100%;margin-left:0}
   .search{flex:1 1 100%}
   .search input{width:100%}
   .grid{grid-template-columns:1fr}
-  nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav button{white-space:nowrap;flex:0 0 auto}
   .drawer{width:100%}
   .d-head{padding:16px 16px 12px}
   .d-body{padding:14px 16px 50px}
@@ -707,6 +734,94 @@ code{color:#7a1810;background:#efe6cf}
 [data-theme="dark"] .td-text,[data-theme="dark"] .trev-d,[data-theme="dark"] .td-facts,[data-theme="dark"] .nt-revd,[data-theme="dark"] .td-verdict{color:#cfc2a6}
 [data-theme="dark"] .tbref{background:#221d14;border-color:#463a24;color:#e6c67f}
 [data-theme="dark"] .tbref:hover{background:#2e2517;border-color:#7d6220}
+/* ===== v1.33 信息架构与交互优化：分组导航暗色 / 页头 / 抽屉返回 / 首页 / 页脚 ===== */
+[data-theme="dark"] .nv .cnt,[data-theme="dark"] .nfi-t .cnt,[data-theme="dark"] .nfly-h,[data-theme="dark"] .nfi-d,[data-theme="dark"] .subnav-g{color:#9a8d73}
+[data-theme="dark"] .nfi:hover,[data-theme="dark"] .nfi:focus-visible,[data-theme="dark"] .nfi.on{background:#2c2415}
+[data-theme="dark"] .nfly-h b{color:#e0bd66}
+.page-head{margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ph-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ph-group{font-size:11px;color:#7a6e57;letter-spacing:1.5px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;line-height:1.5}
+.page-head h2{margin:0;font-size:20px;font-weight:500;letter-spacing:.3px;color:var(--ink);line-height:1.35}
+.page-head p{margin:4px 0 0;color:#5d5343;font-size:13px;line-height:1.65;max-width:880px}
+.d-back{display:inline-block;margin:0 0 9px;font-size:12px;color:#6b5f49;border:1px solid var(--line);border-radius:6px;padding:2px 9px;background:#f8f4e6;line-height:1.6}
+.d-back:hover{color:var(--brand);border-color:#b9a67f;background:#f0e8d3}
+.hit-sum{margin:0 0 7px;font-size:11.5px;color:#7a6e57;letter-spacing:.2px}
+.hit-more{margin:8px 0 0;font-size:11.5px;color:#8a7d65}
+/* 首页 */
+.home-hero{position:relative;margin:0 0 14px;padding:22px 24px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#fbf7ea,#f0e6cf);box-shadow:var(--sh);overflow:hidden}
+.home-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(140,28,19,.10),transparent 70%);pointer-events:none}
+.hh-kick{margin:0 0 5px;font-size:11px;letter-spacing:2.2px;color:var(--brand);font-weight:600}
+.home-hero h2{margin:0;font-size:30px;font-weight:500;letter-spacing:1px;line-height:1.25;background:linear-gradient(92deg,#3f150e,var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.home-lead{margin:8px 0 0;font-size:14px;color:#3a3226;line-height:1.75;max-width:780px}
+.hh-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hcta{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;line-height:1.4;transition:.15s}
+.hcta em{font-style:normal;color:#7a6e57;font-size:11.5px}
+.hcta:hover{border-color:#c2ad80;background:#f0e8d3}
+.hcta.primary{background:linear-gradient(180deg,#9c2117,#7a1810);border-color:#7a1810;color:#f8f3e5}
+.hcta.primary em{color:#e8cdb8}
+.hcta.primary:hover{background:linear-gradient(180deg,#a8261b,#841b12)}
+.hcta kbd{font:11px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:#f3ecda;color:#6f634e}
+.home-groups{display:grid;gap:12px;margin:0 0 14px}
+.hgroup{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.hgroup-h h3{margin:0;font-size:16px;font-weight:500;color:var(--brand);letter-spacing:.5px}
+.hgroup-h h3 em{font-style:normal;font-weight:400;font-size:11px;color:#7a6e57;letter-spacing:1.2px;margin-left:6px;text-transform:uppercase}
+.hgroup-h p{margin:5px 0 0;font-size:12.5px;color:#5d5343;line-height:1.65}
+.hgroup-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 6px;align-content:start}
+.hview{display:block;text-align:left;padding:7px 9px;border:1px solid transparent;border-radius:9px;background:transparent;line-height:1.45;transition:.12s}
+.hview:hover{border-color:var(--line);background:#f3ecda}
+.hview .hv-top{display:flex;align-items:center;gap:4px}
+.hview b{font-size:14px;font-weight:500;color:var(--ink)}
+.hview .cnt{font-size:11px;color:#7a6e57;font-variant-numeric:tabular-nums}
+.hview .hv-go{margin-left:auto;color:#b3a68a;font-size:12px;opacity:0;transition:.12s}
+.hview:hover .hv-go{opacity:1;color:var(--brand)}
+.hview .hv-desc{display:block;font-size:11.5px;color:#7a6e57;line-height:1.55;margin-top:2px}
+.home-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hpanel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;box-shadow:var(--sh)}
+.hpanel h3{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--brand)}
+.hupd{display:block;width:100%;text-align:left;padding:6px 0;border-top:1px dashed var(--line);line-height:1.5}
+.hpanel h3+.hupd{border-top:0;padding-top:0}
+.hupd:hover .hu-n{color:var(--brand)}
+.hu-t{display:flex;gap:8px;align-items:baseline;font-size:11.5px;color:#7a6e57;font-variant-numeric:tabular-nums}
+.hu-t b{color:var(--brand);font-weight:500}
+.hu-n{display:block;font-size:13.5px;color:var(--ink)}
+.htips{margin:0;padding:0;list-style:none;font-size:12.5px;color:#443b2d;line-height:1.7}
+.htips li{padding:5px 0 5px 15px;position:relative;border-top:1px dashed var(--line)}
+.htips li:first-child{border-top:0;padding-top:0}
+.htips li::before{content:"›";position:absolute;left:2px;color:var(--brand)}
+.htips kbd{font:11px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:#f3ecda;color:#6f634e}
+.site-foot{border-top:1px solid var(--line);margin-top:24px;padding:16px 24px 28px;color:#7a6e57;font-size:12px;line-height:1.8}
+.foot-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.foot-in b{font-weight:600;color:var(--brand)}
+.foot-in a{color:#6b1d14;border-bottom:1px solid transparent}
+.foot-in a:hover{border-bottom-color:#6b1d14}
+.foot-in .dot{color:#b3a68a}
+.foot-dis{flex:1 1 100%;color:#8a7d65;font-size:11.5px;margin-top:2px}
+[data-theme="dark"] .ph-group,[data-theme="dark"] .page-head p,[data-theme="dark"] .hgroup-h p,[data-theme="dark"] .hview .hv-desc,[data-theme="dark"] .hview .cnt,[data-theme="dark"] .site-foot,[data-theme="dark"] .foot-dis,[data-theme="dark"] .hit-sum,[data-theme="dark"] .hit-more{color:#9a8d73}
+[data-theme="dark"] .d-back{background:#221d14;border-color:#463a24;color:#b3a68a}
+[data-theme="dark"] .d-back:hover{background:#2e2517;border-color:#7d6220;color:#ecc97a}
+[data-theme="dark"] .home-hero{background:linear-gradient(135deg,#1d1913,#15120e);border-color:var(--line)}
+[data-theme="dark"] .home-hero::after{background:radial-gradient(circle,rgba(217,180,90,.10),transparent 70%)}
+[data-theme="dark"] .home-hero h2{background:linear-gradient(92deg,#f2d48a,#b8942f);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="dark"] .home-lead,[data-theme="dark"] .htips{color:#cfc2a6}
+[data-theme="dark"] .hcta:hover,[data-theme="dark"] .hview:hover{background:#2c2415}
+[data-theme="dark"] .hcta.primary{background:linear-gradient(180deg,#e0bd66,#b8942f);border-color:#b8942f;color:#1a140c}
+[data-theme="dark"] .hcta.primary em{color:#3d2f10}
+[data-theme="dark"] .hcta kbd,[data-theme="dark"] .htips kbd{background:#221d14;color:#b3a68a}
+[data-theme="dark"] .hview b{color:var(--ink)}
+[data-theme="dark"] .foot-in a{color:#e6c67f}
+[data-theme="dark"] .foot-in a:hover{border-bottom-color:#e6c67f}
+@media (max-width:860px){
+  .hgroup{grid-template-columns:1fr;gap:8px}
+  .home-cols{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .home-hero{padding:16px 16px 14px}
+  .home-hero h2{font-size:24px}
+  .page-head h2{font-size:18px}
+  .site-foot{padding:14px 16px 22px}
+  .hh-acts{gap:6px}
+  .hcta{padding:7px 10px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -717,11 +832,11 @@ code{color:#7a1810;background:#efe6cf}
     <div class="mark">DT</div>
     <div>
       <h1>暗潮百科</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.32</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.33</p>
     </div>
     <div class="head-tools">
       <div class="search" role="search">
-        <input id="q" type="search" aria-label="搜索全站" placeholder="搜人物 / 英文 / 拼音 / 版本 / 任务" autocomplete="off">
+        <input id="q" type="search" aria-label="搜索全站" placeholder="搜人物 / 词条 / 武器 / 天赋 / 台词" autocomplete="off">
         <kbd>/</kbd>
         <button class="qclear" id="qclear" hidden aria-label="清空搜索" title="清空搜索">×</button>
       </div>
@@ -736,8 +851,12 @@ code{color:#7a1810;background:#efe6cf}
   </div>
 </header>
 
-<nav id="nav" aria-label="栏目导航"></nav>
+<div class="navbar" id="navbar">
+  <div class="nav-in" id="nav" role="navigation" aria-label="栏目导航"></div>
+  <div class="subnav" id="subnav" hidden></div>
+</div>
 <main id="app"></main>
+<footer class="site-foot" id="foot"></footer>
 <noscript><div class="wrap" style="padding-top:24px"><div class="card"><b>本站正文由 JavaScript 渲染。</b>请启用 JavaScript 后刷新；也可直接查看 GitHub 仓库 <code>data/</code> 目录下的数据文件（<code>https://github.com/GTX950L/darktide-encyclopedia</code>）。</div></div></noscript>
 
 <button class="topbtn" id="topBtn" hidden aria-label="回到顶部" title="回到顶部">↑</button>
@@ -873,28 +992,92 @@ code{color:#7a1810;background:#efe6cf}
       });
     });
   }
-  const NAV_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', talents:'Talents', weapons:'Weapons', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
-  const VIEWS = [
-    {id:'chars', label:'人物', n:DB.characters.length},
-    {id:'story', label:'剧情', n:DB.updates.length},
-    {id:'missions', label:'任务', n:DB.missions.length},
-    {id:'zones', label:'区域', n:DB.zones.length},
-    {id:'factions', label:'势力', n:DB.factions.length},
-    {id:'codex', label:'词条', n:DB.codex.length},
-    {id:'classes', label:'职业', n:DB.classes.length},
-    {id:'builds', label:'构筑', n:DB.builds.length},
-    {id:'talents', label:'天赋', n:TREV_N},
-    {id:'weapons', label:'武器', n:(window.WEAPON_LIBRARY && window.WEAPON_LIBRARY.weapons || []).length},
-    {id:'player', label:'玩家'},
-    {id:'dialogue', label:'对话', n:DB.scenes.length},
-    {id:'relations', label:'关系'},
-    {id:'quotes', label:'箴言', n:(window.QUOTES||[]).length},
-    {id:'corpus', label:'台词库'},
-    {id:'about', label:'关于'}
+  /* ===== v1.33 视图注册表：导航分组 / 浮层 / 二级栏 / 页头 / 首页入口 / 文档标题 / meta 的唯一来源 =====
+     新增或改名栏目只改这张表 + VIEW_FN 渲染函数与 VCOUNT 计数，其余各处自动跟随 */
+  const VIEW_GROUPS = [
+    { id:'world',  zh:'世界', en:'World',
+      zhNote:'谁在哀星号上、属于谁、在哪些地方打什么任务，以及版本时间线。',
+      enNote:'Who is aboard the Mourningstar, who they serve, where and what you fight, and the release timeline.' },
+    { id:'voices', zh:'台词', en:'Voices',
+      zhNote:'NPC 在什么时候说什么：精编场景对话、全量公开台词语料与加载界面箴言。',
+      enNote:'What NPCs say and when: curated scene dialogue, the full public corpus and loading-screen quotes.' },
+    { id:'ref',    zh:'资料', en:'Reference',
+      zhNote:'查词与建角：敌人图鉴、机制术语、8 个职业，以及角色的背景与性格。',
+      enNote:'Look things up: enemy codex, mechanic terms, the 8 classes, character backgrounds and personalities.' },
+    { id:'loadout',zh:'配装', en:'Loadout',
+      zhNote:'带补丁快照的构筑卡、688 个天赋点的逐点评级，以及 140 把武器型号的目录。',
+      enNote:'Patch-snapshotted builds, 688 graded talent nodes and the 140-mark weapon library.' }
   ];
+  const VIEWS = [
+    { id:'home', zh:'首页', en:'Home', group:null, ownHead:true,
+      zhNote:'先选方向，再进栏目。', enNote:'Pick a direction, then dive in.' },
+    { id:'chars', zh:'人物', en:'Characters', group:'world',
+      zhNote:'哀星号审判庭战帮、莫比亚第六团、告诫会与舰上人员；按立场筛选，点开看档案与关系网。',
+      enNote:'The warband aboard the Mourningstar, the Moebian 6th, the Admonition and ship staff; filter by camp, open a dossier and its relations.' },
+    { id:'factions', zh:'势力', en:'Factions', group:'world',
+      zhNote:'帝国、混沌与中立三方势力；点开看隶属人物与相关任务。',
+      enNote:'Imperial, Chaos and neutral factions; open one to see its people and related missions.' },
+    { id:'zones', zh:'区域', en:'Zones', group:'world',
+      zhNote:'亚托玛主星莫比亚域的 11 个行动区；点开看本区任务与说明。',
+      enNote:'The 11 operational zones of Moebia on Atoma Prime; open one for its missions and notes.' },
+    { id:'missions', zh:'任务', en:'Missions', group:'world',
+      zhNote:'28 个任务的目标类型、敌方势力、所属区域与出现版本。',
+      enNote:'28 missions by objective type, enemy faction, zone and debut update.' },
+    { id:'story', zh:'剧情', en:'Story', group:'world',
+      zhNote:'六条剧情弧，加上按现实上线日期排列的版本与事件时间轴。',
+      enNote:'Six story arcs plus a release-date timeline of updates and events.' },
+    { id:'relations', zh:'关系', en:'Relations', group:'world',
+      zhNote:'以某个人物为中心，看他的盟友、对手与上下级；中心人物写在地址里，可分享。',
+      enNote:'Pick a character to see allies, rivals and chain of command around them; the centre is in the URL.' },
+    { id:'dialogue', zh:'对话', en:'Scenes', group:'voices',
+      zhNote:'按触发场景整理的 NPC 对话要点：舰上待机、任务简报、信任里程碑等 8 类。',
+      enNote:'NPC dialogue notes grouped by trigger: ship idle, mission briefings, trust milestones and more (8 kinds).' },
+    { id:'corpus', zh:'台词库', en:'Corpus', group:'voices',
+      zhNote:'全量公开台词语料，可按来源、任务、说话人筛选与翻页；逐条附来源页。',
+      enNote:'The full public dialogue corpus, filterable by source, mission and speaker, with a source link per line.' },
+    { id:'quotes', zh:'箴言', en:'Quotes', group:'voices',
+      zhNote:'加载界面箴言全量，中英对照，可按编号与中英文检索。',
+      enNote:'Every loading-screen quote, Chinese and English, searchable by number and text.' },
+    { id:'codex', zh:'词条', en:'Codex', group:'ref',
+      zhNote:'敌人图鉴、术语表与机制术语；写清怎么算、哪些词条吃它。',
+      enNote:'Enemy codex, glossary and mechanic terms: how each works and what uses it.' },
+    { id:'classes', zh:'职业', en:'Classes', group:'ref',
+      zhNote:'8 个可玩职业的背景与定位，含各自的可选性格。',
+      enNote:'The 8 playable classes: background, role and their optional personalities.' },
+    { id:'player', zh:'角色创建', en:'Character Creation', group:'ref',
+      zhNote:'四段背景、罪名与判决、职业性格，以及哪些选项仍待核。',
+      enNote:'Four background stages, sentence, class personalities, and what is still unverified.' },
+    { id:'builds', zh:'构筑', en:'Builds', group:'loadout',
+      zhNote:'27 张带补丁快照的构筑卡；点开可加点模拟、撤销重做与缩放，附配装推荐。',
+      enNote:'27 build cards with patch snapshots; open one to plan talent points, undo/redo and zoom, with a gear kit.' },
+    { id:'talents', zh:'天赋', en:'Talents', group:'loadout',
+      zhNote:'8 职业 688 个天赋点逐点评级：值不值得、和什么打法搭配、上下解锁与过路代价。',
+      enNote:'All 688 talent nodes across 8 classes graded: worth it or not, which playstyle it fits, and its path cost.' },
+    { id:'weapons', zh:'武器', en:'Weapons', group:'loadout',
+      zhNote:'140 把武器型号的目录：解锁等级、特殊攻击、闪避上限与伤害速查。',
+      enNote:'The 140 weapon marks: unlock levels, special attacks, dodge limits and damage tables.' },
+    { id:'about', zh:'关于', en:'About', group:null,
+      zhNote:'站点口径、信源优先级、数据快照、版本路线与工程说明。',
+      enNote:'Editorial rules, source priority, data snapshot, roadmap and engineering notes.' }
+  ];
+  const VCOUNT = {
+    chars:()=>DB.characters.length, story:()=>DB.updates.length, missions:()=>DB.missions.length,
+    zones:()=>DB.zones.length, factions:()=>DB.factions.length, codex:()=>DB.codex.length,
+    classes:()=>DB.classes.length, builds:()=>DB.builds.length, talents:()=>TREV_N,
+    weapons:()=>WLIB.weapons.length, dialogue:()=>DB.scenes.length,
+    quotes:()=>(window.QUOTES||[]).length, corpus:()=>window.CORPUS ? corpusTotal() : 0
+  };
+  const viewEntry = id => VIEWS.find(v => v.id === id) || null;
+  const groupEntry = id => VIEW_GROUPS.find(g => g.id === id) || null;
+  const viewsInGroup = gid => VIEWS.filter(v => v.group === gid);
+  const viewLabel = v => LANG === 'en' ? v.en : v.zh;
+  const viewNote = v => LANG === 'en' ? v.enNote : v.zhNote;
+  const groupLabel = g => LANG === 'en' ? g.en : g.zh;
+  const groupNote = g => LANG === 'en' ? g.enNote : g.zhNote;
+  function viewCount(v){ const f = VCOUNT[v.id]; if(!f) return 0; try{ return f() || 0; }catch(e){ return 0; } }
 
   const state = {
-    view:'chars', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
+    view:'home', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
     corpusCat:'missions', corpusMission:'all', corpusWho:'all', corpusPage:0,
     buildClass:'all', buildEnv:'all', buildRole:'all', buildOnly:false, buildNode:null, sim:null, treeZoom:1, talentClass:'veteran', talentGrade:'all', talentType:'all', talentNode:null,
     wClass:'all', wSlot:'all', wFamily:'all', wHit:'Body',
@@ -2090,6 +2273,7 @@ code{color:#7a1810;background:#efe6cf}
       </div></div>
       <h2 id="sec-about">这是什么</h2>
       <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的非官方中文资料站：人物与剧情索引（范围限定在<b>亚托玛主星的莫比亚域</b>：哀星号上的审判庭战帮、莫比亚第六团与告诫会）、任务与区域、词条与机制数值、全量武器库、构筑推荐与天赋树加点模拟器、台词库与箴言。剧情不做整个 40K 宇宙的通用百科，机制、武器与职业则按现行版本全量收录。</p>
+      <p><b>站点怎么组织</b>：首页（<code>#/home</code>）是入口，下面四个分组 —— <b>世界</b>（人物 / 势力 / 区域 / 任务 / 剧情 / 关系）、<b>台词</b>（对话 / 台词库 / 箴言）、<b>资料</b>（词条 / 职业 / 角色创建）、<b>配装</b>（构筑 / 天赋 / 武器）—— 加「关于」。顶部导航吸顶：分组可悬停或键盘聚焦展开全部子栏目与一句话说明，进入分组后下方出现二级栏；每个栏目页顶部有固定标题与说明。分组 / 标题 / 说明 / 计数只写在 <code>index.html</code> 的视图注册表（<code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code>）里，导航、浮层、二级栏、首页、页头、文档标题与 meta 都由它生成；新增或改名栏目只改注册表与 <code>VIEW_FN</code>。全站搜索覆盖 10 类条目与 8 职业 688 个天赋节点（命中按栏目给出条数并轮流取样，点天赋命中直达该节点）；条目抽屉头部有「← 栏目」返回列表。</p>
       <p>条目以文字排版为主、不使用位图。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。<b>构筑栏的天赋树是唯一图形</b>：全 8 职业 1.14 完整树，由 <code>data/trees.js</code> 的坐标 / 连线 / 机制摘要现场生成内联 SVG（不截游戏界面、不用社区图片、无外链位图），已选路径高亮；<b>点节点可加点 / 取消</b>并按真实树规则（相邻、前置、互斥组、30 点）校验，<b>悬停或键盘聚焦节点弹出机制详解</b>（点节点也可在下方固定面板看）。模拟器支持 <b>撤销 / 重做</b>、<b>缩放（− / + / 重置 / 适应宽度）</b>，标出<b>本次取消（红 −）</b>与<b>当前可加节点（金色虚线）</b>，节点浮层与下方固定面板直接写明<b>当前不可加原因、互斥组同组节点与当前已选、取消前须先取消的下游</b>。节点中文名为暂译、坐标与连线取自社区 1.14 树数据，待对照游戏内校核。</p>
       <p>另有<b>「天赋」视图（<code>#/talents</code>）</b>：把 8 职业 1.14 完整树按职业铺开，<b>每个天赋点都有点评与解析</b>——五档评级（S 核心 / A 强力 / B 情境 / C 过路 / D 慎点）＋一句结论＋一段解析（值不值得、跟什么打法搭配、上下解锁与过路代价），并现场列出该点的<b>最短路径、距起点最少点数、上一级 / 向外可接、互斥组、被哪些构筑卡采用</b>；树上的每个节点带评级圆点，点节点或卡片看详情，构筑模拟器的节点详解里也同步显示评级与解析（可一键跳到天赋页）。</p>
 
@@ -2181,13 +2365,14 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.30</td><td><b>站名与定位更新</b>：站点更名「<b>暗潮百科</b> · 战锤 40K：暗潮中文资料站」（英文 Darktide Encyclopedia），去掉「特提恩人物与剧情」的旧限定；同步 <code>&lt;title&gt;</code> / OG 标签 / 页首 h1 / 副标题 / 动态标题 / 关于页「这是什么」中英 / README</td><td>已完成</td></tr>
         <tr><td>v1.31</td><td><b>天赋树系统优化</b>：不可加原因 / 互斥组同组节点 / 取消依赖直显；本次取消红 −；撤销 / 重做；缩放与适应宽度；可加节点金色虚线；英文界面类型与规则；构筑搜索纳入节点名与拼音；过路节点图内标签压缩并修复字号覆盖（27 张卡 0 溢出）；校验器加节点名唯一 / en / 互斥组完整性</td><td>已完成</td></tr>
         <tr><td>v1.32</td><td><b>天赋点评</b>：新增「天赋」视图（<code>#/talents</code>，视图 15→16）与 <code>data/tree-reviews.js</code>，全 8 职业 688 个天赋点逐点评级与解析 + 最短路径 / 上下解锁 / 互斥组 / 构筑引用</td><td>已完成</td></tr>
-        <tr><td>v1.33</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
-        <tr><td>v1.32</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.33</td><td><b>信息架构与交互优化</b>：首页入口 + 四组导航（世界 / 台词 / 资料 / 配装）+ 分组浮层与二级栏 + 栏目页头 + 视图注册表单一来源 + 搜索纳入天赋节点 + 抽屉「← 栏目」返回 + 页脚（只改 <code>index.html</code>、README，不动数据）</td><td>已完成</td></tr>
+        <tr><td>v1.34</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
       <h2 id="sec-changelog">变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.33</td><td><b>信息架构与交互优化</b>（只改 <code>index.html</code> 与 README，不动数据口径）：<b>首页</b>（<code>#/home</code>，默认入口）—— 四组栏目入口各带一句话说明与计数、四个快捷入口、最近更新、使用提示；<b>导航</b> —— 16 个平铺栏目收为四组（世界 / 台词 / 资料 / 配装）+ 首页 / 关于，分组可悬停或键盘聚焦展开浮层（全部子栏目 + 说明 + 计数），进入分组出现二级栏，导航吸顶；<b>栏目页头</b> —— 每页固定显示组别 / 标题 / 一句话说明；<b>视图注册表</b>（<code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code> / <code>VIEW_FN</code>）成为导航、浮层、二级栏、首页、页头、标题与 meta 的唯一来源（删掉 5 处重复映射）；<b>搜索</b> —— 纳入 8 职业 688 个天赋节点（支持中文 / 英文 / 拼音），命中按栏目轮询取样并给出各栏目条数，点天赋命中直达该节点；<b>角色创建</b>（原「玩家」视图）更名并补说明；抽屉头部新增「← 栏目」返回；页脚补站点声明与版本；移动端顶部导航 6 项不再横向隐藏，滚动后分组导航吸顶</td></tr>
         <tr><td>v1.32</td><td><b>天赋点评</b>（新增数据 <code>data/tree-reviews.js</code> + 新增「天赋」视图 <code>#/talents</code>，视图 15→16）：全 8 职业 <b>688 个非起点节点</b>逐点写点评，每条 <code>{ g, v, d }</code>——<code>g</code> 五档评级（<b>S 核心 / A 强力 / B 情境 / C 过路 / D 慎点</b>，口径见 <code>TREE_GRADES</code>）、<code>v</code> 一句结论、<code>d</code> 解析（值不值得 + 与什么打法搭配 + 上下解锁与过路代价）；每职业另写 3 段总评（这棵树怎么读 / 路线取舍 / 30 点预算）。「天赋」视图：职业 / 评级 / 类型三行筛选（带计数）、完整树 SVG（节点带评级圆点、点击选中、悬停浮层显示评级与解析）、选中节点详情（结论、解析、<b>最短路径与最少点数、上一级 / 向外可接、互斥组、被哪些构筑卡采用</b>——全部由 <code>trees.js</code> / <code>builds.js</code> 现场计算）与按评级排序的节点卡片网格；「构筑」抽屉的节点详解与浮层同步显示评级与解析，并可一键跳到天赋页该节点。校验：<code>schema.js</code> 新增 <code>validateTreeReviews</code>（逐节点恰一条、无多余 id、g 合法、v ≤ 60 字、d ≤ 260 字、sections / patch / checked），<code>scripts/validate.js</code> 纳入并输出「8 职业 / 已点评 688 / 节点 688」；新增 <code>tree-reviews.js</code> 脚本标签、导航 / 标题 / 搜索无命中 / 关于页目录与口径表 / 路线（v1.32 已完成、节点校核顺延 v1.33）/ 变更记录 / .updated / 副标题与 README 同步</td></tr>
         <tr><td>v1.31</td><td><b>天赋树系统优化</b>（只改 <code>index.html</code>、<code>data/schema.js</code>、README）：节点浮层与 <code>nodeinfo</code> 直接写出前置 / 互斥组同组节点与当前已选 / 当前不可加原因 / 取消前须先取消的下游（<code>simAddCheck</code> 为唯一规则来源）；本次取消节点红边 + 红色 − 角标，当前可加节点金色虚线，图例随状态出现；模拟器加撤销 / 重做（40 步）与缩放（− / 100% / + / 适应宽度，20%–150%）；状态措辞统一为「推荐内 / 本次新增 / 本次取消 / 未选」；过路节点图内省「（过路）」后缀、「（过路二）」压成「·2」；修复 <code>.treesvg .tnode text</code> 固定 <code>font-size</code> 覆盖 <code>fitLabelFont</code> 内联字号的问题，长标签按可用宽度缩放，27 张卡逐卡复核 0 处溢出节点框；英文界面节点类型 / 规则 / 按钮同步；构筑搜索纳入 <code>setup</code> 与 <code>picked</code> 节点中英文名及拼音；校验器加节点名同树唯一、<code>en</code> 必填、每个互斥组关联 ≥2 节点且上限不超组内节点数；中英副标题、关于页口径 / 路线 / 变更记录 / <code>.updated</code> 与 README 同步到 v1.31</td></tr>
         <tr><td>v1.30</td><td>站名与定位更新：由「暗潮档案 · 特提恩人物与剧情」更名为「<b>暗潮百科</b> · 战锤 40K：暗潮中文资料站」——页首 h1、副标题、<code>&lt;title&gt;</code>、<code>og:site_name</code> / <code>og:title</code> / <code>og:description</code>、<code>meta description</code>、动态标题（<code>updateMeta</code> 兜底前缀由「档案 / Archive」改「百科 / Encyclopedia」）全站同步；关于页「这是什么」中英文段改写为全站定位（人物与剧情 + 任务与区域 + 词条与机制数值 + 全量武器库 + 构筑与天赋树模拟器 + 台词库与箴言），不再只写「人物与剧情索引」；英文站名 Darktide Archive → Darktide Encyclopedia；README 标题与简介同步；不改任何数据与交互</td></tr>
@@ -2230,11 +2415,12 @@ code{color:#7a1810;background:#efe6cf}
       <table>
         <tr><th style="width:110px">项</th><th>说明</th></tr>
         <tr><td>校验</td><td>data 改动后跑 <code>node scripts/validate.js</code>（CI 另跑 <code>node scripts/en_coverage.js</code>）；校验器会比对区域 key 与任务 zone、场景 who 与人物对话要点、台词 scene/who 引用与 (who, scene) 挂接、325 条箴言、英文覆盖层结构</td></tr>
-        <tr><td>搜索</td><td>中文 / 英文 / 别名 / 拼音（<code>zuola</code>、<code>agstzl</code>）；旧译名已留作别名；搜索时另列台词命中（按中译或英文原句匹配，最多 30 条）</td></tr>
+        <tr><td>搜索</td><td>中文 / 英文 / 别名 / 拼音（<code>zuola</code>、<code>agstzl</code>）；旧译名已留作别名；全站命中覆盖 10 类条目与 8 职业 688 个天赋节点，按栏目给出条数并轮询取样前 16 条（点天赋命中直达天赋页该节点）；另列台词命中（按中译或英文原句匹配，最多 30 条）</td></tr>
+        <tr><td>导航</td><td>视图注册表 <code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code> / <code>VIEW_FN</code> 是分组、标题、说明、计数与渲染分发的唯一来源（导航浮层 / 二级栏 / 首页 / 页头 / 文档标题与 meta 同源）；新增或改名栏目只改注册表与渲染函数</td></tr>
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.32 · 天赋点评（新增「天赋」视图 + 全 8 职业 688 个天赋点逐点评级与解析 + 最短路径 / 上下解锁 / 互斥组 / 构筑引用）+ v1.31 · 天赋树系统优化（不可加原因 / 互斥组同组节点 / 取消依赖直显 + 本次取消红 − + 当前可加虚线 + 撤销重做 + 缩放与适应宽度 + 节点名搜索与拼音索引 + 校验增强）+ v1.30 · 站名与定位更新（站名改「暗潮百科 · 战锤 40K：暗潮中文资料站」）+ v1.29 · 移动端窄屏修复（关于页表格在 320–720 px 不再横向溢出）+ v1.28 · 词条与敌人数值补全（16 条机制术语「怎么算」补公式与数字 + 24 条敌人各补「数值速查」段 + 修正踉跄 / 狂怒者 / 撕裂 / 变异体 / 盾卫 / 压制名单等口径；英文覆盖 249/249、549 段 sections；数值为社区拆包口径、待校核）+ v1.27 · 机制术语与敌人机制资料（新增 17 条机制术语 + 24 条敌人各补 3 段机制 + 相关词条互链） + 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-29</p>
+      <p class="updated">v1.33 · 信息架构与交互优化（首页入口 + 四组导航与悬停浮层 + 二级栏 + 栏目页头 + 视图注册表单一来源 + 搜索纳入 688 个天赋节点 + 抽屉「← 栏目」返回 + 页脚）+ v1.32 · 天赋点评（新增「天赋」视图 + 全 8 职业 688 个天赋点逐点评级与解析 + 最短路径 / 上下解锁 / 互斥组 / 构筑引用）+ v1.31 · 天赋树系统优化（不可加原因 / 互斥组同组节点 / 取消依赖直显 + 本次取消红 − + 当前可加虚线 + 撤销重做 + 缩放与适应宽度 + 节点名搜索与拼音索引 + 校验增强）+ v1.30 · 站名与定位更新（站名改「暗潮百科 · 战锤 40K：暗潮中文资料站」）+ v1.29 · 移动端窄屏修复（关于页表格在 320–720 px 不再横向溢出）+ v1.28 · 词条与敌人数值补全（16 条机制术语「怎么算」补公式与数字 + 24 条敌人各补「数值速查」段 + 修正踉跄 / 狂怒者 / 撕裂 / 变异体 / 盾卫 / 压制名单等口径；英文覆盖 249/249、549 段 sections；数值为社区拆包口径、待校核）+ v1.27 · 机制术语与敌人机制资料（新增 17 条机制术语 + 24 条敌人各补 3 段机制 + 相关词条互链） + 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-29</p>
     </div>`;
   }
 
@@ -2504,6 +2690,7 @@ code{color:#7a1810;background:#efe6cf}
       </div></div>
       <h2 id="sec-about">What this is</h2>
       <p>An unofficial Chinese reference site for <b>Warhammer 40,000: Darktide</b>: characters and story (scoped to the <b>Moebian Domain of Atoma Prime</b>: the Inquisition warband aboard the Mourningstar, the traitor Moebian 6th and the Admonition), missions and zones, codex entries with mechanic figures, the full weapon library, builds with a talent-tree planner, the dialogue corpus and quotes. Story is not a general encyclopedia of the 40K universe; mechanics, weapons and classes cover the current patch in full.</p>
+      <p><b>How the site is organised</b>: the Home page (<code>#/home</code>) is the entry point; below it four groups — <b>World</b> (Characters / Factions / Zones / Missions / Story / Relations), <b>Voices</b> (Scenes / Dialogue Corpus / Quotes), <b>Reference</b> (Codex / Classes / Character Creation) and <b>Loadout</b> (Builds / Talents / Weapons) — plus About. The top navigation is sticky; each group opens a flyout (hover or keyboard focus) listing all of its sections with counts and one-line notes, and a secondary bar appears under the navigation once you are inside a group. Every section page opens with a fixed title and one-line description. All of that (group, label, note, count) is declared once in the view registry in <code>index.html</code> (<code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code>) and rendered from there into the navigation, flyouts, secondary bar, home page, page headers, document title and meta. Site-wide search now also covers the 688 talent nodes across 8 classes, sampling hits across sections and showing a per-section count; the drawer header has a "← Section" link back to its list.</p>
       <p>Everything is text-only, no images. Recognition relies on <b>Chinese-character badges</b>, camp colour bars and information hierarchy. An English overlay (data/en/) covers all 249 entries; missing translations fall back to Chinese.</p>
       <p>The <b>Dialogue Corpus</b> view (#/corpus) holds 3,666 public-transcript NPC lines (missions 3,151 / hub 438 / events 77) with a source link on every line. English transcripts come from the Fandom Darktide Wiki under CC BY-SA 3.0; Chinese translations by this site and, for 133 lines marked "Translation: Bilibili compilation", from Raidenxe's Bilibili column "人物志：军士长莫罗" (Matched line-by-line to the Fandom English text), all under CC BY-NC-SA 4.0 (330 done, the rest marked pending). See LICENSE-TRANSCRIPTS.md.</p>
 
@@ -2555,7 +2742,8 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.30</td><td><b>Site name and positioning</b>: renamed to <b>暗潮百科 · 战锤 40K：暗潮中文资料站</b> (English: Darktide Encyclopedia), dropping the old "Tertien characters &amp; lore" limit; <code>&lt;title&gt;</code> / OG tags / header h1 / subtitle / dynamic title / About "What this is" (CN + EN) / README synced</td><td>Done</td></tr>
         <tr><td>v1.31</td><td><b>Talent-tree system polish</b> (only <code>index.html</code>, <code>data/schema.js</code>, README): node tooltip and <code>nodeinfo</code> now state prerequisites, exclusive-group peers and current pick, why a node cannot be added, and which downstream nodes block removal (<code>simAddCheck</code> as single rule source); removed nodes get a red dashed edge and red − badge, addable nodes a dashed gold edge, legend adapts to state; simulator gains undo / redo (40 steps) and zoom (− / 100% / + / Fit width, 20%–150%); state wording unified as In recommended / Added / Removed / Unpicked; minor-node labels drop the “（过路）” suffix and compress “（过路二）” to “·2”, and computed <code>fitLabelFont</code> sizes now override the stylesheet (no overflowing labels on any of the 27 builds); English UI for node types, rules and buttons; build search now indexes setup and picked node names (Chinese, English, pinyin); validator adds unique node names, required <code>en</code>, and exclusive groups with ≥2 members and a limit no larger than the group; CN / EN subtitle, About spec / roadmap / changelog / <code>.updated</code> and README synced to v1.31</td><td>Done</td></tr>
         <tr><td>v1.32</td><td><b>Talent reviews</b>: new Talents view (<code>#/talents</code>, views 15→16), every one of the 688 talent points graded with a review plus shortest path / unlocks / exclusive group / build references</td><td>Done</td></tr>
-        <tr><td>v1.33</td><td>Node Chinese names and mechanics checked one by one against the game</td><td>Planned</td></tr>
+        <tr><td>v1.33</td><td><b>Information architecture and interaction</b>: Home entry page, four grouped sections in a sticky navigation with hover flyouts and a secondary bar, section page headers, a single-source view registry, talent nodes included in site-wide search, a "← Section" link in the drawer and a site footer (only <code>index.html</code> and README changed; no data changes)</td><td>Done</td></tr>
+        <tr><td>v1.34</td><td>Node Chinese names and mechanics checked one by one against the game</td><td>Planned</td></tr>
         <tr><td>v1.32</td><td><b>Talent reviews</b> (new data <code>data/tree-reviews.js</code> + new Talents view <code>#/talents</code>, views 15→16): every one of the <b>688 non-root nodes</b> across all 8 classes gets a review <code>{ g, v, d }</code> — a five-step grade (<b>S core / A strong / B situational / C path / D weak</b>, defined in <code>TREE_GRADES</code>), a one-line verdict and a paragraph covering whether the point is worth it, which build archetypes use it, and the path / unlock trade-off; each class also gets a three-section overview (how to read the tree, line trade-offs, the 30-point budget). The Talents view offers class / grade / type chips with counts, the full tree SVG with grade badges on every node (click to select, hover for a tooltip with grade and review), a selected-node panel (verdict, review, shortest path and minimum points from start, parents / unlocks, exclusive group, build cards using it — all computed live from <code>trees.js</code> and <code>builds.js</code>) and a card grid sorted by grade; the build simulator's node panel and tooltip now show the grade and review too, with a one-click jump to the Talents view. Validation: <code>schema.js</code> gains <code>validateTreeReviews</code> (exactly one review per non-root node, no stray ids, grade whitelist, verdict ≤ 60 chars, review ≤ 260 chars, sections / patch / checked), wired into <code>scripts/validate.js</code> (8 classes / 688 of 688 reviewed); nav, titles, no-match notice, About contents and sourcing table, roadmap (v1.32 done, node verification moved to v1.33), changelog, <code>.updated</code>, subtitles and README synced</td></tr>
         <tr><td>v1.30</td><td>Site rename and positioning: "暗潮档案 · 特提恩人物与剧情" becomes "<b>暗潮百科</b> · 战锤 40K：暗潮中文资料站" (English name Darktide Archive → Darktide Encyclopedia) — header h1, subtitle, <code>&lt;title&gt;</code>, <code>og:site_name</code> / <code>og:title</code> / <code>og:description</code>, <code>meta description</code> and the dynamic title (fallback prefix 档案 / Archive → 百科 / Encyclopedia) are synced site-wide; the About page "What this is" paragraphs (CN + EN) are rewritten to describe the whole site — characters and story, missions and zones, codex entries with mechanic figures, the full weapon library, builds with the talent-tree planner, the dialogue corpus and quotes — instead of only a character/lore index; README title and intro synced; no data or interaction changes</td></tr>
         <tr><td>v1.28</td><td>Codex and enemy figures filled in (<code>data/codex.js</code> and <code>data/en/codex.js</code> synced): the "How it is calculated" section of 16 mechanic terms is rewritten with formulas, general tables and typical numbers — stagger (SR as divisor, BSR as subtrahend, reverse stagger count, accumulative multiplier, staggered hit mass ×90/75/50%), impact (×(1 + power)×(1 + impact)), stagger pool (about 50% banked, bosses have none), stun (shock DoTs 8 s / 3 s, 8 base damage, 7 armour modifiers, grenade 1.5 s fuse · 8 m radius · 15 m suppression), finesse / weakspot (132-weapon library: weakspot ratio 1.00–2.90, median 1.49; crit median 1.57), cleave (effective-cleave formula plus a per-tier mass table), rending / brittleness (unified to 16 stacks × 2.5% ≈ +40% over 5 s, additive with rending), suppression (general table + the 9 suppressible units + Reaper immunity 2.75–3.25 s), toughness (melee 2×, Mauler 4×, Plague Ogryn 10×; ranged 1×, shotguns 3×, Sniper 10×, Reaper 0.5×), armour types (Void Shield rule), push (Push Cost, inner 198° / outer 162° arcs, two pushes within 2 s open a Vanguard shield), bleed (0.5 s tick / 16 stacks / 1.5 s per stack / non-linear curve to 175 at 16 / 6 armour modifiers / bypasses shields and Void Shields / stack-owner rule), dodge (about 1 s refill, stamina regen pause, slide rules), charged &amp; heavy attacks (up to +30% damage and impact by charge time, uninterruptible +15% damage reduction, heavy movement penalty −100%); all 24 enemy entries gain a fifth section "Numbers at a glance" (SR / base reduction / mass / light-medium-heavy-explosion thresholds / action overrides / suppression / shields and Void Shield) plus a <code>note</code> caveat; contradictions corrected: SR is divided not multiplied, Rager acting reduction 51 / 71 corrected to 20 / 50 (combo 50, melee weakspot 25), the 8-stack rending claim replaced by 16-stack brittleness, Mutant changed from "some heavies interrupt" to SR 2000 effectively immune, Bulwark changed from "explosions break the shield" to invulnerable shield bypassed by explosions / DoT with a 140° front, Prophet of Decay explicitly cannot be staggered, Beast of Nurgle loses the accumulative pool and relies on −200 back weakspot hits, the suppression list rewritten from the datamined table (Snipers, Trappers, Shotgunners, Plasma Gunner, Flamers and Bombers cannot be suppressed; only 9 units can), Captains lose the "explosions stagger" claim and gain the Scab Captain continuation figures; <code>sources</code> extended with kuli's guide and official Grim Protocols notes; English overlay 249/249, 549 sections (24 new "Numbers at a glance"); About page CN / EN sourcing, roadmap, changelog, <code>.updated</code>, subtitles and README synced</td></tr>
@@ -2567,11 +2755,12 @@ code{color:#7a1810;background:#efe6cf}
       <table>
         <tr><th style="width:140px">Item</th><th>Notes</th></tr>
         <tr><td>Validation</td><td><code>node scripts/validate.js</code> checks fields and id references, zone key vs mission zone, scene who vs character dialogue, line scene/who pairs, all 325 quotes, and the EN overlay structure; <code>node scripts/en_coverage.js</code> reports coverage.</td></tr>
-        <tr><td>Search</td><td>Chinese / English / aliases / pinyin; old renderings remain as aliases; search also lists dialogue-line hits (matched on Chinese or English, up to 30).</td></tr>
+        <tr><td>Search</td><td>Chinese / English / aliases / pinyin; old renderings remain as aliases; site-wide hits cover the 10 entry types plus the 688 talent nodes across 8 classes, with a per-section count and a round-robin sample of the first 16 (a talent hit jumps to that node); dialogue-line hits are listed separately (up to 30).</td></tr>
+        <tr><td>Navigation</td><td>The view registry (<code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code> / <code>VIEW_FN</code>) is the single source for groups, labels, one-line notes, counts and render dispatch (nav flyouts, secondary bar, home page, page headers, document title and meta all read from it); adding or renaming a section only touches the registry and its render function.</td></tr>
         <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
         <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
       </table>
-      <p class="updated">v1.32 · Talent reviews (new Talents view + a grade and review for all 688 talent points + shortest path / unlocks / exclusive group / build references) + v1.31 · Talent-tree system polish (lock reasons / exclusive-group peers / removal dependencies + red − removed markers + dashed-gold addable nodes + undo/redo + zoom &amp; fit width + node-name search &amp; pinyin + validator checks) + v1.30 · Site rename and positioning (暗潮百科 · 战锤 40K：暗潮中文资料站 / Darktide Encyclopedia) + v1.29 · Mobile narrow-screen fix (About-page tables no longer overflow at 320–720 px) + v1.28 · Codex and enemy figures (formulas and numbers in 16 mechanic terms + a "Numbers at a glance" section on all 24 enemy entries + contradiction and suppression-list fixes; English overlay 249/249, 549 sections; community figures pending in-game verification) + v1.27 · Mechanic terms & enemy mechanics (17 mechanic entries + 3 mechanic sections on all 24 enemy entries + related-entry links) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-29</p>
+      <p class="updated">v1.33 · Information architecture and interaction (home page + four grouped sections with hover flyouts + secondary bar + section page headers + single-source view registry + talent nodes in site-wide search + drawer "← Section" link + footer) + v1.32 · Talent reviews (new Talents view + a grade and review for all 688 talent points + shortest path / unlocks / exclusive group / build references) + v1.31 · Talent-tree system polish (lock reasons / exclusive-group peers / removal dependencies + red − removed markers + dashed-gold addable nodes + undo/redo + zoom &amp; fit width + node-name search &amp; pinyin + validator checks) + v1.30 · Site rename and positioning (暗潮百科 · 战锤 40K：暗潮中文资料站 / Darktide Encyclopedia) + v1.29 · Mobile narrow-screen fix (About-page tables no longer overflow at 320–720 px) + v1.28 · Codex and enemy figures (formulas and numbers in 16 mechanic terms + a "Numbers at a glance" section on all 24 enemy entries + contradiction and suppression-list fixes; English overlay 249/249, 549 sections; community figures pending in-game verification) + v1.27 · Mechanic terms & enemy mechanics (17 mechanic entries + 3 mechanic sections on all 24 enemy entries + related-entry links) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-29</p>
     </div>`;
   }
 
@@ -2666,11 +2855,54 @@ code{color:#7a1810;background:#efe6cf}
       ${pager}`;
   }
 
+  /* ===== v1.33 首页：站点入口（分组导航 + 快捷入口 + 最近更新 + 使用提示） ===== */
+  function pageHeadHTML(v){
+    if(!v || v.ownHead) return '';
+    const g = v.group ? groupEntry(v.group) : null;
+    return `<div class="page-head">${g ? `<div class="ph-top"><span class="ph-group">${esc(groupLabel(g))}</span><h2>${esc(viewLabel(v))}</h2></div>` : `<h2>${esc(viewLabel(v))}</h2>`}<p>${esc(viewNote(v))}</p></div>`;
+  }
+  function viewHome(){
+    const en = LANG === 'en';
+    const quick = [['builds', '27 张 · 带加点模拟器', '27 cards · with point planner'], ['talents', '688 点逐点评级', '688 nodes graded'], ['weapons', '140 把型号', '140 marks'], ['corpus', '全量公开语料', 'full public corpus']];
+    const heroBtns = quick.map(([id, zhN, enN], i) => { const v = viewEntry(id); return `<button class="hcta${i===0?' primary':''}" data-view="${id}">${esc(viewLabel(v))} <em>${esc(en ? enN : zhN)}</em></button>`; }).join('');
+    let h = `<section class="home-hero">
+      <p class="hh-kick">WARHAMMER 40,000: DARKTIDE · ${en?'UNOFFICIAL REFERENCE':'非官方中文资料站'}</p>
+      <h2>${en?'Darktide Encyclopedia':'暗潮百科'}</h2>
+      <p class="home-lead">${en?'Tertium, Moebia. Characters and story, codex and mechanics, the full weapon library, builds with a talent-tree planner, the dialogue corpus and quotes — in one place.':'特提恩 · 莫比亚。人物与剧情、词条与机制数值、全量武器库、构筑推荐与天赋树模拟器、台词库与箴言 —— 一处查全。'}</p>
+      <div class="hh-acts">${heroBtns}<button class="hcta" data-focusq="1">${en?'Search the site':'搜索全站'} <kbd>/</kbd></button></div>
+    </section>
+    <div class="home-groups">`;
+    VIEW_GROUPS.forEach(g => {
+      h += `<section class="hgroup"><div class="hgroup-h"><h3>${esc(groupLabel(g))}<em>${esc(en?g.zh:g.en)}</em></h3><p>${esc(groupNote(g))}</p></div><div class="hgroup-list">${viewsInGroup(g.id).map(v => {
+        const n = viewCount(v);
+        return `<button class="hview" data-view="${v.id}"><span class="hv-top"><b>${esc(viewLabel(v))}</b>${n?`<span class="cnt">${n}</span>`:''}<span class="hv-go" aria-hidden="true">→</span></span><span class="hv-desc">${esc(viewNote(v))}</span></button>`;
+      }).join('')}</div></section>`;
+    });
+    h += `</div><div class="home-cols">`;
+    const ups = DB.updates.slice().sort((a,b) => (b.sort||0) - (a.sort||0)).slice(0, 4);
+    h += `<section class="hpanel"><h3>${en?'Latest updates':'最近更新'}</h3>${ups.map(u => `<button class="hupd" data-kind="u" data-id="${esc(u.id)}"><span class="hu-t"><b>${esc(u.patch && u.patch !== '—' ? 'v'+u.patch : ((en?UPMODE_EN:UPMODE)[u.mode]||u.mode))}</b><span>${esc(dateCN(u.date))}</span>${u.patch && u.patch !== '—' ? `<span>${esc((en?UPMODE_EN:UPMODE)[u.mode]||u.mode)}</span>` : ''}</span><span class="hu-n">${esc(u.name)}</span></button>`).join('')}<button class="hview" data-view="story"><span class="hv-top"><b>${en?'Full timeline':'查看完整时间轴'}</b><span class="hv-go" style="opacity:1">→</span></span></button></section>`;
+    const tips = en ? [
+      'New here? Open a build card for your class, then check every point on the Talents page.',
+      'Press <kbd>/</kbd> or <kbd>Ctrl+K</kbd> to search entries, weapons, talents and lines; pinyin works (zuola).',
+      'The spoiler selector in the header controls story reveals; standard shows level-1 turns.',
+      'Entries open in a drawer; “Copy link” in its header shares the entry, and “← Section” returns to the list.'
+    ] : [
+      '第一次来：先在「配装 › 构筑」选一张本职业的构筑卡，再到「天赋」页核对每个点值不值得。',
+      '按 <kbd>/</kbd> 或 <kbd>Ctrl+K</kbd> 搜索人物、词条、武器、天赋与台词，支持拼音（如 zuola）。',
+      '右上角「剧透」控制剧情披露程度：标准档显示主线转折，二级细节点击展开。',
+      '条目都在右侧抽屉打开；抽屉头部「复制链接」可直接分享当前条目，左上「← 栏目」回到列表。'
+    ];
+    h += `<section class="hpanel"><h3>${en?'How to use':'怎么用'}</h3><ul class="htips">${tips.map(t => `<li>${t}</li>`).join('')}</ul></section></div>`;
+    return h;
+  }
+
   /* 渲染 */
-  function navLabel(v){ return LANG==='en' ? (NAV_EN[v.id]||v.label) : v.label; }
   function applyChrome(){
     const qEl = $('#q');
-    if(qEl) qEl.placeholder = LANG==='en' ? 'Search names / EN / pinyin / updates / missions' : '搜人物 / 英文 / 拼音 / 版本 / 任务';
+    if(qEl){
+      qEl.placeholder = LANG==='en' ? 'Search entries, weapons, talents' : '搜人物 / 词条 / 武器 / 天赋 / 台词';
+      qEl.title = LANG==='en' ? 'Search the whole site: characters, updates, missions, zones, codex, classes, origins, scenes, builds, weapons and talent nodes. Pinyin works (zuola, agstzl).' : '搜索全站：人物、版本、任务、区域、词条、职业、出身、场景、构筑、武器与天赋节点；支持拼音（zuola / agstzl）与英文名';
+    }
     const sp = $('#spoiler');
     if(sp){
       const L = LANG==='en' ? ['Spoilers: hidden','Spoilers: standard','Spoilers: all'] : ['剧透：全遮挡','剧透：标准','剧透：全开'];
@@ -2682,14 +2914,24 @@ code{color:#7a1810;background:#efe6cf}
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Warhammer 40,000: Darktide unofficial reference &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library · talent reviews v1.32'
-      : '特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.32';
+      ? 'Tertium · Moebia · Warhammer 40,000: Darktide unofficial reference &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library · talent reviews v1.33'
+      : '特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.33';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
       document.querySelectorAll('#drawer h4, #app .sec h4').forEach(h => { const t = h.textContent.trim(); if(LBL[t]) h.textContent = LBL[t]; });
     }
+    const foot = $('#foot');
+    if(foot) foot.innerHTML = `<div class="foot-in">
+      <span><b>${LANG==='en'?'Darktide Encyclopedia':'暗潮百科'}</b> · ${LANG==='en'?'Warhammer 40,000: Darktide unofficial Chinese reference':'战锤 40K：暗潮非官方中文资料站'}</span>
+      <span class="dot">·</span><a href="#/about" data-view="about">${LANG==='en'?'About & sources':'关于与口径'}</a>
+      <span class="dot">·</span><a href="https://github.com/GTX950L/darktide-encyclopedia" target="_blank" rel="noopener">GitHub</a>
+      <span class="dot">·</span><span>v1.33</span>
+      <span class="foot-dis">${LANG==='en'?'Unofficial fan reference; not affiliated with Fatshark or Games Workshop. Game content and trademarks belong to their respective owners.':'非官方粉丝资料站，与 Fatshark / Games Workshop 无关；游戏内容与商标归其各自所有。'}</span>
+    </div>`;
   }
+
+  /* 全站搜索：10 类条目 + 全 8 职业 688 个天赋节点（v1.33 起纳入）；支持中文 / 英文 / 别名 / 拼音 */
   function searchAll(raw){
     const q = String(raw||'').trim().toLowerCase(); if(!q) return [];
     const toks = q.split(/\s+/), compact = q.replace(/\s+/g,'');
@@ -2706,6 +2948,18 @@ code{color:#7a1810;background:#efe6cf}
       if(!ok && compact.length>=2 && it.x._py && it.x._py.includes(compact)) ok = true;
       if(ok) out.push(it);
     }
+    for(const cls in TREV){
+      const tr = TREES[cls], rv = (TREV[cls] && TREV[cls].nodes) || {};
+      if(!tr) continue;
+      for(const n of (tr.nodes || [])){
+        if(n.type === 'root') continue;
+        const r = rv[n.id]; if(!r) continue;
+        const h = [n.name, n.en, n.desc, r.v, r.d].join(' ').toLowerCase();
+        let ok = toks.every(t => h.includes(t));
+        if(!ok && compact.length>=2){ if(!n._py) n._py = pyOf((n.name||'') + ' ' + (n.en||'')); ok = n._py.includes(compact); }
+        if(ok) out.push({ k:'t', x:{ id: cls + ':' + n.id, name: n.name, en: n.en, _cls: cls, _nid: n.id } });
+      }
+    }
     return out;
   }
   function globalHits(){
@@ -2713,11 +2967,30 @@ code{color:#7a1810;background:#efe6cf}
     if(raw.length < 1) return '';
     const hits = searchAll(raw);
     if(!hits.length) return '';
-    const K = LANG==='en' ? {c:'Characters', u:'Updates', m:'Missions', z:'Zones', x:'Codex', j:'Classes', o:'Origins', s:'Scenes', b:'Builds', w:'Weapons'} : {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑', w:'武器'};
-    const shown = hits.slice(0, 14);
-    return `<div class="sechits"><h4>${LANG==='en'?`All-section hits (${hits.length}${hits.length>14?' · first 14 shown':''}) · open an entry directly`:`全部栏目命中（${hits.length}${hits.length>14?'，示前 14 条':''}）· 点开直接看条目`}</h4><div class="hitlist">${shown.map(it=>
-      `<button data-kind="${it.k}" data-id="${esc(it.x.id)}"><span class="hk">${K[it.k]}</span>${esc(it.x.name)}</button>`).join('')}</div></div>`;
+    const en = LANG === 'en';
+    const K = en ? {c:'Characters', u:'Updates', m:'Missions', z:'Zones', x:'Codex', j:'Classes', o:'Origins', s:'Scenes', b:'Builds', w:'Weapons', t:'Talents'}
+                 : {c:'人物', u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑', w:'武器', t:'天赋'};
+    const KO = ['c','u','m','z','x','j','o','s','b','w','t'];
+    const by = {}; hits.forEach(it => { (by[it.k] = by[it.k] || []).push(it); });
+    const summary = KO.filter(k => by[k]).map(k => `${K[k]} ${by[k].length}`).join(' · ');
+    const MAX = 16, shown = [];
+    /* 按栏目轮询取样：避免天赋（688 节点）或某一大类把前 16 条全占满 */
+    for(let i = 0; shown.length < MAX; i++){
+      let more = false;
+      for(const k of KO){ const arr = by[k]; if(arr && arr[i]){ shown.push(arr[i]); more = true; if(shown.length >= MAX) break; } }
+      if(!more) break;
+    }
+    const total = hits.length;
+    const label = it => it.k === 't'
+      ? `${esc(((jmap[it.x._cls]||{}).name) || it.x._cls)} · ${esc(it.x.name)}`
+      : esc(it.x.name);
+    return `<div class="sechits"><h4>${en?`Hits across all sections (${total}${total>MAX?` · first ${MAX} shown`:''}) · open an entry directly`:`全部栏目命中 ${total} 条${total>MAX?` · 示前 ${MAX} 条`:''} · 点开直接看条目`}</h4>
+      <p class="hit-sum">${esc(summary)}</p>
+      <div class="hitlist">${shown.map(it =>
+      `<button data-kind="${it.k}" data-id="${esc(it.x.id)}"><span class="hk">${K[it.k]}</span>${label(it)}</button>`).join('')}</div>
+      ${total>MAX?`<p class="hit-more">${en?'Narrow the keyword for fewer, more precise hits; the list above samples every section in turn.':'关键词再短一点或更具体些可缩小范围；上面的列表按栏目轮流取样。'}</p>`:''}</div>`;
   }
+
   function noHitHTML(){
     const raw = String(state.q||'').trim();
     if(!raw || state.view === 'corpus' || state.view === 'talents') return '';
@@ -2730,11 +3003,38 @@ code{color:#7a1810;background:#efe6cf}
     return `<div class="nohit"><b>${en ? `No entries match “${esc(raw)}”` : `没有匹配「${esc(raw)}」的条目`}</b> ${en ? '· try a shorter keyword, pinyin (e.g. zuola) or the English name; Esc clears the search.' : '· 可试试更短的关键词、拼音（如 zuola）或英文名；按 Esc 清空搜索。'}</div>`;
   }
   function renderNav(){
-    $('#nav').innerHTML = VIEWS.map(v =>
-      `<button class="${state.view===v.id?'on':''}" data-view="${v.id}">${esc(navLabel(v))}${(v.id==='corpus'? (window.CORPUS && corpusTotal()) : v.n)?`<span class="cnt">${v.id==='corpus'?corpusTotal():v.n}</span>`:''}</button>`).join('');
-    const onb = $('#nav button.on');
-    if(onb && onb.scrollIntoView) onb.scrollIntoView({block:'nearest', inline:'center'});
+    const en = LANG === 'en';
+    const cur = viewEntry(state.view);
+    const curG = cur && cur.group;
+    const navBtn = v => {
+      const n = viewCount(v);
+      return `<button class="nv${state.view===v.id?' on':''}" data-view="${v.id}"${state.view===v.id?' aria-current="page"':''}>${esc(viewLabel(v))}${n?`<span class="cnt">${n}</span>`:''}</button>`;
+    };
+    let h = navBtn(viewEntry('home'));
+    VIEW_GROUPS.forEach(g => {
+      const vs = viewsInGroup(g.id), on = curG === g.id;
+      h += `<div class="ngroup${on?' on':''}">
+        <button class="nv ng" data-gjump="${g.id}" aria-haspopup="true" title="${esc(en?'Open the first section; hover (or focus) for all':'进入该组第一栏；悬停或聚焦展开全部')}">${esc(groupLabel(g))}<span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nfly" role="menu" aria-label="${esc(groupLabel(g))}">
+          <div class="nfly-h"><b>${esc(groupLabel(g))}</b>${esc(groupNote(g))}</div>
+          ${vs.map(v => { const n = viewCount(v); return `<button class="nfi${state.view===v.id?' on':''}" role="menuitem" data-view="${v.id}"><span class="nfi-t">${esc(viewLabel(v))}${n?`<span class="cnt">${n}</span>`:''}</span><span class="nfi-d">${esc(viewNote(v))}</span></button>`; }).join('')}
+        </div>
+      </div>`;
+    });
+    h += `<span class="nav-sp"></span>${navBtn(viewEntry('about'))}`;
+    $('#nav').innerHTML = h;
+    const sn = $('#subnav');
+    if(curG){
+      const g = groupEntry(curG), vs = viewsInGroup(curG);
+      sn.hidden = false;
+      sn.innerHTML = `<div class="subnav-in"><span class="subnav-g">${esc(groupLabel(g))}</span>${vs.map(navBtn).join('')}</div>`;
+      const on = sn.querySelector('.nv.on');
+      if(on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center'});
+    } else {
+      sn.hidden = true; sn.innerHTML = '';
+    }
   }
+
   function lineHits(){
     const qq = String(state.q||'').trim().toLowerCase();
     if(qq.length < 2) return '';
@@ -2794,7 +3094,9 @@ code{color:#7a1810;background:#efe6cf}
       meta = `<span>${LANG==='en'?'':esc(x.role)}</span><span>${L('加入：','Added in: ')}${esc(umap[x.added]?umap[x.added].name:x.added)}</span>`;
     }
     const fallback = (LANG === 'en' ? {u:'U', m:'M', z:'Z', x:'X', j:'J', o:'O', s:'S', b:'B', w:'W'} : {u:'版本', m:'任务', z:'区域', x:'词条', j:'职业', o:'出身', s:'场景', b:'构筑', w:'武'})[kind] || (LANG === 'en' ? 'C' : '人');
-    head.innerHTML = `<div class="d-title">
+    const backView = {c:'chars',u:'story',m:'missions',z:'zones',x:'codex',j:'classes',o:'player',s:'dialogue',b:'builds',w:'weapons'}[kind];
+    const bv = backView ? viewEntry(backView) : null;
+    head.innerHTML = `${bv ? `<button class="d-back" data-dback="${backView}" title="${L('回到列表','Back to the list')}">← ${esc(viewLabel(bv))}</button>` : ''}<div class="d-title">
         <span class="badge" style="--lc:var(--${lc});height:30px">${esc(x.badge || fallback)}</span>
         <div><h2>${esc(x.name)}</h2><p class="en" style="margin:1px 0 0">${esc(x.en)}</p></div>
         <button class="d-link" data-copy title="${L('复制此条目的链接','Copy link to this entry')}">${L('复制链接','Copy link')}</button>
@@ -2927,17 +3229,19 @@ code{color:#7a1810;background:#efe6cf}
   }
 
   const BASE_DESC = (document.getElementById('meta-desc') && document.getElementById('meta-desc').getAttribute('content')) || '';
-  const VIEW_TITLE = {chars:'人物', story:'剧情', missions:'任务', zones:'区域', factions:'势力', codex:'词条', classes:'职业', builds:'构筑', talents:'天赋', weapons:'武器', player:'玩家', dialogue:'对话', relations:'关系', quotes:'箴言', corpus:'台词库', about:'关于'};
-  const VIEW_TITLE_EN = {chars:'Characters', story:'Story', missions:'Missions', zones:'Zones', factions:'Factions', codex:'Codex', classes:'Classes', builds:'Builds', talents:'Talents', weapons:'Weapons', player:'Player', dialogue:'Dialogue', relations:'Relations', quotes:'Quotes', corpus:'Dialogue Corpus', about:'About'};
   const EN_DESC = 'Warhammer 40,000: Darktide unofficial Chinese reference site: characters and lore (Inquisition warband, Moebian 6th, Admonition, update timeline, missions, zones), codex entries with mechanic figures, the full weapon library (140 marks), builds with a talent-tree planner (all 8 classes, 1.14 trees), the dialogue corpus and quotes. No bitmaps, searchable in Chinese and English.';
+  /* 视图 id → 渲染函数（唯一分发点；新增栏目在此登记） */
+  const VIEW_FN = { home:viewHome, chars:viewChars, story:viewStory, missions:viewMissions, zones:viewZones, factions:viewFactions, codex:viewCodex, classes:viewClasses, builds:viewBuilds, talents:viewTalents, weapons:viewWeapons, player:viewPlayer, dialogue:viewDialogue, relations:viewRelations, quotes:viewQuotes, corpus:viewCorpus, about:viewAbout };
   function updateMeta(){
-    const v = (LANG === 'en' ? VIEW_TITLE_EN : VIEW_TITLE)[state.view] || (LANG === 'en' ? 'Encyclopedia' : '百科');
+    const v = viewEntry(state.view);
     const site = LANG === 'en' ? 'Darktide Encyclopedia' : '暗潮百科';
-    let title = `${v} · ${site}`;
+    let title = state.view === 'home'
+      ? (LANG === 'en' ? 'Darktide Encyclopedia · Warhammer 40,000: Darktide unofficial reference' : '暗潮百科 · 战锤 40K：暗潮中文资料站')
+      : `${v ? viewLabel(v) : (LANG === 'en' ? 'Encyclopedia' : '百科')} · ${site}`;
     let desc = LANG === 'en' ? EN_DESC : BASE_DESC;
     if(state.open){
       const x = ({c:cmap,u:umap,m:mmap,z:zmap,x:xmap,j:jmap,o:omap,s:smap,b:bmap,w:WLMAP}[state.open.kind]||{})[state.open.id];
-      if(x){ title = `${x.name} · ${v} · ${site}`; if(x.brief) desc = x.brief; }
+      if(x){ title = `${x.name} · ${v ? viewLabel(v) : site} · ${site}`; if(x.brief) desc = x.brief; }
     }
     document.title = title;
     const set = (id, val) => { const el = document.getElementById(id); if(el) el.setAttribute('content', val); };
@@ -2946,32 +3250,16 @@ code{color:#7a1810;background:#efe6cf}
   function render(){
     applyLang();
     renderNav();
-    const box=$('#app');
-    if(state.view==='chars') box.innerHTML=viewChars();
-    else if(state.view==='story') box.innerHTML=viewStory();
-    else if(state.view==='missions') box.innerHTML=viewMissions();
-    else if(state.view==='zones') box.innerHTML=viewZones();
-    else if(state.view==='factions') box.innerHTML=viewFactions();
-    else if(state.view==='codex') box.innerHTML=viewCodex();
-    else if(state.view==='classes') box.innerHTML=viewClasses();
-    else if(state.view==='builds') box.innerHTML=viewBuilds();
-    else if(state.view==='talents') box.innerHTML=viewTalents();
-    else if(state.view==='weapons') box.innerHTML=viewWeapons();
-    else if(state.view==='player') box.innerHTML=viewPlayer();
-    else if(state.view==='dialogue') box.innerHTML=viewDialogue();
-    else if(state.view==='relations') box.innerHTML=viewRelations();
-    else if(state.view==='quotes') box.innerHTML=viewQuotes();
-    else if(state.view==='corpus') box.innerHTML=viewCorpus();
-    else box.innerHTML=viewAbout();
-    const ghit = globalHits();
-    if(ghit) box.insertAdjacentHTML('afterbegin', ghit);
-    const hit = lineHits();
-    if(hit) box.insertAdjacentHTML('afterbegin', hit);
-    const nh = noHitHTML();
-    if(nh) box.insertAdjacentHTML('afterbegin', nh);
+    const box = $('#app');
+    const fn = VIEW_FN[state.view] || viewAbout;
+    const head = pageHeadHTML(viewEntry(state.view));
+    const nh = noHitHTML(), hit = lineHits(), ghit = globalHits();
+    /* 顺序与旧版 afterbegin 插入结果一致：页头 → 无命中提示 → 台词命中 → 全站命中 → 当前视图 */
+    box.innerHTML = head + nh + hit + ghit + fn();
     renderDrawer();
     updateMeta();
     applyChrome();
+    syncSticky();
   }
 
   function fallbackCopy(text, cb){
@@ -3005,8 +3293,19 @@ code{color:#7a1810;background:#efe6cf}
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-bundo],[data-bredo],[data-bzoom],[data-bfreset],[data-wfreset],[data-toc],[data-node],[data-wclass],[data-wslot],[data-whit],[data-tclass],[data-tgrade],[data-ttype],[data-tnode],[data-gotn]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-bundo],[data-bredo],[data-bzoom],[data-bfreset],[data-wfreset],[data-toc],[data-node],[data-wclass],[data-wslot],[data-whit],[data-tclass],[data-tgrade],[data-ttype],[data-tnode],[data-gotn],[data-gjump],[data-dback],[data-focusq]');
     if(!t) return;
+    if(t.dataset.focusq){ window.scrollTo({top:0}); const q = $('#q'); if(q) q.focus(); return; }
+    if(t.dataset.gjump){ const vs = viewsInGroup(t.dataset.gjump); if(vs.length){ state.view = vs[0].id; state.open = null; hideNodeTip(); setHash(state.view, true); render(); window.scrollTo({top:0}); } return; }
+    if(t.dataset.dback){ const vid = t.dataset.dback; if(state.view === vid) close(); else { state.view = vid; state.open = null; hideNodeTip(); setHash(vid, true); render(); window.scrollTo({top:0}); } return; }
+    if(t.dataset.kind === 't'){
+      ev.preventDefault();
+      const sp = t.dataset.id.split(':'), cls = sp[0], nid = sp.slice(1).join(':');
+      state.view = 'talents'; state.talentClass = cls; state.talentNode = nid; state.talentGrade = 'all'; state.talentType = 'all'; state.open = null; hideNodeTip();
+      setHash('talents', true); render();
+      const dp = document.getElementById('talentDetail'); if(dp) dp.scrollIntoView({block:'center'});
+      return;
+    }
     if(t.dataset.gotn){ state.view = 'talents'; state.talentClass = t.dataset.gotalent || state.talentClass; state.talentNode = t.dataset.gotn; state.talentGrade = 'all'; state.talentType = 'all'; state.open = null; hideNodeTip(); setHash('talents', true); render(); const dp = document.getElementById('talentDetail'); if(dp) dp.scrollIntoView({block:'center'}); return; }
     if(t.dataset.tclass){ state.talentClass = t.dataset.tclass; state.talentNode = null; state.talentGrade = 'all'; state.talentType = 'all'; hideNodeTip(); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.tgrade){ state.talentGrade = t.dataset.tgrade; hideNodeTip(); render(); return; }
@@ -3139,8 +3438,13 @@ code{color:#7a1810;background:#efe6cf}
     if(ev.target && ev.target.id==='cwSel'){ state.corpusWho=ev.target.value; state.corpusPage=0; render(); }
     if(ev.target && ev.target.id==='wfSel'){ state.wFamily=ev.target.value; render(); }
   });
-  const topBtn = $('#topBtn');
-  window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 520; }, {passive:true});
+  const topBtn = $('#topBtn'), navbarEl = $('#navbar');
+  function syncSticky(){
+    navbarEl.classList.toggle('stuck', navbarEl.getBoundingClientRect().top <= 1 && window.scrollY > 8);
+    topBtn.hidden = window.scrollY < 520;
+  }
+  window.addEventListener('scroll', syncSticky, {passive:true});
+  window.addEventListener('resize', syncSticky, {passive:true});
   topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
   $('#spoiler').value = String(state.spoiler);
   $('#spoiler').addEventListener('change', e => {
