@@ -733,3 +733,42 @@ window.validateBuildKits = function (db, lib, details) {
   });
   return { errors, warns, stats };
 };
+
+/* 天赋点评（data/tree-reviews.js）校验：全 8 职业每个非 root 节点须恰有一条 { g, v, d }。
+ * g ∈ TREE_GRADES；v（一句结论）≤ 60 字；d（解析）≤ 260 字；类级 sections 至少 1 段且含 h/p；
+ * patch 与树一致、checked 为 YYYY-MM-DD；不允许多余 id（含 root）。 */
+window.validateTreeReviews = function (trees, reviews, grades) {
+  const errors = [], warns = [];
+  const stats = { classes: 0, nodes: 0, reviewed: 0, byGrade: {} };
+  trees = trees || window.TREES || {};
+  reviews = reviews || window.TREE_REVIEWS || {};
+  grades = grades || window.TREE_GRADES || [];
+  const gset = new Set(grades.map(g => g.id));
+  if (!gset.size) errors.push('[trev] TREE_GRADES 缺失');
+  Object.keys(trees).forEach(cls => {
+    const t = trees[cls], r = reviews[cls];
+    if (!r) { errors.push(`[trev] ${cls} 缺少点评`); return; }
+    stats.classes++;
+    if (r.class !== cls) errors.push(`[trev] ${cls} 的 class 字段不符: ${r.class}`);
+    if (t && r.patch !== t.patch) errors.push(`[trev] ${cls} 的 patch（${r.patch}）与树（${t.patch}）不一致`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.checked || '')) errors.push(`[trev] ${cls} 的 checked 非 YYYY-MM-DD`);
+    if (!Array.isArray(r.sections) || !r.sections.length) errors.push(`[trev] ${cls} 缺少 sections（总评）`);
+    else r.sections.forEach((s, i) => { if (!s.h || !s.p) errors.push(`[trev] ${cls}.sections[${i}] 缺少 h/p`); });
+    const rn = r.nodes || {};
+    const ids = new Set((t.nodes || []).filter(n => n.type !== 'root').map(n => n.id));
+    ids.forEach(id => {
+      stats.nodes++;
+      const x = rn[id];
+      if (!x) { errors.push(`[trev] ${cls}.${id} 缺少点评`); return; }
+      stats.reviewed++;
+      if (!gset.has(x.g)) errors.push(`[trev] ${cls}.${id} 的 g 非法: ${x.g}`);
+      stats.byGrade[x.g] = (stats.byGrade[x.g] || 0) + 1;
+      if (!x.v || typeof x.v !== 'string') errors.push(`[trev] ${cls}.${id} 缺少 v（结论）`);
+      else if (x.v.length > 60) errors.push(`[trev] ${cls}.${id} 的 v 超过 60 字（${x.v.length}）`);
+      if (!x.d || typeof x.d !== 'string') errors.push(`[trev] ${cls}.${id} 缺少 d（解析）`);
+      else if (x.d.length > 260) errors.push(`[trev] ${cls}.${id} 的 d 超过 260 字（${x.d.length}）`);
+    });
+    Object.keys(rn).forEach(id => { if (!ids.has(id)) errors.push(`[trev] ${cls} 存在多余点评（无此节点或 root）: ${id}`); });
+  });
+  return { errors, warns, stats };
+};

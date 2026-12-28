@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const files = [
   'schema.js', 'pinyin.js', 'factions.js', 'zones.js', 'codex.js', 'classes.js',
   'origins.js', 'dialogue.js', 'lines.js', 'quotes.js', 'en/codex.js', 'missions.js', 'updates.js', 'characters.js',
-  'weapons.js', 'weapon-library.js', 'weapon-details.js', 'trees.js', 'builds.js',
+  'weapons.js', 'weapon-library.js', 'weapon-details.js', 'trees.js', 'tree-reviews.js', 'builds.js',
   'corpus/missions.js', 'corpus/hub.js', 'corpus/events.js'
 ];
 
@@ -35,6 +35,9 @@ const kres = typeof sandbox.window.validateBuildKits === 'function'
   ? sandbox.window.validateBuildKits(DB, sandbox.window.WEAPON_LIBRARY, sandbox.window.WEAPON_DETAILS)
   : { errors: ['validateBuildKits 缺失'], warns: [], stats: null };
 const cres = typeof sandbox.window.validateCorpus === 'function' ? sandbox.window.validateCorpus(DB) : { errors: ['validateCorpus 缺失'], warns: [], stats: null };
+const tres = typeof sandbox.window.validateTreeReviews === 'function'
+  ? sandbox.window.validateTreeReviews(sandbox.window.TREES, sandbox.window.TREE_REVIEWS, sandbox.window.TREE_GRADES)
+  : { errors: ['validateTreeReviews 缺失'], warns: [], stats: null };
 const sum = {
   '人物': DB.characters ? DB.characters.length : 0,
   '版本': DB.updates ? DB.updates.length : 0,
@@ -70,4 +73,11 @@ if (st) console.log(`语料：任务 ${st.missions}（${st.missionPages} 页）+
 cres.errors.forEach(e => console.log('  E ' + e));
 cres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
 if (cres.warns.length > 10) console.log(`  W … 其余 ${cres.warns.length - 10} 条告警省略`);
-process.exit((res.errors.length + wres.errors.length + kres.errors.length + cres.errors.length) ? 1 : 0);
+if (tres && tres.stats) {
+  const bg = Object.entries(tres.stats.byGrade).map(([k, v]) => `${k} ${v}`).join(' / ');
+  console.log(`天赋点评：${tres.stats.classes} 职业 / 已点评 ${tres.stats.reviewed} / 节点 ${tres.stats.nodes}（${bg}）；errors ${tres.errors.length} / warns ${tres.warns.length}`);
+  tres.errors.slice(0, 10).forEach(e => console.log('  E ' + e));
+  if (tres.errors.length > 10) console.log(`  E … 其余 ${tres.errors.length - 10} 条省略`);
+  tres.warns.slice(0, 10).forEach(w => console.log('  W ' + w));
+} else if (tres && tres.errors.length) console.log('天赋点评校验：' + tres.errors.join('; '));
+process.exit((res.errors.length + wres.errors.length + kres.errors.length + cres.errors.length + tres.errors.length) ? 1 : 0);
