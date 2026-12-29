@@ -822,6 +822,50 @@ code{color:#7a1810;background:#efe6cf}
   .hh-acts{gap:6px}
   .hcta{padding:7px 10px;font-size:12.5px}
 }
+/* ===== v1.34 天赋点评 × 推荐点法：点法面板 / 树高亮 / 评级构成 ===== */
+.chip.plan.on{background:linear-gradient(180deg,#f3ead2,#e6dcc2);border-color:#b08a3c;color:#7a1810}
+.planhint{margin:0 0 0 4px;font-size:11.5px;color:#7a6e57}
+.tplan{margin:0 0 14px;padding:14px 16px 12px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;background:var(--card);box-shadow:var(--sh)}
+.tp-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.tp-kicker{font-size:11px;color:#7a6e57;letter-spacing:1.4px}
+.tp-head h4{margin:2px 0 0;font-size:17px;font-weight:500;color:var(--ink);line-height:1.4}
+.tp-meta{margin-top:3px;font-size:12px;color:#6f634e}
+.tp-acts{display:flex;gap:6px;flex-wrap:wrap}
+.tp-grades{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:#443b2d}
+.tpg{display:inline-flex;align-items:center;gap:4px}
+.tpg b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tp-line{margin:6px 0 0;font-size:12.5px;color:#443b2d;line-height:1.65}
+.tp-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:10px}
+.tp-col h5{margin:0 0 6px;font-size:12px;font-weight:500;color:var(--brand);letter-spacing:.3px}
+.tp-nodes{display:flex;flex-wrap:wrap;gap:5px}
+.tp-node{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding:2px 7px 2px 4px;background:#f8f4e6;font-size:12px;color:#3a3226;line-height:1.6;text-align:left}
+.tp-node:hover{border-color:#b08a3c;background:#f0e8d3}
+.tp-node.dim{border-style:dashed;background:transparent;color:#5d5343}
+.tp-node.dim:hover{background:#f0e8d3}
+.tp-hint{margin:6px 0 0;font-size:11.5px;color:#7a6e57;line-height:1.55}
+.tcard.inplan{border-color:#b08a3c}
+.tp-in{font-size:10.5px;color:#7a5a17;background:#f7efd8;border:1px solid #dfcfa6;border-radius:4px;padding:0 5px;white-space:nowrap;line-height:1.75}
+.tcard .card-top{flex-wrap:wrap;row-gap:4px}
+.tbref.on{background:#efe8d6;border-color:#b08a3c;font-weight:600}
+/* 构筑抽屉：这套点法的评级构成 */
+.bgrade .bg-jump{margin-left:8px;font-size:11.5px;font-weight:400;color:var(--brand);border:1px solid var(--line);border-radius:6px;padding:1px 8px;background:#f8f4e6;letter-spacing:0}
+.bgrade .bg-jump:hover{background:#f0e8d3;border-color:#c2ad80}
+.bg-counts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#443b2d;margin-bottom:4px}
+.bgc{display:inline-flex;align-items:center;gap:4px}
+.bgc b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bg-line{margin:4px 0 0;font-size:12.5px;color:#443b2d;line-height:1.65}
+.bg-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bgnode{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#3a3226;border:1px solid var(--line);border-radius:6px;padding:1px 6px 1px 4px;background:#f8f4e6;line-height:1.65}
+.bgnode:hover{border-color:#b08a3c;background:#f0e8d3}
+[data-theme="dark"] .chip.plan.on{background:#2c2415;border-color:#8a6a1f;color:#ecc97a}
+[data-theme="dark"] .tplan,[data-theme="dark"] .tp-node,[data-theme="dark"] .bg-jump,[data-theme="dark"] .bgnode,[data-theme="dark"] .tbref.on{background:#221d14;border-color:#463a24;color:#cfc2a6}
+[data-theme="dark"] .tp-node:hover,[data-theme="dark"] .bg-jump:hover,[data-theme="dark"] .bgnode:hover{background:#2e2517;border-color:#7d6220}
+[data-theme="dark"] .tp-meta,[data-theme="dark"] .tp-kicker,[data-theme="dark"] .tp-hint,[data-theme="dark"] .planhint{color:#9a8d73}
+[data-theme="dark"] .tp-line,[data-theme="dark"] .bg-line,[data-theme="dark"] .tp-grades,[data-theme="dark"] .bg-counts{color:#cfc2a6}
+[data-theme="dark"] .tp-head h4,[data-theme="dark"] .tpg b,[data-theme="dark"] .bgc b{color:var(--ink)}
+[data-theme="dark"] .tp-in{background:#2b2414;border-color:#5c4a22;color:#d9b76a}
+[data-theme="dark"] .tplan .tp-line{color:#cfc2a6}
+@media (max-width:820px){.tp-cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -832,7 +876,7 @@ code{color:#7a1810;background:#efe6cf}
     <div class="mark">DT</div>
     <div>
       <h1>暗潮百科</h1>
-      <p class="sub" id="subLine">特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.33</p>
+      <p class="sub" id="subLine">特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.34</p>
     </div>
     <div class="head-tools">
       <div class="search" role="search">
@@ -1079,7 +1123,7 @@ code{color:#7a1810;background:#efe6cf}
   const state = {
     view:'home', q:'', camp:'all', codexCat:'all', zone:'all', relCenter:'grendyl',
     corpusCat:'missions', corpusMission:'all', corpusWho:'all', corpusPage:0,
-    buildClass:'all', buildEnv:'all', buildRole:'all', buildOnly:false, buildNode:null, sim:null, treeZoom:1, talentClass:'veteran', talentGrade:'all', talentType:'all', talentNode:null,
+    buildClass:'all', buildEnv:'all', buildRole:'all', buildOnly:false, buildNode:null, sim:null, treeZoom:1, talentClass:'veteran', talentGrade:'all', talentType:'all', talentNode:null, talentBuild:null,
     wClass:'all', wSlot:'all', wFamily:'all', wHit:'Body',
     spoiler: Number(localStorage.getItem('dt-spoiler') || 1),
     open:null
@@ -1601,7 +1645,7 @@ code{color:#7a1810;background:#efe6cf}
     const rules = simRuleText(b, t, n, s, orig);
     const ruleHtml = rules.length ? `<div class="nirule">${rules.map(esc).join(' · ')}</div>` : '';
     const rev = revOf(b.class, n.id);
-    const revHTML = rev ? `<div class="trev"><div class="trev-h">${gradeTag(rev.g, true)} <b>${esc(rev.v)}</b></div><div class="trev-d">${esc(rev.d)}</div><button type="button" class="tbref" data-gotalent="${esc(b.class)}" data-gotn="${esc(n.id)}">${esc(L('在天赋页看路径与构筑对比 ›','Open in Talents ›'))}</button></div>` : '';
+    const revHTML = rev ? `<div class="trev"><div class="trev-h">${gradeTag(rev.g, true)} <b>${esc(rev.v)}</b></div><div class="trev-d">${esc(rev.d)}</div><button type="button" class="tbref" data-gotalent="${esc(b.class)}" data-gotb="${esc(b.id)}" data-gotn="${esc(n.id)}">${esc(L('在天赋页看路径与构筑对比 ›','Open in Talents ›'))}</button></div>` : '';
     const ms = mechOfNode(b, n);
     const detail = ms.length
       ? ms.map(m => `<div><span class="mtag">${esc(m.tag)}</span>${esc(m.v)} <span style="color:var(--sub)">· ${esc(m.src)}</span></div>`).join('')
@@ -1729,6 +1773,7 @@ code{color:#7a1810;background:#efe6cf}
     const used = (pts.spent||[]).reduce((n, s) => n + (s.n || 0), 0);
     const pickedN = (b.picked||[]).length || used;
     html += `<div class="ptline"><span class="tag">${esc(L('总点数','Total'))} ${esc(pts.total)}</span>${(pts.spent||[]).map(s => `<span class="tag">${esc(s.k)} ${esc(s.n)}</span>`).join('')}<span class="tag">${esc(L('推荐分配','Recommended'))} ${esc(pickedN)} · ${esc(L('余','left'))} ${esc(Math.max(0, (pts.total||0) - used))}</span></div>`;
+    html += buildGradeHTML(b);
     html += `<div class="bsec"><h4>${esc(L('天赋树（1.14 完整树 · 加点模拟器）','Talent tree (1.14 full tree · simulator)'))}</h4>${t ? buildTreeHTML(b, t) : `<div class="placeholder">${esc(L('该职业的天赋树尚未绘制，当前以配置单与数值速查为准。','This class tree is not drawn yet; use the loadout and values below for now.'))}</div>`}</div>`;
     const tags = MECH_TAGS.length ? MECH_TAGS : ['天赋','技能','武器','祝福','专长','其他'];
     if((b.why||[]).length){
@@ -1819,16 +1864,87 @@ code{color:#7a1810;background:#efe6cf}
         <div><span>${esc(L('最短路径','Shortest path'))}</span>${esc(path.join(' → '))}</div>
         <div><span>${esc(L('上一级','Comes from'))}</span>${parents.length ? esc(parents.map(x => x.name).join('、')) : esc(L('起点','Start'))}<span>${esc(L('向外可接','Unlocks'))}</span>${children.length ? esc(children.map(x => x.name).join('、')) : esc(L('末端节点','Leaf'))}</div>
         ${peers.length ? `<div><span>${esc(L('互斥组','Exclusive group'))}</span>${esc(L('限','max '))} ${(t.groups || {})[n.eg] || 1} · ${esc(peers.map(x => x.name).join('、'))}</div>` : ''}
-        ${refs.length ? `<div><span>${esc(L('采用构筑','Used in builds'))}</span>${refs.map(b => `<button type="button" class="tbref" data-kind="b" data-id="${esc(b.id)}">${esc(b.name)}</button>`).join(' ')}</div>` : ''}
+        ${refs.length ? `<div><span>${esc(L('采用构筑','Used in builds'))}</span>${refs.map(b => `<button type="button" class="tbref${state.talentBuild === b.id ? ' on' : ''}" data-kind="b" data-id="${esc(b.id)}">${esc(b.name)}${state.talentBuild === b.id ? ' ✓' : ''}</button>`).join(' ')}</div>` : ''}
       </div>
     </div>`;
   }
-  function talentCard(t, n, rev, st){
+  /* ===== v1.34 天赋点评 × 推荐点法：把每点评级/解析与构筑卡的推荐加点绑在一起 ===== */
+  function shortBuildName(b, cls){
+    const k = jmap[cls] || {};
+    const nm = LANG === 'en' ? (b.en || b.name || '') : (b.name || '');
+    const pre = LANG === 'en' ? (k.en || '') : (k.name || '');
+    if(!pre) return nm;
+    const cut = nm.replace(new RegExp('^' + pre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[·:：-]?\\s*'), '');
+    return cut && cut !== nm ? cut : nm;
+  }
+  /* 一套构筑卡点法的评级构成：本套带的点（按 S→D、再按距起点层数）+ 本职业没带的 S/A 点 */
+  function planStats(cls, b){
+    const t = TREES[cls], revs = ((TREV[cls] || {}).nodes) || {}, st = treeStruct(t);
+    const nm = new Map((t.nodes || []).map(n => [n.id, n]));
+    const items = (b.picked || []).map(id => { const n = nm.get(id); return n ? { n, g: (revs[id] || {}).g || '' } : null; }).filter(Boolean);
+    const cnt = { S:0, A:0, B:0, C:0, D:0 }; let other = 0;
+    items.forEach(x => { if(cnt[x.g] !== undefined) cnt[x.g]++; else other++; });
+    const cmp = (a, b2) => (GORDER[a.g] ?? 9) - (GORDER[b2.g] ?? 9) || (st.dist.get(a.n.id) || 99) - (st.dist.get(b2.n.id) || 99) || a.n.y - b2.n.y || a.n.x - b2.n.x;
+    const inPlan = new Set(b.picked || []);
+    const spare = (t.nodes || []).filter(n => n.type !== 'root' && !inPlan.has(n.id))
+      .map(n => ({ n, g: (revs[n.id] || {}).g || '' })).filter(x => x.g === 'S' || x.g === 'A').sort(cmp);
+    return { items: items.slice().sort(cmp), cnt, other, total: items.length, spare };
+  }
+  function talentPlanHTML(cls, b){
+    const en = LANG === 'en';
+    const ps = planStats(cls, b);
+    const total = (b.points && b.points.total) || ps.total || 30;
+    const cd = ps.cnt.C + ps.cnt.D, sa = ps.cnt.S + ps.cnt.A;
+    const pct = n => ps.total ? Math.round(n * 100 / ps.total) : 0;
+    const chip = (x, dim) => {
+      const rv = ((TREV[cls] || {}).nodes || {})[x.n.id] || {};
+      return `<button type="button" class="tp-node${dim ? ' dim' : ''}" data-tnode="${esc(x.n.id)}" title="${esc(rv.v || '')}"><span class="gtag g${esc(x.g || 'C')}">${esc(x.g || '·')}</span><span class="tp-nn">${esc(en && x.n.en ? x.n.en : x.n.name)}</span></button>`;
+    };
+    return `<section class="tplan" id="talentPlan">
+      <div class="tp-head">
+        <div>
+          <div class="tp-kicker">${esc(en ? 'REFERENCE PLAN · FROM A BUILD CARD' : '参考点法 · 来自构筑卡')}</div>
+          <h4>${esc(b.name)}${b.rank ? ` <span class="tag h40">${esc(b.rank)}</span>` : ''}</h4>
+          <div class="tp-meta">${esc((b.env || []).map(envZh).join(' / '))} · ${esc(b.role)} · ${esc(L('补丁','Patch'))} ${esc(b.patch)} · ${esc(ps.total)} / ${esc(total)} ${esc(L('点','pts'))}</div>
+        </div>
+        <div class="tp-acts"><button type="button" class="chip" data-kind="b" data-id="${esc(b.id)}">${esc(en ? 'Open build card & simulator ›' : '打开构筑卡与模拟器 ›')}</button></div>
+      </div>
+      <div class="tp-grades">${TGRADES.map(g => `<span class="tpg"><span class="gtag g${g.id}">${g.id}</span>${esc(en ? (g.en || g.zh) : g.zh)} <b>${ps.cnt[g.id] || 0}</b></span>`).join('')}</div>
+      <p class="tp-line">${esc(en ? `${ps.total} points: S/A (core & strong) ${sa} (${pct(sa)}%), C/D (path & weak) ${cd} (${pct(cd)}%). Click any node below to read its review.` : `${ps.total} 个点里：S / A 级（核心与强力）${sa} 个，占 ${pct(sa)}%；C / D 级（过路与慎点）${cd} 个，占 ${pct(cd)}%。点下面任意节点看完整解析。`)}</p>
+      <div class="tp-cols">
+        <div class="tp-col">
+          <h5>${esc(en ? 'Nodes in this plan (grade S→D, then tier)' : '这套点法带的点（按评级 S→D，再按层数；点击看解析）')}</h5>
+          <div class="tp-nodes">${ps.items.map(x => chip(x, false)).join('')}</div>
+        </div>
+        <div class="tp-col">
+          <h5>${esc(en ? `S / A nodes this plan leaves out (${ps.spare.length})` : `这套没带的 S / A 点（${ps.spare.length}）`)}</h5>
+          ${ps.spare.length ? `<div class="tp-nodes">${ps.spare.map(x => chip(x, true)).join('')}</div><p class="tp-hint">${esc(en ? 'Not necessarily wrong: another build covers them, or the path cost is too high here.' : '不一定是错：要么由另一套构筑覆盖，要么在这套点法里过路代价太高。')}</p>` : `<p class="tp-hint">${esc(en ? 'None — this plan takes every S / A node of the class.' : '没有——这套把本职业的 S / A 级点全带上了。')}</p>`}
+        </div>
+      </div>
+    </section>`;
+  }
+  /* 构筑抽屉里的「这套点法的评级构成」：S/A 与过路 C/D 一眼可见，一键跳到天赋页看这套点法 */
+  function buildGradeHTML(b){
+    const cls = b.class, t = TREES[cls], revs = (TREV[cls] || {}).nodes;
+    if(!t || !revs) return '';
+    const en = LANG === 'en';
+    const ps = planStats(cls, b);
+    if(!ps.total) return '';
+    const cd = ps.items.filter(x => x.g === 'C' || x.g === 'D'), sa = ps.cnt.S + ps.cnt.A;
+    const pct = Math.round(cd.length * 100 / ps.total);
+    return `<div class="bsec bgrade">
+      <h4>${esc(en ? 'Talent grades in this build' : '这套点法的天赋评级构成')}<button type="button" class="bg-jump" data-tplanjump="${esc(b.id)}">${esc(en ? 'See this plan on the Talents page ›' : '在天赋页看这套点法 ›')}</button></h4>
+      <div class="bg-counts">${TGRADES.map(g => `<span class="bgc"><span class="gtag g${g.id}">${g.id}</span>${esc(en ? (g.en || g.zh) : g.zh)} <b>${ps.cnt[g.id] || 0}</b></span>`).join('')}</div>
+      <p class="bg-line">${esc(en ? `${sa} of ${ps.total} points are S/A; ${cd.length} are C/D path nodes (${pct}%).` : `${ps.total} 点里 S / A 级 ${sa} 个；C / D 级过路点 ${cd.length} 个（占 ${pct}%）。`)}${cd.length ? esc(en ? ' Path nodes:' : ' 过路点是：') : ''}</p>
+      ${cd.length ? `<div class="bg-chips">${cd.map(x => { const rv = (TREV[cls].nodes || {})[x.n.id] || {}; return `<button type="button" class="bgnode" data-tplanjump="${esc(b.id)}" title="${esc(rv.v || '')}"><span class="gtag g${esc(x.g || 'C')}">${esc(x.g || '·')}</span>${esc(en && x.n.en ? x.n.en : x.n.name)}</button>`; }).join('')}</div>` : ''}
+    </div>`;
+  }
+  function talentCard(t, n, rev, st, inPlan){
     const g = rev ? rev.g : '';
     const on = state.talentNode === n.id;
     const nm = LANG === 'en' && n.en ? n.en : n.name;
-    return `<button class="card tcard${on ? ' on' : ''}" style="--lc:var(--brand)" data-tnode="${esc(n.id)}" aria-pressed="${on ? 'true' : 'false'}">
-      <div class="card-top"><span class="gtag big g${esc(g)}">${esc(g || '·')}</span><span class="loyal">${esc(typeLabel(n.type))} · ${esc(L('第','T'))} ${st.tier(n)} ${esc(L('层',''))} · ${esc(L('距起点','dist'))} ${st.dist.get(n.id) ?? '—'} ${esc(L('点',''))}</span></div>
+    return `<button class="card tcard${on ? ' on' : ''}${inPlan ? ' inplan' : ''}" style="--lc:var(--brand)" data-tnode="${esc(n.id)}" aria-pressed="${on ? 'true' : 'false'}">
+      <div class="card-top"><span class="gtag big g${esc(g)}">${esc(g || '·')}</span>${inPlan ? `<span class="tp-in">${esc(L('✓ 本套点法','✓ in plan'))}</span>` : ''}<span class="loyal">${esc(typeLabel(n.type))} · ${esc(L('第','T'))} ${st.tier(n)} ${esc(L('层',''))} · ${esc(L('距起点','dist'))} ${st.dist.get(n.id) ?? '—'} ${esc(L('点',''))}</span></div>
       <h3>${esc(nm)}</h3>
       <p class="en">${esc(LANG === 'en' ? n.name : (n.en || ''))}</p>
       <p class="brief">${esc(rev ? rev.v : (n.desc || ''))}</p>
@@ -1841,6 +1957,9 @@ code{color:#7a1810;background:#efe6cf}
     const cls = state.talentClass, t = TREES[cls], c = TREV[cls], st = treeStruct(t);
     const revs = c.nodes || {};
     const all = t.nodes.filter(n => n.type !== 'root');
+    const builds = DB.builds.filter(b => b.class === cls);
+    const plan = builds.find(b => b.id === state.talentBuild) || null;
+    const pickedSet = new Set(plan ? (plan.picked || []) : []);
     const q = state.q.trim().toLowerCase();
     const hit = n => {
       if(!q) return true;
@@ -1856,31 +1975,42 @@ code{color:#7a1810;background:#efe6cf}
       .sort((a, b) => (GORDER[(revs[a.id] || {}).g] ?? 9) - (GORDER[(revs[b.id] || {}).g] ?? 9) || (st.dist.get(a.id) || 99) - (st.dist.get(b.id) || 99) || a.y - b.y || a.x - b.x);
     const classChips = clsIds.map(id => {
       const k = jmap[id] || { name:id };
-      return `<button class="chip ${state.talentClass === id ? 'on' : ''}" data-tclass="${esc(id)}">${esc(k.name)}<span class="cn">${Object.keys((TREV[id] || {}).nodes || {}).length}</span></button>`;
+      return `<button class="chip ${state.talentClass === id ? 'on' : ''}" data-tclass="${esc(id)}">${esc(en ? (k.en || k.name) : k.name)}<span class="cn">${Object.keys((TREV[id] || {}).nodes || {}).length}</span></button>`;
     }).join('');
+    const planChips = builds.map(b => {
+      const on = plan && plan.id === b.id;
+      return `<button class="chip plan${on ? ' on' : ''}" data-tplan="${esc(b.id)}" aria-pressed="${on ? 'true' : 'false'}" title="${esc(en ? 'Highlight this build on the tree; click again to clear' : '在树上高亮这套构筑的加点；再点一次取消')}">${esc(shortBuildName(b, cls))}${b.rank ? `<span class="tag h40" style="margin-left:4px">${esc(b.rank)}</span>` : ''}<span class="cn">${(b.picked || []).length}</span></button>`;
+    }).join('');
+    const planRow = builds.length
+      ? `<div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en ? 'Build plan' : '推荐点法'}</span>${planChips}${plan ? '' : `<span class="planhint">${esc(en ? 'Pick a card to highlight its picks on the tree and split them by grade.' : '选一张构筑卡：树上高亮这套点法，并拆出评级构成与过路点。')}</span>`}</div>${plan ? talentPlanHTML(cls, plan) : ''}`
+      : '';
     const gradeChips = [`<button class="chip ${state.talentGrade === 'all' ? 'on' : ''}" data-tgrade="all">${en ? 'All' : '全部'}<span class="cn">${base.length}</span></button>`]
       .concat(TGRADES.map(g => `<button class="chip ${state.talentGrade === g.id ? 'on' : ''}" data-tgrade="${esc(g.id)}" title="${esc(g.note || '')}">${esc(g.id)} ${esc(en ? (g.en || g.zh) : g.zh)}<span class="cn">${gCount(g.id)}</span></button>`)).join('');
     const typeChips = [`<button class="chip ${state.talentType === 'all' ? 'on' : ''}" data-ttype="all">${en ? 'All' : '全部'}<span class="cn">${base.length}</span></button>`]
       .concat(types.map(ty => `<button class="chip ${state.talentType === ty ? 'on' : ''}" data-ttype="${esc(ty)}">${esc(typeLabel(ty))}<span class="cn">${tCount(ty)}</span></button>`)).join('');
     const intro = en
-      ? `<div class="patchnote"><b>Talent reviews</b> · every point of all 8 classes (1.14 trees): is it worth a point, what it unlocks, what it competes with, and which build cards use it. Advisory layer, theory basis, patch ${esc(c.patch || '1.14.0')}; review text is Chinese-first.</div>`
-      : `<div class="patchnote"><b>天赋点评 = 建议层</b> · 全 8 职业 ${TREV_N} 个天赋点逐点解析：<b>值不值得</b>（${TGRADES.map(g => `${g.id} ${g.zh}`).join(' / ')}）＋<b>放回整棵树里看</b>（距起点最少点数、最短路径、上下解锁、互斥组、被哪些构筑卡采用）。点评口径 <code>basis: theory</code>、补丁 ${esc(c.patch || '1.14.0')}（${esc(c.checked || '—')}）：结论是观点不是硬数据，数值以节点机制摘要与游戏内为准。</div>`;
+      ? `<div class="patchnote"><b>Talent reviews</b> · every point of all 8 classes (1.14 trees): is it worth a point, what it unlocks, what it competes with, and which build cards use it. Pick one of the class's build cards under “Build plan” to highlight that recommended allocation on the tree and split it by grade. Advisory layer, theory basis, patch ${esc(c.patch || '1.14.0')}; review text is Chinese-first.</div>`
+      : `<div class="patchnote"><b>天赋点评 = 建议层</b> · 全 8 职业 ${TREV_N} 个天赋点逐点解析：<b>值不值得</b>（${TGRADES.map(g => `${g.id} ${g.zh}`).join(' / ')}）＋<b>放回整棵树里看</b>（距起点最少点数、最短路径、上下解锁、互斥组、被哪些构筑卡采用）。<b>与推荐点法结合</b>：在「推荐点法」里选一张本职业构筑卡，树上高亮它选的 30 点，并按评级拆开这套点法（S/A 与过路 C/D 各几个、哪些 S/A 没带）；每张构筑卡的抽屉里也有同一份评级构成。</div>`;
     const gLegend = `<div class="glegend">${TGRADES.map(g => `<span><span class="gtag g${esc(g.id)}">${esc(g.id)}</span>${esc(g.zh)}：${esc(g.note || '')}</span>`).join('')}</div>`;
     const overview = (c.sections || []).length
       ? `<details class="tlist toverview" open><summary>${esc(L(`${(jmap[cls] || {}).name || cls} · 总评与打法结构`, 'Class overview'))}</summary>${c.sections.map(sectionHTML).join('')}</details>`
       : '';
+    const planStat = plan
+      ? L(`参考点法 ${pickedSet.size} / ${(plan.points && plan.points.total) || pickedSet.size} 点 · 显示 ${list.length} 节点`, `Plan ${pickedSet.size}/${(plan.points && plan.points.total) || pickedSet.size} pts · ${list.length} shown`)
+      : L(`${list.length} / ${all.length} 个节点`, `${list.length} / ${all.length} nodes`);
     return `${intro}
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en ? 'Class' : '职业'}</span>${classChips}</div>
+      ${planRow}
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en ? 'Grade' : '评级'}</span>${gradeChips}</div>
       <div class="filters"><span class="meta-line" style="margin:0 2px 0 0">${en ? 'Type' : '类型'}</span>${typeChips}</div>
       ${overview}
-      <div class="bsec"><h4>${esc(L('完整树（徽标为评级；点击节点看解析）', 'Full tree (badge = grade; click a node for the review)'))}</h4>
-        <div class="treescroll">${treeSvg(t, [], { talent: true, sel: state.talentNode, title: `${(jmap[cls] || {}).name || cls} · 1.14 ${L('完整树', 'full tree')}`, stat: L(`${list.length} / ${all.length} 个节点`, `${list.length} / ${all.length} nodes`), gradeOf: id => (revs[id] || {}).g || '' })}</div>
+      <div class="bsec"><h4>${esc(L(plan ? '完整树（高亮 = 参考点法；徽标为评级；点击节点看解析）' : '完整树（徽标为评级；点击节点看解析）', plan ? 'Full tree (highlighted = reference plan; badge = grade; click a node for the review)' : 'Full tree (badge = grade; click a node for the review)'))}</h4>
+        <div class="treescroll">${treeSvg(t, plan ? (plan.picked || []) : [], { talent: true, sel: state.talentNode, title: `${(jmap[cls] || {}).name || cls} · 1.14 ${L('完整树', 'full tree')}`, stat: planStat, gradeOf: id => (revs[id] || {}).g || '' })}</div>
         ${gLegend}
       </div>
       ${talentDetailHTML(cls)}
-      <p class="meta-line" style="margin-top:12px">${esc(L('共', ''))} ${list.length} ${esc(L('个节点（按评级 S→D，再按距起点层数排序）', 'nodes (grade S→D, then distance from start)'))}${q ? ` · ${en ? 'query' : '关键词'}「${esc(state.q)}」` : ''}</p>
-      <div class="grid">${list.map(n => talentCard(t, n, revs[n.id], st)).join('')}</div>
+      <p class="meta-line" style="margin-top:12px">${esc(L('共', ''))} ${list.length} ${esc(L('个节点（按评级 S→D，再按距起点层数排序）', 'nodes (grade S→D, then distance from start)'))}${plan ? ` · ${esc(L('✓ 为本套点法选中的点', '✓ = picked by the selected plan'))}` : ''}${q ? ` · ${en ? 'query' : '关键词'}「${esc(state.q)}」` : ''}</p>
+      <div class="grid">${list.map(n => talentCard(t, n, revs[n.id], st, pickedSet.has(n.id))).join('')}</div>
       ${list.length ? '' : `<div class="empty"><b>${en ? 'No matching nodes' : '没有匹配的节点'}</b>${en ? 'Try another grade / type or clear the keyword.' : '换个评级、类型，或清空关键词。'}</div>`}`;
   }
 
@@ -2275,7 +2405,7 @@ code{color:#7a1810;background:#efe6cf}
       <p>《战锤 40K：暗潮》（Warhammer 40,000: Darktide）的非官方中文资料站：人物与剧情索引（范围限定在<b>亚托玛主星的莫比亚域</b>：哀星号上的审判庭战帮、莫比亚第六团与告诫会）、任务与区域、词条与机制数值、全量武器库、构筑推荐与天赋树加点模拟器、台词库与箴言。剧情不做整个 40K 宇宙的通用百科，机制、武器与职业则按现行版本全量收录。</p>
       <p><b>站点怎么组织</b>：首页（<code>#/home</code>）是入口，下面四个分组 —— <b>世界</b>（人物 / 势力 / 区域 / 任务 / 剧情 / 关系）、<b>台词</b>（对话 / 台词库 / 箴言）、<b>资料</b>（词条 / 职业 / 角色创建）、<b>配装</b>（构筑 / 天赋 / 武器）—— 加「关于」。顶部导航吸顶：分组可悬停或键盘聚焦展开全部子栏目与一句话说明，进入分组后下方出现二级栏；每个栏目页顶部有固定标题与说明。分组 / 标题 / 说明 / 计数只写在 <code>index.html</code> 的视图注册表（<code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code>）里，导航、浮层、二级栏、首页、页头、文档标题与 meta 都由它生成；新增或改名栏目只改注册表与 <code>VIEW_FN</code>。全站搜索覆盖 10 类条目与 8 职业 688 个天赋节点（命中按栏目给出条数并轮流取样，点天赋命中直达该节点）；条目抽屉头部有「← 栏目」返回列表。</p>
       <p>条目以文字排版为主、不使用位图。识别靠<b>汉字徽标</b>（审判官/拷问官「审」、舰上人员「舰」、机械教「机」、告诫会「邪」、莫比亚六团「六」、贵族「贵」）、立场色条与信息层级。<b>构筑栏的天赋树是唯一图形</b>：全 8 职业 1.14 完整树，由 <code>data/trees.js</code> 的坐标 / 连线 / 机制摘要现场生成内联 SVG（不截游戏界面、不用社区图片、无外链位图），已选路径高亮；<b>点节点可加点 / 取消</b>并按真实树规则（相邻、前置、互斥组、30 点）校验，<b>悬停或键盘聚焦节点弹出机制详解</b>（点节点也可在下方固定面板看）。模拟器支持 <b>撤销 / 重做</b>、<b>缩放（− / + / 重置 / 适应宽度）</b>，标出<b>本次取消（红 −）</b>与<b>当前可加节点（金色虚线）</b>，节点浮层与下方固定面板直接写明<b>当前不可加原因、互斥组同组节点与当前已选、取消前须先取消的下游</b>。节点中文名为暂译、坐标与连线取自社区 1.14 树数据，待对照游戏内校核。</p>
-      <p>另有<b>「天赋」视图（<code>#/talents</code>）</b>：把 8 职业 1.14 完整树按职业铺开，<b>每个天赋点都有点评与解析</b>——五档评级（S 核心 / A 强力 / B 情境 / C 过路 / D 慎点）＋一句结论＋一段解析（值不值得、跟什么打法搭配、上下解锁与过路代价），并现场列出该点的<b>最短路径、距起点最少点数、上一级 / 向外可接、互斥组、被哪些构筑卡采用</b>；树上的每个节点带评级圆点，点节点或卡片看详情，构筑模拟器的节点详解里也同步显示评级与解析（可一键跳到天赋页）。</p>
+      <p>另有<b>「天赋」视图（<code>#/talents</code>）</b>：把 8 职业 1.14 完整树按职业铺开，<b>每个天赋点都有点评与解析</b>——五档评级（S 核心 / A 强力 / B 情境 / C 过路 / D 慎点）＋一句结论＋一段解析（值不值得、跟什么打法搭配、上下解锁与过路代价），并现场列出该点的<b>最短路径、距起点最少点数、上一级 / 向外可接、互斥组、被哪些构筑卡采用</b>；树上的每个节点带评级圆点，点节点或卡片看详情，构筑模拟器的节点详解里也同步显示评级与解析（可一键跳到天赋页）。<b>与推荐点法结合</b>（v1.34）：天赋页在职业筛选下新增「推荐点法」一行 —— 列出本职业全部构筑卡（短名 + 点数），点选即在完整树上<b>高亮它选中的 30 点</b>，并在树上方展开<b>参考点法面板</b>：<b>评级构成</b>（S / A / B / C / D 各几个、占比）、这套点法带的点（按评级再按层数排序，点任一节点看解析）、<b>这套没带的 S / A 点</b>（虚框，注明不一定是错）；再点一次取消，换职业自动清空。节点详解的「采用构筑」会给当前参考点法标 ✓，下方卡片列表给本套点法的点加 ✓ 与描边。构筑抽屉在配置单下也显示同一份「这套点法的天赋评级构成」（含过路点是哪些）与「在天赋页看这套点法 ›」按钮；从构筑节点详解跳天赋页时自动带上该构筑卡作参考点法。</p>
 
       <h2 id="sec-timeline">两条时间线，不要混用</h2>
       <table>
@@ -2366,12 +2496,14 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.31</td><td><b>天赋树系统优化</b>：不可加原因 / 互斥组同组节点 / 取消依赖直显；本次取消红 −；撤销 / 重做；缩放与适应宽度；可加节点金色虚线；英文界面类型与规则；构筑搜索纳入节点名与拼音；过路节点图内标签压缩并修复字号覆盖（27 张卡 0 溢出）；校验器加节点名唯一 / en / 互斥组完整性</td><td>已完成</td></tr>
         <tr><td>v1.32</td><td><b>天赋点评</b>：新增「天赋」视图（<code>#/talents</code>，视图 15→16）与 <code>data/tree-reviews.js</code>，全 8 职业 688 个天赋点逐点评级与解析 + 最短路径 / 上下解锁 / 互斥组 / 构筑引用</td><td>已完成</td></tr>
         <tr><td>v1.33</td><td><b>信息架构与交互优化</b>：首页入口 + 四组导航（世界 / 台词 / 资料 / 配装）+ 分组浮层与二级栏 + 栏目页头 + 视图注册表单一来源 + 搜索纳入天赋节点 + 抽屉「← 栏目」返回 + 页脚（只改 <code>index.html</code>、README，不动数据）</td><td>已完成</td></tr>
-        <tr><td>v1.34</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
+        <tr><td>v1.34</td><td><b>天赋点评 × 推荐点法打通</b>：天赋页「推荐点法」选一张本职业构筑卡 → 树上高亮其加点 + 参考点法面板（评级构成 / 过路点 / 没带的 S / A 点）；构筑抽屉同步评级构成并可跳到天赋页看这套点法</td><td>已完成</td></tr>
+        <tr><td>v1.35</td><td>节点中文名与机制对照游戏内逐条校核</td><td>计划中</td></tr>
       </table>
 
       <h2 id="sec-changelog">变更记录</h2>
       <table>
         <tr><th style="width:70px">版本</th><th>变更</th></tr>
+        <tr><td>v1.34</td><td><b>天赋点评 × 推荐点法打通</b>（只改 <code>index.html</code> 与 README，不动数据）：天赋页新增「推荐点法」一行（本职业全部构筑卡，短名 + 点数），点选即在完整树上高亮它选中的 30 点（已选节点红底 + 红边 + 红连线，评级圆点保留），并在树上方展开「参考点法」面板 —— 评级构成（S/A/B/C/D 个数与占比）、读数一句（S/A 几个占多少、过路 C/D 几个占多少）、本套点法带的点（按评级 + 层数排序，点任一节点看解析）、这套没带的 S / A 点（虚框，注明不一定是错）；再点一次取消，换职业清空。节点详解「采用构筑」给当前参考点法标 ✓；卡片列表给本套点法选中的点加 ✓ 标记与描边。构筑抽屉在配置单下新增「这套点法的天赋评级构成」（S–D 计数 + 过路点节点）与「在天赋页看这套点法 ›」；构筑节点详解跳天赋页时自动带上该构筑卡作参考点法</td></tr>
         <tr><td>v1.33</td><td><b>信息架构与交互优化</b>（只改 <code>index.html</code> 与 README，不动数据口径）：<b>首页</b>（<code>#/home</code>，默认入口）—— 四组栏目入口各带一句话说明与计数、四个快捷入口、最近更新、使用提示；<b>导航</b> —— 16 个平铺栏目收为四组（世界 / 台词 / 资料 / 配装）+ 首页 / 关于，分组可悬停或键盘聚焦展开浮层（全部子栏目 + 说明 + 计数），进入分组出现二级栏，导航吸顶；<b>栏目页头</b> —— 每页固定显示组别 / 标题 / 一句话说明；<b>视图注册表</b>（<code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code> / <code>VIEW_FN</code>）成为导航、浮层、二级栏、首页、页头、标题与 meta 的唯一来源（删掉 5 处重复映射）；<b>搜索</b> —— 纳入 8 职业 688 个天赋节点（支持中文 / 英文 / 拼音），命中按栏目轮询取样并给出各栏目条数，点天赋命中直达该节点；<b>角色创建</b>（原「玩家」视图）更名并补说明；抽屉头部新增「← 栏目」返回；页脚补站点声明与版本；移动端顶部导航 6 项不再横向隐藏，滚动后分组导航吸顶</td></tr>
         <tr><td>v1.32</td><td><b>天赋点评</b>（新增数据 <code>data/tree-reviews.js</code> + 新增「天赋」视图 <code>#/talents</code>，视图 15→16）：全 8 职业 <b>688 个非起点节点</b>逐点写点评，每条 <code>{ g, v, d }</code>——<code>g</code> 五档评级（<b>S 核心 / A 强力 / B 情境 / C 过路 / D 慎点</b>，口径见 <code>TREE_GRADES</code>）、<code>v</code> 一句结论、<code>d</code> 解析（值不值得 + 与什么打法搭配 + 上下解锁与过路代价）；每职业另写 3 段总评（这棵树怎么读 / 路线取舍 / 30 点预算）。「天赋」视图：职业 / 评级 / 类型三行筛选（带计数）、完整树 SVG（节点带评级圆点、点击选中、悬停浮层显示评级与解析）、选中节点详情（结论、解析、<b>最短路径与最少点数、上一级 / 向外可接、互斥组、被哪些构筑卡采用</b>——全部由 <code>trees.js</code> / <code>builds.js</code> 现场计算）与按评级排序的节点卡片网格；「构筑」抽屉的节点详解与浮层同步显示评级与解析，并可一键跳到天赋页该节点。校验：<code>schema.js</code> 新增 <code>validateTreeReviews</code>（逐节点恰一条、无多余 id、g 合法、v ≤ 60 字、d ≤ 260 字、sections / patch / checked），<code>scripts/validate.js</code> 纳入并输出「8 职业 / 已点评 688 / 节点 688」；新增 <code>tree-reviews.js</code> 脚本标签、导航 / 标题 / 搜索无命中 / 关于页目录与口径表 / 路线（v1.32 已完成、节点校核顺延 v1.33）/ 变更记录 / .updated / 副标题与 README 同步</td></tr>
         <tr><td>v1.31</td><td><b>天赋树系统优化</b>（只改 <code>index.html</code>、<code>data/schema.js</code>、README）：节点浮层与 <code>nodeinfo</code> 直接写出前置 / 互斥组同组节点与当前已选 / 当前不可加原因 / 取消前须先取消的下游（<code>simAddCheck</code> 为唯一规则来源）；本次取消节点红边 + 红色 − 角标，当前可加节点金色虚线，图例随状态出现；模拟器加撤销 / 重做（40 步）与缩放（− / 100% / + / 适应宽度，20%–150%）；状态措辞统一为「推荐内 / 本次新增 / 本次取消 / 未选」；过路节点图内省「（过路）」后缀、「（过路二）」压成「·2」；修复 <code>.treesvg .tnode text</code> 固定 <code>font-size</code> 覆盖 <code>fitLabelFont</code> 内联字号的问题，长标签按可用宽度缩放，27 张卡逐卡复核 0 处溢出节点框；英文界面节点类型 / 规则 / 按钮同步；构筑搜索纳入 <code>setup</code> 与 <code>picked</code> 节点中英文名及拼音；校验器加节点名同树唯一、<code>en</code> 必填、每个互斥组关联 ≥2 节点且上限不超组内节点数；中英副标题、关于页口径 / 路线 / 变更记录 / <code>.updated</code> 与 README 同步到 v1.31</td></tr>
@@ -2420,7 +2552,7 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>主题</td><td>右上角 ◐ 切换深色 / 浅色，选择记在 localStorage；未设置时跟随系统</td></tr>
         <tr><td>分享</td><td>有 favicon.svg、robots.txt、sitemap.xml（按 GitHub Pages 地址）、canonical / og:url 与 description 元信息；hash 路由的条目页给社交平台的抓取预览可能仍只拿到站点级标题</td></tr>
       </table>
-      <p class="updated">v1.33 · 信息架构与交互优化（首页入口 + 四组导航与悬停浮层 + 二级栏 + 栏目页头 + 视图注册表单一来源 + 搜索纳入 688 个天赋节点 + 抽屉「← 栏目」返回 + 页脚）+ v1.32 · 天赋点评（新增「天赋」视图 + 全 8 职业 688 个天赋点逐点评级与解析 + 最短路径 / 上下解锁 / 互斥组 / 构筑引用）+ v1.31 · 天赋树系统优化（不可加原因 / 互斥组同组节点 / 取消依赖直显 + 本次取消红 − + 当前可加虚线 + 撤销重做 + 缩放与适应宽度 + 节点名搜索与拼音索引 + 校验增强）+ v1.30 · 站名与定位更新（站名改「暗潮百科 · 战锤 40K：暗潮中文资料站」）+ v1.29 · 移动端窄屏修复（关于页表格在 320–720 px 不再横向溢出）+ v1.28 · 词条与敌人数值补全（16 条机制术语「怎么算」补公式与数字 + 24 条敌人各补「数值速查」段 + 修正踉跄 / 狂怒者 / 撕裂 / 变异体 / 盾卫 / 压制名单等口径；英文覆盖 249/249、549 段 sections；数值为社区拆包口径、待校核）+ v1.27 · 机制术语与敌人机制资料（新增 17 条机制术语 + 24 条敌人各补 3 段机制 + 相关词条互链） + 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-29</p>
+      <p class="updated">v1.34 · 天赋点评 × 推荐点法（推荐点法面板 + 树高亮 + 评级构成 / 过路点 / 没带的 S/A 点 + 构筑抽屉评级构成与跳转）+ v1.33 · 信息架构与交互优化（首页入口 + 四组导航与悬停浮层 + 二级栏 + 栏目页头 + 视图注册表单一来源 + 搜索纳入 688 个天赋节点 + 抽屉「← 栏目」返回 + 页脚）+ v1.32 · 天赋点评（新增「天赋」视图 + 全 8 职业 688 个天赋点逐点评级与解析 + 最短路径 / 上下解锁 / 互斥组 / 构筑引用）+ v1.31 · 天赋树系统优化（不可加原因 / 互斥组同组节点 / 取消依赖直显 + 本次取消红 − + 当前可加虚线 + 撤销重做 + 缩放与适应宽度 + 节点名搜索与拼音索引 + 校验增强）+ v1.30 · 站名与定位更新（站名改「暗潮百科 · 战锤 40K：暗潮中文资料站」）+ v1.29 · 移动端窄屏修复（关于页表格在 320–720 px 不再横向溢出）+ v1.28 · 词条与敌人数值补全（16 条机制术语「怎么算」补公式与数字 + 24 条敌人各补「数值速查」段 + 修正踉跄 / 狂怒者 / 撕裂 / 变异体 / 盾卫 / 压制名单等口径；英文覆盖 249/249、549 段 sections；数值为社区拆包口径、待校核）+ v1.27 · 机制术语与敌人机制资料（新增 17 条机制术语 + 24 条敌人各补 3 段机制 + 相关词条互链） + 导航 / 卡片悬停、筛选计数与重置、关于页目录、无命中提示、抽屉聚焦）+ 构筑 × 武器库打通（27 张构筑卡带结构化配装 kit：型号 / 祝福 / 专长，双向互链）+ 全量武器库 140 把 + 全 8 职业 1.14 完整天赋树 + 规则加点模拟器 + 27 张构筑卡（每职业 3–4 套，含全职业 Havoc 40 专项）· 2026-12-29</p>
     </div>`;
   }
 
@@ -2691,6 +2823,7 @@ code{color:#7a1810;background:#efe6cf}
       <h2 id="sec-about">What this is</h2>
       <p>An unofficial Chinese reference site for <b>Warhammer 40,000: Darktide</b>: characters and story (scoped to the <b>Moebian Domain of Atoma Prime</b>: the Inquisition warband aboard the Mourningstar, the traitor Moebian 6th and the Admonition), missions and zones, codex entries with mechanic figures, the full weapon library, builds with a talent-tree planner, the dialogue corpus and quotes. Story is not a general encyclopedia of the 40K universe; mechanics, weapons and classes cover the current patch in full.</p>
       <p><b>How the site is organised</b>: the Home page (<code>#/home</code>) is the entry point; below it four groups — <b>World</b> (Characters / Factions / Zones / Missions / Story / Relations), <b>Voices</b> (Scenes / Dialogue Corpus / Quotes), <b>Reference</b> (Codex / Classes / Character Creation) and <b>Loadout</b> (Builds / Talents / Weapons) — plus About. The top navigation is sticky; each group opens a flyout (hover or keyboard focus) listing all of its sections with counts and one-line notes, and a secondary bar appears under the navigation once you are inside a group. Every section page opens with a fixed title and one-line description. All of that (group, label, note, count) is declared once in the view registry in <code>index.html</code> (<code>VIEW_GROUPS</code> / <code>VIEWS</code> / <code>VCOUNT</code>) and rendered from there into the navigation, flyouts, secondary bar, home page, page headers, document title and meta. Site-wide search now also covers the 688 talent nodes across 8 classes, sampling hits across sections and showing a per-section count; the drawer header has a "← Section" link back to its list.</p>
+      <p><b>Talent reviews × recommended plans</b> (v1.34): on the Talents page, pick one of the class's build cards under "Build plan" to highlight its 30 picks on the full tree and open a reference-plan panel above the tree — grade composition (S/A/B/C/D counts and shares), the nodes it takes (sorted by grade then tier; click any node to read its review), and the S/A nodes the plan leaves out (dashed, with a note that they are not necessarily mistakes). Click the chip again to clear; changing class resets it. In the node detail, "Used in builds" ticks the current reference plan, and the card list marks its nodes with ✓ and an outline. Each build drawer shows the same grade composition under its loadout (including which nodes are C/D path points) with a "See this plan on the Talents page" button; jumping from a build node to the Talents page carries that build as the reference plan.</p>
       <p>Everything is text-only, no images. Recognition relies on <b>Chinese-character badges</b>, camp colour bars and information hierarchy. An English overlay (data/en/) covers all 249 entries; missing translations fall back to Chinese.</p>
       <p>The <b>Dialogue Corpus</b> view (#/corpus) holds 3,666 public-transcript NPC lines (missions 3,151 / hub 438 / events 77) with a source link on every line. English transcripts come from the Fandom Darktide Wiki under CC BY-SA 3.0; Chinese translations by this site and, for 133 lines marked "Translation: Bilibili compilation", from Raidenxe's Bilibili column "人物志：军士长莫罗" (Matched line-by-line to the Fandom English text), all under CC BY-NC-SA 4.0 (330 done, the rest marked pending). See LICENSE-TRANSCRIPTS.md.</p>
 
@@ -2743,7 +2876,8 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>v1.31</td><td><b>Talent-tree system polish</b> (only <code>index.html</code>, <code>data/schema.js</code>, README): node tooltip and <code>nodeinfo</code> now state prerequisites, exclusive-group peers and current pick, why a node cannot be added, and which downstream nodes block removal (<code>simAddCheck</code> as single rule source); removed nodes get a red dashed edge and red − badge, addable nodes a dashed gold edge, legend adapts to state; simulator gains undo / redo (40 steps) and zoom (− / 100% / + / Fit width, 20%–150%); state wording unified as In recommended / Added / Removed / Unpicked; minor-node labels drop the “（过路）” suffix and compress “（过路二）” to “·2”, and computed <code>fitLabelFont</code> sizes now override the stylesheet (no overflowing labels on any of the 27 builds); English UI for node types, rules and buttons; build search now indexes setup and picked node names (Chinese, English, pinyin); validator adds unique node names, required <code>en</code>, and exclusive groups with ≥2 members and a limit no larger than the group; CN / EN subtitle, About spec / roadmap / changelog / <code>.updated</code> and README synced to v1.31</td><td>Done</td></tr>
         <tr><td>v1.32</td><td><b>Talent reviews</b>: new Talents view (<code>#/talents</code>, views 15→16), every one of the 688 talent points graded with a review plus shortest path / unlocks / exclusive group / build references</td><td>Done</td></tr>
         <tr><td>v1.33</td><td><b>Information architecture and interaction</b>: Home entry page, four grouped sections in a sticky navigation with hover flyouts and a secondary bar, section page headers, a single-source view registry, talent nodes included in site-wide search, a "← Section" link in the drawer and a site footer (only <code>index.html</code> and README changed; no data changes)</td><td>Done</td></tr>
-        <tr><td>v1.34</td><td>Node Chinese names and mechanics checked one by one against the game</td><td>Planned</td></tr>
+        <tr><td>v1.34</td><td><b>Talent reviews × recommended plans</b>: pick a class build card to highlight its picks on the Talents tree and open a reference-plan panel (grade composition, path nodes, S/A nodes left out); build drawers show the same grade composition and link to the plan</td><td>Done</td></tr>
+        <tr><td>v1.35</td><td>Node Chinese names and mechanics checked one by one against the game</td><td>Planned</td></tr>
         <tr><td>v1.32</td><td><b>Talent reviews</b> (new data <code>data/tree-reviews.js</code> + new Talents view <code>#/talents</code>, views 15→16): every one of the <b>688 non-root nodes</b> across all 8 classes gets a review <code>{ g, v, d }</code> — a five-step grade (<b>S core / A strong / B situational / C path / D weak</b>, defined in <code>TREE_GRADES</code>), a one-line verdict and a paragraph covering whether the point is worth it, which build archetypes use it, and the path / unlock trade-off; each class also gets a three-section overview (how to read the tree, line trade-offs, the 30-point budget). The Talents view offers class / grade / type chips with counts, the full tree SVG with grade badges on every node (click to select, hover for a tooltip with grade and review), a selected-node panel (verdict, review, shortest path and minimum points from start, parents / unlocks, exclusive group, build cards using it — all computed live from <code>trees.js</code> and <code>builds.js</code>) and a card grid sorted by grade; the build simulator's node panel and tooltip now show the grade and review too, with a one-click jump to the Talents view. Validation: <code>schema.js</code> gains <code>validateTreeReviews</code> (exactly one review per non-root node, no stray ids, grade whitelist, verdict ≤ 60 chars, review ≤ 260 chars, sections / patch / checked), wired into <code>scripts/validate.js</code> (8 classes / 688 of 688 reviewed); nav, titles, no-match notice, About contents and sourcing table, roadmap (v1.32 done, node verification moved to v1.33), changelog, <code>.updated</code>, subtitles and README synced</td></tr>
         <tr><td>v1.30</td><td>Site rename and positioning: "暗潮档案 · 特提恩人物与剧情" becomes "<b>暗潮百科</b> · 战锤 40K：暗潮中文资料站" (English name Darktide Archive → Darktide Encyclopedia) — header h1, subtitle, <code>&lt;title&gt;</code>, <code>og:site_name</code> / <code>og:title</code> / <code>og:description</code>, <code>meta description</code> and the dynamic title (fallback prefix 档案 / Archive → 百科 / Encyclopedia) are synced site-wide; the About page "What this is" paragraphs (CN + EN) are rewritten to describe the whole site — characters and story, missions and zones, codex entries with mechanic figures, the full weapon library, builds with the talent-tree planner, the dialogue corpus and quotes — instead of only a character/lore index; README title and intro synced; no data or interaction changes</td></tr>
         <tr><td>v1.28</td><td>Codex and enemy figures filled in (<code>data/codex.js</code> and <code>data/en/codex.js</code> synced): the "How it is calculated" section of 16 mechanic terms is rewritten with formulas, general tables and typical numbers — stagger (SR as divisor, BSR as subtrahend, reverse stagger count, accumulative multiplier, staggered hit mass ×90/75/50%), impact (×(1 + power)×(1 + impact)), stagger pool (about 50% banked, bosses have none), stun (shock DoTs 8 s / 3 s, 8 base damage, 7 armour modifiers, grenade 1.5 s fuse · 8 m radius · 15 m suppression), finesse / weakspot (132-weapon library: weakspot ratio 1.00–2.90, median 1.49; crit median 1.57), cleave (effective-cleave formula plus a per-tier mass table), rending / brittleness (unified to 16 stacks × 2.5% ≈ +40% over 5 s, additive with rending), suppression (general table + the 9 suppressible units + Reaper immunity 2.75–3.25 s), toughness (melee 2×, Mauler 4×, Plague Ogryn 10×; ranged 1×, shotguns 3×, Sniper 10×, Reaper 0.5×), armour types (Void Shield rule), push (Push Cost, inner 198° / outer 162° arcs, two pushes within 2 s open a Vanguard shield), bleed (0.5 s tick / 16 stacks / 1.5 s per stack / non-linear curve to 175 at 16 / 6 armour modifiers / bypasses shields and Void Shields / stack-owner rule), dodge (about 1 s refill, stamina regen pause, slide rules), charged &amp; heavy attacks (up to +30% damage and impact by charge time, uninterruptible +15% damage reduction, heavy movement penalty −100%); all 24 enemy entries gain a fifth section "Numbers at a glance" (SR / base reduction / mass / light-medium-heavy-explosion thresholds / action overrides / suppression / shields and Void Shield) plus a <code>note</code> caveat; contradictions corrected: SR is divided not multiplied, Rager acting reduction 51 / 71 corrected to 20 / 50 (combo 50, melee weakspot 25), the 8-stack rending claim replaced by 16-stack brittleness, Mutant changed from "some heavies interrupt" to SR 2000 effectively immune, Bulwark changed from "explosions break the shield" to invulnerable shield bypassed by explosions / DoT with a 140° front, Prophet of Decay explicitly cannot be staggered, Beast of Nurgle loses the accumulative pool and relies on −200 back weakspot hits, the suppression list rewritten from the datamined table (Snipers, Trappers, Shotgunners, Plasma Gunner, Flamers and Bombers cannot be suppressed; only 9 units can), Captains lose the "explosions stagger" claim and gain the Scab Captain continuation figures; <code>sources</code> extended with kuli's guide and official Grim Protocols notes; English overlay 249/249, 549 sections (24 new "Numbers at a glance"); About page CN / EN sourcing, roadmap, changelog, <code>.updated</code>, subtitles and README synced</td></tr>
@@ -2760,7 +2894,7 @@ code{color:#7a1810;background:#efe6cf}
         <tr><td>Theme</td><td>Light by default; the ◐ button toggles light / dark and stores the choice in localStorage; when unset it follows the system.</td></tr>
         <tr><td>Share</td><td>favicon.svg, robots.txt, sitemap.xml, canonical / og:url and description meta; hash-routed entry pages may still be previewed by social platforms only with the site-level title.</td></tr>
       </table>
-      <p class="updated">v1.33 · Information architecture and interaction (home page + four grouped sections with hover flyouts + secondary bar + section page headers + single-source view registry + talent nodes in site-wide search + drawer "← Section" link + footer) + v1.32 · Talent reviews (new Talents view + a grade and review for all 688 talent points + shortest path / unlocks / exclusive group / build references) + v1.31 · Talent-tree system polish (lock reasons / exclusive-group peers / removal dependencies + red − removed markers + dashed-gold addable nodes + undo/redo + zoom &amp; fit width + node-name search &amp; pinyin + validator checks) + v1.30 · Site rename and positioning (暗潮百科 · 战锤 40K：暗潮中文资料站 / Darktide Encyclopedia) + v1.29 · Mobile narrow-screen fix (About-page tables no longer overflow at 320–720 px) + v1.28 · Codex and enemy figures (formulas and numbers in 16 mechanic terms + a "Numbers at a glance" section on all 24 enemy entries + contradiction and suppression-list fixes; English overlay 249/249, 549 sections; community figures pending in-game verification) + v1.27 · Mechanic terms & enemy mechanics (17 mechanic entries + 3 mechanic sections on all 24 enemy entries + related-entry links) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-29</p>
+      <p class="updated">v1.34 · Talent reviews × recommended plans (reference-plan panel + tree highlight + grade composition / path nodes / S-A nodes left out + build drawer grade composition and jump) + v1.33 · Information architecture and interaction (home page + four grouped sections with hover flyouts + secondary bar + section page headers + single-source view registry + talent nodes in site-wide search + drawer "← Section" link + footer) + v1.32 · Talent reviews (new Talents view + a grade and review for all 688 talent points + shortest path / unlocks / exclusive group / build references) + v1.31 · Talent-tree system polish (lock reasons / exclusive-group peers / removal dependencies + red − removed markers + dashed-gold addable nodes + undo/redo + zoom &amp; fit width + node-name search &amp; pinyin + validator checks) + v1.30 · Site rename and positioning (暗潮百科 · 战锤 40K：暗潮中文资料站 / Darktide Encyclopedia) + v1.29 · Mobile narrow-screen fix (About-page tables no longer overflow at 320–720 px) + v1.28 · Codex and enemy figures (formulas and numbers in 16 mechanic terms + a "Numbers at a glance" section on all 24 enemy entries + contradiction and suppression-list fixes; English overlay 249/249, 549 sections; community figures pending in-game verification) + v1.27 · Mechanic terms & enemy mechanics (17 mechanic entries + 3 mechanic sections on all 24 enemy entries + related-entry links) + , filter counts and reset, About-page contents, no-match notice) · 2026-12-29</p>
     </div>`;
   }
 
@@ -2914,8 +3048,8 @@ code{color:#7a1810;background:#efe6cf}
     document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
     const sub = $('#subLine');
     if(sub) sub.innerHTML = LANG==='en'
-      ? 'Tertium · Moebia · Warhammer 40,000: Darktide unofficial reference &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library · talent reviews v1.33'
-      : '特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.33';
+      ? 'Tertium · Moebia · Warhammer 40,000: Darktide unofficial reference &nbsp;|&nbsp; No bitmaps · self-drawn 1.14 talent trees · full weapon library · talent reviews v1.34'
+      : '特提恩 · 莫比亚 · 战锤 40K：暗潮中文资料站 &nbsp;|&nbsp; 无位图 · 自绘 1.14 完整天赋树 · 全量武器库 · 天赋点评 v1.34';
     document.querySelectorAll('.sp-flag').forEach(e => { e.textContent = LANG==='en' ? 'Heavy spoilers' : '含重度剧透'; });
     if(LANG==='en'){
       const LBL = {'所属势力':'Faction','相关版本':'Related updates','相关人物':'Related characters','关联人物':'Relations','信源':'Sources','相关词条':'Related entries','口径备注':'Editorial note','最后核对':'Last checked','出现任务':'Missions','对话要点':'Dialogue notes','语录出处':'Line sources'};
@@ -2926,7 +3060,7 @@ code{color:#7a1810;background:#efe6cf}
       <span><b>${LANG==='en'?'Darktide Encyclopedia':'暗潮百科'}</b> · ${LANG==='en'?'Warhammer 40,000: Darktide unofficial Chinese reference':'战锤 40K：暗潮非官方中文资料站'}</span>
       <span class="dot">·</span><a href="#/about" data-view="about">${LANG==='en'?'About & sources':'关于与口径'}</a>
       <span class="dot">·</span><a href="https://github.com/GTX950L/darktide-encyclopedia" target="_blank" rel="noopener">GitHub</a>
-      <span class="dot">·</span><span>v1.33</span>
+      <span class="dot">·</span><span>v1.34</span>
       <span class="foot-dis">${LANG==='en'?'Unofficial fan reference; not affiliated with Fatshark or Games Workshop. Game content and trademarks belong to their respective owners.':'非官方粉丝资料站，与 Fatshark / Games Workshop 无关；游戏内容与商标归其各自所有。'}</span>
     </div>`;
   }
@@ -3293,7 +3427,7 @@ code{color:#7a1810;background:#efe6cf}
 
   /* 交互 */
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-bundo],[data-bredo],[data-bzoom],[data-bfreset],[data-wfreset],[data-toc],[data-node],[data-wclass],[data-wslot],[data-whit],[data-tclass],[data-tgrade],[data-ttype],[data-tnode],[data-gotn],[data-gjump],[data-dback],[data-focusq]');
+    const t = ev.target.closest('[data-view],[data-kind],[data-camp],[data-cat],[data-faction],[data-reveal],[data-rel],[data-copy],[data-ccat],[data-cpage],[data-bclass],[data-benv],[data-brole],[data-gobuilds],[data-btoggle],[data-breset],[data-bclear],[data-bundo],[data-bredo],[data-bzoom],[data-bfreset],[data-wfreset],[data-toc],[data-node],[data-wclass],[data-wslot],[data-whit],[data-tclass],[data-tgrade],[data-ttype],[data-tnode],[data-gotn],[data-tplan],[data-tplanjump],[data-gjump],[data-dback],[data-focusq]');
     if(!t) return;
     if(t.dataset.focusq){ window.scrollTo({top:0}); const q = $('#q'); if(q) q.focus(); return; }
     if(t.dataset.gjump){ const vs = viewsInGroup(t.dataset.gjump); if(vs.length){ state.view = vs[0].id; state.open = null; hideNodeTip(); setHash(state.view, true); render(); window.scrollTo({top:0}); } return; }
@@ -3306,8 +3440,10 @@ code{color:#7a1810;background:#efe6cf}
       const dp = document.getElementById('talentDetail'); if(dp) dp.scrollIntoView({block:'center'});
       return;
     }
-    if(t.dataset.gotn){ state.view = 'talents'; state.talentClass = t.dataset.gotalent || state.talentClass; state.talentNode = t.dataset.gotn; state.talentGrade = 'all'; state.talentType = 'all'; state.open = null; hideNodeTip(); setHash('talents', true); render(); const dp = document.getElementById('talentDetail'); if(dp) dp.scrollIntoView({block:'center'}); return; }
-    if(t.dataset.tclass){ state.talentClass = t.dataset.tclass; state.talentNode = null; state.talentGrade = 'all'; state.talentType = 'all'; hideNodeTip(); render(); window.scrollTo({top:0}); return; }
+    if(t.dataset.gotn){ state.view = 'talents'; state.talentClass = t.dataset.gotalent || state.talentClass; state.talentBuild = t.dataset.gotb || null; state.talentNode = t.dataset.gotn; state.talentGrade = 'all'; state.talentType = 'all'; state.open = null; hideNodeTip(); setHash('talents', true); render(); const dp = document.getElementById('talentDetail'); if(dp) dp.scrollIntoView({block:'center'}); return; }
+    if(t.dataset.tplanjump){ const bp = bmap[t.dataset.tplanjump]; if(bp){ state.view = 'talents'; state.talentClass = bp.class; state.talentBuild = bp.id; state.talentNode = null; state.talentGrade = 'all'; state.talentType = 'all'; state.open = null; hideNodeTip(); setHash('talents', true); render(); const pl = document.getElementById('talentPlan'); if(pl) pl.scrollIntoView({block:'center'}); } return; }
+    if(t.dataset.tplan){ state.talentBuild = state.talentBuild === t.dataset.tplan ? null : t.dataset.tplan; hideNodeTip(); const y = window.scrollY; render(); window.scrollTo({top: y}); return; }
+    if(t.dataset.tclass){ state.talentClass = t.dataset.tclass; state.talentBuild = null; state.talentNode = null; state.talentGrade = 'all'; state.talentType = 'all'; hideNodeTip(); render(); window.scrollTo({top:0}); return; }
     if(t.dataset.tgrade){ state.talentGrade = t.dataset.tgrade; hideNodeTip(); render(); return; }
     if(t.dataset.ttype){ state.talentType = t.dataset.ttype; hideNodeTip(); render(); return; }
     if(t.dataset.tnode){
